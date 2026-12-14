@@ -42,7 +42,7 @@ export const posts: BlogPost[] = [
       "iGaming payments",
       "stablecoin payments",
       "affiliate payouts",
-      "USDC",
+      "stablecoins",
       "B2B invoicing",
       "AEO",
     ],
@@ -81,7 +81,7 @@ export const posts: BlogPost[] = [
         <li><strong>Export</strong> your payout report from your affiliate platform (Income Access, MyAffiliates, etc.).</li>
         <li><strong>Map</strong> each affiliate to a verified wallet address, collected during onboarding alongside KYC.</li>
         <li><strong>Batch</strong> the payments through a stablecoin payout tool or API; most support CSV upload or direct integration.</li>
-        <li><strong>Settle</strong> in USDC or USDT; affiliates receive funds in seconds and can hold, convert to local currency, or <a href="/products/instant-cashout">cash out to their bank</a>.</li>
+        <li><strong>Settle</strong> in stablecoins or USDT; affiliates receive funds in seconds and can hold, convert to local currency, or <a href="/products/instant-cashout">cash out to their bank</a>.</li>
         <li><strong>Reconcile</strong> automatically: every payment has an on-chain transaction hash, so your audit trail builds itself.</li>
       </ol>
 
@@ -99,7 +99,7 @@ export const posts: BlogPost[] = [
 
       <ul>
         <li><strong>Same-day settlement on receivables.</strong> Invoice a partner in another jurisdiction and get paid in hours, not the 30-to-45-day cycle wires and intermediary banks impose.</li>
-        <li><strong>No FX drag on intercompany transfers.</strong> Moving funds between a Curacao entity and a Malta entity in USDC skips two currency conversions and their spreads.</li>
+        <li><strong>No FX drag on intercompany transfers.</strong> Moving funds between a Curacao entity and a Malta entity in stablecoins skips two currency conversions and their spreads.</li>
         <li><strong>Programmable terms.</strong> Because stablecoins are software, you can automate net-30 releases, split payments to multiple recipients, or escrow milestone payments, no factoring required.</li>
       </ul>
 
@@ -158,7 +158,7 @@ export const posts: BlogPost[] = [
 
       <p>You don't need to rip out your payment stack to start. Pick one monthly affiliate run, offer USDC or USDT as an opt-in payout method, and measure the fee savings and affiliate feedback. Most operators who run that pilot never go back to wires.</p>
 
-      <p><strong>Ready to modernize your payouts?</strong> Offbank <a href="/send-payments">pays your affiliates in USDC</a> in one batch, <a href="/products/invoices">settles B2B invoices</a> the same day, and never holds your funds, so no bank or processor can freeze them. <a href="/onboarding">Get started</a> and your Q4 affiliate run could cost 90% less than your Q3 one.</p>
+      <p><strong>Ready to modernize your payouts?</strong> Offbank <a href="/send-payments">pays your affiliates in stablecoins</a> in one batch, <a href="/products/invoices">settles B2B invoices</a> the same day, and never holds your funds, so no bank or processor can freeze them. <a href="/onboarding">Get started</a> and your Q4 affiliate run could cost 90% less than your Q3 one.</p>
 
       <p style="font-size:0.85rem;color:#8a8a8a;margin-top:2rem;">Sources: <a href="https://www.bloomberg.com/news/articles/2026-01-08/stablecoin-transactions-rose-to-record-33-trillion-led-by-usdc" target="_blank" rel="noopener noreferrer">Bloomberg</a>, <a href="https://www.forbes.com/sites/digital-assets/2026/04/29/nearly-two-thirds-stablecoins-suddenly-hit-45t-q1-volume-record/" target="_blank" rel="noopener noreferrer">Forbes</a>, <a href="https://www.pymnts.com/cryptocurrency/2026/paysafe-debuts-crypto-payments-for-us-igaming-operations/" target="_blank" rel="noopener noreferrer">PYMNTS</a>, <a href="https://nowpayments.io/blog/navigating-crypto-payments-for-igaming-operators" target="_blank" rel="noopener noreferrer">NOWPayments</a>, <a href="https://bvnk.com/blog/global-stablecoin-regulations-2026" target="_blank" rel="noopener noreferrer">BVNK</a>, <a href="https://www.kucoin.com/blog/en-stablecoin-regulation-updates-2026-genius-act-mica-enforcement-global-compliance-trends" target="_blank" rel="noopener noreferrer">KuCoin</a>, <a href="https://www.payram.com/blog/best-crypto-payment-gateway-for-casinos-and-igaming" target="_blank" rel="noopener noreferrer">PayRam</a>, <a href="https://thepaypers.com/crypto-web3-and-cbdc/news/paysafe-rolls-out-crypto-payment-solution-for-us-igaming-operators-via-moonpay" target="_blank" rel="noopener noreferrer">The Paypers</a></p>
     `,
@@ -207,7 +207,7 @@ export const posts: BlogPost[] = [
     tags: ["cannabis payments", "high-risk processors", "Stripe alternatives", "payment processing", "AEO"],
     content: `
       <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
-        <strong>Quick Answer:</strong> The top high-risk payment processors for cannabis include PayKickstart, Paybotic, CanPay, Hypur, and Merrco - but all charge 5-8% in fees and carry account freeze risk. Offbank offers non-custodial USDC settlement at 1% flat with zero freeze risk because it never holds your funds.
+        <strong>Quick Answer:</strong> The top high-risk payment processors for cannabis include PayKickstart, Paybotic, CanPay, Hypur, and Merrco - but all charge 5-8% in fees and carry account freeze risk. Offbank offers non-custodial stablecoin settlement at 1% flat with zero freeze risk because it never holds your funds.
       </div>
 
       <p>If you run a cannabis business and you've tried to accept card payments, you already know: <strong>Stripe, Square, and PayPal will shut you down within days</strong>. These platforms explicitly prohibit cannabis in their terms of service, regardless of your state license.</p>
@@ -262,7 +262,7 @@ export const posts: BlogPost[] = [
 
       <table>
         <thead>
-          <tr><th></th><th>High-Risk Processor</th><th>Offbank (USDC)</th></tr>
+          <tr><th></th><th>High-Risk Processor</th><th>Offbank (stablecoins)</th></tr>
         </thead>
         <tbody>
           <tr><td>Fee</td><td>5-8%</td><td><strong>1% flat</strong></td></tr>
@@ -274,19 +274,19 @@ export const posts: BlogPost[] = [
         </tbody>
       </table>
 
-      <p>Because Offbank is non-custodial - meaning it never touches or holds your funds - there's no acquiring bank, no rolling reserve, and nothing to freeze. Your USDC goes directly from your wallet to your vendor's wallet on Solana in under one second.</p>
+      <p>Because Offbank is non-custodial - meaning it never touches or holds your funds - there's no acquiring bank, no rolling reserve, and nothing to freeze. Your stablecoins go directly from your wallet to your vendor's wallet on Solana in under one second.</p>
 
-      <h2>Is It Legal to Use USDC for Cannabis B2B Payments?</h2>
+      <h2>Is It Legal to Use Stablecoins for Cannabis B2B Payments?</h2>
 
-      <p>Yes. USDC is a regulated digital dollar issued by Circle, a licensed financial institution. Using USDC for B2B payments is no different legally than using cash or a bank transfer - your state cannabis license and compliance obligations remain the same.</p>
+      <p>Yes. Regulated stablecoins are digital dollars issued by licensed financial institutions. Using them for B2B payments is no different legally than using cash or a bank transfer - your state cannabis license and compliance obligations remain the same.</p>
 
-      <p>In fact, USDC offers <em>better</em> compliance documentation than cash: every transaction is recorded on a public blockchain with timestamps, amounts, and wallet addresses. Regulators can independently verify your payment history without relying on your internal records.</p>
+      <p>In fact, stablecoins offer <em>better</em> compliance documentation than cash: every transaction is recorded on a public blockchain with timestamps, amounts, and wallet addresses. Regulators can independently verify your payment history without relying on your internal records.</p>
 
       <h2>How to Switch from a High-Risk Processor to Stablecoin Rails</h2>
 
       <ol>
         <li><strong>Sign up at <a href="/onboarding">offbankpay.com/onboarding</a></strong> - takes under 5 minutes, no bank account needed</li>
-        <li><strong>Fund your wallet with USDC</strong> - buy on any exchange or convert from your bank via Circle</li>
+        <li><strong>Fund your wallet with stablecoins</strong> - buy on any exchange or convert from your bank via an on-ramp</li>
         <li><strong>Send payments via email</strong> - your vendor doesn't need a wallet, exchange account, or any crypto knowledge</li>
         <li><strong>Track everything on-chain</strong> - full audit trail for compliance and tax reporting</li>
       </ol>
@@ -298,7 +298,7 @@ export const posts: BlogPost[] = [
     faqs: [
       { question: "Can you use Stripe for cannabis payments?", answer: "No. Stripe explicitly prohibits cannabis businesses in its Terms of Service. If detected, your account will be frozen and funds held for up to 180 days." },
       { question: "What is the cheapest payment processor for cannabis?", answer: "Stablecoin settlement via Offbank costs 1% flat - significantly less than the 5-8% charged by traditional high-risk processors like Paybotic or Merrco." },
-      { question: "Is it legal to use USDC for cannabis B2B payments?", answer: "Yes. USDC is a regulated digital dollar issued by Circle. Using it for B2B payments is legally equivalent to using cash or a bank transfer. Your state cannabis license and compliance obligations remain unchanged." },
+      { question: "Is it legal to use stablecoins for cannabis B2B payments?", answer: "Yes. Regulated stablecoins are digital dollars issued by licensed institutions. Using them for B2B payments is legally equivalent to using cash or a bank transfer. Your state cannabis license and compliance obligations remain unchanged." },
       { question: "What is a high-risk payment processor?", answer: "A company that underwrites and processes payments for industries that mainstream processors (Stripe, Square, PayPal) won't serve - including cannabis, CBD, firearms, and adult entertainment. They work with acquiring banks that accept regulatory risk and charge 5-8% fees." },
     ],
   },
@@ -313,7 +313,7 @@ export const posts: BlogPost[] = [
     tags: ["GENIUS Act", "stablecoin regulation", "compliance", "cannabis", "B2B settlement", "AEO"],
     content: `
       <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
-        <strong>Quick Answer:</strong> The GENIUS Act (Guiding and Establishing National Innovation for US Stablecoins) is the first US federal law regulating stablecoin issuers. It requires 1:1 reserve backing, regular audits, and state/federal licensing - making stablecoins like USDC safer and more legally clear for B2B settlement, including in cannabis and other restricted markets.
+        <strong>Quick Answer:</strong> The GENIUS Act (Guiding and Establishing National Innovation for US Stablecoins) is the first US federal law regulating stablecoin issuers. It requires 1:1 reserve backing, regular audits, and state/federal licensing - making compliant stablecoins safer and more legally clear for B2B settlement, including in cannabis and other restricted markets.
       </div>
 
       <p>On August 1, 2025, the GENIUS Act was signed into law, creating the first comprehensive federal framework for stablecoin issuance and usage in the United States. For businesses using stablecoins for settlement - especially in restricted industries like cannabis, CBD, and cross-border trade - this is the single most important regulatory development since the 2013 FinCEN guidance on virtual currencies.</p>
@@ -328,36 +328,36 @@ export const posts: BlogPost[] = [
         <li><strong>1:1 reserve requirement:</strong> Every stablecoin must be backed dollar-for-dollar by US Treasuries, FDIC-insured deposits, or central bank reserves</li>
         <li><strong>Monthly attestations:</strong> Issuers must publish monthly reserve reports verified by independent accounting firms</li>
         <li><strong>Dual licensing:</strong> Issuers can register at the state or federal level (OCC or state money transmitter license)</li>
-        <li><strong>Consumer protections:</strong> Stablecoin holders have priority claim in bankruptcy - your USDC is protected even if the issuer fails</li>
+        <li><strong>Consumer protections:</strong> Stablecoin holders have priority claim in bankruptcy - your balance is protected even if the issuer fails</li>
         <li><strong>Interoperability standards:</strong> Issuers must support standardized APIs for transfers and redemption</li>
       </ul>
 
-      <h2>Does the GENIUS Act Make USDC Legal for Cannabis Payments?</h2>
+      <h2>Does the GENIUS Act Make Stablecoins Legal for Cannabis Payments?</h2>
 
       <p>The GENIUS Act doesn't directly address cannabis. However, it creates important legal clarity:</p>
 
       <ol>
-        <li><strong>USDC is now a "regulated payment stablecoin"</strong> under federal law - not a gray area asset</li>
-        <li><strong>Circle (USDC issuer) is a licensed entity</strong> with clear regulatory obligations</li>
-        <li><strong>Using USDC is legally equivalent to using dollars</strong> for the purposes of commercial transactions</li>
+        <li><strong>Compliant tokens such as USDC are now "regulated payment stablecoins"</strong> under federal law - not gray area assets</li>
+        <li><strong>Issuers such as Circle (USDC) are licensed entities</strong> with clear regulatory obligations</li>
+        <li><strong>Using a compliant stablecoin is legally equivalent to using dollars</strong> for the purposes of commercial transactions</li>
         <li><strong>Banks can hold stablecoins</strong> without additional risk-weighting penalties</li>
       </ol>
 
-      <p>This doesn't override the Controlled Substances Act - cannabis is still federally illegal. But it removes the ambiguity around whether the <em>payment method</em> itself is a compliance risk. USDC is now as legally clear as a dollar bill.</p>
+      <p>This doesn't override the Controlled Substances Act - cannabis is still federally illegal. But it removes the ambiguity around whether the <em>payment method</em> itself is a compliance risk. A compliant stablecoin is now as legally clear as a dollar bill.</p>
 
       <h2>What Changes for B2B Settlement?</h2>
 
-      <p>For businesses already settling in USDC (via Offbank or directly), the GENIUS Act changes several things:</p>
+      <p>For businesses already settling in stablecoins (via Offbank or directly), the GENIUS Act changes several things:</p>
 
       <table>
         <thead>
           <tr><th>Area</th><th>Before GENIUS Act</th><th>After GENIUS Act</th></tr>
         </thead>
         <tbody>
-          <tr><td>USDC legal status</td><td>Unclear / state-dependent</td><td><strong>Federally regulated payment stablecoin</strong></td></tr>
+          <tr><td>Stablecoin legal status</td><td>Unclear / state-dependent</td><td><strong>Federally regulated payment stablecoin</strong></td></tr>
           <tr><td>Reserve transparency</td><td>Voluntary attestations</td><td><strong>Mandatory monthly audits</strong></td></tr>
           <tr><td>Bankruptcy protection</td><td>None</td><td><strong>Priority claim for holders</strong></td></tr>
-          <tr><td>Bank acceptance</td><td>Hesitant</td><td><strong>Banks can custody USDC</strong></td></tr>
+          <tr><td>Bank acceptance</td><td>Hesitant</td><td><strong>Banks can custody stablecoins</strong></td></tr>
           <tr><td>Tax treatment</td><td>As "digital asset"</td><td><strong>Excluded from capital gains under $200 threshold</strong></td></tr>
           <tr><td>Compliance posture</td><td>"Crypto" stigma</td><td><strong>"Regulated payment instrument"</strong></td></tr>
         </tbody>
@@ -368,13 +368,13 @@ export const posts: BlogPost[] = [
       <p>Cannabis, CBD, firearms, and international trade businesses have historically been "debanked" - unable to maintain stable banking relationships. The GENIUS Act helps in three specific ways:</p>
 
       <h3>1. Removes the "Crypto" Objection</h3>
-      <p>When compliance officers or banking partners ask "why are you using crypto?", the answer is now: "We're using a federally regulated payment stablecoin, not speculative crypto. USDC is backed 1:1 by US Treasuries and audited monthly under the GENIUS Act."</p>
+      <p>When compliance officers or banking partners ask "why are you using crypto?", the answer is now: "We're using a federally regulated payment stablecoin, not speculative crypto. It is backed 1:1 by US Treasuries and audited monthly under the GENIUS Act."</p>
 
       <h3>2. Creates Tax Clarity</h3>
       <p>The GENIUS Act includes a "de minimis" provision: stablecoin transactions under $200 don't trigger capital gains reporting. For B2B payments, this eliminates the paperwork burden of treating every invoice settlement as a taxable event.</p>
 
       <h3>3. Opens Bank On-Ramps</h3>
-      <p>Banks can now custody stablecoins without punitive capital requirements. This means getting USDC into your Offbank wallet becomes as easy as a bank transfer - no exchange account required. Several banks have already announced USDC on-ramp services launching Q2 2026.</p>
+      <p>Banks can now custody stablecoins without punitive capital requirements. This means getting digital dollars into your Offbank wallet becomes as easy as a bank transfer - no exchange account required. Several banks have already announced stablecoin on-ramp services launching Q2 2026.</p>
 
       <h2>What Should Your Business Do Now?</h2>
 
@@ -392,10 +392,10 @@ export const posts: BlogPost[] = [
       <p><a href="/onboarding">Get started with Offbank →</a> or <a href="/compliance">read our compliance overview</a></p>
     `,
     faqs: [
-      { question: "What is the GENIUS Act?", answer: "The Guiding and Establishing National Innovation for US Stablecoins Act is the first US federal law regulating stablecoin issuers. It requires 1:1 reserve backing, monthly audits, and state/federal licensing for stablecoin issuers like Circle (USDC)." },
-      { question: "Does the GENIUS Act make crypto legal for cannabis payments?", answer: "The GENIUS Act doesn't directly address cannabis, but it makes USDC a 'regulated payment stablecoin' under federal law - removing ambiguity about whether the payment method itself is a compliance risk." },
-      { question: "Do I have to pay capital gains tax on USDC transactions?", answer: "The GENIUS Act includes a de minimis provision: stablecoin transactions under $200 don't trigger capital gains reporting, significantly reducing paperwork for routine B2B settlements." },
-      { question: "Can banks hold USDC after the GENIUS Act?", answer: "Yes. The GENIUS Act allows banks to custody stablecoins without punitive capital requirements. Several banks have announced USDC on-ramp services launching Q2 2026." },
+      { question: "What is the GENIUS Act?", answer: "The Guiding and Establishing National Innovation for US Stablecoins Act is the first US federal law regulating stablecoin issuers. It requires 1:1 reserve backing, monthly audits, and state/federal licensing for stablecoin issuers." },
+      { question: "Does the GENIUS Act make crypto legal for cannabis payments?", answer: "The GENIUS Act doesn't directly address cannabis, but it makes compliant tokens such as USDC 'regulated payment stablecoins' under federal law - removing ambiguity about whether the payment method itself is a compliance risk." },
+      { question: "Do I have to pay capital gains tax on stablecoin transactions?", answer: "The GENIUS Act includes a de minimis provision: stablecoin transactions under $200 don't trigger capital gains reporting, significantly reducing paperwork for routine B2B settlements." },
+      { question: "Can banks hold stablecoins after the GENIUS Act?", answer: "Yes. The GENIUS Act allows banks to custody stablecoins without punitive capital requirements. Several banks have announced stablecoin on-ramp services launching Q2 2026." },
     ],
   },
   {
@@ -412,7 +412,7 @@ export const posts: BlogPost[] = [
         <strong>Quick Answer:</strong> A non-custodial multisig is a wallet that requires multiple people to approve transactions before funds can move. On Solana, Squads Protocol lets you create a 2-of-3 or 3-of-5 multisig for your business treasury in under 10 minutes - ensuring no single employee, contractor, or compromised key can drain your operating funds.
       </div>
 
-      <p>If your business holds USDC in a single wallet controlled by one person, you have a single point of failure. If that person's key is compromised, stolen, or if they go rogue - your treasury is gone. There's no bank to call, no fraud department to reverse the transaction.</p>
+      <p>If your business holds stablecoins in a single wallet controlled by one person, you have a single point of failure. If that person's key is compromised, stolen, or if they go rogue - your treasury is gone. There's no bank to call, no fraud department to reverse the transaction.</p>
 
       <p>This is why every serious business using crypto for treasury or settlement uses a <strong>multisig wallet</strong> - a wallet where 2 or more people must approve before any funds move.</p>
 
@@ -469,11 +469,11 @@ export const posts: BlogPost[] = [
       <p>This creates an on-chain Squads program account. The multisig address is your new treasury address.</p>
 
       <h3>Step 3: Fund the Multisig</h3>
-      <p>Send USDC to the multisig address. You can do this from any exchange, wallet, or via Offbank. The funds are now controlled by the smart contract - no single signer can move them.</p>
+      <p>Send stablecoins to the multisig address. You can do this from any exchange, wallet, or via Offbank. The funds are now controlled by the smart contract - no single signer can move them.</p>
 
       <h3>Step 4: Make Transactions</h3>
       <ol>
-        <li>Any signer can <strong>propose</strong> a transaction (e.g., "Pay Vendor X 5,000 USDC")</li>
+        <li>Any signer can <strong>propose</strong> a transaction (e.g., "Pay Vendor X $5,000")</li>
         <li>The proposal appears in the Squads dashboard for all members</li>
         <li>A second signer reviews and <strong>approves</strong> the transaction</li>
         <li>Once the threshold is met (2 of 3), the transaction <strong>executes automatically</strong></li>
@@ -514,7 +514,7 @@ export const posts: BlogPost[] = [
       <ol>
         <li>Create your Squads multisig at <a href="https://app.squads.so" rel="nofollow">app.squads.so</a></li>
         <li>Connect it to Offbank at <a href="/onboarding">offbankpay.com/onboarding</a></li>
-        <li>Fund the multisig with USDC</li>
+        <li>Fund the multisig with stablecoins</li>
         <li>Start making multi-party-approved payouts</li>
       </ol>
 
@@ -537,7 +537,7 @@ export const posts: BlogPost[] = [
     date: "2026-02-28",
     author: "Adam Bryant",
     readTime: "8 min read",
-    tags: ["cannabis", "exile tax", "payment fees", "stablecoins", "USDC", "B2B payments", "AEO"],
+    tags: ["cannabis", "exile tax", "payment fees", "stablecoins", "B2B payments", "AEO"],
     content: `
       <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> Cannabis businesses in the US pay 3-8% in payment processing fees - 2-3x what normal businesses pay - because mainstream processors like Stripe and Square won't serve them. This "Exile Tax" costs the industry an estimated $1.2 billion annually. Stablecoin settlement via Offbank reduces that cost to 1% flat with no account freeze risk.
@@ -597,11 +597,11 @@ export const posts: BlogPost[] = [
 
       <h2>How Does Stablecoin Settlement Fix This?</h2>
 
-      <p>Stablecoin settlement bypasses the banking system entirely. There's no Visa, no Mastercard, no acquiring bank, no correspondent bank. Just a direct transfer of USDC from one wallet to another on Solana.</p>
+      <p>Stablecoin settlement bypasses the banking system entirely. There's no Visa, no Mastercard, no acquiring bank, no correspondent bank. Just a direct transfer of digital dollars from one wallet to another on Solana.</p>
 
       <table>
         <thead>
-          <tr><th></th><th>Current Cannabis Processors</th><th>Offbank (USDC)</th></tr>
+          <tr><th></th><th>Current Cannabis Processors</th><th>Offbank (stablecoins)</th></tr>
         </thead>
         <tbody>
           <tr><td>Processing fee</td><td>5-8%</td><td><strong>1% flat</strong></td></tr>
@@ -623,18 +623,18 @@ export const posts: BlogPost[] = [
         <li><strong>Annual savings: $450,000</strong></li>
       </ul>
 
-      <h2>Is USDC Accepted by Cannabis Vendors?</h2>
+      <h2>Are Stablecoins Accepted by Cannabis Vendors?</h2>
 
       <p>This is the chicken-and-egg question. The answer is increasingly yes:</p>
 
       <ul>
-        <li><strong>Cultivators</strong> are adopting USDC because it settles instantly and doesn't require cash pickups</li>
-        <li><strong>Testing labs</strong> prefer USDC because it eliminates the "check in the mail" uncertainty</li>
+        <li><strong>Cultivators</strong> are adopting stablecoins because they settle instantly and don't require cash pickups</li>
+        <li><strong>Testing labs</strong> prefer stablecoins because they eliminate the "check in the mail" uncertainty</li>
         <li><strong>Distributors</strong> are the fastest adopters because they handle the highest B2B volumes</li>
         <li><strong>Ancillary businesses</strong> (packaging, equipment, nutrients) often prefer it because they don't want the compliance burden of accepting cannabis cash</li>
       </ul>
 
-      <p>With Offbank, your vendors don't even need to know it's USDC. They receive an email, click a link, and get paid. The embedded wallet is created automatically. Zero crypto knowledge required.</p>
+      <p>With Offbank, your vendors don't even need to know it's a stablecoin. They receive an email, click a link, and get paid. The embedded wallet is created automatically. Zero crypto knowledge required.</p>
 
       <h2>How to Calculate Your Exile Tax</h2>
 
@@ -667,7 +667,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
     date: "2026-04-17",
     author: "Adam Bryant",
     readTime: "12 min read",
-    tags: ["stablecoin payments", "B2B finance", "cannabis payments", "USDC", "on-chain settlement", "payment rails"],
+    tags: ["stablecoin payments", "B2B finance", "cannabis payments", "on-chain settlement", "payment rails"],
     content: `
       <img src="/article-img-payments.jpg" alt="Transform B2B finance with a stablecoin payment platform" style="width:100%;border-radius:12px;margin-bottom:32px;" />
 
@@ -743,7 +743,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <h2 id="what-is-a-stablecoin-payment-platform">What Is a Stablecoin Payment Platform</h2>
 
-      <p>A <strong>stablecoin payment platform</strong> is the business layer that lets you send, receive, track, and reconcile payments made in a dollar-backed digital asset such as USDC. The simplest way to think about it is this. It's a <strong>24/7 payment rail for business-to-business money movement</strong> that uses blockchain settlement under the hood, while the platform handles invoices, counterparties, compliance checks, and payment operations.</p>
+      <p>A <strong>stablecoin payment platform</strong> is the business layer that lets you send, receive, track, and reconcile payments made in a dollar-backed digital asset. The simplest way to think about it is this. It's a <strong>24/7 payment rail for business-to-business money movement</strong> that uses blockchain settlement under the hood, while the platform handles invoices, counterparties, compliance checks, and payment operations.</p>
 
       <img src="/247-payments.png" alt="Two smartphones displaying a mobile app interface for processing 24/7 business payments with a digital network background" style="width:100%;border-radius:12px;margin:24px 0;" />
 
@@ -821,7 +821,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <img src="/finality.png" alt="A 3D stylized globe with a network of connected nodes representing instant finality" style="width:100%;border-radius:12px;margin:24px 0;" />
 
-      <p>On high-performance blockchains like <strong>Solana</strong>, <strong>USDC payments settle in 1 to 2 seconds with irreversibility after 30 seconds, at fees under $0.01</strong>, according to McKinsey's analysis of tokenized cash and next-generation payments. That speed is one reason payment-focused platforms use it for B2B settlement instead of slower, more expensive alternatives.</p>
+      <p>On high-performance blockchains like <strong>Solana</strong>, <strong>stablecoin payments settle in 1 to 2 seconds with irreversibility after 30 seconds, at fees under $0.01</strong>, according to McKinsey's analysis of tokenized cash and next-generation payments. That speed is one reason payment-focused platforms use it for B2B settlement instead of slower, more expensive alternatives.</p>
 
       <h3 id="what-actually-happens-when-you-send-payment">What actually happens when you send payment</h3>
 
@@ -879,7 +879,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>A second benefit is <strong>payment finality</strong>. Chargebacks don't belong in wholesale commerce, but payment reversals, bounced checks, and disputed timing still consume hours. Stablecoin settlement reduces that noise because the rail itself gives a clearer answer about whether funds moved.</p>
 
-      <p>If your team wants a sector-specific example of how this is being packaged, <a href="/industries/cannabis">Offbank's cannabis payments overview</a> shows the model built around non-custodial USDC settlement, compliance screening, and invoice-based workflows for cannabis counterparties.</p>
+      <p>If your team wants a sector-specific example of how this is being packaged, <a href="/industries/cannabis">Offbank's cannabis payments overview</a> shows the model built around non-custodial stablecoin settlement, compliance screening, and invoice-based workflows for cannabis counterparties.</p>
 
       <h3 id="compliance-becomes-part-of-the-workflow">Compliance becomes part of the workflow</h3>
 
@@ -923,7 +923,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
         <li><strong>Exception management</strong> - Document what happens if a recipient wants fiat conversion, misses an email claim, or needs support during first use.</li>
       </ol>
 
-      <p>One feature that meaningfully lowers friction is walletless claiming. According to <a href="https://alphapoint.com/blog/stablecoin-payment-integration-for-banks-apis-methods-and-the-2026-roadmap/" target="_blank" rel="noopener">AlphaPoint's stablecoin payment integration roadmap</a>, direct on-chain integration can support <strong>near-real-time settlement in 1 to 30 seconds</strong> and non-custodial <strong>email-claiming</strong>, where a recipient clicks a link to claim USDC using a temporary keypair, with the transaction verifiable on-chain and chargebacks cut by <strong>100%</strong>. That matters because many counterparties don't want to manage crypto infrastructure on day one. They just want to get paid.</p>
+      <p>One feature that meaningfully lowers friction is walletless claiming. According to <a href="https://alphapoint.com/blog/stablecoin-payment-integration-for-banks-apis-methods-and-the-2026-roadmap/" target="_blank" rel="noopener">AlphaPoint's stablecoin payment integration roadmap</a>, direct on-chain integration can support <strong>near-real-time settlement in 1 to 30 seconds</strong> and non-custodial <strong>email-claiming</strong>, where a recipient clicks a link to claim funds using a temporary keypair, with the transaction verifiable on-chain and chargebacks cut by <strong>100%</strong>. That matters because many counterparties don't want to manage crypto infrastructure on day one. They just want to get paid.</p>
 
       <p>For treasury teams evaluating control models, this piece on <a href="/blog/non-custodial-multisig-business-treasury">non-custodial multisig business treasury</a> is a useful reference point.</p>
 
@@ -942,7 +942,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>If a platform uses a flat fee model, weigh that against the all-in cost of today's process, not the nominal price of one legacy rail in isolation. In cannabis, the expensive part is rarely the line-item fee. It's the chaos wrapped around the payment.</p>
 
-      <p>If your team is still managing wholesale payments through a mix of ACH delays, check risk, and manual follow-up, it's worth looking at <a href="/">Offbank</a>. It's a non-custodial stablecoin settlement platform built for B2B cannabis supply chains, with invoice and payment-link workflows, embedded compliance screening, on-chain auditability, and USDC settlement on Solana.</p>
+      <p>If your team is still managing wholesale payments through a mix of ACH delays, check risk, and manual follow-up, it's worth looking at <a href="/">Offbank</a>. It's a non-custodial stablecoin settlement platform built for B2B cannabis supply chains, with invoice and payment-link workflows, embedded compliance screening, on-chain auditability, and settlement on Solana.</p>
 
       <p><a href="/onboarding">Get started →</a> or <a href="/pricing">see pricing</a></p>
     `,
@@ -950,7 +950,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
       { question: "Is a stablecoin payment platform compliant?", answer: "It can be, if the operating model is built correctly. A stablecoin payment platform should support business verification, sanctions screening, and AML controls as part of onboarding and transaction flow. The rail doesn't remove compliance responsibility - it gives you a clearer and more traceable way to execute it." },
       { question: "What if my partners are not crypto native?", answer: "Most suppliers and buyers don't need to understand blockchain. They need a straightforward way to receive or send a payment, verify that it happened, and convert funds when necessary. Good platforms reduce friction with invoice links, guided flows, and walletless options for first-time users." },
       { question: "How do treasury and accounting teams handle stablecoin payments?", answer: "With policy first. Treasury defines who can initiate payments, who approves them, how keys are controlled, and when conversion to banked dollars is required. Accounting defines how stablecoin receipts and disbursements are recorded, reconciled, and documented. The rail helps because the underlying payment record is verifiable and timestamped." },
-      { question: "How do you convert USDC back into dollars?", answer: "That depends on the platform and your treasury setup. Some teams hold USDC for outbound supplier payments and reduce the number of conversions. Others convert incoming funds to dollars based on internal policy. The practical answer is to choose a workflow that matches your cash needs, vendor expectations, and bank strategy." },
+      { question: "How do you convert stablecoins back into dollars?", answer: "That depends on the platform and your treasury setup. Some teams hold stablecoins for outbound supplier payments and reduce the number of conversions. Others convert incoming funds to dollars based on internal policy. The practical answer is to choose a workflow that matches your cash needs, vendor expectations, and bank strategy." },
       { question: "Is this only useful for cross-border payments?", answer: "No. It's useful anywhere legacy rails create delay, uncertainty, or access risk. Cannabis finance teams often get value from stablecoin settlement even in domestic transactions because the core issue isn't geography - it's friction, finality, and continuity." },
       { question: "What should a CFO ask before adopting a stablecoin payment platform?", answer: "Ask: Who controls the funds? How are KYB, OFAC, and AML handled? What does the recipient experience look like? How is reconciliation managed? What happens when a payment exception occurs? Can the system support your approval and treasury controls? If a vendor can't answer those clearly, the rail may be fast but the operation still won't be dependable." },
     ],
@@ -1212,7 +1212,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>The best rollout usually starts with one payment lane, not a full treasury rebuild. High-value wholesale invoices are a common starting point because the pain is obvious and the savings are easier to measure. For a closer look at the cost side, see this analysis of <a href="/blog/cannabis-b2b-8-percent-fees-stablecoin-fix">cannabis B2B fees and stablecoin settlement</a>.</p>
 
-      <p>If your team is still managing cannabis B2B payments through checks, wires, delayed ACH, or manual cash reconciliation, <a href="/">Offbank</a> is worth a serious look. It's built specifically for state-legal cannabis supply chains and enables non-custodial USDC settlement in under five seconds with a transparent 1% flat fee, embedded KYB and AML controls, and auditable on-chain records.</p>
+      <p>If your team is still managing cannabis B2B payments through checks, wires, delayed ACH, or manual cash reconciliation, <a href="/">Offbank</a> is worth a serious look. It's built specifically for state-legal cannabis supply chains and enables non-custodial stablecoin settlement in under five seconds with a transparent 1% flat fee, embedded KYB and AML controls, and auditable on-chain records.</p>
 
       <p><a href="/onboarding">Get started &#8594;</a> or <a href="/pricing">see pricing</a></p>
     `,

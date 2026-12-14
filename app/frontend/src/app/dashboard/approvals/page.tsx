@@ -24,7 +24,7 @@ import {
 } from "@/lib/team-roles";
 
 type Action =
-  | { type: "payment"; destinationTokenAccount: string; mint: string; amountRaw: string; decimals: number }
+  | { type: "payment"; destinationTokenAccount: string; mint: string; symbol?: string; amountRaw: string; decimals: number }
   | { type: "add-member"; member: string; permissions: number }
   | { type: "remove-member"; member: string }
   | { type: "change-threshold"; threshold: number }
@@ -60,6 +60,7 @@ interface VaultData {
     vaultPda: string;
     threshold: number;
     usdcBalance: number | null;
+    balances?: { symbol: string; amount: number }[];
     members: { address: string; permissions: number; label: string | null }[];
   };
   proposals: Proposal[];
@@ -108,6 +109,7 @@ function ApprovalsInner() {
   // Payment form
   const [recipient, setRecipient] = useState("");
   const [amount, setAmount] = useState("");
+  const [currency, setCurrency] = useState("USDC");
   const [memo, setMemo] = useState("");
 
   // Signer form (prefilled from the Team page's "Add to vault" link)
@@ -179,7 +181,7 @@ function ApprovalsInner() {
         case "payment": {
           const owner = data?.recipients[a.destinationTokenAccount];
           const amt = Number(a.amountRaw) / 10 ** a.decimals;
-          return `Pay ${usd(amt)} USDC to ${owner ? short(owner) : `token account ${short(a.destinationTokenAccount)}`}`;
+          return `Pay ${usd(amt)} ${a.symbol ?? `of token ${short(a.mint)}`} to ${owner ? short(owner) : `token account ${short(a.destinationTokenAccount)}`}`;
         }
         case "add-member":
           return `Add signer ${name(a.member)} (${permissionMaskLabel(a.permissions)})`;
@@ -239,7 +241,7 @@ function ApprovalsInner() {
   const submitPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     const ok = await act(
-      { op: "propose-payment", recipient: recipient.trim(), amount: Number(amount), memo },
+      { op: "propose-payment", recipient: recipient.trim(), amount: Number(amount), currency, memo },
       "payment",
       (executed) =>
         executed
@@ -317,10 +319,17 @@ function ApprovalsInner() {
         </div>
         <div className={`${card} p-5`}>
           <p className={eyebrow}>Vault balance</p>
-          <p className="mt-2 text-3xl font-light tracking-tight">
-            {vault.usdcBalance === null ? "—" : usd(vault.usdcBalance)}
-            <span className="ml-1.5 text-sm text-[#8a8a8a]">USDC</span>
-          </p>
+          <div className="mt-2 space-y-1">
+            {(vault.balances ?? [{ symbol: "USDC", amount: vault.usdcBalance ?? 0 }]).map((b, i) => (
+              <p
+                key={b.symbol}
+                className={i === 0 ? "text-3xl font-light tracking-tight" : "text-base font-light"}
+              >
+                {usd(b.amount)}
+                <span className="ml-1.5 text-sm text-[#8a8a8a]">{b.symbol}</span>
+              </p>
+            ))}
+          </div>
           <p className="mt-1 font-mono text-xs text-[#8a8a8a]">{short(vault.vaultPda)}</p>
         </div>
         <div className={`${card} p-5`}>
@@ -468,10 +477,28 @@ function ApprovalsInner() {
                 required
               />
             </div>
+            <div>
+              <label htmlFor="pay-currency" className="mb-1.5 block text-xs text-[#5c5c5c]">
+                Stablecoin
+              </label>
+              <select
+                id="pay-currency"
+                className={input}
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                disabled={!canPropose || busy !== null}
+              >
+                {(vault.balances ?? [{ symbol: "USDC", amount: 0 }]).map((b) => (
+                  <option key={b.symbol} value={b.symbol}>
+                    {b.symbol} (vault holds {usd(b.amount)})
+                  </option>
+                ))}
+              </select>
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="pay-amount" className="mb-1.5 block text-xs text-[#5c5c5c]">
-                  Amount (USDC)
+                  Amount ({currency})
                 </label>
                 <input
                   id="pay-amount"

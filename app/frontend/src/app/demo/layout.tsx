@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "cannabis B2B settlement demo",
     "stablecoin invoice settlement",
     "non-custodial payment demo",
-    "USDC B2B payment link",
+    "stablecoin B2B payment link",
     "restricted commerce settlement",
   ],
   alternates: { canonical: "/demo" },

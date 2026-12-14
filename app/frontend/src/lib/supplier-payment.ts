@@ -1,5 +1,5 @@
 /**
- * Build a non-custodial, gasless USDC payment from one merchant to a supplier.
+ * Build a non-custodial, gasless stablecoin payment from one merchant to a supplier.
  *
  * The merchant pays from their OWN wallet (they sign — we never custody the
  * funds), and the platform fee-payer sponsors the network fee + any ATA rent
@@ -14,13 +14,15 @@ import {
     PublicKey,
     Transaction,
 } from "@solana/web3.js";
+import { SOLANA_RPC_URL } from "@/lib/constants";
 import {
-    getAssociatedTokenAddress,
-    getAccount,
-    createAssociatedTokenAccountInstruction,
-    createTransferInstruction,
-} from "@solana/spl-token";
-import { SOLANA_RPC_URL, USDC_MINT_ADDRESS } from "@/lib/constants";
+    createStablecoinTransferInstruction,
+    createTokenAccountInstruction,
+    getStablecoin,
+    toBaseUnits,
+    transferBlocker,
+    type Stablecoin,
+} from "@/lib/tokens";
 
 export interface SupplierPaymentBuild {
     /** Base64 transaction, fee-payer-signed; the payer adds their signature. */
@@ -28,6 +30,7 @@ export interface SupplierPaymentBuild {
     feePayer: string;
     payeeWallet: string;
     amount: number;
+    currency: string;
     /** Needed by the client to confirm without hitting blockhash expiry. */
     blockhash: string;
     lastValidBlockHeight: number;
@@ -37,8 +40,11 @@ export async function buildSupplierPaymentTransaction(args: {
     payerWallet: string;
     payeeWallet: string;
     amount: number;
+    /** Stablecoin to pay in. Defaults to USDC. */
+    token?: Stablecoin;
 }): Promise<SupplierPaymentBuild> {
     const { payerWallet, payeeWallet, amount } = args;
+    const token = args.token ?? getStablecoin("USDC");
 
     if (!Number.isFinite(amount) || amount <= 0) {
         throw new Error("amount must be a positive number");
@@ -53,36 +59,26 @@ export async function buildSupplierPaymentTransaction(args: {
     const feePayer = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(feePayerSecret)));
 
     const connection = new Connection(SOLANA_RPC_URL, "confirmed");
-    const usdcMint = new PublicKey(USDC_MINT_ADDRESS);
+    const amountBase = toBaseUnits(amount, token);
 
-    const payerAta = await getAssociatedTokenAddress(usdcMint, payer);
-    const payeeAta = await getAssociatedTokenAddress(usdcMint, payee);
+    // The supplier must receive exactly the amount shown to the payer.
+    const blocker = await transferBlocker(connection, token, amountBase);
+    if (blocker) throw new Error(blocker);
 
     const tx = new Transaction();
 
-    // Create the supplier's USDC account if they've never received USDC
-    // (fee-payer pays the rent — keeps the payer gasless).
-    try {
-        await getAccount(connection, payeeAta);
-    } catch {
-        tx.add(
-            createAssociatedTokenAccountInstruction(
-                feePayer.publicKey,
-                payeeAta,
-                payee,
-                usdcMint,
-            ),
-        );
-    }
+    // Open the supplier's token account if they have never held this
+    // stablecoin (fee-payer pays the rent — keeps the payer gasless).
+    tx.add(createTokenAccountInstruction(token, feePayer.publicKey, payee));
 
     // The payer is the transfer authority — only their signature moves funds.
     tx.add(
-        createTransferInstruction(
-            payerAta,
-            payeeAta,
-            payer,
-            BigInt(Math.round(amount * 1_000_000)),
-        ),
+        createStablecoinTransferInstruction({
+            token,
+            from: payer,
+            to: payee,
+            amountBase,
+        }),
     );
 
     const { blockhash, lastValidBlockHeight } =
@@ -98,6 +94,7 @@ export async function buildSupplierPaymentTransaction(args: {
         feePayer: feePayer.publicKey.toBase58(),
         payeeWallet,
         amount,
+        currency: token.symbol,
         blockhash,
         lastValidBlockHeight,
     };

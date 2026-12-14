@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Integrations - Connect Offbank to Your Stack",
   description:
-    "Integrate Offbank non-custodial USDC settlement with Shopify, WooCommerce, Zapier, Slack, Bubble, and more. Add B2B settlement to any platform.",
+    "Integrate Offbank non-custodial stablecoin settlement with Shopify, WooCommerce, Zapier, Slack, Bubble, and more. Add B2B settlement to any platform.",
   alternates: { canonical: "/integrations" },
   openGraph: {
     type: "website",

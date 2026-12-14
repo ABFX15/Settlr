@@ -4,12 +4,21 @@ import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@/components/WalletModal";
+import {
+  getStablecoin,
+  findStablecoin,
+  tokenAccountFor,
+  toBaseUnits,
+  fromBaseUnits,
+  transferBlocker,
+  createTokenAccountInstruction,
+  createStablecoinTransferInstruction,
+} from "@/lib/tokens";
 import { usePrivy } from "@privy-io/react-auth";
 import { signInWithWallet } from "@/hooks/useWalletSession";
 import { BuyerTourModal } from "@/components/buyer/BuyerTourModal";
 import {
   SOLANA_RPC_URL,
-  USDC_MINT_ADDRESS as CONSTANTS_USDC_MINT,
   IS_DEVNET,
   solscanUrl,
 } from "@/lib/constants";
@@ -36,12 +45,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Connection, PublicKey, Transaction } from "@solana/web3.js";
-import {
-  getAssociatedTokenAddress,
-  getAccount,
-  createTransferInstruction,
-  createAssociatedTokenAccountInstruction,
-} from "@solana/spl-token";
+import { getAccount } from "@solana/spl-token";
 import { TokenSelector } from "@/components/TokenSelector";
 import {
   useJupiterSwap,
@@ -86,29 +90,9 @@ function encodeBase58(bytes: Uint8Array): string {
   return result;
 }
 
-// Token configurations
-const TOKENS = {
-  USDC: {
-    mint: CONSTANTS_USDC_MINT,
-    decimals: 6,
-    symbol: "USDC",
-    name: "USD Coin",
-  },
-  USDT: {
-    mint: "EJwZgeZrdC8TXTQbQBoL6bfuAnFUQS7QrP5KpEgk3aSm", // Devnet USDT
-    decimals: 6,
-    symbol: "USDT",
-    name: "Tether USD",
-  },
-} as const;
-
-type TokenSymbol = keyof typeof TOKENS;
-
-// Default to USDC for backward compatibility
-const DEFAULT_TOKEN: TokenSymbol = "USDC";
-const USDC_MINT_ADDRESS = TOKENS.USDC.mint;
-const USDC_MINT = new PublicKey(USDC_MINT_ADDRESS);
-const USDC_DECIMALS = 6;
+// The stablecoin a checkout is priced in comes from the session (passed as
+// ?currency=). Links without one predate multi-token support and are USDC.
+const DEFAULT_PAY_TOKEN = getStablecoin("USDC");
 
 // RPC endpoint
 const RPC_ENDPOINT = SOLANA_RPC_URL;
@@ -185,6 +169,16 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
   const isEmbed = searchParams.get("embed") === "true";
   const isWidget = searchParams.get("widget") === "true";
 
+  // Stablecoin this checkout is priced in. An unrecognised currency is an
+  // error, never a silent fallback: paying a different token than the session
+  // expects would not settle it.
+  const currencyParam = searchParams.get("currency");
+  const requestedToken = currencyParam
+    ? findStablecoin(currencyParam)
+    : DEFAULT_PAY_TOKEN;
+  const unsupportedCurrency = !requestedToken;
+  const payToken = requestedToken ?? DEFAULT_PAY_TOKEN;
+
   // Helper to send messages to parent window (for embed mode)
   const sendToParent = (type: string, data?: Record<string, unknown>) => {
     if (typeof window !== "undefined" && window.parent !== window) {
@@ -226,7 +220,9 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
   const [loadingBalance, setLoadingBalance] = useState(false);
   const [creatingWallet, setCreatingWallet] = useState(false);
   const [useGasless, setUseGasless] = useState(false); // Gasless only works with external wallets
-  const [gaslessAvailable, setGaslessAvailable] = useState(false);
+  const [gaslessConfigured, setGaslessAvailable] = useState(false);
+  // Sponsored (gasless) transfers are offered for classic SPL tokens only.
+  const gaslessAvailable = gaslessConfigured && payToken.program === "spl-token";
   const [checkingGasless, setCheckingGasless] = useState(true);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false); // Prevent double submissions
 
@@ -319,8 +315,11 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
   // Whether a Jupiter swap is needed (non-USDC token selected on Solana mainnet)
   // Jupiter only works on mainnet, not devnet
+  // Jupiter swaps settle into USDC, so they only apply to USDC checkouts.
   const needsJupiterSwap =
-    !IS_DEVNET && selectedToken.mint !== JUPITER_USDC_MINT;
+    !IS_DEVNET &&
+    payToken.symbol === "USDC" &&
+    selectedToken.mint !== JUPITER_USDC_MINT;
 
   // Check if gasless is available (Kora for external wallets)
   useEffect(() => {
@@ -452,11 +451,16 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
       const lamports = await connection.getBalance(walletPubkey);
       setSolBalance(lamports / 1_000_000_000); // Convert lamports to SOL
 
-      const ata = await getAssociatedTokenAddress(USDC_MINT, walletPubkey);
+      const ata = tokenAccountFor(payToken, walletPubkey);
 
       try {
-        const account = await getAccount(connection, ata);
-        const bal = Number(account.amount) / Math.pow(10, USDC_DECIMALS);
+        const account = await getAccount(
+          connection,
+          ata,
+          "confirmed",
+          payToken.programId,
+        );
+        const bal = fromBaseUnits(account.amount, payToken);
         setBalance(bal);
       } catch {
         setBalance(0);
@@ -522,7 +526,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           const plaintext: ReceiptPlaintext = {
             paymentId,
             amount: paymentAmount,
-            currency: "USDC",
+            currency: payToken.symbol,
             customerWallet: customerAddress,
             merchantWallet: merchantAddress,
             memo: memo || undefined,
@@ -676,22 +680,8 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
         .slice(2, 8)}`;
       console.log("[Gasless] Payment nonce:", paymentNonce);
 
-      // Track expected platform fee and treasury balance delta for verification
       const connection = new Connection(RPC_ENDPOINT, "confirmed");
-      const PLATFORM_FEE_BPS = BigInt(100); // 1%
-      const PROGRAM_ID = new PublicKey(
-        "339A4zncMj8fbM2zvEopYXu6TZqRieJKebDiXCKwquA5",
-      );
-      const [treasuryPDA] = PublicKey.findProgramAddressSync(
-        [Buffer.from("platform_treasury")],
-        PROGRAM_ID,
-      );
-      const totalAmount = BigInt(Math.floor(amount * 1_000_000));
-      const platformFee = (totalAmount * PLATFORM_FEE_BPS) / BigInt(10000);
-      const treasuryBalanceBefore = await getTokenBalanceRaw(
-        connection,
-        treasuryPDA,
-      );
+      const totalAmount = toBaseUnits(amount, payToken);
 
       // Step 1: Create transfer transaction via Kora API
       const transferResponse = await fetch("/api/gasless", {
@@ -699,8 +689,8 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "transfer",
-          amount: Math.floor(amount * 1_000_000), // Convert to atomic units
-          token: USDC_MINT_ADDRESS,
+          amount: totalAmount.toString(), // base units
+          token: payToken.mint,
           source: activeWallet.address,
           destination: merchantWallet,
           nonce: paymentNonce, // Add unique nonce
@@ -809,19 +799,6 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
         finalSignature,
         "Gasless settlement transaction failed",
       );
-
-      if (platformFee > BigInt(0)) {
-        const treasuryBalanceAfter = await getTokenBalanceRaw(
-          connection,
-          treasuryPDA,
-        );
-        const feeCredited = treasuryBalanceAfter - treasuryBalanceBefore;
-        if (feeCredited < platformFee) {
-          throw new Error(
-            `Gasless fee transfer missing: expected >= ${platformFee}, got ${feeCredited}`,
-          );
-        }
-      }
 
       setTxSignature(finalSignature);
 
@@ -973,79 +950,22 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
       // At this point, user has USDC from the swap
       const connection = new Connection(RPC_ENDPOINT, "confirmed");
 
-      // Platform fee configuration
-      const PLATFORM_FEE_BPS_JUPITER = BigInt(100); // 1% = 100 basis points
-      const PROGRAM_ID_JUPITER = new PublicKey(
-        "339A4zncMj8fbM2zvEopYXu6TZqRieJKebDiXCKwquA5",
-      );
-      // Use the on-chain program's treasury PDA (already initialized as token account)
-      const [treasuryPDAJupiter] = PublicKey.findProgramAddressSync(
-        [Buffer.from("platform_treasury")],
-        PROGRAM_ID_JUPITER,
-      );
-
       const userPubkey = new PublicKey(activeWallet.address);
       const merchantPubkey = new PublicKey(merchantWallet);
-      const userAta = await getAssociatedTokenAddress(USDC_MINT, userPubkey);
-      const merchantAta = await getAssociatedTokenAddress(
-        USDC_MINT,
-        merchantPubkey,
-      );
-
-      // Calculate fee split
-      const totalAmountJupiter = BigInt(
-        Math.round(amount * Math.pow(10, USDC_DECIMALS)),
-      );
-      const platformFeeJupiter =
-        (totalAmountJupiter * PLATFORM_FEE_BPS_JUPITER) / BigInt(10000);
-      const merchantAmountJupiter = totalAmountJupiter - platformFeeJupiter;
-
-      console.log(
-        `[Jupiter] Fee split: merchant=${merchantAmountJupiter}, platform=${platformFeeJupiter}`,
-      );
+      const totalAmountJupiter = toBaseUnits(amount, payToken);
 
       const transaction = new Transaction();
-
-      // Check if merchant ATA exists
-      try {
-        await getAccount(connection, merchantAta);
-      } catch {
-        transaction.add(
-          createAssociatedTokenAccountInstruction(
-            userPubkey,
-            merchantAta,
-            merchantPubkey,
-            USDC_MINT,
-          ),
-        );
-      }
-
-      // Treasury is already initialized on-chain, no need to create
-
-      // Transfer merchant amount (99%)
       transaction.add(
-        createTransferInstruction(
-          userAta,
-          merchantAta,
-          userPubkey,
-          merchantAmountJupiter,
-        ),
+        createTokenAccountInstruction(payToken, userPubkey, merchantPubkey),
       );
-
-      // Transfer platform fee (1%)
-      if (platformFeeJupiter > BigInt(0)) {
-        transaction.add(
-          createTransferInstruction(
-            userAta,
-            treasuryPDAJupiter,
-            userPubkey,
-            platformFeeJupiter,
-          ),
-        );
-        console.log(
-          `[Jupiter] Added fee transfer: ${platformFeeJupiter} to treasury`,
-        );
-      }
+      transaction.add(
+        createStablecoinTransferInstruction({
+          token: payToken,
+          from: userPubkey,
+          to: merchantPubkey,
+          amountBase: totalAmountJupiter,
+        }),
+      );
 
       const { blockhash } = await connection.getLatestBlockhash();
       transaction.recentBlockhash = blockhash;
@@ -1057,11 +977,6 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
       });
 
       if (!walletAdapterSignTransaction) throw new Error("Wallet cannot sign");
-      const treasuryBalanceBefore = await getTokenBalanceRaw(
-        connection,
-        treasuryPDAJupiter,
-      );
-
       const signedTx = await walletAdapterSignTransaction(transaction);
       const connection2 = new Connection(RPC_ENDPOINT, "confirmed");
       const rawTx = signedTx.serialize();
@@ -1072,19 +987,6 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
         sig,
         "Jupiter settlement transaction failed",
       );
-
-      if (platformFeeJupiter > BigInt(0)) {
-        const treasuryBalanceAfter = await getTokenBalanceRaw(
-          connection2,
-          treasuryPDAJupiter,
-        );
-        const feeCredited = treasuryBalanceAfter - treasuryBalanceBefore;
-        if (feeCredited < platformFeeJupiter) {
-          throw new Error(
-            `Jupiter fee transfer missing: expected >= ${platformFeeJupiter}, got ${feeCredited}`,
-          );
-        }
-      }
 
       const transferSignature = sig;
       console.log(`[Jupiter] Transfer complete: ${transferSignature}`);
@@ -1171,12 +1073,21 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
     // items, customer email, or memo.
 
     // If Jupiter swap is needed (non-USDC token on Solana)
+    if (unsupportedCurrency) {
+      setError(
+        `This checkout is priced in ${currencyParam}, which isn't supported here.`,
+      );
+      setStep("error");
+      return;
+    }
+
     if (needsJupiterSwap) {
       return processJupiterPayment();
     }
 
-    // Gasless payment handling
-    if (useGasless) {
+    // Gasless payment handling. Sponsored transfers are enabled for classic
+    // SPL tokens only; Token-2022 stablecoins pay their own network fee.
+    if (useGasless && payToken.program === "spl-token") {
       // External wallets use Kora
       if (isExternalWallet && gaslessAvailable) {
         return processGaslessPayment();
@@ -1218,81 +1129,27 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
       const connection = new Connection(RPC_ENDPOINT, "confirmed");
 
-      // Platform fee configuration
-      const PLATFORM_FEE_BPS = BigInt(100); // 1% = 100 basis points
-      const PROGRAM_ID = new PublicKey(
-        "339A4zncMj8fbM2zvEopYXu6TZqRieJKebDiXCKwquA5",
-      );
-      // Use the on-chain program's treasury PDA (already initialized as token account)
-      const [treasuryPDA] = PublicKey.findProgramAddressSync(
-        [Buffer.from("platform_treasury")],
-        PROGRAM_ID,
-      );
-
-      // Get the user's ATA
       const userPubkey = new PublicKey(activeWallet.address);
       const merchantPubkey = new PublicKey(merchantWallet);
-      const userAta = await getAssociatedTokenAddress(USDC_MINT, userPubkey);
-      const merchantAta = await getAssociatedTokenAddress(
-        USDC_MINT,
-        merchantPubkey,
-      );
+      const totalAmount = toBaseUnits(amount, payToken);
 
-      // Calculate amount in base units and split for fees
-      const totalAmount = BigInt(
-        Math.round(amount * Math.pow(10, USDC_DECIMALS)),
-      );
-      const platformFee = (totalAmount * PLATFORM_FEE_BPS) / BigInt(10000);
-      const merchantAmount = totalAmount - platformFee;
+      // The merchant must receive the full amount; refuse if the issuer has
+      // switched on a transfer fee or hook for this token.
+      const blocker = await transferBlocker(connection, payToken, totalAmount);
+      if (blocker) throw new Error(blocker);
 
-      console.log(
-        `[Payment] Total: ${totalAmount}, Fee: ${platformFee}, Merchant: ${merchantAmount}`,
-      );
-
-      // Build transaction
       const transaction = new Transaction();
-
-      // Check if merchant ATA exists
-      try {
-        await getAccount(connection, merchantAta);
-      } catch {
-        // Create ATA for merchant
-        transaction.add(
-          createAssociatedTokenAccountInstruction(
-            userPubkey,
-            merchantAta,
-            merchantPubkey,
-            USDC_MINT,
-          ),
-        );
-      }
-
-      // Treasury is already initialized on-chain, no need to create
-
-      // Transfer merchant amount (99%)
       transaction.add(
-        createTransferInstruction(
-          userAta,
-          merchantAta,
-          userPubkey,
-          merchantAmount,
-        ),
+        createTokenAccountInstruction(payToken, userPubkey, merchantPubkey),
       );
-
-      // Transfer platform fee (1%) to treasury
-      if (platformFee > BigInt(0)) {
-        transaction.add(
-          createTransferInstruction(
-            userAta,
-            treasuryPDA,
-            userPubkey,
-            platformFee,
-          ),
-        );
-        console.log(
-          `[Payment] Added fee transfer: ${platformFee} to treasury ${treasuryPDA.toBase58()}`,
-        );
-      }
+      transaction.add(
+        createStablecoinTransferInstruction({
+          token: payToken,
+          from: userPubkey,
+          to: merchantPubkey,
+          amountBase: totalAmount,
+        }),
+      );
 
       // Get recent blockhash
       const { blockhash, lastValidBlockHeight } =
@@ -1308,11 +1165,6 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
       // Sign and send via wallet-adapter
       if (!walletAdapterSignTransaction) throw new Error("Wallet cannot sign");
-      const treasuryBalanceBefore = await getTokenBalanceRaw(
-        connection,
-        treasuryPDA,
-      );
-
       const signedTx = await walletAdapterSignTransaction(transaction);
       const connForSend = new Connection(RPC_ENDPOINT, "confirmed");
       const rawTx = signedTx.serialize();
@@ -1323,19 +1175,6 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
         txSig,
         "Settlement transaction failed",
       );
-
-      if (platformFee > BigInt(0)) {
-        const treasuryBalanceAfter = await getTokenBalanceRaw(
-          connForSend,
-          treasuryPDA,
-        );
-        const feeCredited = treasuryBalanceAfter - treasuryBalanceBefore;
-        if (feeCredited < platformFee) {
-          throw new Error(
-            `Fee transfer missing: expected >= ${platformFee}, got ${feeCredited}`,
-          );
-        }
-      }
 
       console.log("Transaction result:", txSig);
       const signatureBase58 = txSig;
@@ -1478,7 +1317,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
               <p className="text-3xl sm:text-4xl font-bold text-[#171717]">
                 ${amount.toFixed(2)}
                 <span className="text-base sm:text-lg text-[#8a8a8a] ml-2">
-                  USDC
+                  {payToken.symbol}
                 </span>
               </p>
               {memo && <p className="text-[#8a8a8a] text-sm mt-2">{memo}</p>}
@@ -1617,7 +1456,9 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
               <p className="text-center text-[#8a8a8a] text-xs mt-4">
                 {IS_DEVNET
                   ? "Use Phantom, Solflare, or any Solana wallet"
-                  : "Connect an existing wallet or buy USDC instantly with a debit card"}
+                  : payToken.symbol === "USDC"
+                    ? "Connect an existing wallet or buy USDC instantly with a debit card"
+                    : `Connect a Solana wallet holding ${payToken.symbol}`}
               </p>
             </div>
           </div>
@@ -1633,7 +1474,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             </div>
             <div className="flex items-center gap-1">
               <CreditCard className="w-4 h-4" />
-              <span>USDC</span>
+              <span>{payToken.symbol}</span>
             </div>
           </div>
 
@@ -1756,7 +1597,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
               <div className="flex justify-between items-center">
                 <span className="text-[#8a8a8a]">Amount</span>
                 <span className="text-[#171717] font-semibold">
-                  ${amount.toFixed(2)} USDC
+                  ${amount.toFixed(2)} {payToken.symbol}
                 </span>
               </div>
             </div>
@@ -1984,7 +1825,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             )}
 
             {/* Token Selector (pay with SOL, BONK, etc.) */}
-            {!IS_DEVNET && (
+            {!IS_DEVNET && payToken.symbol === "USDC" && (
               <div className="mb-4">
                 <p className="text-[#8a8a8a] text-xs mb-2">Pay with</p>
                 <TokenSelector
@@ -2009,7 +1850,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                     <div className="flex items-center justify-between text-sm mt-1">
                       <span className="text-[#8a8a8a]">You get</span>
                       <span className="text-[#2b5cff] font-medium">
-                        ${amount.toFixed(2)} USDC
+                        ${amount.toFixed(2)} {payToken.symbol}
                       </span>
                     </div>
                     {parseFloat(jupiterPriceImpact) > 1 && (
@@ -2041,7 +1882,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
               <div className="flex justify-between items-center mb-3">
                 <span className="text-[#8a8a8a]">Amount</span>
                 <span className="text-[#171717] font-bold">
-                  ${amount.toFixed(2)} USDC
+                  ${amount.toFixed(2)} {payToken.symbol}
                 </span>
               </div>
               {memo && (
@@ -2149,12 +1990,14 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 <div className="flex items-center gap-2 text-[#d29500] mb-3">
                   <AlertCircle className="w-4 h-4" />
                   <p className="text-sm font-medium">
-                    You need ${(amount - balance).toFixed(2)} more USDC
+                    You need ${(amount - balance).toFixed(2)} more {payToken.symbol}
                   </p>
                 </div>
 
-                {/* Tiered on-ramp options based on needed amount */}
-                {(() => {
+                {/* Tiered on-ramp options based on needed amount. The
+                    on-ramp providers deliver USDC, so they are offered
+                    only on USDC checkouts. */}
+                {payToken.symbol === "USDC" && (() => {
                   const needed = Math.ceil(amount - balance + 0.5);
                   return (
                     <div className="space-y-2 mb-3">
@@ -2250,7 +2093,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 {/* Or send from another wallet */}
                 <div className="text-center">
                   <p className="text-[#8a8a8a] text-xs mb-2">
-                    Or send USDC to:
+                    Or send {payToken.symbol} to:
                   </p>
                   <button
                     onClick={() => {
@@ -2334,12 +2177,12 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
               ) : useGasless && gaslessAvailable ? (
                 <>
                   <Fuel className="w-5 h-5" />
-                  Pay ${amount.toFixed(2)} USDC (No Gas)
+                  Pay ${amount.toFixed(2)} {payToken.symbol} (No Gas)
                 </>
               ) : (
                 <>
                   <Check className="w-5 h-5" />
-                  Pay ${amount.toFixed(2)} USDC
+                  Pay ${amount.toFixed(2)} {payToken.symbol}
                 </>
               )}
             </button>
@@ -2553,7 +2396,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             Payment Successful!
           </h2>
           <p className="text-[#8a8a8a] mb-6">
-            You paid ${amount.toFixed(2)} USDC to {merchantName}
+            You paid ${amount.toFixed(2)} {payToken.symbol} to {merchantName}
           </p>
 
           {/* Privacy Badge */}
@@ -2601,7 +2444,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 </a>
                 {(privacyEnabled || isPrivacyForced) && (
                   <p className="text-xs text-[#2b5cff] text-center">
-                    ℹ️ USDC transfer visible, but receipt details are encrypted
+                    ℹ️ {payToken.symbol} transfer visible, but receipt details are encrypted
                   </p>
                 )}
               </>

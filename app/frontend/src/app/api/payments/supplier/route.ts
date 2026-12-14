@@ -1,11 +1,11 @@
 /**
- * POST /api/payments/supplier — Build a USDC payment to a saved supplier.
+ * POST /api/payments/supplier — Build a stablecoin payment to a saved supplier.
  *
  * Non-custodial + gasless: returns a fee-payer-sponsored transaction that the
- * merchant signs with their own wallet (they pay from their own USDC; we never
+ * merchant signs with their own wallet (they pay from their own balance; we never
  * custody it; they spend no SOL). The supplier's wallet is AML-screened first.
  *
- * Body: { wallet (payer), payeeId, amount }  → { transaction, payeeWallet, ... }
+ * Body: { wallet (payer), payeeId, amount, currency? }  → { transaction, payeeWallet, ... }
  */
 
 import { logger } from "@/lib/logger";
@@ -14,6 +14,7 @@ import { requireMerchantSession } from "@/lib/merchant-auth";
 import { getPayee } from "@/lib/payees";
 import { screenWallet } from "@/lib/range";
 import { buildSupplierPaymentTransaction } from "@/lib/supplier-payment";
+import { DEFAULT_STABLECOIN, findStablecoin } from "@/lib/tokens";
 
 export async function POST(request: NextRequest) {
     try {
@@ -27,7 +28,12 @@ export async function POST(request: NextRequest) {
         const { payeeId, amount } = body as {
             payeeId?: string;
             amount?: number;
+            currency?: string;
         };
+        const token = findStablecoin(body.currency ?? DEFAULT_STABLECOIN);
+        if (!token) {
+            return NextResponse.json({ error: "Unsupported currency" }, { status: 400 });
+        }
 
         if (!payeeId) {
             return NextResponse.json({ error: "payeeId is required" }, { status: 400 });
@@ -64,6 +70,7 @@ export async function POST(request: NextRequest) {
                 payerWallet: wallet,
                 payeeWallet: payee.walletAddress,
                 amount,
+                token,
             });
         } catch (err) {
             const msg = err instanceof Error ? err.message : "build failed";

@@ -1,5 +1,10 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
+import {
+    findStablecoinByMint,
+    createTokenAccountInstruction,
+    createStablecoinTransferInstruction,
+} from "@/lib/tokens";
 import { SOLANA_RPC_URL } from "@/lib/constants";
 import {
     getKoraClient,
@@ -220,26 +225,36 @@ export async function POST(req: NextRequest) {
                     );
                 }
 
-                // Platform fee configuration
-                const PLATFORM_FEE_BPS = 100; // 1% = 100 basis points
-                const PROGRAM_ID_STR = "339A4zncMj8fbM2zvEopYXu6TZqRieJKebDiXCKwquA5";
+                // Only the stablecoins Offbank supports may be relayed, and
+                // only classic SPL ones: sponsoring Token-2022 transfers has
+                // not been validated against the relayer.
+                const payToken = findStablecoinByMint(String(token));
+                if (!payToken) {
+                    return NextResponse.json(
+                        { error: "Unsupported token" },
+                        { status: 400 }
+                    );
+                }
+                if (payToken.program !== "spl-token") {
+                    return NextResponse.json(
+                        { error: `Gasless payments are not available for ${payToken.symbol} yet` },
+                        { status: 400 }
+                    );
+                }
 
-                // Calculate fee split
-                const totalAmount = BigInt(amount);
-                const platformFee = (totalAmount * BigInt(PLATFORM_FEE_BPS)) / BigInt(10000);
-                const merchantAmount = totalAmount - platformFee;
+                let totalAmount: bigint;
+                try {
+                    totalAmount = BigInt(amount);
+                } catch {
+                    return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
+                }
+                if (totalAmount <= BigInt(0)) {
+                    return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
+                }
 
-                logger.info(`[Gasless] Creating transfer: ${amount} of ${token} from ${source} to ${destination} (nonce: ${nonce || 'none'})`);
-                logger.info(`[Gasless] Fee split: merchant=${merchantAmount}, platform=${platformFee}`);
+                logger.info(`[Gasless] Creating transfer: ${totalAmount} ${payToken.symbol} from ${source} to ${destination} (nonce: ${nonce || 'none'})`);
 
-                // Import required modules
                 const { Connection, PublicKey, Transaction } = await import("@solana/web3.js");
-                const {
-                    getAssociatedTokenAddress,
-                    createTransferInstruction,
-                    createAssociatedTokenAccountInstruction,
-                    getAccount,
-                } = await import("@solana/spl-token");
 
                 const connection = new Connection(
                     SOLANA_RPC_URL,
@@ -248,18 +263,6 @@ export async function POST(req: NextRequest) {
 
                 const sourcePubkey = new PublicKey(source);
                 const destinationPubkey = new PublicKey(destination);
-                const tokenMint = new PublicKey(token);
-                const programId = new PublicKey(PROGRAM_ID_STR);
-
-                // Platform Treasury PDA (on-chain treasury token account)
-                const [treasuryPDA] = PublicKey.findProgramAddressSync(
-                    [Buffer.from("platform_treasury")],
-                    programId
-                );
-
-                // Get ATAs
-                const sourceAta = await getAssociatedTokenAddress(tokenMint, sourcePubkey);
-                const destinationAta = await getAssociatedTokenAddress(tokenMint, destinationPubkey);
 
                 // Get Kora signer for fee payer
                 const koraSigner = await getKoraSigner();
@@ -267,44 +270,18 @@ export async function POST(req: NextRequest) {
 
                 const tx = new Transaction();
 
-                // Check if destination ATA exists
-                try {
-                    await getAccount(connection, destinationAta);
-                } catch {
-                    tx.add(
-                        createAssociatedTokenAccountInstruction(
-                            feePayerPubkey,
-                            destinationAta,
-                            destinationPubkey,
-                            tokenMint
-                        )
-                    );
-                }
+                // Open the recipient's token account if it does not exist.
+                tx.add(createTokenAccountInstruction(payToken, feePayerPubkey, destinationPubkey));
 
-                // Treasury is already initialized on-chain, no need to create
-
-                // Transfer merchant amount (99%)
+                // The full amount goes to the recipient.
                 tx.add(
-                    createTransferInstruction(
-                        sourceAta,
-                        destinationAta,
-                        sourcePubkey,
-                        merchantAmount
-                    )
+                    createStablecoinTransferInstruction({
+                        token: payToken,
+                        from: sourcePubkey,
+                        to: destinationPubkey,
+                        amountBase: totalAmount,
+                    })
                 );
-
-                // Transfer platform fee (1%)
-                if (platformFee > BigInt(0)) {
-                    tx.add(
-                        createTransferInstruction(
-                            sourceAta,
-                            treasuryPDA,
-                            sourcePubkey,
-                            platformFee
-                        )
-                    );
-                    logger.info(`[Gasless] Added fee transfer: ${platformFee} to treasury ${treasuryPDA.toBase58()}`);
-                }
 
                 // Get blockhash and set fee payer
                 const { blockhash } = await connection.getLatestBlockhash("confirmed");
@@ -317,13 +294,13 @@ export async function POST(req: NextRequest) {
                     verifySignatures: false,
                 }).toString("base64");
 
-                logger.info(`[Gasless] Transfer transaction created with fee split`);
+                logger.info(`[Gasless] Transfer transaction created`);
 
                 return NextResponse.json({
                     transaction: serialized,
                     nonce: nonce,
-                    platformFee: platformFee.toString(),
-                    merchantAmount: merchantAmount.toString(),
+                    platformFee: "0",
+                    merchantAmount: totalAmount.toString(),
                 });
             }
 

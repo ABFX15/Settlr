@@ -21,7 +21,7 @@ const steps = [
   {
     num: 3,
     title: "Settlement in seconds",
-    desc: "Recipient clicks the link, claims USDC via email. No wallet needed. Done.",
+    desc: "Recipient clicks the link, claims stablecoins via email. No wallet needed. Done.",
     icon: Zap,
   },
 ];

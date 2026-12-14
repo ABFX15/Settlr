@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Get started - Deploy Non-Custodial Settlement in 30 Minutes",
   description:
-    "Set up your Offbank account and start settling B2B transactions with non-custodial USDC on Solana. Deploy to production in under 30 minutes.",
+    "Set up your Offbank account and start settling B2B transactions with non-custodial stablecoin payments on Solana. Deploy to production in under 30 minutes.",
   keywords: [
     "settlement API setup",
-    "USDC settlement onboarding",
+    "stablecoin settlement onboarding",
     "non-custodial settlement integration",
     "stablecoin settlement quickstart",
   ],
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "Offbank",
     title: "Get started with Offbank - Non-Custodial Settlement in 30 Minutes",
     description:
-      "Deploy non-custodial USDC settlement for high-risk B2B supply chains. Live in minutes.",
+      "Deploy non-custodial stablecoin settlement for high-risk B2B supply chains. Live in minutes.",
     url: "https://offbankpay.com/onboarding",
     images: [
       {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Get started with Offbank - Non-Custodial Settlement in 30 Minutes",
     description:
-      "Deploy non-custodial USDC settlement for your B2B supply chain. No bank interference.",
+      "Deploy non-custodial stablecoin settlement for your B2B supply chain. No bank interference.",
     images: ["/twitter-image?v=3"],
   },
 };

@@ -74,7 +74,7 @@ export function Footer() {
               <OffbankLogo size="sm" variant="light" />
             </Link>
             <p className="mt-4 max-w-[240px] text-sm leading-relaxed text-white/50">
-              Non-custodial USDC invoicing and B2B settlement for restricted
+              Non-custodial stablecoin invoicing and B2B settlement for restricted
               commerce. Built on Solana.
             </p>
             <div className="mt-6 flex gap-3">
@@ -122,7 +122,7 @@ export function Footer() {
           </p>
           <p className="text-xs text-white/40">
             Offbank is not a bank or money transmitter. Settlement is
-            peer-to-peer via USDC on Solana.
+            peer-to-peer via stablecoins on Solana.
           </p>
         </div>
       </div>

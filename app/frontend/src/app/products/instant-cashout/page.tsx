@@ -8,12 +8,12 @@ import { CodeBlock } from "@/components/CodeBlock";
 export const metadata: Metadata = {
   title: "Instant Cashout - Pay Players & Winners in Seconds | Offbank",
   description:
-    "Pay out winnings in USDC in under a second, by email or wallet, any amount, anywhere. Make instant cashouts your retention weapon. Non-custodial, no chargebacks.",
+    "Pay out winnings in stablecoins in under a second, by email or wallet, any amount, anywhere. Make instant cashouts your retention weapon. Non-custodial, no chargebacks.",
   alternates: { canonical: "/products/instant-cashout" },
   openGraph: {
     title: "Instant Cashout - Pay Players & Winners in Seconds",
     description:
-      "USDC withdrawals in under a second, by email or wallet. The retention weapon for iGaming.",
+      "Stablecoin withdrawals in under a second, by email or wallet. The retention weapon for iGaming.",
     url: "https://offbankpay.com/products/instant-cashout",
   },
 };
@@ -22,7 +22,7 @@ const features = [
   {
     icon: Zap,
     title: "Paid in under a second",
-    desc: "One API call sends a player their winnings in USDC. No batch windows, no “pending 3-5 business days.” The thing players judge you on - solved.",
+    desc: "One API call sends a player their winnings in stablecoins. No batch windows, no “pending 3-5 business days.” The thing players judge you on - solved.",
   },
   {
     icon: Mail,
@@ -37,7 +37,7 @@ const features = [
   {
     icon: Globe,
     title: "Global, any amount",
-    desc: "Pay a $20 winner or a $50k jackpot, in Manila or Lisbon, at the same speed and cost. Cards choke on large or cross-border payouts - USDC doesn’t.",
+    desc: "Pay a $20 winner or a $50k jackpot, in Manila or Lisbon, at the same speed and cost. Cards choke on large or cross-border payouts - stablecoins don’t.",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function InstantCashoutPage() {
             Pay winners in seconds. Make it your edge.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[18px] leading-[1.6] text-white/75">
-            Players judge a book by how fast it pays. Settle withdrawals in USDC
+            Players judge a book by how fast it pays. Settle withdrawals in stablecoins
             in under a second - by email or wallet, any amount, anywhere - and
             turn “instant cashouts” into the feature that wins and keeps players.
             Non-custodial, no chargebacks, no processor to freeze you.
@@ -130,7 +130,7 @@ await offbank.payouts.create({
           </div>
           <p className="mt-4 text-center text-[13px] text-[#5c5c5c]">
             The player gets a claim link, picks any wallet (or one we provision),
-            and the USDC lands on-chain in seconds. Your webhook fires when it
+            and the stablecoins land on-chain in seconds. Your webhook fires when it
             settles.
           </p>
         </div>

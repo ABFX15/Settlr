@@ -8,7 +8,8 @@
 
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
-import { SOLANA_RPC_URL, USDC_MINT_ADDRESS } from "@/lib/constants";
+import { sendFromPlatformWallet } from "@/lib/platform-transfer";
+import { stablecoinForRecord } from "@/lib/tokens";
 import { getPayoutByClaimToken, claimPayout, updatePayoutStatus, getRecipientByEmail, registerRecipient, updateRecipientStats, releasePayoutFunds, calculatePayoutFee } from "@/lib/db";
 import { dispatchWebhookEvent } from "@/lib/webhooks";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -166,10 +167,16 @@ export async function POST(request: NextRequest) {
         let txSignature = "";
 
         try {
-            txSignature = await executePayoutTransfer({
+            // Delivered in the stablecoin the payout was created in.
+            const token = stablecoinForRecord(payout.currency);
+            if (!token) {
+                throw new Error(`Unsupported payout currency: ${payout.currency}`);
+            }
+            txSignature = await sendFromPlatformWallet({
                 recipientWallet,
                 amount: payout.amount,
-                payoutId: payout.id,
+                token,
+                reference: payout.id,
             });
         } catch (transferError) {
             logger.error("[payouts/claim] On-chain transfer failed:", transferError);
@@ -203,6 +210,7 @@ export async function POST(request: NextRequest) {
                 payout.amount,
                 fee,
                 payout.id,
+                payout.currency || "USDC",
             );
         } catch (treasuryErr) {
             // Non-blocking: payout succeeded, treasury accounting is secondary
@@ -254,93 +262,4 @@ export async function POST(request: NextRequest) {
             { status: 500, headers: corsHeaders }
         );
     }
-}
-
-/**
- * Execute the actual USDC transfer on-chain.
- * Uses the fee payer keypair to sign a direct SPL token transfer
- * from the platform treasury ATA to the recipient's ATA.
- *
- * In production, this would call the process_payout Anchor instruction.
- */
-async function executePayoutTransfer(params: {
-    recipientWallet: string;
-    amount: number;
-    payoutId: string;
-}): Promise<string> {
-    // Dynamic imports to avoid bundling issues in edge runtime
-    const { Connection, PublicKey, Keypair, Transaction } = await import("@solana/web3.js");
-    const {
-        getAssociatedTokenAddress,
-        createAssociatedTokenAccountInstruction,
-        createTransferInstruction,
-        getAccount,
-    } = await import("@solana/spl-token");
-
-    const rpcUrl = SOLANA_RPC_URL;
-    const connection = new Connection(rpcUrl, "confirmed");
-
-    // Load fee payer keypair
-    const feePayerSecret = process.env.FEE_PAYER_SECRET_KEY;
-    if (!feePayerSecret) {
-        throw new Error("FEE_PAYER_SECRET_KEY not configured");
-    }
-
-    const feePayerKeypair = Keypair.fromSecretKey(
-        Uint8Array.from(JSON.parse(feePayerSecret))
-    );
-
-    // USDC mint
-    const usdcMint = new PublicKey(USDC_MINT_ADDRESS);
-
-    const recipientPubkey = new PublicKey(params.recipientWallet);
-
-    // Get fee payer's USDC ATA (source of funds for payouts)
-    const sourceAta = await getAssociatedTokenAddress(usdcMint, feePayerKeypair.publicKey);
-
-    // Get or create recipient's USDC ATA
-    const recipientAta = await getAssociatedTokenAddress(usdcMint, recipientPubkey);
-
-    const tx = new Transaction();
-
-    // Check if recipient ATA exists, create if not
-    try {
-        await getAccount(connection, recipientAta);
-    } catch {
-        tx.add(
-            createAssociatedTokenAccountInstruction(
-                feePayerKeypair.publicKey, // payer
-                recipientAta,              // ATA to create
-                recipientPubkey,           // owner
-                usdcMint                   // mint
-            )
-        );
-    }
-
-    // USDC has 6 decimals
-    const amountLamports = BigInt(Math.round(params.amount * 1_000_000));
-
-    tx.add(
-        createTransferInstruction(
-            sourceAta,                  // source
-            recipientAta,              // destination
-            feePayerKeypair.publicKey, // authority
-            amountLamports
-        )
-    );
-
-    const { blockhash } = await connection.getLatestBlockhash();
-    tx.recentBlockhash = blockhash;
-    tx.feePayer = feePayerKeypair.publicKey;
-    tx.sign(feePayerKeypair);
-
-    const signature = await connection.sendRawTransaction(tx.serialize(), {
-        skipPreflight: false,
-    });
-
-    // Wait for confirmation
-    await connection.confirmTransaction(signature, "confirmed");
-
-    logger.info(`[payouts] Payout ${params.payoutId} executed: ${signature}`);
-    return signature;
 }

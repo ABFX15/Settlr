@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { SUPPORTED_STABLECOIN_SYMBOLS } from "@/lib/tokens";
 import { Connection, Transaction } from "@solana/web3.js";
 import { SOLANA_RPC_URL } from "@/lib/constants";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
@@ -39,6 +40,7 @@ export default function SuppliersPage() {
   const [form, setForm] = useState({ name: "", walletAddress: "", licenseNumber: "" });
   const [adding, setAdding] = useState(false);
   const [payAmounts, setPayAmounts] = useState<Record<string, string>>({});
+  const [payCurrency, setPayCurrency] = useState<string>(SUPPORTED_STABLECOIN_SYMBOLS[0]);
   const [payingId, setPayingId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ kind: "ok" | "err"; msg: string } | null>(null);
 
@@ -102,7 +104,7 @@ export default function SuppliersPage() {
       const res = await fetch("/api/payments/supplier", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ wallet: publicKey, payeeId: payee.id, amount }),
+        body: JSON.stringify({ wallet: publicKey, payeeId: payee.id, amount, currency: payCurrency }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error === "sponsorship_unavailable"
@@ -131,12 +133,12 @@ export default function SuppliersPage() {
       );
       if (conf.value.err) {
         throw new Error(
-          "Payment didn't settle on-chain - check you hold enough USDC.",
+          `Payment didn't settle on-chain - check you hold enough ${payCurrency}.`,
         );
       }
 
       setPayAmounts((p) => ({ ...p, [payee.id]: "" }));
-      flash("ok", `Sent ${fmtUSD(amount)} to ${payee.name}`);
+      flash("ok", `Sent ${fmtUSD(amount)} ${payCurrency} to ${payee.name}`);
     } catch (e) {
       flash("err", e instanceof Error ? e.message : "Payment failed");
     } finally {
@@ -271,6 +273,18 @@ export default function SuppliersPage() {
                     className="w-32 rounded-lg border border-[#E2E8F0] py-2 pl-6 pr-3 text-sm focus-visible:border-[#2b5cff]"
                   />
                 </div>
+                <select
+                  aria-label="Stablecoin"
+                  value={payCurrency}
+                  onChange={(e) => setPayCurrency(e.target.value)}
+                  className="rounded-lg border border-[#E2E8F0] bg-white px-2 py-2 text-sm focus-visible:border-[#2b5cff]"
+                >
+                  {SUPPORTED_STABLECOIN_SYMBOLS.map((sym) => (
+                    <option key={sym} value={sym}>
+                      {sym}
+                    </option>
+                  ))}
+                </select>
                 <button
                   onClick={() => paySupplier(p)}
                   disabled={payingId === p.id}

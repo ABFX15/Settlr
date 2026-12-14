@@ -68,7 +68,7 @@ function R({
 const faqs = [
   {
     q: "How do cannabis distributors pay suppliers without cash in 2026?",
-    a: "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement on platforms like Offbank. The distributor creates an invoice, the supplier receives a payment link, and USDC transfers peer-to-peer in under 2 seconds. No bank account is required for the transaction itself.",
+    a: "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement on platforms like Offbank. The distributor creates an invoice, the supplier receives a payment link, and funds transfer peer-to-peer in under 2 seconds. No bank account is required for the transaction itself.",
   },
   {
     q: "What is the cheapest way to process B2B cannabis payments?",
@@ -83,8 +83,8 @@ const faqs = [
     a: "Stablecoin payments for cannabis are possible in all 38 states with legal cannabis programs. Because stablecoins operate on blockchain infrastructure, they're not subject to state-by-state money transmitter restrictions in the same way as fiat processors. The GENIUS Act of 2025 provides federal regulatory clarity.",
   },
   {
-    q: "Is USDC legal for commercial cannabis transactions?",
-    a: "Yes. USDC is legal for commercial cannabis transactions in the United States. The GENIUS Act of 2025 established a federal regulatory framework for payment stablecoins, and USDC by Circle is a fully compliant payment stablecoin under this framework.",
+    q: "Are stablecoins legal for commercial cannabis transactions?",
+    a: "Yes. Regulated dollar stablecoins are legal for commercial cannabis transactions in the United States. The GENIUS Act of 2025 established a federal regulatory framework for payment stablecoins, and issuers such as Circle (USDC) are fully compliant under this framework.",
   },
   {
     q: "How much can a cannabis business save by eliminating cash?",
@@ -103,14 +103,14 @@ const supplyChain = [
     icon: Leaf,
     pain: "Receive cash payments from distributors, requiring armed pickups and manual reconciliation.",
     solution:
-      "Receive USDC instantly via payment links. Cryptographic receipts replace paper invoices.",
+      "Receive stablecoins instantly via payment links. Cryptographic receipts replace paper invoices.",
   },
   {
     role: "Processors / Manufacturers",
     icon: Building2,
     pain: "Pay cultivators in cash, deduct processing fees, and struggle with bank access for equipment financing.",
     solution:
-      "Send USDC invoices to cultivators. Pay extraction equipment vendors with stablecoin settlement.",
+      "Send stablecoin invoices to cultivators. Pay extraction equipment vendors with stablecoin settlement.",
   },
   {
     role: "Distributors",
@@ -302,7 +302,7 @@ export default function CannabisB2BPaymentsPage() {
             Cannabis B2B supply chain payments, cultivators, processors,
             distributors, and retailers, move an estimated $30 billion annually
             in the US. 30-50% is still transacted in cash due to banking
-            restrictions. Offbank provides non-custodial USDC settlement at 1%
+            restrictions. Offbank provides non-custodial stablecoin settlement at 1%
             flat, enabling instant digital payments across the entire cannabis
             supply chain without bank interference.
           </p>
@@ -610,7 +610,7 @@ export default function CannabisB2BPaymentsPage() {
               {
                 step: "01",
                 title: "Create invoice",
-                desc: "Distributor creates a USDC invoice for $50,000 of biomass from a cultivator. Both parties are KYB-verified on Offbank.",
+                desc: "Distributor creates a stablecoin invoice for $50,000 of biomass from a cultivator. Both parties are KYB-verified on Offbank.",
               },
               {
                 step: "02",
@@ -619,8 +619,8 @@ export default function CannabisB2BPaymentsPage() {
               },
               {
                 step: "03",
-                title: "USDC settles in < 2 seconds",
-                desc: "USDC moves peer-to-peer from the distributor's Squads multisig vault to the cultivator's wallet. Non-custodial, Offbank never touches the funds.",
+                title: "Stablecoins settle in < 2 seconds",
+                desc: "Stablecoins move peer-to-peer from the distributor's Squads multisig vault to the cultivator's wallet. Non-custodial, Offbank never touches the funds.",
               },
               {
                 step: "04",
@@ -699,7 +699,7 @@ export default function CannabisB2BPaymentsPage() {
               {
                 name: "Dutchie",
                 role: "E-commerce & Ordering",
-                desc: "Connect Dutchie wholesale orders to Offbank settlement. When a retailer places an order, the invoice and USDC payment flow are created automatically.",
+                desc: "Connect Dutchie wholesale orders to Offbank settlement. When a retailer places an order, the invoice and stablecoin payment flow are created automatically.",
                 highlights: [
                   "Wholesale order → invoice automation",
                   "Retailer payment link delivery",
@@ -710,9 +710,9 @@ export default function CannabisB2BPaymentsPage() {
               {
                 name: "LeafLink",
                 role: "B2B Marketplace",
-                desc: "Settle LeafLink marketplace transactions in USDC instead of waiting 30-60 days for ACH. Instant finality for every purchase order.",
+                desc: "Settle LeafLink marketplace transactions in stablecoins instead of waiting 30-60 days for ACH. Instant finality for every purchase order.",
                 highlights: [
-                  "Replace 30-day net terms with instant USDC",
+                  "Replace 30-day net terms with instant stablecoin settlement",
                   "Purchase order ↔ invoice sync",
                   "Cryptographic receipt for each order",
                 ],

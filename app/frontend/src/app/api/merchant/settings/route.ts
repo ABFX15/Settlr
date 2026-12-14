@@ -4,6 +4,12 @@ import { upsertConfig as upsertLeafLinkConfig } from "@/lib/leaflink/db";
 import { LeafLinkClient } from "@/lib/leaflink/client";
 import { requireMerchantSession } from "@/lib/merchant-auth";
 import { getMerchantSettings, upsertMerchantSettings } from "@/lib/db";
+import {
+    acceptedFromSettings,
+    normalizeAcceptedStablecoins,
+    pricingFromSettings,
+} from "@/lib/pricing";
+import { SUPPORTED_STABLECOIN_SYMBOLS } from "@/lib/tokens";
 
 /**
  * GET  /api/merchant/settings?wallet=xxx — Load merchant settings
@@ -84,6 +90,9 @@ export async function GET(request: NextRequest) {
                 emailOnPayment: true,
                 emailOnOfframp: true,
             },
+            acceptedStablecoins: acceptedFromSettings(null),
+            supportedStablecoins: SUPPORTED_STABLECOIN_SYMBOLS,
+            pricing: pricingFromSettings(null),
         });
     }
 
@@ -96,7 +105,14 @@ export async function GET(request: NextRequest) {
             apiKey: k.length > 4 ? `••••${k.slice(-4)}` : k,
         };
     }
-    return NextResponse.json(safe);
+    const storedRecord = stored as unknown as Record<string, unknown>;
+    return NextResponse.json({
+        ...safe,
+        acceptedStablecoins: acceptedFromSettings(storedRecord),
+        supportedStablecoins: SUPPORTED_STABLECOIN_SYMBOLS,
+        // Read-only here: the rate is set by Offbank.
+        pricing: pricingFromSettings(storedRecord),
+    });
 }
 
 export async function PUT(request: NextRequest) {
@@ -179,10 +195,30 @@ export async function PUT(request: NextRequest) {
             }
         }
 
-        await upsertMerchantSettings(
-            body.wallet,
-            body as unknown as Record<string, unknown>,
-        );
+        // Accepted stablecoins: a non-empty list of supported symbols.
+        const toSave = body as unknown as Record<string, unknown>;
+        if (toSave.acceptedStablecoins !== undefined) {
+            const accepted = normalizeAcceptedStablecoins(toSave.acceptedStablecoins);
+            if (!accepted) {
+                return NextResponse.json(
+                    { error: "Choose at least one supported stablecoin" },
+                    { status: 400 },
+                );
+            }
+            toSave.acceptedStablecoins = accepted;
+        }
+
+        // Pricing is set by Offbank only. Whatever the request carries is
+        // discarded and the stored value kept.
+        const current = await getMerchantSettings(body.wallet);
+        delete toSave.pricing;
+        delete toSave.supportedStablecoins;
+        if (current?.pricing !== undefined) toSave.pricing = current.pricing;
+        if (toSave.acceptedStablecoins === undefined && current?.acceptedStablecoins !== undefined) {
+            toSave.acceptedStablecoins = current.acceptedStablecoins;
+        }
+
+        await upsertMerchantSettings(body.wallet, toSave);
 
         // Bridge: also persist into the LeafLink integration store keyed by wallet,
         // so the X-API-Key webhook handlers can find this merchant's config.

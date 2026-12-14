@@ -118,7 +118,7 @@ export default function PaymentLinksPage() {
                 className="mx-auto mt-8 max-w-lg text-lg leading-relaxed sm:text-xl"
                 style={{ color: p.slate }}
               >
-                Generate a link, share it with your buyer, get paid in USDC in
+                Generate a link, share it with your buyer, get paid in stablecoins in
                 under 5 seconds. No payment processor. No chargebacks.
               </p>
             </R>
@@ -238,7 +238,7 @@ export default function PaymentLinksPage() {
                       "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                   }}
                 >
-                  Pay with USDC
+                  Pay with stablecoins
                 </div>
               </div>
             </div>
@@ -397,7 +397,7 @@ export default function PaymentLinksPage() {
               {
                 step: "03",
                 title: "Get settled",
-                desc: "Buyer pays in USDC. Funds land in your vault in under 5 seconds. Receipt on-chain.",
+                desc: "Buyer pays in stablecoins. Funds land in your vault in under 5 seconds. Receipt on-chain.",
                 mockup: (
                   <div
                     className="mt-6 rounded-2xl p-5"
@@ -518,7 +518,7 @@ export default function PaymentLinksPage() {
                       className="mt-2 text-sm leading-relaxed"
                       style={{ color: p.slate }}
                     >
-                      When your buyer clicks &ldquo;Pay&rdquo;, USDC moves
+                      When your buyer clicks &ldquo;Pay&rdquo;, stablecoins move
                       directly from their wallet to your vault. Offbank never
                       touches the funds. Nothing to freeze, nothing to seize.
                     </p>

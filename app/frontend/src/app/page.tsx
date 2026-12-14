@@ -68,7 +68,7 @@ export default function HomePage() {
                   height: 512,
                 },
                 description:
-                  "Self-custodial USDC payment infrastructure for merchants processors won't touch - high-risk e-commerce, iGaming, cross-border, and cannabis. Drop-in checkout, instant payouts, and invoicing. When your processor freezes or goes down, Offbank keeps settling. 1% flat, non-custodial, USDC on Solana.",
+                  "Self-custodial stablecoin payment infrastructure for merchants processors won't touch - high-risk e-commerce, iGaming, cross-border, and cannabis. Drop-in checkout, instant payouts, and invoicing. When your processor freezes or goes down, Offbank keeps settling. 1% flat, non-custodial, on Solana.",
                 foundingDate: "2025",
                 sameAs: ["https://x.com/offbankpay"],
                 contactPoint: {
@@ -81,7 +81,7 @@ export default function HomePage() {
                   "stablecoin settlement",
                   "high-risk e-commerce checkout",
                   "iGaming payments",
-                  "USDC",
+                  "dollar stablecoins",
                   "Solana blockchain",
                   "non-custodial payments",
                   "high-risk merchant processing",
@@ -113,12 +113,12 @@ export default function HomePage() {
                     "1% flat fee per settlement, no monthly minimums",
                 },
                 featureList: [
-                  "Non-custodial USDC settlement",
+                  "Non-custodial stablecoin settlement",
                   "Instant on-chain finality on Solana",
                   "Purchase order to invoice workflow",
                   "Automated collection reminders",
                   "LeafLink integration",
-                  "USDC to USD off-ramp via Sphere",
+                  "Stablecoin to USD off-ramp via Sphere",
                   "BSA/AML compliance receipts",
                 ],
               },

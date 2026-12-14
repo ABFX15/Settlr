@@ -38,7 +38,7 @@ const plans = [
     icon: Zap,
     features: [
       "Unlimited invoices & payment links",
-      "USDC settlement to your vault",
+      "Stablecoin settlement to your vault",
       "Buyer pays by email - no wallet required",
       "BSA/AML transaction monitoring",
       "USD off-ramp to your bank",
@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: "Does my buyer need a crypto wallet?",
-    a: "No. Buyers pay by email. We provision a managed wallet on the buyer's behalf, on-ramp USDC if needed, and settle to your vault. They never see a seed phrase.",
+    a: "No. Buyers pay by email. We provision a managed wallet on the buyer's behalf, on-ramp stablecoins if needed, and settle to your vault. They never see a seed phrase.",
   },
   {
     q: "How fast are settlements?",
@@ -256,7 +256,7 @@ export default function PricingPage() {
           </Reveal>
           <Reveal delay={0.05}>
             <p className="mx-auto mt-5 max-w-md text-base text-[#8a8a8a]">
-              Join merchants already using Offbank for instant USDC payments.
+              Join merchants already using Offbank for instant stablecoin payments.
             </p>
           </Reveal>
           <Reveal delay={0.1}>

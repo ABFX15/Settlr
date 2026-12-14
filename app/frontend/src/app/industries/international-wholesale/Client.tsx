@@ -11,7 +11,7 @@ const config: IndustryConfig = {
   eyebrow: "International B2B Wholesale",
   title: "Settle cross-border in seconds. Without SWIFT.",
   subhead:
-    "International B2B wholesale runs on wire, NET-30/60, and FX spreads that quietly bleed 2-4% per transaction. Offbank settles cross-border in USDC at 1% flat, same workflow whether your counterparty is in Houston, Hamburg, or Hanoi.",
+    "International B2B wholesale runs on wire, NET-30/60, and FX spreads that quietly bleed 2-4% per transaction. Offbank settles cross-border in stablecoins at 1% flat, same workflow whether your counterparty is in Houston, Hamburg, or Hanoi.",
   heroStats: [
     { value: "1%", label: "Flat fee, vs 2-4% wire + FX stack" },
     { value: "<5s", label: "Cross-border finality" },
@@ -37,13 +37,13 @@ const config: IndustryConfig = {
   ],
   solutions: [
     {
-      title: "USDC settles in seconds, anywhere",
-      desc: "USDC on Solana costs fractions of a cent and finalises in <5s. Same-day settlement to any wallet on Earth. Skip the wire stack entirely.",
+      title: "Stablecoins settle in seconds, anywhere",
+      desc: "A stablecoin transfer on Solana costs fractions of a cent and finalises in <5s. Same-day settlement to any wallet on Earth. Skip the wire stack entirely.",
       icon: Zap,
     },
     {
       title: "1% flat, no FX spread games",
-      desc: "USDC is dollar-pegged. No mid-market vs. retail FX spread. Counterparty receives the dollar amount you sent, minus 1%, that's it.",
+      desc: "Stablecoins are dollar-pegged. No mid-market vs. retail FX spread. Counterparty receives the dollar amount you sent, minus 1%, that's it.",
       icon: Banknote,
     },
     {
@@ -60,9 +60,9 @@ const config: IndustryConfig = {
   useCases: [
     "US/EU brands paying overseas manufacturers (apparel, electronics, components)",
     "LATAM exporters invoicing North American distributors",
-    "African suppliers paid in USDC instead of unreliable correspondent wires",
+    "African suppliers paid in stablecoins instead of unreliable correspondent wires",
     "SEA contract manufacturers replacing 60-day LC terms with instant settlement",
-    "Cross-border SaaS and services billing, invoice in USDC, no FX surprises",
+    "Cross-border SaaS and services billing, invoice in stablecoins, no FX surprises",
     "Commodity and raw-material brokers settling deal-by-deal",
   ],
   complianceBullets: [
@@ -75,16 +75,16 @@ const config: IndustryConfig = {
   ],
   faqs: [
     {
-      q: "Is cross-border USDC settlement legal in my counterparty's country?",
-      a: "USDC is widely held and traded in 190+ countries. Local on/off-ramp regulation varies, your counterparty handles their own cash-out compliance, just as they would with any inbound payment. Offbank screens for OFAC/sanctioned jurisdictions and respects Travel Rule requirements.",
+      q: "Is cross-border stablecoin settlement legal in my counterparty's country?",
+      a: "Dollar stablecoins are widely held and traded in 190+ countries. Local on/off-ramp regulation varies, your counterparty handles their own cash-out compliance, just as they would with any inbound payment. Offbank screens for OFAC/sanctioned jurisdictions and respects Travel Rule requirements.",
     },
     {
       q: "What about FX risk?",
-      a: "There's no FX risk during settlement, USDC is 1:1 with USD. FX risk only enters when your counterparty cashes out to local currency on their end, at the time of their choosing. They lock in their rate when they want.",
+      a: "There's no FX risk during settlement, dollar stablecoins are pegged 1:1 to USD. FX risk only enters when your counterparty cashes out to local currency on their end, at the time of their choosing. They lock in their rate when they want.",
     },
     {
       q: "How does this compare to Wise / Airwallex / Revolut Business?",
-      a: "Those are still bank-rail-based, they pool inbound, then ACH or wire out locally. Limits, freezes, and KYC reviews still apply. Offbank is non-custodial: USDC moves directly wallet-to-wallet, no intermediary holds your funds.",
+      a: "Those are still bank-rail-based, they pool inbound, then ACH or wire out locally. Limits, freezes, and KYC reviews still apply. Offbank is non-custodial: stablecoins move directly wallet-to-wallet, no intermediary holds your funds.",
     },
     {
       q: "What happens if my counterparty doesn't have a wallet?",

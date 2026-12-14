@@ -28,7 +28,7 @@ export default function AboutPage() {
               Offbank is non-custodial stablecoin settlement infrastructure
               purpose-built for cannabis wholesalers and high-risk B2B supply
               chains. We replace cash drops and predatory 8-12% payment
-              processors with instant, on-chain USDC settlement at a 1% flat
+              processors with instant, on-chain stablecoin settlement at a 1% flat
               fee.
             </p>
 
@@ -84,7 +84,7 @@ export default function AboutPage() {
               Offbank&rsquo;s settlement program is deployed on Solana, the
               highest-throughput blockchain in production. Transactions cost
               fractions of a cent and finalize in 400ms. Our smart contract
-              handles USDC transfers, platform fee collection, merchant
+              handles stablecoin transfers, platform fee collection, merchant
               registration, and refund processing entirely on-chain.
             </p>
 

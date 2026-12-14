@@ -71,7 +71,7 @@ const comparisonRows = [
   },
   {
     feature: "Currency",
-    offbank: "USDC (stablecoin, 1:1 USD)",
+    offbank: "Dollar stablecoins (1:1 USD)",
     stripe: "Fiat (local currency conversion fees)",
     winner: "offbank",
   },
@@ -118,13 +118,13 @@ const painPoints = [
     icon: Globe,
     title: "Debanked? Stripe won't serve you.",
     description:
-      "Stripe Connect won't touch cannabis or other high-risk verticals. Offbank is built for the debanked - non-custodial USDC, no bank interference.",
+      "Stripe Connect won't touch cannabis or other high-risk verticals. Offbank is built for the debanked - non-custodial stablecoins, no bank interference.",
   },
   {
     icon: DollarSign,
     title: "Hidden fees everywhere?",
     description:
-      "Cross-border conversions, platform fees, FX markups. With Offbank, it's 1% flat. Period. No currency conversion because USDC is already a dollar.",
+      "Cross-border conversions, platform fees, FX markups. With Offbank, it's 1% flat. Period. No currency conversion because a dollar stablecoin is already a dollar.",
   },
   {
     icon: Lock,
@@ -136,7 +136,7 @@ const painPoints = [
     icon: Building2,
     title: "Weeks of onboarding per recipient?",
     description:
-      "Stripe Connect requires full KYC for every connected account. Offbank: send an email, they claim their USDC. Done.",
+      "Stripe Connect requires full KYC for every connected account. Offbank: send an email, they claim their funds. Done.",
   },
   {
     icon: Shield,
@@ -148,12 +148,12 @@ const painPoints = [
 
 const faqs = [
   {
-    q: "Is USDC really the same as USD?",
-    a: "Yes. USDC is a regulated stablecoin pegged 1:1 to the US dollar, issued by Circle and backed by cash and short-duration US treasuries. Recipients can off-ramp to their local currency via any exchange or use USDC directly.",
+    q: "Are stablecoins really the same as USD?",
+    a: "Yes. Regulated dollar stablecoins such as USDC are pegged 1:1 to the US dollar and backed by cash and short-duration US treasuries. Recipients can off-ramp to their local currency via any exchange or use them directly.",
   },
   {
     q: "Can recipients cash out to their bank?",
-    a: "Absolutely. Recipients can off-ramp USDC to their bank account via Coinbase, Circle, or dozens of local exchanges in their country. Many keep it as USDC for instant spending.",
+    a: "Absolutely. Recipients can off-ramp stablecoins to their bank account via Coinbase, Circle, or dozens of local exchanges in their country. Many keep the balance on-chain for instant spending.",
   },
   {
     q: "Do I need to understand crypto?",
@@ -624,7 +624,7 @@ export default function StripeConnectComparison() {
             "@type": "WebPage",
             name: "Offbank vs Stripe Connect - Faster, Cheaper B2B Settlement",
             description:
-              "Compare Offbank and Stripe Connect for B2B settlement. Offbank settles in seconds with non-custodial USDC, costs 1% flat, and serves high-risk industries.",
+              "Compare Offbank and Stripe Connect for B2B settlement. Offbank settles in seconds with non-custodial stablecoins, costs 1% flat, and serves high-risk industries.",
             url: "https://offbankpay.com/vs/stripe-connect",
             breadcrumb: {
               "@type": "BreadcrumbList",

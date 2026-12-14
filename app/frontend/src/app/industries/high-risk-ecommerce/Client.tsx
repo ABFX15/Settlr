@@ -11,7 +11,7 @@ const config: IndustryConfig = {
   eyebrow: "High-Risk E-Commerce",
   title: "The checkout Stripe won't give you.",
   subhead:
-    "Vape hardware, smoke-shop gear, kratom, nutra, adult, replica, 2A accessories - you sell a legal product worldwide, and payment processors still drop you, hold your money, and eat your margin with chargebacks. Offbank is a drop-in USDC checkout you paste into any store: customers pay in stablecoin, it settles to your wallet in under a second, 1% flat, and there's no processor left to freeze you.",
+    "Vape hardware, smoke-shop gear, kratom, nutra, adult, replica, 2A accessories - you sell a legal product worldwide, and payment processors still drop you, hold your money, and eat your margin with chargebacks. Offbank is a drop-in checkout you paste into any store: customers pay in stablecoins, it settles to your wallet in under a second, 1% flat, and there's no processor left to freeze you.",
   heroStats: [
     { value: "<1s", label: "Settlement to your wallet" },
     { value: "1%", label: "Flat, vs 5-15% high-risk stacks" },
@@ -38,7 +38,7 @@ const config: IndustryConfig = {
   solutions: [
     {
       title: "A checkout you paste into any store",
-      desc: "One <script> tag adds an Offbank 'Pay with USDC' button to Shopify, WooCommerce, or a custom store - cart total in, wallet or QR out. No plugin approval, no category review, no processor onboarding.",
+      desc: "One <script> tag adds an Offbank 'Pay with stablecoins' button to Shopify, WooCommerce, or a custom store - cart total in, wallet or QR out. No plugin approval, no category review, no processor onboarding.",
       icon: CreditCard,
     },
     {
@@ -48,12 +48,12 @@ const config: IndustryConfig = {
     },
     {
       title: "B2B invoicing for wholesale",
-      desc: "Run both sides of the business: the checkout takes retail orders, and USDC invoices bill your wholesale buyers. Email a payment link, they pay on-chain, and it reconciles itself - net-terms without the 90-day processor reserve or the wire fees.",
+      desc: "Run both sides of the business: the checkout takes retail orders, and stablecoin invoices bill your wholesale buyers. Email a payment link, they pay on-chain, and it reconciles itself - net-terms without the 90-day processor reserve or the wire fees.",
       icon: FileText,
     },
     {
       title: "Sell to anyone, anywhere",
-      desc: "USDC clears from a customer in Berlin exactly like one in Denver - same speed, same 1% cost. No declined international cards, no FX spread eating the sale. Cash out to USD on your own schedule.",
+      desc: "A stablecoin payment clears from a customer in Berlin exactly like one in Denver - same speed, same 1% cost. No declined international cards, no FX spread eating the sale. Cash out to USD on your own schedule.",
       icon: Globe,
     },
   ],
@@ -88,7 +88,7 @@ const config: IndustryConfig = {
     },
     {
       q: "Is Offbank a payment processor or money transmitter?",
-      a: "No. Offbank is non-custodial infrastructure - USDC moves wallet-to-wallet and we never hold it. You keep responsibility for your product's legality in each market; we give you the checkout, screening, and audit trail.",
+      a: "No. Offbank is non-custodial infrastructure - stablecoins move wallet-to-wallet and we never hold them. You keep responsibility for your product's legality in each market; we give you the checkout, screening, and audit trail.",
     },
   ],
 };

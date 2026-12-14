@@ -181,7 +181,7 @@ export function PaymentGlobe() {
           <span className="text-white/60">
             {r.from.name} <span className="text-white/35">→</span> {r.to.name}
           </span>
-          <span className="tabular-nums">{r.amount} USDC</span>
+          <span className="tabular-nums">{r.amount} USD</span>
           <span className="hidden text-white/45 sm:inline">settled &lt;1s</span>
         </div>
       </div>

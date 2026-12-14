@@ -58,7 +58,7 @@ export default function ZapierPage() {
             operatingSystem: "Web",
             url: "https://offbankpay.com/integrations/zapier",
             description:
-              "Connect stablecoin payments to 8,000+ apps via Zapier. Trigger USDC settlements from any workflow - no code required.",
+              "Connect stablecoin payments to 8,000+ apps via Zapier. Trigger settlements from any workflow - no code required.",
             provider: { "@id": "https://offbankpay.com/#organization" },
             about: { "@id": "https://offbankpay.com/#defined-term" },
           }),
@@ -98,7 +98,7 @@ export default function ZapierPage() {
 
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5c5c]">
-              Trigger USDC settlements from any Zapier workflow. New Airtable
+              Trigger stablecoin settlements from any Zapier workflow. New Airtable
               row → pay a contractor. Typeform submission → send a bounty. CRM
               deal closed → pay affiliate commission. No code, no custom API
               work.
@@ -158,12 +158,12 @@ export default function ZapierPage() {
               {
                 step: "02",
                 title: "Map the fields",
-                text: 'Connect the recipient email and amount to Offbank\'s "Send USDC" action. Set currency, memo, and metadata.',
+                text: 'Connect the recipient email and amount to Offbank\'s "Send stablecoins" action. Set currency, memo, and metadata.',
               },
               {
                 step: "03",
                 title: "Settlement sent automatically",
-                text: "Recipient gets an email with their USDC. Settled in under a second. Zapier logs the transaction hash for your records.",
+                text: "Recipient gets an email with their stablecoins. Settled in under a second. Zapier logs the transaction hash for your records.",
               },
             ].map((item, i) => (
               <Reveal key={item.step} delay={i * 0.08}>
@@ -207,7 +207,7 @@ export default function ZapierPage() {
           {[
             {
               trigger: "Google Sheets",
-              action: "New row with email + amount → send USDC settlement",
+              action: "New row with email + amount → send stablecoin settlement",
             },
             {
               trigger: "Typeform",
@@ -215,7 +215,7 @@ export default function ZapierPage() {
             },
             {
               trigger: "HubSpot",
-              action: "Deal closed → pay affiliate commission in USDC",
+              action: "Deal closed → pay affiliate commission in stablecoins",
             },
             {
               trigger: "Airtable",
@@ -227,7 +227,7 @@ export default function ZapierPage() {
             },
             {
               trigger: "Stripe",
-              action: "Payment received → split revenue via USDC settlement",
+              action: "Payment received → split revenue via stablecoin settlement",
             },
           ].map((zap, i) => (
             <Reveal key={zap.trigger} delay={i * 0.04}>

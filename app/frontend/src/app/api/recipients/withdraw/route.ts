@@ -8,7 +8,8 @@
  * to the recipient's saved wallet address.
  */
 import { logger } from "@/lib/logger";
-import { SOLANA_RPC_URL, USDC_MINT_ADDRESS } from "@/lib/constants";
+import { sendFromPlatformWallet } from "@/lib/platform-transfer";
+import { getStablecoin } from "@/lib/tokens";
 
 import { NextRequest, NextResponse } from "next/server";
 import { requireRecipientSession } from "@/lib/recipient-session";
@@ -18,50 +19,6 @@ import {
 } from "@/lib/db";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
-
-async function executeWithdrawalTransfer(params: {
-    recipientWallet: string;
-    amount: number;
-}): Promise<string> {
-    const { Connection, PublicKey, Keypair, Transaction } = await import("@solana/web3.js");
-    const {
-        getAssociatedTokenAddress,
-        createAssociatedTokenAccountInstruction,
-        createTransferInstruction,
-        getAccount,
-    } = await import("@solana/spl-token");
-
-    const rpcUrl = SOLANA_RPC_URL;
-    const connection = new Connection(rpcUrl, "confirmed");
-
-    const feePayerSecret = process.env.FEE_PAYER_SECRET_KEY;
-    if (!feePayerSecret) throw new Error("FEE_PAYER_SECRET_KEY not configured");
-
-    const feePayerKeypair = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(feePayerSecret)));
-    const usdcMint = new PublicKey(USDC_MINT_ADDRESS);
-    const recipientPubkey = new PublicKey(params.recipientWallet);
-
-    const sourceAta = await getAssociatedTokenAddress(usdcMint, feePayerKeypair.publicKey);
-    const recipientAta = await getAssociatedTokenAddress(usdcMint, recipientPubkey);
-
-    const tx = new Transaction();
-    try {
-        await getAccount(connection, recipientAta);
-    } catch {
-        tx.add(createAssociatedTokenAccountInstruction(feePayerKeypair.publicKey, recipientAta, recipientPubkey, usdcMint));
-    }
-
-    tx.add(createTransferInstruction(sourceAta, recipientAta, feePayerKeypair.publicKey, BigInt(Math.round(params.amount * 1_000_000))));
-
-    const { blockhash } = await connection.getLatestBlockhash();
-    tx.recentBlockhash = blockhash;
-    tx.feePayer = feePayerKeypair.publicKey;
-    tx.sign(feePayerKeypair);
-
-    const signature = await connection.sendRawTransaction(tx.serialize(), { skipPreflight: false });
-    await connection.confirmTransaction(signature, "confirmed");
-    return signature;
-}
 
 export async function POST(request: NextRequest) {
     try {
@@ -104,9 +61,11 @@ export async function POST(request: NextRequest) {
         // Execute on-chain transfer
         let txSignature = "";
         try {
-            txSignature = await executeWithdrawalTransfer({
+            // Recipient balances are held as a USDC ledger.
+            txSignature = await sendFromPlatformWallet({
                 recipientWallet: recipient.walletAddress,
                 amount,
+                token: getStablecoin("USDC"),
             });
         } catch (err) {
             logger.error("[recipients/withdraw] Transfer failed:", err);

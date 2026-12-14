@@ -58,6 +58,12 @@ interface MerchantSettings {
     emailOnPayment: boolean;
     emailOnOfframp: boolean;
   };
+  /** Stablecoins this account accepts for invoices and checkout. */
+  acceptedStablecoins?: string[];
+  /** Stablecoins available on this network (read-only, from the server). */
+  supportedStablecoins?: string[];
+  /** Fee rate agreed with Offbank (read-only). */
+  pricing?: { feeBps: number };
 }
 
 const DEFAULT_SETTINGS: MerchantSettings = {
@@ -681,6 +687,59 @@ export default function SettingsPage() {
             </button>
           </div>
         </div>
+      </section>
+
+      {/* ─── Accepted stablecoins ─── */}
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
+        <h2 className="text-base font-semibold text-[#171717]">
+          Accepted stablecoins
+        </h2>
+        <p className="mt-1 text-sm text-[#8a8a8a]">
+          Choose which stablecoins you can be paid in. Each invoice or checkout
+          is priced in one of them and settles only in that one.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {(settings.supportedStablecoins ?? ["USDC"]).map((sym) => {
+            const accepted = settings.acceptedStablecoins ?? settings.supportedStablecoins ?? ["USDC"];
+            const on = accepted.includes(sym);
+            return (
+              <label
+                key={sym}
+                className={`flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-sm ${
+                  on
+                    ? "border-[#2b5cff]/40 bg-[#2b5cff]/5 text-[#171717]"
+                    : "border-[#dedede] bg-white text-[#5c5c5c]"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-[#2b5cff]"
+                  checked={on}
+                  // At least one must stay selected.
+                  disabled={on && accepted.length === 1}
+                  onChange={() =>
+                    setSettings((prev) => {
+                      const cur = prev.acceptedStablecoins ?? prev.supportedStablecoins ?? ["USDC"];
+                      const next = cur.includes(sym)
+                        ? cur.filter((x) => x !== sym)
+                        : [...cur, sym];
+                      return { ...prev, acceptedStablecoins: next };
+                    })
+                  }
+                />
+                {sym}
+              </label>
+            );
+          })}
+        </div>
+        {settings.pricing && (
+          <p className="mt-4 text-xs text-[#8a8a8a]">
+            Your fee rate:{" "}
+            {settings.pricing.feeBps > 0
+              ? `${(settings.pricing.feeBps / 100).toFixed(2)}% per payment, as agreed with Offbank.`
+              : "set with your Offbank account manager based on your volume."}
+          </p>
+        )}
       </section>
 
       {/* ─── Multichain: accept Ethereum payments ─── */}

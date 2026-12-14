@@ -9,7 +9,7 @@ import { SectionHeader } from "./SectionHeader";
 const faqs = [
   {
     q: "What is Offbank?",
-    a: "Non-custodial USDC invoicing for cannabis distributors, brands, and the wholesalers banks won't reliably serve. Send an invoice, your buyer pays it, you get USDC in seconds, and cash out to USD via ACH whenever you want. 1% flat. We never hold your funds.",
+    a: "Non-custodial stablecoin invoicing for cannabis distributors, brands, and the wholesalers banks won't reliably serve. Send an invoice, your buyer pays it, you get paid in seconds, and cash out to USD via ACH whenever you want. 1% flat. We never hold your funds.",
   },
   {
     q: "Do recipients need a crypto wallet?",
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "Is this legal?",
-    a: "Yes. Offbank uses USDC (a fully-reserved, audited stablecoin issued by Circle) and performs KYB/KYC verification at first settlement. All transactions are recorded on-chain for full auditability.",
+    a: "Yes. Offbank settles in fiat-backed dollar stablecoins and performs KYB/KYC verification at first settlement. All transactions are recorded on-chain for full auditability.",
   },
   {
     q: "What if cannabis becomes federally legal?",

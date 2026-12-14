@@ -57,7 +57,7 @@ export default function ShopifyPage() {
             operatingSystem: "Web",
             url: "https://offbankpay.com/integrations/shopify",
             description:
-              "Accept USDC payments on any Shopify store. Stablecoin checkout that fills the gap Shopify's native Solana integration doesn't cover.",
+              "Accept stablecoin payments on any Shopify store. Stablecoin checkout that fills the gap Shopify's native Solana integration doesn't cover.",
             provider: { "@id": "https://offbankpay.com/#organization" },
             about: { "@id": "https://offbankpay.com/#defined-term" },
           }),
@@ -99,7 +99,7 @@ export default function ShopifyPage() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5c5c]">
               Shopify added Solana Pay, but it doesn&apos;t cover stablecoin
               settlement, gasless checkout, or non-custodial infrastructure.
-              Offbank fills the gap. Accept USDC with zero gas fees for customers
+              Offbank fills the gap. Accept stablecoins with zero gas fees for customers
               and instant settlement for merchants.
             </p>
           </Reveal>
@@ -157,7 +157,7 @@ export default function ShopifyPage() {
               {
                 icon: CreditCard,
                 title: "Gasless checkout",
-                text: "Customers pay USDC without seeing a gas fee. Offbank sponsors network fees invisibly, just like swiping a card.",
+                text: "Customers pay in stablecoins without seeing a gas fee. Offbank sponsors network fees invisibly, just like swiping a card.",
               },
               {
                 icon: DollarSign,
@@ -172,7 +172,7 @@ export default function ShopifyPage() {
               {
                 icon: Globe,
                 title: "Global customer base",
-                text: "Anyone with USDC can buy. No declined international cards, no FX fees, no country restrictions.",
+                text: "Anyone with stablecoins can buy. No declined international cards, no FX fees, no country restrictions.",
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
@@ -226,12 +226,12 @@ export default function ShopifyPage() {
             {
               step: "02",
               title: "Connect your wallet",
-              text: "Paste your USDC wallet address. Link your Offbank dashboard for analytics and webhook events.",
+              text: "Paste your stablecoin wallet address. Link your Offbank dashboard for analytics and webhook events.",
             },
             {
               step: "03",
-              title: "Accept USDC at checkout",
-              text: "USDC appears as a payment option alongside cards. Orders update automatically on confirmed payment.",
+              title: "Accept stablecoins at checkout",
+              text: "Stablecoins appear as a payment option alongside cards. Orders update automatically on confirmed payment.",
             },
           ].map((item, i) => (
             <Reveal key={item.step} delay={i * 0.08}>
@@ -265,14 +265,14 @@ export default function ShopifyPage() {
 
           <div className="mt-12 grid gap-3 sm:grid-cols-2">
             {[
-              "USDC payment method via Shopify Payments API",
+              "Stablecoin payment method via Shopify Payments API",
               "Automatic order fulfillment on confirmed payment",
               "Gasless UX - buyers never touch network fees",
               "Subscription billing for recurring products",
               "Works alongside Shopify Payments, PayPal, etc.",
               "Real-time webhook events for payment status",
               "On-chain receipt generation per order",
-              "Multi-currency: USDC + USDT support",
+              "Multi-stablecoin support",
             ].map((feature, i) => (
               <Reveal key={feature} delay={i * 0.04}>
                 <div className="flex items-center gap-3 rounded-xl border border-[#dedede] bg-white/[0.02] p-4">
@@ -296,7 +296,7 @@ export default function ShopifyPage() {
         <div className="mx-auto max-w-3xl px-6 py-28 text-center">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-              Add <span style={{ color }}>USDC checkout</span> to your Shopify
+              Add <span style={{ color }}>stablecoin checkout</span> to your Shopify
               store
             </h2>
           </Reveal>

@@ -1015,7 +1015,7 @@ function OnboardingPageInner() {
                   style={{ color: c.slate }}
                 >
                   A Squads Smart Account is an on-chain multisig vault that
-                  holds your USDC. Instead of funds sitting in a single wallet
+                  holds your stablecoins. Instead of funds sitting in a single wallet
                   (one key = total control), your vault requires authorized
                   signatures before any funds move.
                 </p>
@@ -1314,7 +1314,7 @@ function OnboardingPageInner() {
                 </button>
               </div>
               <p className="text-[11px] mt-2" style={{ color: c.muted }}>
-                All USDC settlements go to this vault. Add signers anytime from
+                All stablecoin settlements go to this vault. Add signers anytime from
                 the dashboard.
               </p>
             </div>

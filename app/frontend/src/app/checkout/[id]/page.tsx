@@ -79,6 +79,10 @@ export default function CheckoutSessionPage() {
             checkoutUrl.searchParams.set("memo", data.description);
           }
           checkoutUrl.searchParams.set("session", data.id);
+          // The stablecoin the session is priced in.
+          if (data.currency) {
+            checkoutUrl.searchParams.set("currency", data.currency);
+          }
           checkoutUrl.searchParams.set("successUrl", data.successUrl);
           checkoutUrl.searchParams.set("cancelUrl", data.cancelUrl);
 

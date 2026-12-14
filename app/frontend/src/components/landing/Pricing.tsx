@@ -7,7 +7,7 @@ import { t, fadeUpScale } from "./shared";
 import { SectionHeader } from "./SectionHeader";
 
 const features = [
-  "Instant USDC settlement",
+  "Instant stablecoin settlement",
   "Create invoices & payment links",
   "Email-based claiming",
   "Full compliance tools",

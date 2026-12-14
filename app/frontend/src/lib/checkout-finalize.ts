@@ -21,7 +21,9 @@ import { explorerUrl } from "@/lib/constants";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { signPayload } from "@/lib/webhooks";
 import { screenPaymentParties } from "@/lib/range";
-import { verifyUsdcTransferToMerchant } from "@/lib/verify-payment";
+import { verifyStablecoinPayment } from "@/lib/verify-payment";
+import { stablecoinForRecord } from "@/lib/tokens";
+import { feeOwed, getCustomerPricing } from "@/lib/pricing";
 import { verifyEvmUsdcTransfer, isEvmTxHash } from "@/lib/evm-verify";
 import { isEvmAddress, EVM_CHAINS, type EvmChainKey } from "@/lib/evm";
 import { deriveMerchantWebhookSecret } from "@/lib/webhook-secret";
@@ -80,10 +82,21 @@ export async function finalizeCheckoutPayment(
       totalUsdc: session.amount,
     });
   } else {
-    verify = await verifyUsdcTransferToMerchant({
+    // The token is the one fixed on the session when it was created — never
+    // one chosen by whoever reports the payment.
+    const token = stablecoinForRecord(session.currency);
+    if (!token) {
+      return {
+        ok: false,
+        code: "verification_failed",
+        error: `This checkout is priced in ${session.currency}, which is not supported on this network.`,
+      };
+    }
+    verify = await verifyStablecoinPayment({
       signature,
-      merchantWallet: session.merchantWallet,
-      totalUsdc: session.amount,
+      recipientWallet: session.merchantWallet,
+      amount: session.amount,
+      token,
     });
   }
 
@@ -139,6 +152,11 @@ export async function finalizeCheckoutPayment(
   }
 
   // ── 4. Record the payment (idempotent on tx_signature) ────────────────────
+  // The fee is not deducted on-chain; what this customer owes on the payment
+  // (at their own agreed rate) is recorded with it for billing.
+  const pricing = await getCustomerPricing(session.merchantWallet).catch(
+    () => ({ feeBps: 0 }),
+  );
   const payment = await createPayment({
     sessionId: session.id,
     merchantId: session.merchantId,
@@ -148,7 +166,11 @@ export async function finalizeCheckoutPayment(
     amount: session.amount,
     currency: session.currency,
     description: session.description,
-    metadata: session.metadata,
+    metadata: {
+      ...session.metadata,
+      platformFeeBps: String(pricing.feeBps),
+      platformFeeOwed: String(feeOwed(session.amount, pricing.feeBps)),
+    },
     txSignature: signature,
     explorerUrl: explorerUrl(signature),
     createdAt: session.createdAt,

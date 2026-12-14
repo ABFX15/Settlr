@@ -4,7 +4,8 @@ import { createPayment, getMerchantByWallet, getPaymentByTxSignature } from "@/l
 import { explorerUrl } from "@/lib/constants";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { emitEvent } from "@/lib/pipeline";
-import { verifyOnChainPayment } from "@/lib/verify-payment";
+import { verifyStablecoinPayment } from "@/lib/verify-payment";
+import { findStablecoin, DEFAULT_STABLECOIN } from "@/lib/tokens";
 
 // CORS headers for SDK requests from any origin
 const corsHeaders = {
@@ -36,6 +37,7 @@ export async function OPTIONS() {
  *   merchantWallet: string,
  *   customerWallet: string,
  *   amount: number,
+ *   currency?: "USDC" | "USDT" | "USDG"  (default USDC),
  *   memo?: string
  * }
  */
@@ -85,13 +87,23 @@ export async function POST(request: NextRequest) {
 
         // CRITICAL: verify the buyer-supplied signature actually represents a
         // successful on-chain payment of the claimed amount to the claimed
-        // merchant, with the platform fee leg also present. Without this the
+        // merchant, in the stated token. Without this the
         // endpoint trusts arbitrary client input and would let anyone insert
         // fake "completed" rows.
-        const verification = await verifyOnChainPayment({
+        // The amount is recorded in `currency`, and only a credit of that
+        // exact token to the merchant counts towards it.
+        const token = findStablecoin(body.currency ?? DEFAULT_STABLECOIN);
+        if (!token) {
+            return NextResponse.json(
+                { error: "Unsupported currency" },
+                { status: 400, headers: corsHeaders },
+            );
+        }
+        const verification = await verifyStablecoinPayment({
             signature,
-            merchantWallet,
-            totalUsdc: amount,
+            recipientWallet: merchantWallet,
+            amount,
+            token,
         });
         if (!verification.ok) {
             return NextResponse.json(
@@ -113,7 +125,7 @@ export async function POST(request: NextRequest) {
             merchantWallet,
             customerWallet,
             amount,
-            currency: "USDC",
+            currency: token.symbol,
             description: memo || "SDK Payment",
             metadata: { source: "sdk-redirect" },
             txSignature: signature,
@@ -123,10 +135,10 @@ export async function POST(request: NextRequest) {
             status: "completed",
         });
 
-        logger.info(`[Payments] Recorded redirect payment: ${payment.id} for ${amount} USDC to ${merchantWallet}`);
+        logger.info(`[Payments] Recorded redirect payment: ${payment.id} for ${amount} ${token.symbol} to ${merchantWallet}`);
 
         emitEvent("payment.completed", "payment", payment.id, merchantId, {
-            amount, merchantWallet, customerWallet, signature, currency: "USDC",
+            amount, merchantWallet, customerWallet, signature, currency: token.symbol,
         }).catch((err) => logger.error("[pipeline] emit error:", err));
 
         return NextResponse.json({

@@ -9,9 +9,9 @@ import {
 const config: IndustryConfig = {
   slug: "igaming",
   eyebrow: "iGaming & Online Gaming",
-  title: "Instant USDC payouts. No processor to freeze you.",
+  title: "Instant stablecoin payouts. No processor to freeze you.",
   subhead:
-    "iGaming is permanently high-risk: card processors decline, hold rolling reserves, and freeze accounts without warning - and players churn the moment a withdrawal takes days. Offbank takes crypto deposits at checkout and pays winnings out in USDC in under a second, 1% flat, to players anywhere. No bank that can cut you off.",
+    "iGaming is permanently high-risk: card processors decline, hold rolling reserves, and freeze accounts without warning - and players churn the moment a withdrawal takes days. Offbank takes crypto deposits at checkout and pays winnings out in stablecoins in under a second, 1% flat, to players anywhere. No bank that can cut you off.",
   heroStats: [
     { value: "<1s", label: "Player withdrawal finality" },
     { value: "1%", label: "Flat fee, vs high-risk card stacks" },
@@ -38,12 +38,12 @@ const config: IndustryConfig = {
   solutions: [
     {
       title: "Instant withdrawals in one API call",
-      desc: "Pay a player their winnings in USDC by email or wallet - settles in under a second. Batch thousands at once. Fast payouts become your competitive edge, not your bottleneck.",
+      desc: "Pay a player their winnings in stablecoins by email or wallet - settles in under a second. Batch thousands at once. Fast payouts become your competitive edge, not your bottleneck.",
       icon: Zap,
     },
     {
       title: "Crypto deposits at checkout",
-      desc: "Drop in the Offbank checkout - players fund their balance in USDC from any wallet. No card processor, no decline, no reserve held against you.",
+      desc: "Drop in the Offbank checkout - players fund their balance in stablecoins from any wallet. No card processor, no decline, no reserve held against you.",
       icon: Banknote,
     },
     {
@@ -53,7 +53,7 @@ const config: IndustryConfig = {
     },
     {
       title: "Global by default",
-      desc: "USDC reaches a wallet anywhere on Earth at the same cost and speed. Pay a winner in Manila or Lisbon exactly like one down the street.",
+      desc: "Stablecoins reach a wallet anywhere on Earth at the same cost and speed. Pay a winner in Manila or Lisbon exactly like one down the street.",
       icon: Globe,
     },
   ],
@@ -76,7 +76,7 @@ const config: IndustryConfig = {
   faqs: [
     {
       q: "How fast can a player actually withdraw?",
-      a: "Under a second of on-chain finality once you approve the payout. One API call sends USDC to the player's wallet, or emails them a claim link if they don't have one yet. No batch windows, no 'pending 3-5 business days.'",
+      a: "Under a second of on-chain finality once you approve the payout. One API call sends stablecoins to the player's wallet, or emails them a claim link if they don't have one yet. No batch windows, no 'pending 3-5 business days.'",
     },
     {
       q: "What if a player doesn't have a crypto wallet?",
@@ -84,7 +84,7 @@ const config: IndustryConfig = {
     },
     {
       q: "Does this remove chargeback risk?",
-      a: "Yes. USDC deposits are final on confirmation - there's no card network to initiate a clawback weeks later. That eliminates friendly fraud and the dispute ratios that get high-risk merchants frozen.",
+      a: "Yes. Stablecoin deposits are final on confirmation - there's no card network to initiate a clawback weeks later. That eliminates friendly fraud and the dispute ratios that get high-risk merchants frozen.",
     },
     {
       q: "Is Offbank a gambling license or a money transmitter?",

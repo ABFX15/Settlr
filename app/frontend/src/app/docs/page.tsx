@@ -129,7 +129,7 @@ function DocsPageInner() {
               <div className="mb-10">
                 <h1 className="text-4xl font-bold mb-4">Documentation</h1>
                 <p className="text-xl text-[#5c5c5c]">
-                  Accept USDC, send instant payouts, and invoice - from a
+                  Accept stablecoins, send instant payouts, and invoice - from a
                   one-line widget, the SDK, or the dashboard. Pick a section to
                   get going.
                 </p>
@@ -193,9 +193,9 @@ function QuickStartContent() {
       <section>
         <h2 className="text-2xl font-bold mb-4">Get started</h2>
         <p className="text-[#8a8a8a] mb-6">
-          Offbank is self-custodial USDC payment infrastructure for merchants
+          Offbank is self-custodial stablecoin payment infrastructure for merchants
           processors won&apos;t touch - high-risk e-commerce and iGaming. Accept
-          payments, send instant payouts, and invoice in USDC. Funds settle
+          payments, send instant payouts, and invoice in stablecoins. Funds settle
           straight to a wallet you control, in under a second, 1% flat.
         </p>
 
@@ -207,7 +207,7 @@ function QuickStartContent() {
             <h4 className="font-semibold mt-3 mb-1">Checkout widget</h4>
             <p className="text-sm text-[#8a8a8a]">
               One <code className="font-mono text-[12px]">&lt;script&gt;</code>{" "}
-              tag adds a “Pay with USDC” button to any store. Best for
+              tag adds a stablecoin pay button to any store. Best for
               e-commerce checkout.
             </p>
           </div>
@@ -308,7 +308,7 @@ console.log(session.url);`}
           <FeatureCard
             icon="⚡"
             title="Instant settlement"
-            description="USDC settles in under 1 second on Solana. No net terms, no reserves."
+            description="Stablecoins settle in under 1 second on Solana. No net terms, no reserves."
           />
           <FeatureCard
             icon="🛡️"
@@ -501,13 +501,13 @@ export async function POST(req: Request) {
           </p>
           <div className="rounded-lg border border-[#dedede] p-4 mb-4">
             <SdkParam name="merchantWallet" type="string" required>
-              Your Solana wallet - where USDC settles.
+              Your Solana wallet - where stablecoins settle.
             </SdkParam>
             <SdkParam name="merchantName" type="string" required>
               Shown to the buyer on the checkout.
             </SdkParam>
             <SdkParam name="amount" type="number" required>
-              Amount in whole USDC (e.g. <code className="font-mono">74.0</code>).
+              Amount in whole stablecoin units (e.g. <code className="font-mono">74.0</code>).
             </SdkParam>
             <SdkParam name="successUrl / cancelUrl" type="string" required>
               Where to send the buyer after paying / cancelling.
@@ -544,7 +544,7 @@ export async function POST(req: Request) {
         {/* invoices.create */}
         <SdkMethod
           signature="offbank.invoices.create(params)"
-          lead="Create an invoice and (by default) email the buyer a hosted USDC pay link. Great for wholesale and net-terms billing."
+          lead="Create an invoice and (by default) email the buyer a hosted stablecoin pay link. Great for wholesale and net-terms billing."
         >
           <p className="text-[13px] font-semibold text-[#5c5c5c] mb-2">
             Parameters
@@ -606,14 +606,14 @@ const one = await offbank.invoices.get("inv_9hwbf9...");`}
         {/* payouts.create */}
         <SdkMethod
           signature="offbank.payouts.create(params)"
-          lead="Send USDC to anyone by email - iGaming cashouts, affiliate commissions, supplier runs. They claim with any wallet (or one we provision) and it settles in seconds."
+          lead="Send stablecoins to anyone by email - iGaming cashouts, affiliate commissions, supplier runs. They claim with any wallet (or one we provision) and it settles in seconds."
         >
           <div className="rounded-lg border border-[#dedede] p-4 mb-4">
             <SdkParam name="email" type="string" required>
               Recipient - they get a claim link.
             </SdkParam>
             <SdkParam name="amount" type="number" required>
-              Amount in whole USDC.
+              Amount in whole stablecoin units.
             </SdkParam>
             <SdkParam name="memo / metadata" type="string / object">
               Optional reference shown on the claim + returned to you.
@@ -705,7 +705,7 @@ function InvoicesContent() {
       <section>
         <h2 className="text-2xl font-bold mb-4">Invoices &amp; Payments</h2>
         <p className="text-[#8a8a8a] mb-6">
-          Create USDC invoices for any B2B transaction - wholesale orders,
+          Create stablecoin invoices for any B2B transaction - wholesale orders,
           services, net-terms billing. Buyers pay via a one-click payment link
           and funds settle to your wallet instantly.
         </p>
@@ -718,7 +718,7 @@ function InvoicesContent() {
           <ol className="text-[#8a8a8a] text-sm space-y-2">
             <li>1. Create an invoice from the dashboard</li>
             <li>2. Buyer gets an email with a payment link</li>
-            <li>3. They click, connect a wallet, and pay in USDC</li>
+            <li>3. They click, connect a wallet, and pay in stablecoins</li>
             <li>4. Funds settle to your wallet instantly on Solana</li>
             <li>5. Both parties get a receipt with on-chain proof</li>
           </ol>
@@ -738,7 +738,7 @@ function InvoicesContent() {
           </p>
           <ul className="text-sm text-[#8a8a8a] mt-2 space-y-1">
             <li>
-              • <strong>Amount</strong>, Invoice total in USD (settled in USDC)
+              • <strong>Amount</strong>, Invoice total in USD (settled in stablecoins)
             </li>
             <li>
               • <strong>Memo</strong>, Description (e.g. &quot;PO #4821, 500
@@ -771,7 +771,7 @@ function InvoicesContent() {
           </p>
           <p className="text-sm text-[#8a8a8a] mt-2">
             Links expire after 7 days by default. The buyer sees the amount,
-            memo, and a one-click USDC payment button.
+            memo, and a one-click stablecoin payment button.
           </p>
         </div>
 
@@ -855,14 +855,14 @@ function DashboardContent() {
               Settlement Volume
             </h4>
             <p className="text-sm text-[#8a8a8a]">
-              Real-time view of total USDC settled, active invoices, and payment
+              Real-time view of total stablecoin volume settled, active invoices, and payment
               history across all channels.
             </p>
           </div>
           <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4">
             <h4 className="font-medium text-[#171717] mb-2">Invoices</h4>
             <p className="text-sm text-[#8a8a8a]">
-              Create, track, and manage USDC invoices. View payment status,
+              Create, track, and manage stablecoin invoices. View payment status,
               re-send links, and export records.
             </p>
           </div>
@@ -905,7 +905,7 @@ function DashboardContent() {
             </div>
             <div>
               <p className="text-sm text-[#8a8a8a] mb-1">Settlement</p>
-              <p className="text-lg font-semibold text-[#171717]">USDC</p>
+              <p className="text-lg font-semibold text-[#171717]">Stablecoins</p>
               <p className="text-xs text-[#8a8a8a]">Direct to your wallet</p>
             </div>
           </div>
@@ -1037,7 +1037,7 @@ function APIContent() {
         </h3>
         <Endpoint method="POST" path="/invoices">
           <p className="text-[#8a8a8a] text-sm">
-            Create an invoice and (by default) email the buyer a hosted USDC pay
+            Create an invoice and (by default) email the buyer a hosted stablecoin pay
             link. Requires an API key.
           </p>
           <CodeBlock language="json">
@@ -1073,7 +1073,7 @@ function APIContent() {
         </h3>
         <Endpoint method="POST" path="/payouts">
           <p className="text-[#8a8a8a] text-sm">
-            Send USDC to anyone by email - iGaming cashouts, affiliate
+            Send stablecoins to anyone by email - iGaming cashouts, affiliate
             commissions, supplier runs. They claim with any wallet (or one we
             provision) and it settles in seconds. Requires an API key.
           </p>
@@ -1303,7 +1303,7 @@ function IntegrationsContent() {
             </div>
             <h3 className="font-semibold mb-1">LeafLink</h3>
             <p className="text-sm text-[#8a8a8a]">
-              Wholesale B2B ordering. Auto-creates USDC invoices from purchase
+              Wholesale B2B ordering. Auto-creates stablecoin invoices from purchase
               orders and syncs settlement status back. Settings → LeafLink.
             </p>
           </div>
@@ -1362,7 +1362,7 @@ function TroubleshootingContent() {
 
           <TroubleshootingItem
             question="'Insufficient balance' error"
-            answer={`The buyer's wallet doesn't have enough USDC to complete the payment. They can:\n• Transfer USDC from another wallet\n• Buy USDC using the built-in fiat on-ramp\n• Swap another token for USDC via Jupiter (built-in)`}
+            answer={`The buyer's wallet doesn't have enough stablecoins to complete the payment. They can:\n• Transfer more from another wallet\n• Buy more using the built-in fiat on-ramp\n• Swap another token via Jupiter (built-in)`}
           />
 
           <TroubleshootingItem
@@ -1372,7 +1372,7 @@ function TroubleshootingContent() {
 
           <TroubleshootingItem
             question="How do I test without real money?"
-            answer={`Use Solana devnet for testing:\n• Get devnet SOL from faucet.solana.com\n• Get devnet USDC from the test faucet in our demo\n• All payment flows work identically on devnet\n• Visit /demo/store to try the full payment flow`}
+            answer={`Use Solana devnet for testing:\n• Get devnet SOL from faucet.solana.com\n• Get devnet stablecoins from the test faucet in our demo\n• All payment flows work identically on devnet\n• Visit /demo/store to try the full payment flow`}
           />
 
           <TroubleshootingItem

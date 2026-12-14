@@ -90,7 +90,7 @@ const features = [
     icon: Ban,
     title: "Can\u2019t Be Debanked",
     description:
-      "Non-custodial USDC settlements need no bank account. No processor, no merchant account, nothing to freeze.",
+      "Non-custodial stablecoin settlements need no bank account. No processor, no merchant account, nothing to freeze.",
     stat: "0",
     statLabel: "bank dependency",
   },
@@ -236,7 +236,7 @@ const comparisonRows = [
 const faqItems = [
   {
     q: "Is this legal? How does this comply with cannabis regulations?",
-    a: "Offbank processes settlements in USDC (a regulated US dollar stablecoin issued by Circle, a licensed money transmitter). Because Offbank is non-custodial \u2014 we never hold or touch your funds \u2014 we operate as a software tool, not a money services business. Your state cannabis license and existing compliance remain in effect. Every transaction has a full on-chain audit trail that regulators can verify independently.",
+    a: "Offbank processes settlements in regulated US dollar stablecoins from licensed issuers. Because Offbank is non-custodial \u2014 we never hold or touch your funds \u2014 we operate as a software tool, not a money services business. Your state cannabis license and existing compliance remain in effect. Every transaction has a full on-chain audit trail that regulators can verify independently.",
   },
   {
     q: "What happens when the SAFE Banking Act passes?",
@@ -244,7 +244,7 @@ const faqItems = [
   },
   {
     q: "How do my suppliers receive payments? Do they need crypto knowledge?",
-    a: "Your suppliers receive USDC to a wallet. They can set up in under 2 minutes using just an email address \u2014 no crypto expertise required. From there they can hold USDC (it\u2019s always worth $1), convert to cash via integrated offramp partners, or transfer to any other wallet. We handle all the blockchain complexity so they don\u2019t have to.",
+    a: "Your suppliers receive stablecoins to a wallet. They can set up in under 2 minutes using just an email address \u2014 no crypto expertise required. From there they can hold them (each is designed to stay worth $1), convert to cash via integrated offramp partners, or transfer to any other wallet. We handle all the blockchain complexity so they don\u2019t have to.",
   },
   {
     q: "How does this compare to paying with cash?",
@@ -288,7 +288,7 @@ export default function CannabisPage() {
             "@type": "Service",
             name: "Offbank Cannabis B2B Settlements",
             description:
-              "Non-custodial USDC settlement infrastructure for cannabis businesses. Pay cultivators, processors, and distributors instantly without bank accounts.",
+              "Non-custodial stablecoin settlement infrastructure for cannabis businesses. Pay cultivators, processors, and distributors instantly without bank accounts.",
             provider: {
               "@type": "Organization",
               name: "Offbank",
@@ -332,7 +332,7 @@ export default function CannabisPage() {
 
             <Reveal delay={0.1}>
               <p className="mb-8 max-w-2xl text-lg leading-relaxed text-[#8a8a8a]">
-                Pay cultivators, processors, and distributors instantly in USDC.
+                Pay cultivators, processors, and distributors instantly in stablecoins.
                 No bank account required. No account to freeze. No cash vans.
                 Just fast, compliant B2B settlements that actually work for
                 cannabis.
@@ -516,7 +516,7 @@ export default function CannabisPage() {
               {
                 step: "02",
                 title: "Supplier Gets Link",
-                desc: "They receive a settlement link. Pay with USDC \u2014 no wallet needed.",
+                desc: "They receive a settlement link. Pay with stablecoins \u2014 no wallet needed.",
                 icon: Globe,
               },
               {
@@ -693,7 +693,7 @@ export default function CannabisPage() {
           </h2>
           <p className="mb-8 text-lg text-[#8a8a8a]">
             Join cannabis operators moving from cash and unreliable banks to
-            instant, compliant USDC settlements. Set up in minutes, not months.
+            instant, compliant stablecoin settlements. Set up in minutes, not months.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link

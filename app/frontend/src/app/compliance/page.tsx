@@ -184,10 +184,10 @@ export default function CompliancePage() {
               },
               {
                 "@type": "Question",
-                name: "Is USDC safe to use for regulated businesses?",
+                name: "Are stablecoins safe to use for regulated businesses?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes. USDC is issued by Circle, registered with FinCEN, GENIUS Act 2025 compliant, with reserves held in U.S. Treasury obligations and cash, attested monthly by a Big Four accounting firm.",
+                  text: "Yes, when they are regulated payment stablecoins. USDC, for example, is issued by Circle, registered with FinCEN, GENIUS Act 2025 compliant, with reserves held in U.S. Treasury obligations and cash, attested monthly by a Big Four accounting firm.",
                 },
               },
             ],
@@ -361,7 +361,7 @@ export default function CompliancePage() {
                 {[
                   { label: "Non-Custodial", icon: Lock },
                   { label: "No MTL Required", icon: Building2 },
-                  { label: "USDC: GENIUS Act Compliant", icon: Shield },
+                  { label: "Fiat-Backed Dollar Stablecoins", icon: Shield },
                   { label: "Full Audit Trail", icon: Eye },
                 ].map((item) => (
                   <div
@@ -514,7 +514,7 @@ export default function CompliancePage() {
               {
                 title: "Permitted Payment Stablecoins Only",
                 description:
-                  "Offbank exclusively uses USDC issued by Circle - a fully reserved, audited, and GENIUS Act-compliant payment stablecoin. We do not support algorithmic, offshore, or unregistered stablecoins. Every dollar that flows through Offbank is backed 1:1 by U.S. Treasury obligations and cash equivalents.",
+                  "Offbank settles in fiat-backed dollar stablecoins: USDC, USDT, and USDG. Each has its own issuer, reserves, and regulatory status, so you choose which ones your business accepts. We do not support algorithmic stablecoins.",
                 badge: "§3 - Definitions",
               },
               {
@@ -526,7 +526,7 @@ export default function CompliancePage() {
               {
                 title: "Redemption Guarantees",
                 description:
-                  "USDC provides 1:1 redemption to U.S. dollars on demand. Because Offbank is non-custodial, recipients can redeem their USDC directly through Circle or any compliant on-ramp/off-ramp. We never create a redemption bottleneck - there is no pooling, no lock-up, and no withdrawal queue.",
+                  "Compliant payment stablecoins provide 1:1 redemption to U.S. dollars on demand. Because Offbank is non-custodial, recipients can redeem their balance directly through the issuer or any compliant on-ramp/off-ramp. We never create a redemption bottleneck - there is no pooling, no lock-up, and no withdrawal queue.",
                 badge: "§5 - Redemption",
               },
               {
@@ -1709,7 +1709,7 @@ export default function CompliancePage() {
                     regulation: "GENIUS Act (2025)",
                     status: "Enacted",
                     impact:
-                      "Federal stablecoin framework. Offbank uses only compliant payment stablecoins (USDC). Non-custodial providers are software providers, not regulated entities.",
+                      "Federal stablecoin framework. You choose which supported stablecoins you accept, including issuers regulated under it. Non-custodial providers are software providers, not regulated entities.",
                     color: palette.green,
                   },
                   {
@@ -1857,8 +1857,8 @@ export default function CompliancePage() {
                 a: "Yes. KYB-verified merchants can export their full compliance history via the dashboard or API: transaction records with compliance stamps, KYB verification status and documentation, OFAC screening results for all counterparties, risk scores and monitoring alert history, and aggregate compliance statistics. We also provide direct auditor read-access upon merchant authorization - your auditor can independently verify compliance data without going through your team.",
               },
               {
-                q: "Is USDC actually safe to use for regulated businesses?",
-                a: "USDC is issued by Circle, which is registered with FinCEN, holds state money transmitter licenses, and complies with the GENIUS Act of 2025 - the first comprehensive federal stablecoin framework. USDC reserves are held in U.S. Treasury obligations and cash at regulated financial institutions, with monthly reserve attestations by a Big Four accounting firm. USDC is also MiCA-compliant in the EU. It is the most regulated stablecoin in the United States.",
+                q: "Are stablecoins actually safe to use for regulated businesses?",
+                a: "Regulated payment stablecoins are. USDC, for example, is issued by Circle, which is registered with FinCEN, holds state money transmitter licenses, and complies with the GENIUS Act of 2025 - the first comprehensive federal stablecoin framework. USDC reserves are held in U.S. Treasury obligations and cash at regulated financial institutions, with monthly reserve attestations by a Big Four accounting firm. USDC is also MiCA-compliant in the EU. It is the most regulated stablecoin in the United States.",
               },
             ].map((item, i) => (
               <Reveal key={item.q} delay={i * 0.03}>

@@ -6,6 +6,7 @@
  * reading vault state.
  */
 import { logger } from "@/lib/logger";
+import { findStablecoinByMint } from "@/lib/tokens";
 import {
     Connection,
     Keypair,
@@ -929,15 +930,18 @@ export async function buildRejectProposalTransaction(
 // ─── Proposal details (approvals queue + audit trail) ──────
 
 const SPL_TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 const TRANSFER_CHECKED_IX = 12;
 
 export type ProposalAction =
     | {
           type: "payment";
-          /** Destination token account (the recipient's USDC account). */
+          /** Destination token account (the recipient's account for `mint`). */
           destinationTokenAccount: string;
           mint: string;
-          /** Raw token units (USDC has 6 decimals). */
+          /** Stablecoin symbol when `mint` is one Offbank supports. */
+          symbol?: string;
+          /** Raw token units. */
           amountRaw: string;
           decimals: number;
       }
@@ -973,7 +977,8 @@ interface CompiledMessage {
 }
 
 /**
- * Decode a stored vault message as a single SPL `TransferChecked`, or null.
+ * Decode a stored vault message as a single `TransferChecked` (classic SPL
+ * Token, or Token-2022 for a supported stablecoin), or null.
  *
  * This is also the sponsorship gate. When the platform fee payer signs the
  * execute transaction, that signature is visible to whatever the vault runs.
@@ -991,7 +996,9 @@ export function decodeSinglePayment(
     }
     const ix = message.instructions[0];
     const program = message.accountKeys[ix.programIdIndex];
-    if (!program || program.toBase58() !== SPL_TOKEN_PROGRAM) return null;
+    if (!program) return null;
+    const programId = program.toBase58();
+    if (programId !== SPL_TOKEN_PROGRAM && programId !== TOKEN_2022_PROGRAM) return null;
     const data = Buffer.from(ix.data);
     // TransferChecked: [12, amount u64 LE, decimals u8]; accounts
     // [source, mint, destination, authority] with no extra multisig signers.
@@ -1000,10 +1007,17 @@ export function decodeSinglePayment(
     const mint = message.accountKeys[ix.accountIndexes[1]];
     const destination = message.accountKeys[ix.accountIndexes[2]];
     if (!mint || !destination) return null;
+    const known = findStablecoinByMint(mint);
+    // A mint must be driven by its own token program. Token-2022 mints can
+    // carry extensions (transfer hooks) that run other programs, so under
+    // that program only the stablecoins Offbank supports are recognised.
+    if (known && known.programId.toBase58() !== programId) return null;
+    if (programId === TOKEN_2022_PROGRAM && !known) return null;
     return {
         type: "payment",
         destinationTokenAccount: destination.toBase58(),
         mint: mint.toBase58(),
+        symbol: known?.symbol,
         amountRaw: data.readBigUInt64LE(1).toString(),
         decimals: data[9],
     };

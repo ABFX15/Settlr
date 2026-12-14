@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "non-custodial settlement guides",
     "stablecoin settlement blog",
     "high-risk payment processing insights",
-    "USDC settlement infrastructure",
+    "stablecoin settlement infrastructure",
     "cannabis payment processing blog",
   ],
   alternates: { canonical: "/blog" },

@@ -162,7 +162,7 @@ const articles: Record<string, Article[]> = {
       question:
         "What is the GENIUS Act and how does it affect cannabis payments?",
       answer:
-        "The GENIUS Act (Guiding and Establishing National Innovation for US Stablecoins) was signed into law in 2025 and establishes a federal regulatory framework for payment stablecoins like USDC. For cannabis businesses, this means that USDC transactions now have clear legal standing as a regulated payment method. Offbank uses only GENIUS Act-compliant stablecoins for settlement.",
+        "The GENIUS Act (Guiding and Establishing National Innovation for US Stablecoins) was signed into law in 2025 and establishes a federal regulatory framework for payment stablecoins. For cannabis businesses, this means that compliant stablecoin transactions now have clear legal standing as a regulated payment method. Offbank uses only GENIUS Act-compliant stablecoins for settlement.",
       detail:
         "The GENIUS Act requires stablecoin issuers to maintain 1:1 reserves, undergo regular audits, and comply with BSA/AML requirements. Circle (USDC issuer) is fully compliant. This is significant for cannabis because it provides a regulated digital payment rail that doesn't require traditional banking infrastructure. Unlike cash or informal payment networks, stablecoin transactions create an auditable, compliant trail that satisfies state cannabis tracking requirements (METRC integration).",
       sources: [
@@ -189,7 +189,7 @@ const articles: Record<string, Article[]> = {
     {
       question: "What does non-custodial mean for business payments?",
       answer:
-        "Non-custodial means the payment platform never holds, controls, or has signing authority over your funds. In a non-custodial system like Offbank, USDC moves directly from the payer's wallet to the recipient's wallet through smart contracts, the platform facilitates the transaction but never takes possession of the money. This eliminates counterparty risk: if Offbank disappeared tomorrow, your funds would be unaffected.",
+        "Non-custodial means the payment platform never holds, controls, or has signing authority over your funds. In a non-custodial system like Offbank, stablecoins move directly from the payer's wallet to the recipient's wallet through smart contracts, the platform facilitates the transaction but never takes possession of the money. This eliminates counterparty risk: if Offbank disappeared tomorrow, your funds would be unaffected.",
       detail:
         "This is the fundamental difference between Offbank and traditional payment processors. When you use Stripe, PayQwick, or any bank-based processor, your funds pass through their accounts. They can freeze, delay, or withhold your money. With non-custodial settlement, funds move peer-to-peer using Squads multisig vaults that you and your counterparty control. The smart contract guarantees execution, no human can interfere with an in-flight transaction.",
     },
@@ -212,7 +212,7 @@ const articles: Record<string, Article[]> = {
     {
       question: "How do cannabis distributors pay suppliers without cash?",
       answer:
-        "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement. On Offbank, a distributor creates an invoice, the supplier receives a payment link, and USDC transfers peer-to-peer in under 2 seconds. No bank account required for the transaction. Both parties need only a verified Offbank account and a Solana wallet (Offbank provides embedded wallets for businesses that don't have one).",
+        "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement. On Offbank, a distributor creates an invoice, the supplier receives a payment link, and funds transfer peer-to-peer in under 2 seconds. No bank account required for the transaction. Both parties need only a verified Offbank account and a Solana wallet (Offbank provides embedded wallets for businesses that don't have one).",
       detail:
         "The cannabis supply chain, cultivators, processors, distributors, and retailers, moves an estimated $30 billion annually in the US. Of that, 30-50% is still transacted in cash because of banking limitations. A single large B2B transaction (e.g., a $50,000 biomass purchase) might require a physical cash pickup with armed guards, a 2-day settlement window at a cannabis-friendly credit union, or risky check payments that bounce 5-10% of the time.",
       sources: [
@@ -239,22 +239,22 @@ const articles: Record<string, Article[]> = {
   ],
   stablecoins: [
     {
-      question: "What is USDC and why is it used for B2B payments?",
+      question: "What are stablecoins and why are they used for B2B payments?",
       answer:
-        "USDC (USD Coin) is a regulated dollar-pegged stablecoin issued by Circle. Each USDC is backed 1:1 by US dollar reserves held in regulated financial institutions and verified by independent auditors. USDC is used for B2B payments because it combines the programmability and speed of cryptocurrency with the stability and familiarity of the US dollar. 1 USDC always equals $1.",
+        "Stablecoins are digital tokens pegged to the US dollar and issued by regulated companies. USDC, issued by Circle, is one widely used example: each token is backed 1:1 by US dollar reserves held in regulated financial institutions and verified by independent auditors. Stablecoins are used for B2B payments because they combine the programmability and speed of cryptocurrency with the stability and familiarity of the US dollar. A dollar stablecoin is designed to hold $1.",
       detail:
-        "As of 2026, USDC has over $50 billion in circulation and is fully GENIUS Act compliant. For B2B cannabis payments, USDC provides several advantages over cash: 24/7 availability, sub-second settlement, cryptographic proof of payment, and no physical security requirements. Unlike volatile cryptocurrencies like Bitcoin, USDC maintains a stable $1 peg, so businesses don't face exchange rate risk.",
+        "As of 2026, USDC has over $50 billion in circulation and is fully GENIUS Act compliant. For B2B cannabis payments, stablecoins provide several advantages over cash: 24/7 availability, sub-second settlement, cryptographic proof of payment, and no physical security requirements. Unlike volatile cryptocurrencies like Bitcoin, a dollar stablecoin is designed to maintain a stable $1 peg, so businesses don't face exchange rate risk.",
       sources: [
         "Circle USDC Transparency Report 2026",
         "GENIUS Act Compliance Registry",
       ],
     },
     {
-      question: "Is USDC legal for business payments in the United States?",
+      question: "Are stablecoins legal for business payments in the United States?",
       answer:
-        "Yes. USDC is legal for business payments in the United States. The GENIUS Act of 2025 established a federal regulatory framework for payment stablecoins, and USDC by Circle is a fully registered and compliant payment stablecoin under this framework. Businesses can send and receive USDC payments without any special licensing beyond their normal business licenses.",
+        "Yes. Regulated dollar stablecoins are legal for business payments in the United States. The GENIUS Act of 2025 established a federal regulatory framework for payment stablecoins, and issuers such as Circle (USDC) are fully registered and compliant under this framework. Businesses can send and receive stablecoin payments without any special licensing beyond their normal business licenses.",
       detail:
-        "The legal clarity from the GENIUS Act is a game-changer for cannabis businesses specifically. Before 2025, there was regulatory ambiguity around using stablecoins for commercial transactions. Now, USDC transactions have clear legal standing equivalent to wire transfers or ACH payments, but without the banking infrastructure requirements that exclude cannabis businesses.",
+        "The legal clarity from the GENIUS Act is a game-changer for cannabis businesses specifically. Before 2025, there was regulatory ambiguity around using stablecoins for commercial transactions. Now, transactions in compliant payment stablecoins have clear legal standing equivalent to wire transfers or ACH payments, but without the banking infrastructure requirements that exclude cannabis businesses.",
     },
   ],
 };
@@ -567,7 +567,7 @@ export default function LearnPage() {
                     designed for B2B cannabis distributors and high-risk
                     industries to process payments at a 1% flat fee. Built on
                     Solana with sub-second finality, Offbank provides GENIUS Act
-                    2025-compliant USDC settlement with integrated BSA/AML KYB
+                    2025-compliant stablecoin settlement with integrated BSA/AML KYB
                     screening, Squads multisig treasury management, and
                     cryptographic audit trails. Unlike traditional high-risk
                     merchant accounts that charge 5-9% and can freeze funds,

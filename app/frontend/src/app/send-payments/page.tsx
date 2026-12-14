@@ -57,11 +57,11 @@ export default function SendPaymentsPage() {
             "@context": "https://schema.org",
             "@type": "Service",
             name: "Offbank Settlement API",
-            serviceType: "Non-custodial USDC settlement infrastructure",
+            serviceType: "Non-custodial stablecoin settlement infrastructure",
             provider: { "@id": "https://offbankpay.com/#organization" },
             url: "https://offbankpay.com/send-payments",
             description:
-              "Non-custodial USDC settlement for high-risk B2B supply chains. Instant finality, 1% flat fee, no bank interference.",
+              "Non-custodial stablecoin settlement for high-risk B2B supply chains. Instant finality, 1% flat fee, no bank interference.",
             areaServed: "Worldwide",
             about: { "@id": "https://offbankpay.com/#defined-term" },
           }),
@@ -91,7 +91,7 @@ export default function SendPaymentsPage() {
 
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5c5c]">
-              One API call. USDC settles to your vendor&apos;s wallet in under a
+              One API call. Stablecoins settle to your vendor&apos;s wallet in under a
               second. Non-custodial multisig, no bank interference, no
               chargebacks. Built for cannabis and high-risk B2B.
             </p>
@@ -137,7 +137,7 @@ export default function SendPaymentsPage() {
                 step: "01",
                 icon: Code2,
                 title: "Call the API",
-                text: "Send a settlement with one SDK call - just a wallet address and an amount in USDC. We handle gas, multisig, and finality.",
+                text: "Send a settlement with one SDK call - just a wallet address and an amount in stablecoins. We handle gas, multisig, and finality.",
                 code: `await offbank.settle({
   to: "worker@email.com",
   amount: 50,
@@ -154,7 +154,7 @@ export default function SendPaymentsPage() {
                 step: "03",
                 icon: Zap,
                 title: "Settled instantly",
-                text: "USDC arrives in under one second. Recipients can hold it, offramp to local currency via MoonPay or Coinbase, or transfer to any wallet.",
+                text: "Stablecoins arrive in under one second. Recipients can hold them, offramp to local currency via MoonPay or Coinbase, or transfer to any wallet.",
               },
             ].map((item, i) => (
               <Reveal key={item.step} delay={i * 0.08}>
@@ -196,7 +196,7 @@ export default function SendPaymentsPage() {
           </h2>
           <p className="mt-4 max-w-xl text-[#8a8a8a] leading-relaxed">
             Stablecoin payments remove the middlemen. No correspondent banks, no
-            FX desks, no 3-day settlement windows. Just USDC moving from your
+            FX desks, no 3-day settlement windows. Just stablecoins moving from your
             platform to your recipient - instantly.
           </p>
         </Reveal>
@@ -455,7 +455,7 @@ export default function SendPaymentsPage() {
           </Reveal>
           <Reveal delay={0.05}>
             <p className="mx-auto mt-5 max-w-md text-base text-[#8a8a8a]">
-              One SDK. One API call. Instant USDC payments to anyone with an
+              One SDK. One API call. Instant stablecoin payments to anyone with an
               email address. Go live in under 30 minutes.
             </p>
           </Reveal>

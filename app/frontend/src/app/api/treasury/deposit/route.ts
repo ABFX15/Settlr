@@ -20,7 +20,8 @@ import {
 } from "@/lib/db";
 import { dispatchWebhookEvent } from "@/lib/webhooks";
 import { requireMerchantSession } from "@/lib/merchant-auth";
-import { verifyUsdcTransferToMerchant } from "@/lib/verify-payment";
+import { verifyStablecoinPayment } from "@/lib/verify-payment";
+import { DEFAULT_STABLECOIN, STABLECOINS, findStablecoin } from "@/lib/tokens";
 
 export async function POST(request: NextRequest) {
     try {
@@ -64,20 +65,30 @@ export async function POST(request: NextRequest) {
             // Users fund their treasury by sending USDC to their connected wallet.
             const depositAddress = body.wallet || "DjLFeMQ3E6i5CxERRVbQZbAHP1uF4XspLMYafjz3rSQV";
 
-            const usdcMint = USDC_MINT_ADDRESS;
+            const token = findStablecoin(body.currency ?? DEFAULT_STABLECOIN);
+            if (!token) {
+                return NextResponse.json(
+                    { error: "Unsupported currency" },
+                    { status: 400 }
+                );
+            }
 
             return NextResponse.json({
                 depositAddress,
-                usdcMint,
+                mint: token.mint,
+                // Kept for existing integrations; equals `mint` for USDC.
+                usdcMint: USDC_MINT_ADDRESS,
+                tokenProgram: token.program,
+                supportedCurrencies: STABLECOINS.map((t) => ({ currency: t.symbol, mint: t.mint })),
                 network: "solana",
                 cluster: IS_DEVNET ? "devnet" : "mainnet-beta",
-                currency: "USDC",
+                currency: token.symbol,
                 currentBalance: {
                     available: balance.available,
                     pending: balance.pending,
                     reserved: balance.reserved,
                 },
-                instructions: `Send USDC (SPL Token) to ${depositAddress} on Solana ${IS_DEVNET ? "devnet" : "mainnet-beta"}. After sending, call this endpoint again with the txSignature to confirm.`,
+                instructions: `Send ${token.symbol} to ${depositAddress} on Solana ${IS_DEVNET ? "devnet" : "mainnet-beta"}. After sending, call this endpoint again with the txSignature to confirm.`,
             });
         }
 
@@ -114,10 +125,20 @@ export async function POST(request: NextRequest) {
         // Verify the deposit ON-CHAIN before crediting: the signature must be a
         // confirmed USDC transfer of at least `amount` to the merchant's wallet.
         // Without this, a caller could credit themselves arbitrary balance.
-        const verification = await verifyUsdcTransferToMerchant({
+        // The ledger keeps one balance per stablecoin; the deposit is checked
+        // against, and credited in, the token named in the request.
+        const token = findStablecoin(body.currency ?? DEFAULT_STABLECOIN);
+        if (!token) {
+            return NextResponse.json(
+                { error: "Unsupported currency" },
+                { status: 400 }
+            );
+        }
+        const verification = await verifyStablecoinPayment({
             signature: txSignature,
-            merchantWallet: merchantWallet!,
-            totalUsdc: amount,
+            recipientWallet: merchantWallet!,
+            amount,
+            token,
         });
         if (!verification.ok) {
             logger.warn(
@@ -140,15 +161,16 @@ export async function POST(request: NextRequest) {
             merchantId!,
             verifiedAmount,
             {
+                currency: token.symbol,
                 txSignature,
-                description: `Deposit of ${verifiedAmount} USDC (tx: ${txSignature.slice(0, 12)}...)`,
+                description: `Deposit of ${verifiedAmount} ${token.symbol} (tx: ${txSignature.slice(0, 12)}...)`,
             }
         );
 
         // Dispatch deposit.confirmed webhook
         dispatchWebhookEvent(merchantId!, "deposit.confirmed", {
             amount: verifiedAmount,
-            currency: "USDC",
+            currency: token.symbol,
             txSignature,
             balanceAfter: updatedBalance.available,
             totalDeposited: updatedBalance.totalDeposited,
@@ -157,7 +179,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({
             status: "credited",
             amount: verifiedAmount,
-            currency: "USDC",
+            currency: token.symbol,
             txSignature,
             balance: {
                 available: updatedBalance.available,

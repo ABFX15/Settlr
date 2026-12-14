@@ -1,5 +1,7 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
+import { getAcceptedStablecoins } from "@/lib/pricing";
+import { DEFAULT_STABLECOIN, SUPPORTED_STABLECOIN_SYMBOLS, findStablecoin } from "@/lib/tokens";
 import { PublicKey } from "@solana/web3.js";
 import {
     createCheckoutSession,
@@ -42,6 +44,7 @@ function isValidSolanaAddress(address: string): boolean {
  *   merchantName: string,
  *   merchantWallet: string,
  *   amount: number,
+ *   currency?: "USDC" | "USDT" | "USDG",  // default USDC
  *   description?: string,
  *   metadata?: Record<string, string>,
  *   successUrl: string,
@@ -87,12 +90,30 @@ export async function POST(request: NextRequest) {
         const now = Date.now();
         const expiresAt = now + 30 * 60 * 1000; // 30 minutes expiry
 
+        // The stablecoin this session is priced in. Fixed here, server-side;
+        // completion is verified against this token only.
+        const token = findStablecoin(body.currency ?? DEFAULT_STABLECOIN);
+        if (!token) {
+            return NextResponse.json(
+                { error: `Unsupported currency. Use one of: ${SUPPORTED_STABLECOIN_SYMBOLS.join(", ")}` },
+                { status: 400 }
+            );
+        }
+
+        const accepted = await getAcceptedStablecoins(merchantWallet);
+        if (!accepted.includes(token.symbol)) {
+            return NextResponse.json(
+                { error: `This account does not accept ${token.symbol}. Accepted: ${accepted.join(", ")}` },
+                { status: 400 }
+            );
+        }
+
         const session = await createCheckoutSession({
             merchantId,
             merchantName,
             merchantWallet,
             amount,
-            currency: "USDC",
+            currency: token.symbol,
             description,
             metadata,
             successUrl,

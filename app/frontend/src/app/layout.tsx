@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Offbank - USDC payments for businesses banks won't serve",
+    default: "Offbank - Stablecoin payments for businesses banks won't serve",
     template: "%s | Offbank",
   },
   description:
-    "Offbank is USDC payment infrastructure for cannabis, iGaming, high-risk and cross-border businesses. Accept payments, send instant payouts, and invoice - 1% flat, instant finality, non-custodial. No bank to freeze you.",
+    "Offbank is stablecoin payment infrastructure for cannabis, iGaming, high-risk and cross-border businesses. Accept payments, send instant payouts, and invoice - 1% flat, instant finality, non-custodial. No bank to freeze you.",
   alternates: { canonical: "/" },
   authors: [{ name: "Offbank" }],
   icons: {
@@ -47,24 +47,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://offbankpay.com",
     siteName: "Offbank",
-    title: "Offbank - USDC payments for businesses banks won't serve",
+    title: "Offbank - Stablecoin payments for businesses banks won't serve",
     description:
-      "Accept payments, send instant payouts, and invoice in USDC - for cannabis, iGaming, high-risk and cross-border businesses. 1% flat, instant, non-custodial. No bank to freeze you.",
+      "Accept payments, send instant payouts, and invoice in stablecoins - for cannabis, iGaming, high-risk and cross-border businesses. 1% flat, instant, non-custodial. No bank to freeze you.",
     images: [
       {
         url: "/opengraph-image?v=3",
         width: 1200,
         height: 630,
-        alt: "Offbank - USDC payments for businesses banks won't serve",
+        alt: "Offbank - Stablecoin payments for businesses banks won't serve",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@offbankpay",
-    title: "Offbank - USDC payments for businesses banks won't serve",
+    title: "Offbank - Stablecoin payments for businesses banks won't serve",
     description:
-      "Accept payments, send instant payouts, and invoice in USDC - for cannabis, iGaming, high-risk and cross-border businesses. 1% flat, instant, non-custodial.",
+      "Accept payments, send instant payouts, and invoice in stablecoins - for cannabis, iGaming, high-risk and cross-border businesses. 1% flat, instant, non-custodial.",
     images: ["/twitter-image?v=3"],
     creator: "@offbankpay",
   },

@@ -18,7 +18,7 @@ import { SOLANA_RPC_URL } from "@/lib/constants";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
 
 export type VaultOp =
-  | { op: "propose-payment"; recipient: string; amount: number; memo?: string }
+  | { op: "propose-payment"; recipient: string; amount: number; currency?: string; memo?: string }
   | { op: "propose-add-member"; member: string; role: string; newThreshold: number }
   | { op: "propose-remove-member"; member: string; newThreshold: number }
   | { op: "propose-threshold"; newThreshold: number }

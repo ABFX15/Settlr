@@ -44,7 +44,7 @@ export function CTA() {
             className="mt-5 max-w-[440px] text-pretty text-[16px] leading-[1.6]"
             style={{ color: t.bodyLight }}
           >
-            Accept, invoice, and pay out in USDC at 1%. Instant finality, cash
+            Accept, invoice, and pay out in stablecoins at 1%. Instant finality, cash
             out to USD whenever. Built for the businesses banks won&apos;t serve.
           </p>
 

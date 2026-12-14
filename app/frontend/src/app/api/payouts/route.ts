@@ -5,7 +5,8 @@
  * Authentication: X-API-Key header (validated against merchant API keys)
  */
 import { logger } from "@/lib/logger";
-import { SOLANA_RPC_URL, USDC_MINT_ADDRESS } from "@/lib/constants";
+import { sendFromPlatformWallet } from "@/lib/platform-transfer";
+import { DEFAULT_STABLECOIN, SUPPORTED_STABLECOIN_SYMBOLS, findStablecoin } from "@/lib/tokens";
 
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -24,56 +25,6 @@ import {
 import { sendPayoutClaimEmail, sendInstantPayoutEmail } from "@/lib/email";
 import { dispatchWebhookEvent } from "@/lib/webhooks";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-
-/**
- * Execute an on-chain USDC transfer for auto-delivery.
- * Extracted so both payout creation (auto) and claim (manual) can use it.
- */
-async function executePayoutTransfer(params: {
-    recipientWallet: string;
-    amount: number;
-    payoutId: string;
-}): Promise<string> {
-    const { Connection, PublicKey, Keypair, Transaction } = await import("@solana/web3.js");
-    const {
-        getAssociatedTokenAddress,
-        createAssociatedTokenAccountInstruction,
-        createTransferInstruction,
-        getAccount,
-    } = await import("@solana/spl-token");
-
-    const rpcUrl = SOLANA_RPC_URL;
-    const connection = new Connection(rpcUrl, "confirmed");
-
-    const feePayerSecret = process.env.FEE_PAYER_SECRET_KEY;
-    if (!feePayerSecret) throw new Error("FEE_PAYER_SECRET_KEY not configured");
-
-    const feePayerKeypair = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(feePayerSecret)));
-    const usdcMint = new PublicKey(USDC_MINT_ADDRESS);
-    const recipientPubkey = new PublicKey(params.recipientWallet);
-
-    const sourceAta = await getAssociatedTokenAddress(usdcMint, feePayerKeypair.publicKey);
-    const recipientAta = await getAssociatedTokenAddress(usdcMint, recipientPubkey);
-
-    const tx = new Transaction();
-    try {
-        await getAccount(connection, recipientAta);
-    } catch {
-        tx.add(createAssociatedTokenAccountInstruction(feePayerKeypair.publicKey, recipientAta, recipientPubkey, usdcMint));
-    }
-
-    tx.add(createTransferInstruction(sourceAta, recipientAta, feePayerKeypair.publicKey, BigInt(Math.round(params.amount * 1_000_000))));
-
-    const { blockhash } = await connection.getLatestBlockhash();
-    tx.recentBlockhash = blockhash;
-    tx.feePayer = feePayerKeypair.publicKey;
-    tx.sign(feePayerKeypair);
-
-    const signature = await connection.sendRawTransaction(tx.serialize(), { skipPreflight: false });
-    await connection.confirmTransaction(signature, "confirmed");
-    logger.info(`[payouts] Transfer for ${params.payoutId} executed: ${signature}`);
-    return signature;
-}
 
 export async function POST(request: NextRequest) {
     try {
@@ -109,6 +60,15 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "Maximum payout amount is $100,000" }, { status: 400 });
         }
 
+        // The stablecoin this payout is denominated and delivered in.
+        const token = findStablecoin(currency ?? DEFAULT_STABLECOIN);
+        if (!token) {
+            return NextResponse.json(
+                { error: `Unsupported currency. Use one of: ${SUPPORTED_STABLECOIN_SYMBOLS.join(", ")}` },
+                { status: 400 },
+            );
+        }
+
         // ── Pre-flight balance check: reserve funds from merchant treasury ──
         const fee = calculatePayoutFee(amount);
         const reservation = await reservePayoutFunds(
@@ -116,6 +76,7 @@ export async function POST(request: NextRequest) {
             amount,
             fee,
             `pre_${Date.now()}`, // temporary ID, updated after payout creation
+            token.symbol,
         );
 
         if (!reservation.success) {
@@ -140,7 +101,7 @@ export async function POST(request: NextRequest) {
             merchantWallet: validation.merchantWallet,
             email,
             amount,
-            currency: currency || "USDC",
+            currency: token.symbol,
             memo,
             metadata,
         });
@@ -152,10 +113,11 @@ export async function POST(request: NextRequest) {
 
             let txSignature = "";
             try {
-                txSignature = await executePayoutTransfer({
+                txSignature = await sendFromPlatformWallet({
                     recipientWallet: recipient.walletAddress,
                     amount: payout.amount,
-                    payoutId: payout.id,
+                    token,
+                    reference: payout.id,
                 });
             } catch (err) {
                 logger.error("[payouts] Auto-delivery transfer failed:", err);
@@ -176,6 +138,7 @@ export async function POST(request: NextRequest) {
                     payout.amount,
                     fee,
                     payout.id,
+                    token.symbol,
                 );
 
                 // Notify recipient

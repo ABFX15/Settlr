@@ -183,7 +183,7 @@ export default function DemoStorePage() {
               Order confirmed
             </h2>
             <p className="mt-1 text-sm text-[#667085]">
-              ${orderPaid.amount.toFixed(2)} paid in USDC. Your order is on its
+              ${orderPaid.amount.toFixed(2)} paid in stablecoins. Your order is on its
               way.
             </p>
             <p className="mt-3 break-all font-mono text-[11px] text-[#98a2b3]">
@@ -216,7 +216,7 @@ export default function DemoStorePage() {
                 Offbank Platform Plans
               </h1>
               <p className="text-xs text-[var(--text-muted)]">
-                Demo Store • Pay with USDC
+                Demo Store • Pay with stablecoins
               </p>
             </div>
           </div>
@@ -242,7 +242,7 @@ export default function DemoStorePage() {
       <section className="bg-gradient-to-b from-[var(--accent-muted)] to-transparent py-10 px-4">
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)] mb-3">
-            Pick a plan. Pay with USDC.
+            Pick a plan. Pay with stablecoins.
           </h2>
           <p className="text-[var(--text-secondary)] max-w-md mx-auto">
             Try the checkout flow - select a plan and complete payment.
@@ -391,10 +391,10 @@ export default function DemoStorePage() {
             </div>
             <div>
               <h3 className="font-semibold text-[var(--text-primary)]">
-                Pay with USDC • Zero Gas Fees
+                Pay with stablecoins • Zero Gas Fees
               </h3>
               <p className="text-sm text-[var(--text-muted)]">
-                Pay with USDC - no SOL required. Offbank covers the gas so
+                Pay with stablecoins - no SOL required. Offbank covers the gas so
                 checkout is seamless for every user.
               </p>
             </div>
@@ -489,11 +489,11 @@ export default function DemoStorePage() {
                     onClick={handleCheckout}
                     className="w-full py-4 bg-[var(--accent-primary)] text-[#171717] rounded-xl font-semibold text-lg hover:opacity-90 transition-opacity"
                   >
-                    Pay with USDC
+                    Pay with stablecoins
                   </button>
 
                   <p className="text-xs text-center text-[var(--text-muted)]">
-                    Powered by Offbank. Instant USDC settlement.
+                    Powered by Offbank. Instant stablecoin settlement.
                   </p>
                 </div>
               </>

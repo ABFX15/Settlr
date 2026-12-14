@@ -57,7 +57,7 @@ export default function BubblePage() {
             operatingSystem: "Web",
             url: "https://offbankpay.com/integrations/bubble",
             description:
-              "Add USDC settlement to any Bubble.io app. Drag-and-drop stablecoin checkout and settlement for no-code builders.",
+              "Add stablecoin settlement to any Bubble.io app. Drag-and-drop checkout and settlement for no-code builders.",
             provider: { "@id": "https://offbankpay.com/#organization" },
             about: { "@id": "https://offbankpay.com/#defined-term" },
           }),
@@ -99,7 +99,7 @@ export default function BubblePage() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5c5c]">
               3M+ apps run on Bubble.io. Zero of them have native stablecoin
               payment infrastructure. The Offbank plugin gives every no-code
-              builder drag-and-drop USDC checkout and settlement - no blockchain
+              builder drag-and-drop stablecoin checkout and settlement - no blockchain
               knowledge required.
             </p>
           </Reveal>
@@ -147,7 +147,7 @@ export default function BubblePage() {
             </h2>
             <p className="mt-4 max-w-xl text-[#8a8a8a] leading-relaxed">
               Bubble builders accept Stripe. That&apos;s it. No stablecoin
-              checkout, no USDC settlement, no stablecoin rails. Offbank is the
+              checkout, no on-chain settlement, no stablecoin rails. Offbank is the
               first plugin to bring programmable stablecoin infrastructure to
               the no-code ecosystem.
             </p>
@@ -173,7 +173,7 @@ export default function BubblePage() {
               {
                 icon: Globe,
                 title: "Global from day one",
-                text: "Accept USDC from users in any country. No merchant account applications, no country restrictions.",
+                text: "Accept stablecoins from users in any country. No merchant account applications, no country restrictions.",
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
@@ -221,11 +221,11 @@ export default function BubblePage() {
           {[
             {
               title: "B2B invoicing",
-              text: "Build a B2B invoicing app on Bubble. Vendors receive instant USDC settlement. No escrow middleman.",
+              text: "Build a B2B invoicing app on Bubble. Vendors receive instant stablecoin settlement. No escrow middleman.",
             },
             {
               title: "SaaS subscription billing",
-              text: "Accept USDC for monthly plans. Automated recurring payments, usage-based billing, and instant revenue recognition.",
+              text: "Accept stablecoins for monthly plans. Automated recurring payments, usage-based billing, and instant revenue recognition.",
             },
             {
               title: "High-risk platforms",
@@ -313,9 +313,9 @@ export default function BubblePage() {
         <div className="mt-12 grid gap-3 sm:grid-cols-2">
           {[
             "Visual checkout element - drag and drop",
-            "USDC payments with gasless UX for buyers",
+            "Stablecoin payments with gasless UX for buyers",
             "Workflow triggers on payment events",
-            "Settlement actions - send USDC from workflows",
+            "Settlement actions - send stablecoins from workflows",
             "Works with Bubble's user authentication",
             "Customizable styles to match your app",
             "Webhook events for external integrations",
@@ -348,7 +348,7 @@ export default function BubblePage() {
           </Reveal>
           <Reveal delay={0.05}>
             <p className="mx-auto mt-5 max-w-md text-base text-[#8a8a8a]">
-              Drag-and-drop USDC checkout for the 3M+ apps on Bubble.io. No
+              Drag-and-drop stablecoin checkout for the 3M+ apps on Bubble.io. No
               code, no blockchain knowledge, no competition.
             </p>
           </Reveal>

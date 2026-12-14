@@ -2,7 +2,8 @@ import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { requireMerchantSession, sessionOwnsMerchant } from "@/lib/merchant-auth";
-import { verifyOnChainPayment } from "@/lib/verify-payment";
+import { verifyStablecoinPayment } from "@/lib/verify-payment";
+import { getStablecoin } from "@/lib/tokens";
 
 /**
  * POST /api/auto-offramp — Trigger automatic off-ramp after a payment
@@ -167,10 +168,13 @@ export async function POST(request: NextRequest) {
         // The signature must be a real, successful payment of this amount to
         // this merchant. Without this, anyone could trigger or inflate an
         // off-ramp with a made-up signature.
-        const verification = await verifyOnChainPayment({
+        // Automatic off-ramp is USDC-only: the off-ramp providers wired in
+        // today convert USDC, so only a USDC payment can trigger one.
+        const verification = await verifyStablecoinPayment({
             signature: txSignature,
-            merchantWallet,
-            totalUsdc: amount,
+            recipientWallet: merchantWallet,
+            amount,
+            token: getStablecoin("USDC"),
         });
         if (!verification.ok) {
             return NextResponse.json(

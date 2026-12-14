@@ -52,7 +52,7 @@ export function Testimonials() {
                 className="mt-4 max-w-xl text-[15px] leading-relaxed"
                 style={{ color: "#5c5c5c" }}
               >
-                Offbank moves USDC from buyer to supplier in under 5 seconds with
+                Offbank moves stablecoins from buyer to supplier in under 5 seconds with
                 zero chargebacks, zero holds, and an immutable audit trail on
                 Solana. Currently live on devnet.
               </p>
