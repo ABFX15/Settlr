@@ -8,12 +8,16 @@ import {
     useSignMessage as usePrivySignMessage,
 } from "@privy-io/react-auth/solana";
 import { Transaction } from "@solana/web3.js";
+import { useTurnkeySigner } from "@/providers/TurnkeyProvider";
 
 /**
- * Hook to get the currently active wallet — either via Solana
- * wallet-adapter (Phantom/Solflare/etc.) OR via a Privy embedded
- * wallet provisioned during email login. Wallet-adapter takes
- * precedence when both are present.
+ * Hook to get the currently active wallet. Three signer sources, in order
+ * of precedence:
+ *   1. Solana wallet-adapter (Phantom/Solflare/etc.) — the "advanced" path.
+ *   2. The Offbank signer (Turnkey): email code or passkey sign-in, key held
+ *      in the merchant's own Turnkey sub-organisation. Default for new users.
+ *   3. A Privy embedded wallet provisioned during email login (existing
+ *      merchants whose vault was created with one).
  *
  * Crucially, `signTransaction` is unified: it routes to the adapter for
  * extension wallets and to Privy's signer for embedded (email) wallets — so
@@ -42,14 +46,19 @@ export function useActiveWallet() {
     const privyWallets =
         (privyWalletsRaw ?? []) as { address: string; walletClientType?: string }[];
 
+    // Safe when Turnkey isn't configured: returns an inert default.
+    const turnkey = useTurnkeySigner();
+    const turnkeyAddress = turnkey.authenticated ? turnkey.address : undefined;
+
     const adapterAddress = publicKey?.toBase58();
     const privyEmbedded = privyWallets.find((w) => w.walletClientType === "privy");
     const privyAddress = privyAuthenticated
         ? (privyEmbedded?.address ?? privyWallets[0]?.address)
         : undefined;
 
-    const address = adapterAddress ?? privyAddress;
-    const isConnected = connected || (!!privyAddress && privyAuthenticated);
+    const address = adapterAddress ?? turnkeyAddress ?? privyAddress;
+    const isConnected =
+        connected || !!turnkeyAddress || (!!privyAddress && privyAuthenticated);
 
     // The full Privy wallet object (carries the embedded signing capability),
     // resolved once and shared by the transaction + message signers below.
@@ -65,6 +74,8 @@ export function useActiveWallet() {
         | undefined;
     if (adapterAddress && adapterSignTransaction) {
         signTransaction = (tx: Transaction) => adapterSignTransaction(tx);
+    } else if (turnkeyAddress) {
+        signTransaction = turnkey.signTransaction;
     } else if (privyAddress && privyWalletObj) {
         signTransaction = async (tx: Transaction) => {
             const serialized = tx.serialize({
@@ -92,6 +103,9 @@ export function useActiveWallet() {
         | undefined;
     if (adapterAddress && adapterSignMessage) {
         signMessage = (m: Uint8Array | string) => adapterSignMessage(toBytes(m));
+    } else if (turnkeyAddress && turnkey.signMessage) {
+        const turnkeySignMessage = turnkey.signMessage;
+        signMessage = (m: Uint8Array | string) => turnkeySignMessage(toBytes(m));
     } else if (privyAddress && privyWalletObj) {
         signMessage = async (m: Uint8Array | string) => {
             const { signature } = await privySignMessage({
@@ -109,7 +123,15 @@ export function useActiveWallet() {
         address,
         publicKey: address,
         connected: isConnected,
-        ready: !connecting && privyReady,
+        ready: !connecting && privyReady && turnkey.ready,
+        /** Which signer is active — for UI copy only, never for auth. */
+        signerSource: adapterAddress
+            ? ("wallet" as const)
+            : turnkeyAddress
+              ? ("offbank" as const)
+              : privyAddress
+                ? ("privy" as const)
+                : null,
         wallets,
         signTransaction,
         signAllTransactions,

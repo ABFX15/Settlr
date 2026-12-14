@@ -8,6 +8,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { usePrivy } from "@privy-io/react-auth";
 import { useWalletModal } from "@/components/WalletModal";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { useTurnkeySigner } from "@/providers/TurnkeyProvider";
 import {
   LayoutDashboard,
   Wallet,
@@ -44,6 +45,8 @@ const navItems = [
   { href: "/dashboard/terminal", icon: QrCode, label: "Terminal" },
   { href: "/dashboard/payment-links", icon: Link2, label: "Payment Links" },
   { href: "/dashboard/suppliers", icon: Send, label: "Pay Suppliers" },
+  { href: "/dashboard/approvals", icon: ShieldCheck, label: "Approvals" },
+  { href: "/dashboard/team", icon: Users, label: "Team" },
   { href: "/dashboard/affiliates", icon: Users, label: "Affiliate Payouts" },
   { href: "/dashboard/treasury", icon: Wallet, label: "Treasury" },
   { href: "/dashboard/transactions", icon: Receipt, label: "Transactions" },
@@ -57,6 +60,8 @@ export function DashboardSidebar() {
   const pathname = usePathname();
   const { disconnect } = useWallet();
   const { logout: privyLogout, authenticated: privyAuthenticated } = usePrivy();
+  const { logout: signerLogout, authenticated: signerAuthenticated } =
+    useTurnkeySigner();
 
   // Sign out of BOTH wallet types: extension wallets via the adapter's
   // disconnect, and Privy email/embedded wallets via Privy logout. Calling
@@ -71,6 +76,20 @@ export function DashboardSidebar() {
       if (privyAuthenticated) await privyLogout();
     } catch {
       /* not logged in via Privy - fine */
+    }
+    try {
+      if (signerAuthenticated) await signerLogout();
+    } catch {
+      /* not signed in with the Offbank signer - fine */
+    }
+    // Drop the server session too, so the cookie doesn't outlive the signer.
+    try {
+      await fetch("/api/auth/wallet/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch {
+      /* ignore */
     }
     window.location.href = "/";
   };
