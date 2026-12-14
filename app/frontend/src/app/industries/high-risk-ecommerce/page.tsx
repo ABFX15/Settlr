@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import HighRiskEcommerceClient from "./Client";
 
 export const metadata: Metadata = {
-  title: "High-Risk E-Commerce Checkout - Stablecoin Payments | Offbank",
+  title: "High-Risk E-Commerce - Stablecoin Payments | Offbank",
   description:
-    "A drop-in stablecoin checkout for stores Stripe won't serve: vape hardware, smoke-shop, kratom, nutra, adult and 2A gear. 1% flat, no chargebacks, settles worldwide in under a second.",
+    "Stablecoin supplier payments and wholesale invoicing for businesses Stripe won't serve: vape hardware, smoke-shop, kratom, nutra, adult and 2A gear. No chargebacks, settles worldwide in under a second.",
   alternates: { canonical: "/industries/high-risk-ecommerce" },
   openGraph: {
-    title: "High-Risk E-Commerce Checkout - Stablecoin Payments",
+    title: "High-Risk E-Commerce - Stablecoin Payments",
     description:
-      "Paste-in stablecoin checkout for high-risk online stores. 1% flat, no chargebacks, global by default.",
+      "Stablecoin supplier payments and invoicing for high-risk online businesses. No chargebacks, global by default.",
     url: "https://offbankpay.com/industries/high-risk-ecommerce",
   },
 };

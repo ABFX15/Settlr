@@ -8,7 +8,7 @@
 
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
-import { getOrCreateMerchantBalance, calculatePayoutFee } from "@/lib/db";
+import { getOrCreateMerchantBalance } from "@/lib/db";
 import { requireMerchantSession } from "@/lib/merchant-auth";
 import { corsHeadersFor } from "@/lib/cors";
 
@@ -40,8 +40,6 @@ export async function GET(request: NextRequest) {
                 reserved: balance.reserved,
                 total: balance.available + balance.pending + balance.reserved,
                 currency: "USDC",
-                feeRate: "1%",
-                feeMinimum: calculatePayoutFee(1),
             },
             { headers }
         );

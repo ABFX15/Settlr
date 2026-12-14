@@ -104,11 +104,11 @@ const features = [
   },
   {
     icon: DollarSign,
-    title: "1% Flat \u2014 No Surprises",
+    title: "No Rolling Reserves",
     description:
-      "Stop paying 5\u20138% to cannabis-friendly processors. One flat fee, no hidden charges, no rolling reserves.",
-    stat: "1%",
-    statLabel: "flat fee",
+      "Cannabis-friendly processors hold back a slice of your revenue for months. Stablecoin settlements are final, so there is nothing to hold back.",
+    stat: "0",
+    statLabel: "reserves held",
   },
   {
     icon: Shield,
@@ -168,7 +168,7 @@ const stats = [
   { value: "$34B+", label: "US Legal Cannabis Market" },
   { value: "70%+", label: "Still Cash-Dependent" },
   { value: "$0", label: "Debanking Risk with Offbank" },
-  { value: "1%", label: "Flat Processing Fee" },
+  { value: "<1s", label: "Settlement Finality" },
 ];
 
 const useCases = [
@@ -200,16 +200,15 @@ const comparisonRows = [
     traditional: "Yes (and it gets closed)",
     offbank: "No bank needed",
   },
-  { feature: "Processing fee", traditional: "5\u20138%", offbank: "1% flat" },
   {
     feature: "Settlement time",
     traditional: "3\u20135 business days",
     offbank: "Under 5 seconds",
   },
   {
-    feature: "Cash handling costs",
-    traditional: "$1,000\u20135,000/mo",
-    offbank: "$0",
+    feature: "Cash handling",
+    traditional: "Armored transport, vaults, counting",
+    offbank: "None \u2014 fully digital",
   },
   {
     feature: "Compliance audit trail",
@@ -240,7 +239,7 @@ const faqItems = [
   },
   {
     q: "What happens when the SAFE Banking Act passes?",
-    a: "When federal banking reform comes, you\u2019ll have options. Until then, you need to operate today. Offbank gives you reliable, instant B2B settlements right now \u2014 and if banks open up, you can still keep using us for the speed, fee savings, and privacy benefits. Most clients find Offbank is better than traditional banking even without the debanking problem.",
+    a: "When federal banking reform comes, you\u2019ll have options. Until then, you need to operate today. Offbank gives you reliable, instant B2B settlements right now \u2014 and if banks open up, you can still keep using us for the speed and privacy benefits. Most clients find Offbank is better than traditional banking even without the debanking problem.",
   },
   {
     q: "How do my suppliers receive payments? Do they need crypto knowledge?",

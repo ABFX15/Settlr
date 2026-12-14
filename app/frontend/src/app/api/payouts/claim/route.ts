@@ -10,7 +10,7 @@ import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { sendFromPlatformWallet } from "@/lib/platform-transfer";
 import { stablecoinForRecord } from "@/lib/tokens";
-import { getPayoutByClaimToken, claimPayout, updatePayoutStatus, getRecipientByEmail, registerRecipient, updateRecipientStats, releasePayoutFunds, calculatePayoutFee } from "@/lib/db";
+import { getPayoutByClaimToken, claimPayout, updatePayoutStatus, getRecipientByEmail, registerRecipient, updateRecipientStats, releasePayoutFunds, reservedFeeForPayout } from "@/lib/db";
 import { dispatchWebhookEvent } from "@/lib/webhooks";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { emitEvent } from "@/lib/pipeline";
@@ -204,7 +204,7 @@ export async function POST(request: NextRequest) {
 
         // ── Release reserved funds from merchant treasury (payout completed) ──
         try {
-            const fee = calculatePayoutFee(payout.amount);
+            const fee = reservedFeeForPayout(payout);
             await releasePayoutFunds(
                 payout.merchantId,
                 payout.amount,

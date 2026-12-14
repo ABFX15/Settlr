@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About Offbank, Non-Custodial B2B Stablecoin Settlement",
   description:
-    "Offbank is non-custodial stablecoin settlement infrastructure for cannabis and high-risk B2B industries. 1% flat fee, instant finality, built on Solana.",
+    "Offbank is non-custodial stablecoin settlement infrastructure for cannabis and high-risk B2B industries. Instant finality, built on Solana.",
   alternates: { canonical: "/about" },
 };
 
@@ -28,8 +28,7 @@ export default function AboutPage() {
               Offbank is non-custodial stablecoin settlement infrastructure
               purpose-built for cannabis wholesalers and high-risk B2B supply
               chains. We replace cash drops and predatory 8-12% payment
-              processors with instant, on-chain stablecoin settlement at a 1% flat
-              fee.
+              processors with instant, on-chain stablecoin settlement.
             </p>
 
             <h2 className="text-2xl font-semibold text-[#171717] pt-4">
@@ -62,8 +61,8 @@ export default function AboutPage() {
                 payment confirms on-chain in under 5 seconds.
               </li>
               <li>
-                <strong>1% flat fee</strong>, No rolling reserves, no hidden
-                charges, no monthly minimums.
+                <strong>No rolling reserves</strong>, Nothing is held back
+                from a payment once it settles.
               </li>
               <li>
                 <strong>Compliance-ready</strong>, Every transaction produces
@@ -72,8 +71,8 @@ export default function AboutPage() {
               </li>
               <li>
                 <strong>LeafLink integration</strong>, Plugs directly into
-                cannabis wholesale purchase orders. Automatic invoicing,
-                payment-link delivery, and proof sync-back.
+                cannabis wholesale purchase orders. Automatic invoicing and
+                proof sync-back.
               </li>
             </ul>
 
@@ -84,8 +83,8 @@ export default function AboutPage() {
               Offbank&rsquo;s settlement program is deployed on Solana, the
               highest-throughput blockchain in production. Transactions cost
               fractions of a cent and finalize in 400ms. Our smart contract
-              handles stablecoin transfers, platform fee collection, merchant
-              registration, and refund processing entirely on-chain.
+              handles stablecoin transfers, merchant registration, and refund
+              processing entirely on-chain.
             </p>
 
             <h2 className="text-2xl font-semibold text-[#171717] pt-4">
@@ -114,10 +113,10 @@ export default function AboutPage() {
 
           <div className="mt-12 flex gap-4">
             <Link
-              href="/pricing"
+              href="/onboarding"
               className="inline-block rounded-lg bg-[#2b5cff] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1f47d6] transition-colors"
             >
-              View Pricing
+              Get Started
             </Link>
             <Link
               href="/demo"

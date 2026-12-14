@@ -444,7 +444,6 @@ export default function TreasuryPage() {
             <div className="text-2xl font-semibold text-[#171717]">
               {formatUSD(lifetime?.totalFees || 0)}
             </div>
-            <div className="text-xs text-[#94A3B8] mt-1">1% platform fee</div>
           </motion.div>
         </div>
 

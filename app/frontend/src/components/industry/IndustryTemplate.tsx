@@ -185,7 +185,7 @@ export function IndustryTemplate({ config }: { config: IndustryConfig }) {
             How Offbank fixes it
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-[15px] text-[#5c5c5c]">
-            Non-custodial stablecoin settlement on Solana. 1% flat. Cash out to USD
+            Non-custodial stablecoin settlement on Solana. Cash out to USD
             via Sphere whenever you need it.
           </p>
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
@@ -336,7 +336,7 @@ export function IndustryTemplate({ config }: { config: IndustryConfig }) {
             Get paid in seconds, even when banks won&apos;t.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-[16px] leading-relaxed text-white/70">
-            Self-serve onboarding. KYB in minutes. 1% flat. No custody.
+            Self-serve onboarding. KYB in minutes. No custody.
           </p>
           <Link
             href="/onboarding"

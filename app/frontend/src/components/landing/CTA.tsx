@@ -38,14 +38,14 @@ export function CTA() {
             className="text-balance text-[36px] font-normal leading-[1.06] tracking-[-0.04em] sm:text-[56px]"
             style={{ fontFamily: t.sans, color: t.ink }}
           >
-            The rail they can&apos;t freeze.
+            Move money across borders in seconds.
           </h2>
           <p
             className="mt-5 max-w-[440px] text-pretty text-[16px] leading-[1.6]"
             style={{ color: t.bodyLight }}
           >
-            Accept, invoice, and pay out in stablecoins at 1%. Instant finality, cash
-            out to USD whenever. Built for the businesses banks won&apos;t serve.
+            On-ramp, pay abroad, and off-ramp to local bank rails in USDC, USDT,
+            or USDG. Instant finality, non-custodial, open 24/7.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">

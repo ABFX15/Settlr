@@ -9,17 +9,17 @@ import {
 const config: IndustryConfig = {
   slug: "high-risk-ecommerce",
   eyebrow: "High-Risk E-Commerce",
-  title: "The checkout Stripe won't give you.",
+  title: "The payment rail processors can't take away.",
   subhead:
-    "Vape hardware, smoke-shop gear, kratom, nutra, adult, replica, 2A accessories - you sell a legal product worldwide, and payment processors still drop you, hold your money, and eat your margin with chargebacks. Offbank is a drop-in checkout you paste into any store: customers pay in stablecoins, it settles to your wallet in under a second, 1% flat, and there's no processor left to freeze you.",
+    "Vape hardware, smoke-shop gear, kratom, nutra, adult, replica, 2A accessories - you sell a legal product worldwide, and payment processors still drop you, hold your money, and eat your margin with chargebacks. Offbank lets you pay overseas suppliers and get paid by wholesale buyers in stablecoins: invoice or payout, settled to your wallet in under a second, with cash-out to local bank rails and no processor left to freeze you.",
   heroStats: [
     { value: "<1s", label: "Settlement to your wallet" },
-    { value: "1%", label: "Flat, vs 5-15% high-risk stacks" },
+    { value: "24/7", label: "Settlement, weekends included" },
     { value: "0", label: "Chargebacks - payments are final" },
   ],
   problems: [
     {
-      title: "Stripe, PayPal & Shopify Payments ban your category",
+      title: "Stripe, PayPal & other mainstream processors ban your category",
       desc: "Vape, smoke accessories, kratom, nutra, CBD-adjacent, adult and 2A gear get flagged as prohibited. Accounts get shut off mid-season with your balance held for 90-180 days.",
     },
     {
@@ -31,14 +31,14 @@ const config: IndustryConfig = {
       desc: "Card customers dispute weeks later - 'didn't recognize the charge.' You eat the product, the refund, and a fee, and your dispute ratio gets you deboarded.",
     },
     {
-      title: "Cross-border customers don't convert",
-      desc: "Your customers are global; card acceptance and FX aren't. International cards decline constantly, and the ones that clear cost you 3-4% in cross-border fees.",
+      title: "Cross-border suppliers and buyers are slow to settle",
+      desc: "Your manufacturers and wholesale buyers are global; your bank rails aren't. Wires take days, correspondent banks deduct in transit, and FX spreads cost you 3-4% on the way through.",
     },
   ],
   solutions: [
     {
-      title: "A checkout you paste into any store",
-      desc: "One <script> tag adds an Offbank 'Pay with stablecoins' button to Shopify, WooCommerce, or a custom store - cart total in, wallet or QR out. No plugin approval, no category review, no processor onboarding.",
+      title: "Pay suppliers across borders",
+      desc: "Send stablecoins to a manufacturer or distributor in another country and it lands in seconds, not days. They cash out to their local bank on their own schedule. No wire cut-offs, no category review, no processor onboarding.",
       icon: CreditCard,
     },
     {
@@ -48,47 +48,47 @@ const config: IndustryConfig = {
     },
     {
       title: "B2B invoicing for wholesale",
-      desc: "Run both sides of the business: the checkout takes retail orders, and stablecoin invoices bill your wholesale buyers. Email a payment link, they pay on-chain, and it reconciles itself - net-terms without the 90-day processor reserve or the wire fees.",
+      desc: "Bill your wholesale buyers with stablecoin invoices. Email the invoice, they pay on-chain, and it reconciles itself - net-terms without the 90-day processor reserve or the wire delays.",
       icon: FileText,
     },
     {
-      title: "Sell to anyone, anywhere",
-      desc: "A stablecoin payment clears from a customer in Berlin exactly like one in Denver - same speed, same 1% cost. No declined international cards, no FX spread eating the sale. Cash out to USD on your own schedule.",
+      title: "Get paid from anywhere, cash out locally",
+      desc: "A stablecoin payment clears from a buyer in Berlin exactly like one in Denver - same speed, no declined international cards, no FX spread eating the sale. Off-ramp to USD and local bank rails on your own schedule.",
       icon: Globe,
     },
   ],
   useCases: [
-    "Vaporizer & dry-herb hardware brands (DTC and wholesale)",
-    "Smoke shops, headshops & accessory retailers online",
-    "Kratom, kava & botanical stores",
+    "Vaporizer & dry-herb hardware brands paying overseas manufacturers",
+    "Smoke-shop and headshop distributors invoicing wholesale buyers",
+    "Kratom, kava & botanical brands settling with suppliers",
     "Nutraceuticals, peptides & supplements flagged as high-risk",
-    "Adult products and content storefronts",
+    "Adult product brands paying creators and affiliates across borders",
     "Firearms accessories, optics & 2A gear (non-FFL items)",
   ],
   complianceBullets: [
-    "Optional buyer KYC for regulated SKUs (Sumsub) - age / ID checks",
+    "Optional counterparty KYC for regulated SKUs (Sumsub) - age / ID checks",
     "OFAC / sanctions wallet screening on incoming payments (Range)",
-    "Full on-chain receipt for every order - timestamped and signed",
+    "Full on-chain receipt for every invoice and payout - timestamped and signed",
     "Non-custodial: funds settle to your wallet, never pooled with ours",
     "Merchant KYB so your bank and off-ramp partner stay comfortable",
     "Exportable audit trail for chargeback-free reconciliation",
   ],
   faqs: [
     {
-      q: "Do my customers need a crypto wallet to check out?",
-      a: "No. They can pay from any wallet they already have (Phantom, Solflare, MetaMask, or a mobile wallet via QR). First-timers can be walked into a managed wallet - the crypto layer stays invisible at checkout.",
+      q: "Do my buyers and suppliers need a crypto wallet?",
+      a: "No. They can use any wallet they already have, and first-timers claim by email link and are walked into a managed wallet - the crypto layer stays invisible. They can cash out to their local bank whenever they want.",
     },
     {
-      q: "How do I add it to my Shopify / WooCommerce store?",
-      a: "Drop in one script tag and call OffbankCheckout.open() with the cart total on your 'Pay' button - or use a payment link if you don't want to touch code. It renders an embedded checkout over your store; the order is confirmed on-chain before you fulfill.",
+      q: "How do I bill a wholesale buyer?",
+      a: "Create an invoice with the amount and due date and send it by email. The buyer pays in stablecoins, the payment is confirmed on-chain, and the invoice is marked paid automatically before you ship.",
     },
     {
-      q: "What stops someone from tampering with the price?",
-      a: "For store checkouts you create a server-side checkout session (amount fixed on our server), and we verify the on-chain payment against it before firing your 'order paid' webhook. The buyer can't change what they owe.",
+      q: "How do I get the money into my bank account?",
+      a: "Use the off-ramp to convert your stablecoin balance to local currency and send it to your bank over local rails. You choose when - there is no hold and no reserve.",
     },
     {
       q: "Is Offbank a payment processor or money transmitter?",
-      a: "No. Offbank is non-custodial infrastructure - stablecoins move wallet-to-wallet and we never hold them. You keep responsibility for your product's legality in each market; we give you the checkout, screening, and audit trail.",
+      a: "No. Offbank is non-custodial infrastructure - stablecoins move wallet-to-wallet and we never hold them. You keep responsibility for your product's legality in each market; we give you the invoicing, payouts, screening, and audit trail.",
     },
   ],
 };

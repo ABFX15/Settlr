@@ -62,48 +62,42 @@ function R({
 /* ── Comparison data ───────────────────────────────────── */
 const comparisonRows = [
   {
-    category: "Annual Cost ($2M Revenue)",
+    category: "Annual Cost of Cash ($2M Revenue)",
     items: [
-      {
-        label: "Payment processing fees",
-        cash: "$0 (but see below)",
-        offbank: "$20,000 (1% flat)",
-        winner: "cash",
-      },
       {
         label: "Armored car pickups (3x/week)",
         cash: "$36,000-$72,000",
-        offbank: "$0",
+        offbank: "Not needed",
         winner: "offbank",
       },
       {
         label: "Cash counting labor (2hr/day)",
         cash: "$18,000-$28,000",
-        offbank: "$0",
+        offbank: "Not needed",
         winner: "offbank",
       },
       {
         label: "Safe & vault equipment",
         cash: "$5,000-$15,000",
-        offbank: "$0",
+        offbank: "Not needed",
         winner: "offbank",
       },
       {
         label: "Cash handling insurance",
         cash: "$6,000-$12,000",
-        offbank: "$0",
+        offbank: "Not needed",
         winner: "offbank",
       },
       {
         label: "Shrinkage & employee theft",
         cash: "$10,000-$60,000 (0.5-3%)",
-        offbank: "$0",
+        offbank: "Not needed",
         winner: "offbank",
       },
       {
         label: "CIT (cash-in-transit) insurance",
         cash: "$3,000-$8,000",
-        offbank: "$0",
+        offbank: "Not needed",
         winner: "offbank",
       },
     ],
@@ -182,7 +176,7 @@ const faqs = [
   },
   {
     q: "What is the total cost of cash handling for a dispensary?",
-    a: "The total cost of cash handling for a dispensary processing $2 million annually is estimated at $78,000 to $195,000 per year when factoring in armored transport, counting labor, insurance, safe equipment, shrinkage, and opportunity cost. On Offbank, the same volume costs $20,000 at 1% flat.",
+    a: "The total cost of cash handling for a dispensary processing $2 million annually is estimated at $78,000 to $195,000 per year when factoring in armored transport, counting labor, insurance, safe equipment, shrinkage, and opportunity cost.",
   },
   {
     q: "Is stablecoin settlement safer than cash for cannabis businesses?",
@@ -199,7 +193,6 @@ const faqs = [
 /* ════════════════════════════════════════════════════════ */
 export default function OffbankVsCashPage() {
   const cashTotal = "$78,000 - $195,000";
-  const offbankTotal = "$20,000";
 
   return (
     <div className="min-h-screen" style={{ background: p.bg, color: p.slate }}>
@@ -234,9 +227,9 @@ export default function OffbankVsCashPage() {
             "@context": "https://schema.org",
             "@type": "Article",
             headline:
-              "Offbank vs Cash & Armored Cars: Cannabis Payment Cost Comparison 2026",
+              "Offbank vs Cash & Armored Cars: Cannabis Payment Comparison 2026",
             description:
-              "Complete cost comparison between cash handling (armored cars, safes, counting labor) and Offbank stablecoin settlement for cannabis businesses. A dispensary processing $2M/year can save $58,000-$175,000 annually.",
+              "Complete comparison between cash handling (armored cars, safes, counting labor) and Offbank stablecoin settlement for cannabis businesses. A dispensary processing $2M/year spends $78,000-$195,000 annually on cash logistics.",
             author: {
               "@type": "Organization",
               name: "Offbank",
@@ -276,7 +269,7 @@ export default function OffbankVsCashPage() {
               }}
             >
               <Truck className="h-3.5 w-3.5" style={{ color: p.green }} />
-              Cost Comparison
+              Comparison
             </div>
           </R>
 
@@ -306,7 +299,7 @@ export default function OffbankVsCashPage() {
             >
               Cannabis businesses spend $78K-$195K per year on cash logistics.
               Here&apos;s the line-by-line breakdown of what you&apos;re
-              actually paying, and what Offbank costs instead.
+              actually paying, and what digital settlement removes.
             </p>
           </R>
 
@@ -316,7 +309,7 @@ export default function OffbankVsCashPage() {
             $8,000 per month. The total cost of cash handling for a dispensary
             processing $2 million annually is estimated at $78,000 to $195,000
             per year. Offbank provides an alternative stablecoin settlement rail
-            at 1% flat ($20,000 on $2M), saving $58,000 to $175,000 annually.
+            that removes armored transport, cash counting, and shrinkage.
           </p>
         </div>
       </section>
@@ -325,7 +318,7 @@ export default function OffbankVsCashPage() {
       <section style={{ background: p.navy }}>
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <R>
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 text-center">
+            <div className="text-center">
               <div>
                 <p
                   className="text-sm font-semibold uppercase tracking-widest"
@@ -346,26 +339,6 @@ export default function OffbankVsCashPage() {
                   per year on $2M revenue
                 </p>
               </div>
-              <div>
-                <p
-                  className="text-sm font-semibold uppercase tracking-widest"
-                  style={{ color: "rgba(255,255,255,0.4)" }}
-                >
-                  Offbank
-                </p>
-                <p
-                  className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl"
-                  style={{ color: p.green }}
-                >
-                  {offbankTotal}
-                </p>
-                <p
-                  className="mt-2 text-sm"
-                  style={{ color: "rgba(255,255,255,0.4)" }}
-                >
-                  per year on $2M revenue (1% flat)
-                </p>
-              </div>
             </div>
           </R>
         </div>
@@ -379,7 +352,7 @@ export default function OffbankVsCashPage() {
               className="text-4xl font-bold tracking-tight sm:text-5xl"
               style={{ color: p.navy }}
             >
-              Line-by-line cost comparison
+              Line-by-line: the cost of cash
             </h2>
             <p className="mt-5 text-lg" style={{ color: p.slate }}>
               Based on a single-location dispensary processing $2M annually.
@@ -445,32 +418,6 @@ export default function OffbankVsCashPage() {
               </div>
             </R>
           ))}
-
-          {/* Total */}
-          <R delay={0.12}>
-            <div
-              className="mt-10 overflow-hidden rounded-2xl"
-              style={{ background: p.navy }}
-            >
-              <div className="grid grid-cols-3 gap-4 px-6 py-6">
-                <div className="text-base font-bold text-white">
-                  Estimated Annual Total
-                </div>
-                <div
-                  className="text-center text-base font-bold"
-                  style={{ color: p.red }}
-                >
-                  {cashTotal}
-                </div>
-                <div
-                  className="text-center text-base font-bold"
-                  style={{ color: p.green }}
-                >
-                  {offbankTotal}
-                </div>
-              </div>
-            </div>
-          </R>
         </div>
       </section>
 
@@ -616,7 +563,7 @@ export default function OffbankVsCashPage() {
                   className="text-4xl font-bold tracking-tight text-white sm:text-5xl"
                   style={{ color: "#FFFFFF" }}
                 >
-                  Save{" "}
+                  Stop moving{" "}
                   <span
                     style={{
                       background: "linear-gradient(135deg, #2b5cff, #2D9D6E)",
@@ -624,15 +571,14 @@ export default function OffbankVsCashPage() {
                       WebkitTextFillColor: "transparent",
                     }}
                   >
-                    $58K-$175K
-                  </span>{" "}
-                  per year
+                    cash by truck
+                  </span>
                 </h2>
                 <p
                   className="mx-auto mt-6 max-w-md text-lg"
                   style={{ color: "rgba(255,255,255,0.55)" }}
                 >
-                  Replace cash logistics with 1% digital settlement. No armored
+                  Replace cash logistics with digital settlement. No armored
                   cars, no safes, no shrinkage.
                 </p>
                 <div className="mt-12 flex flex-wrap items-center justify-center gap-4">

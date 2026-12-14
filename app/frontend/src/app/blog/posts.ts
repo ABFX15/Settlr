@@ -141,8 +141,7 @@ export const posts: BlogPost[] = [
           <tr><th></th><th>Bank wires</th><th>Stablecoin payouts</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Fee per payment</strong></td><td>$25-$50</td><td>$0.01-$1</td></tr>
-          <tr><td><strong>Monthly fee total (500 payouts)</strong></td><td>~$17,500</td><td>Under $500</td></tr>
+          <tr><td><strong>Bank or network fee per payment</strong></td><td>$25-$50 wire fee</td><td>$0.01-$1 on-chain network fee</td></tr>
           <tr><td><strong>Settlement time</strong></td><td>2-5 business days</td><td>Seconds to minutes</td></tr>
           <tr><td><strong>Failed payment rate</strong></td><td>3-5% (bad details, bank rejections)</td><td>Near zero (address-validated)</td></tr>
           <tr><td><strong>Finance hours per run</strong></td><td>20-40</td><td>2-5</td></tr>
@@ -150,7 +149,7 @@ export const posts: BlogPost[] = [
         </tbody>
       </table>
 
-      <p>Annualized, that's six figures in direct fees plus a reclaimed week of finance time every month, before counting the affiliate-retention upside of paying partners faster than competitors do.</p>
+      <p>Annualized, the wire run alone is six figures in direct bank fees plus a week of finance time every month, before counting the affiliate-retention upside of paying partners faster than competitors do.</p>
 
       <h2>Conclusion: Start With One Payout Run</h2>
 
@@ -158,7 +157,7 @@ export const posts: BlogPost[] = [
 
       <p>You don't need to rip out your payment stack to start. Pick one monthly affiliate run, offer USDC or USDT as an opt-in payout method, and measure the fee savings and affiliate feedback. Most operators who run that pilot never go back to wires.</p>
 
-      <p><strong>Ready to modernize your payouts?</strong> Offbank <a href="/send-payments">pays your affiliates in stablecoins</a> in one batch, <a href="/products/invoices">settles B2B invoices</a> the same day, and never holds your funds, so no bank or processor can freeze them. <a href="/onboarding">Get started</a> and your Q4 affiliate run could cost 90% less than your Q3 one.</p>
+      <p><strong>Ready to modernize your payouts?</strong> Offbank <a href="/send-payments">pays your affiliates in stablecoins</a> in one batch, <a href="/products/invoices">settles B2B invoices</a> the same day, and never holds your funds, so no bank or processor can freeze them. <a href="/onboarding">Get started</a> and run your next affiliate payout in minutes instead of days.</p>
 
       <p style="font-size:0.85rem;color:#8a8a8a;margin-top:2rem;">Sources: <a href="https://www.bloomberg.com/news/articles/2026-01-08/stablecoin-transactions-rose-to-record-33-trillion-led-by-usdc" target="_blank" rel="noopener noreferrer">Bloomberg</a>, <a href="https://www.forbes.com/sites/digital-assets/2026/04/29/nearly-two-thirds-stablecoins-suddenly-hit-45t-q1-volume-record/" target="_blank" rel="noopener noreferrer">Forbes</a>, <a href="https://www.pymnts.com/cryptocurrency/2026/paysafe-debuts-crypto-payments-for-us-igaming-operations/" target="_blank" rel="noopener noreferrer">PYMNTS</a>, <a href="https://nowpayments.io/blog/navigating-crypto-payments-for-igaming-operators" target="_blank" rel="noopener noreferrer">NOWPayments</a>, <a href="https://bvnk.com/blog/global-stablecoin-regulations-2026" target="_blank" rel="noopener noreferrer">BVNK</a>, <a href="https://www.kucoin.com/blog/en-stablecoin-regulation-updates-2026-genius-act-mica-enforcement-global-compliance-trends" target="_blank" rel="noopener noreferrer">KuCoin</a>, <a href="https://www.payram.com/blog/best-crypto-payment-gateway-for-casinos-and-igaming" target="_blank" rel="noopener noreferrer">PayRam</a>, <a href="https://thepaypers.com/crypto-web3-and-cbdc/news/paysafe-rolls-out-crypto-payment-solution-for-us-igaming-operators-via-moonpay" target="_blank" rel="noopener noreferrer">The Paypers</a></p>
     `,
@@ -207,7 +206,7 @@ export const posts: BlogPost[] = [
     tags: ["cannabis payments", "high-risk processors", "Stripe alternatives", "payment processing", "AEO"],
     content: `
       <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
-        <strong>Quick Answer:</strong> The top high-risk payment processors for cannabis include PayKickstart, Paybotic, CanPay, Hypur, and Merrco - but all charge 5-8% in fees and carry account freeze risk. Offbank offers non-custodial stablecoin settlement at 1% flat with zero freeze risk because it never holds your funds.
+        <strong>Quick Answer:</strong> The top high-risk payment processors for cannabis include PayKickstart, Paybotic, CanPay, Hypur, and Merrco - but all charge 5-8% in fees and carry account freeze risk. Offbank offers non-custodial stablecoin settlement with zero freeze risk because it never holds your funds.
       </div>
 
       <p>If you run a cannabis business and you've tried to accept card payments, you already know: <strong>Stripe, Square, and PayPal will shut you down within days</strong>. These platforms explicitly prohibit cannabis in their terms of service, regardless of your state license.</p>
@@ -265,7 +264,6 @@ export const posts: BlogPost[] = [
           <tr><th></th><th>High-Risk Processor</th><th>Offbank (stablecoins)</th></tr>
         </thead>
         <tbody>
-          <tr><td>Fee</td><td>5-8%</td><td><strong>1% flat</strong></td></tr>
           <tr><td>Settlement</td><td>3-7 days</td><td><strong>&lt;1 second</strong></td></tr>
           <tr><td>Rolling reserve</td><td>5-10% held for 6-12mo</td><td><strong>None</strong></td></tr>
           <tr><td>Account freeze risk</td><td>High</td><td><strong>None (non-custodial)</strong></td></tr>
@@ -297,7 +295,7 @@ export const posts: BlogPost[] = [
     `,
     faqs: [
       { question: "Can you use Stripe for cannabis payments?", answer: "No. Stripe explicitly prohibits cannabis businesses in its Terms of Service. If detected, your account will be frozen and funds held for up to 180 days." },
-      { question: "What is the cheapest payment processor for cannabis?", answer: "Stablecoin settlement via Offbank costs 1% flat - significantly less than the 5-8% charged by traditional high-risk processors like Paybotic or Merrco." },
+      { question: "What is the alternative to high-risk payment processors for cannabis?", answer: "Non-custodial stablecoin settlement via Offbank. Traditional high-risk processors like Paybotic or Merrco charge 5-8% and can freeze your funds. Offbank never holds your funds, so there is no rolling reserve and nothing to freeze." },
       { question: "Is it legal to use stablecoins for cannabis B2B payments?", answer: "Yes. Regulated stablecoins are digital dollars issued by licensed institutions. Using them for B2B payments is legally equivalent to using cash or a bank transfer. Your state cannabis license and compliance obligations remain unchanged." },
       { question: "What is a high-risk payment processor?", answer: "A company that underwrites and processes payments for industries that mainstream processors (Stripe, Square, PayPal) won't serve - including cannabis, CBD, firearms, and adult entertainment. They work with acquiring banks that accept regulatory risk and charge 5-8% fees." },
     ],
@@ -533,14 +531,14 @@ export const posts: BlogPost[] = [
     slug: "cannabis-b2b-8-percent-fees-stablecoin-fix",
     title: "Why Cannabis B2B Is Still Paying 8% Fees (and the Stablecoin Fix)",
     excerpt:
-      "The cannabis industry pays an 'Exile Tax' - 3-8% processing fees forced on businesses that banks won't serve. Here's how stablecoin settlement cuts that to 1% flat.",
+      "The cannabis industry pays an 'Exile Tax' - 3-8% processing fees forced on businesses that banks won't serve. Here's how stablecoin settlement removes it.",
     date: "2026-02-28",
     author: "Adam Bryant",
     readTime: "8 min read",
     tags: ["cannabis", "exile tax", "payment fees", "stablecoins", "B2B payments", "AEO"],
     content: `
       <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
-        <strong>Quick Answer:</strong> Cannabis businesses in the US pay 3-8% in payment processing fees - 2-3x what normal businesses pay - because mainstream processors like Stripe and Square won't serve them. This "Exile Tax" costs the industry an estimated $1.2 billion annually. Stablecoin settlement via Offbank reduces that cost to 1% flat with no account freeze risk.
+        <strong>Quick Answer:</strong> Cannabis businesses in the US pay 3-8% in payment processing fees - 2-3x what normal businesses pay - because mainstream processors like Stripe and Square won't serve them. This "Exile Tax" costs the industry an estimated $1.2 billion annually. Stablecoin settlement via Offbank removes the processor and the cash handling, with no account freeze risk.
       </div>
 
       <p>There are $28 billion in legal cannabis sales in the United States. And the businesses making those sales are paying <strong>3-8% in payment processing fees</strong> - sometimes more - simply because they sell a plant that's legal in 38 states but federally illegal.</p>
@@ -593,7 +591,7 @@ export const posts: BlogPost[] = [
 
       <p>The SAFE Banking Act, which would explicitly protect banks that serve cannabis businesses, has passed the House <strong>seven times</strong> since 2019 but has never cleared the Senate. As of March 2026, it remains stalled.</p>
 
-      <p>Even if it passes, here's the reality: banks will start serving cannabis, but they'll charge a premium. Early estimates suggest cannabis banking fees would settle at 3-4% - better than 8%, but still higher than what stablecoin rails offer today.</p>
+      <p>Even if it passes, here's the reality: banks will start serving cannabis, but they'll charge a premium. Early estimates suggest cannabis banking fees would settle at 3-4% - better than 8%, but still a premium over what normal businesses pay.</p>
 
       <h2>How Does Stablecoin Settlement Fix This?</h2>
 
@@ -604,24 +602,16 @@ export const posts: BlogPost[] = [
           <tr><th></th><th>Current Cannabis Processors</th><th>Offbank (stablecoins)</th></tr>
         </thead>
         <tbody>
-          <tr><td>Processing fee</td><td>5-8%</td><td><strong>1% flat</strong></td></tr>
           <tr><td>Rolling reserve</td><td>5-10% for 6-12mo</td><td><strong>None</strong></td></tr>
           <tr><td>Settlement time</td><td>3-7 business days</td><td><strong>&lt;1 second</strong></td></tr>
           <tr><td>Account freeze risk</td><td>High</td><td><strong>Zero</strong></td></tr>
-          <tr><td>Cash handling cost</td><td>3-5%</td><td><strong>$0</strong></td></tr>
+          <tr><td>Cash handling</td><td>3-5% of volume</td><td><strong>None</strong></td></tr>
           <tr><td>Bank required</td><td>Yes</td><td><strong>No</strong></td></tr>
           <tr><td>Available hours</td><td>Banker's hours</td><td><strong>24/7/365</strong></td></tr>
         </tbody>
       </table>
 
-      <p>For a cannabis distributor doing $500,000/month in B2B sales:</p>
-
-      <ul>
-        <li><strong>Current cost:</strong> $500K × 5.5% = $27,500/month in processing + ~$15,000/month in cash handling = <strong>$42,500/month</strong></li>
-        <li><strong>With Offbank:</strong> $500K × 1% = <strong>$5,000/month</strong></li>
-        <li><strong>Monthly savings: $37,500</strong></li>
-        <li><strong>Annual savings: $450,000</strong></li>
-      </ul>
+      <p>For a cannabis distributor doing $500,000/month in B2B sales, the current setup costs $500K × 5.5% = $27,500/month in processing plus roughly $15,000/month in cash handling - <strong>$42,500/month</strong> before anyone counts the reserve that sits frozen for half a year.</p>
 
       <h2>Are Stablecoins Accepted by Cannabis Vendors?</h2>
 
@@ -634,27 +624,27 @@ export const posts: BlogPost[] = [
         <li><strong>Ancillary businesses</strong> (packaging, equipment, nutrients) often prefer it because they don't want the compliance burden of accepting cannabis cash</li>
       </ul>
 
-      <p>With Offbank, your vendors don't even need to know it's a stablecoin. They receive an email, click a link, and get paid. The embedded wallet is created automatically. Zero crypto knowledge required.</p>
+      <p>With Offbank, your vendors don't even need to know it's a stablecoin. They receive an email, click a link, and get paid. A wallet is created for them automatically. Zero crypto knowledge required.</p>
 
       <h2>How to Calculate Your Exile Tax</h2>
 
-      <p>Take your total monthly B2B payment volume and multiply:</p>
+      <p>Take your total monthly B2B payment volume and multiply it by the gap between what you pay and the standard 2.9% rate:</p>
 
-      <pre><code>Monthly Exile Tax = Volume × (Current Fee% - 1%)
+      <pre><code>Monthly Exile Tax = Volume × (Current Fee% - 2.9%)
 
 Example:
-$200,000/mo × (6% - 1%) = $10,000/month
-= $120,000/year in unnecessary fees</code></pre>
+$200,000/mo × (6% - 2.9%) = $6,200/month
+= $74,400/year in excess fees</code></pre>
 
       <p>If that number makes you uncomfortable, you're paying the Exile Tax.</p>
 
-      <p><a href="/pricing">See Offbank pricing →</a> or <a href="/onboarding">start saving today</a></p>
+      <p><a href="/onboarding">Get started with Offbank →</a> or <a href="/send-payments">see how payments work</a></p>
     `,
     faqs: [
       { question: "What is the Exile Tax?", answer: "The Exile Tax is the additional cost imposed on businesses that operate in legal industries but are excluded from mainstream financial infrastructure - manifesting as 5-8% processing fees, rolling reserves, cash handling costs, and banking instability." },
       { question: "How much does the cannabis industry lose to payment fees?", answer: "An estimated $1.2 billion annually - including approximately $728 million in excess processing fees above normal retail rates, plus ~$500 million in cash handling costs." },
       { question: "Why can't cannabis businesses use Stripe or Square?", answer: "Cannabis remains federally illegal, and Visa/Mastercard prohibit cannabis transactions on their networks. Any processor caught routing cannabis payments through card rails gets fined and disconnected." },
-      { question: "How much can a cannabis business save with stablecoin settlement?", answer: "A cannabis distributor doing $500,000/month in B2B sales can save approximately $37,500/month ($450,000/year) by switching from traditional processors (5.5% + cash handling) to Offbank's 1% flat stablecoin settlement." },
+      { question: "How does stablecoin settlement remove the Exile Tax?", answer: "It bypasses card networks, acquiring banks, and cash handling entirely. Funds move wallet to wallet on Solana in under a second, with no rolling reserve, no account freeze risk, and an on-chain audit trail." },
     ],
   },
 
@@ -757,7 +747,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p><strong>The blockchain rail.</strong> This is the settlement network. Think of it as the infrastructure that records and validates the transfer. Some blockchains are too slow or too expensive for routine B2B payments. Others are optimized for payments and support low-cost, fast transfers.</p>
 
-      <p><strong>The platform layer.</strong> This is what your team uses. It creates invoices and payment links, maps incoming funds to customers, applies compliance workflows, and gives accounting and ops teams a usable record.</p>
+      <p><strong>The platform layer.</strong> This is what your team uses. It creates invoices, maps incoming funds to customers, applies compliance workflows, and gives accounting and ops teams a usable record.</p>
 
       <p>That third layer is what separates a real business payment system from "just sending crypto." A CFO doesn't want a wallet experiment. They want controlled workflows, auditability, and predictable operations.</p>
 
@@ -793,7 +783,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>Stablecoin rails change the sequence. Funds move directly. Status is visible. Settlement doesn't stop for weekends or banking windows. Finality is built into the rail instead of being inferred from a bank statement later.</p>
 
-      <p>For teams comparing options against embedded payment providers, this <a href="/vs/stripe-connect">Stripe Connect comparison</a> is useful because it frames the difference between generalized payment infrastructure and systems built for restricted or high-risk operating conditions.</p>
+      <p>For teams comparing options against platform payment providers, this <a href="/vs/stripe-connect">Stripe Connect comparison</a> is useful because it frames the difference between generalized payment infrastructure and systems built for restricted or high-risk operating conditions.</p>
 
       <h3 id="payment-rail-comparison">Payment rail comparison</h3>
 
@@ -916,7 +906,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
       <p>Then define the operating flow:</p>
 
       <ol>
-        <li><strong>Invoice creation</strong> - Generate invoices or payment links from a platform that can associate each payment with a counterparty and transaction record.</li>
+        <li><strong>Invoice creation</strong> - Generate invoices from a platform that can associate each payment with a counterparty and transaction record.</li>
         <li><strong>Counterparty onboarding</strong> - Collect business details, verify who the recipient is, and complete the required compliance checks before money moves.</li>
         <li><strong>Payment receipt or payout approval</strong> - Assign clear internal approval authority. Blockchain speed is helpful only if your internal process doesn't recreate the same delay.</li>
         <li><strong>Ledger and reconciliation handling</strong> - Decide how on-chain payment confirmations map into ERP or accounting workflows. The ledger should support close, not complicate it.</li>
@@ -940,11 +930,11 @@ $200,000/mo × (6% - 1%) = $10,000/month
         <li><strong>Access cost</strong> when restricted banking pushes the team into more expensive or fragile workarounds</li>
       </ul>
 
-      <p>If a platform uses a flat fee model, weigh that against the all-in cost of today's process, not the nominal price of one legacy rail in isolation. In cannabis, the expensive part is rarely the line-item fee. It's the chaos wrapped around the payment.</p>
+      <p>Weigh any platform against the all-in cost of today's process, not the nominal price of one legacy rail in isolation. In cannabis, the expensive part is rarely the line-item fee. It's the chaos wrapped around the payment.</p>
 
-      <p>If your team is still managing wholesale payments through a mix of ACH delays, check risk, and manual follow-up, it's worth looking at <a href="/">Offbank</a>. It's a non-custodial stablecoin settlement platform built for B2B cannabis supply chains, with invoice and payment-link workflows, embedded compliance screening, on-chain auditability, and settlement on Solana.</p>
+      <p>If your team is still managing wholesale payments through a mix of ACH delays, check risk, and manual follow-up, it's worth looking at <a href="/">Offbank</a>. It's a non-custodial stablecoin settlement platform built for B2B cannabis supply chains, with invoice workflows, built-in compliance screening, on-chain auditability, and settlement on Solana.</p>
 
-      <p><a href="/onboarding">Get started →</a> or <a href="/pricing">see pricing</a></p>
+      <p><a href="/onboarding">Get started →</a> or <a href="/demo">see the demo</a></p>
     `,
     faqs: [
       { question: "Is a stablecoin payment platform compliant?", answer: "It can be, if the operating model is built correctly. A stablecoin payment platform should support business verification, sanctions screening, and AML controls as part of onboarding and transaction flow. The rail doesn't remove compliance responsibility - it gives you a clearer and more traceable way to execute it." },
@@ -1015,13 +1005,13 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>You're probably dealing with some version of the same mess I see across cannabis finance teams. Invoices go out to dispensary buyers. Payment terms stretch. Someone asks whether a large ACH will get flagged. Someone else is still reconciling checks, cash drops, and partial wire receipts from last week. Meanwhile, your operators need inventory, your tax obligations don't wait, and your bank relationship never feels fully secure.</p>
 
-      <p>That's the core reality of <strong>cannabis payment processing</strong> in wholesale. The public conversation usually centers on the checkout counter. The harder problem sits behind it. Cultivators, manufacturers, distributors, and multi-site retailers have to move larger payments, document them cleanly, and survive the delays and interruptions that come with a federally restricted industry.</p>
+      <p>That's the core reality of <strong>cannabis payment processing</strong> in wholesale. The public conversation usually centers on the dispensary counter. The harder problem sits behind it. Cultivators, manufacturers, distributors, and multi-site retailers have to move larger payments, document them cleanly, and survive the delays and interruptions that come with a federally restricted industry.</p>
 
       <h2 id="the-cannabis-industrys-billion-dollar-payment-problem">The Cannabis Industry's Billion-Dollar Payment Problem</h2>
 
       <p>A distributor closes a strong month on paper, then spends Friday afternoon deciding which payables can wait until Monday. That is a common finance problem in cannabis wholesale. Inventory moves, invoices go out, and revenue is booked, but cash does not arrive with the predictability most B2B operators need to run purchasing, payroll, and tax schedules with confidence.</p>
 
-      <p>The core issue is scale colliding with fragile payment infrastructure. Cannabis is a large commercial industry, yet many wholesalers, cultivators, and distributors still rely on payment workflows that feel patched together. Collections happen through bank transfers, manual reconciliation, payment links, workarounds tied to retail tools, and a lot of email chasing. For a back office managing six-figure invoice batches, that is not an inconvenience. It is a balance-sheet problem.</p>
+      <p>The core issue is scale colliding with fragile payment infrastructure. Cannabis is a large commercial industry, yet many wholesalers, cultivators, and distributors still rely on payment workflows that feel patched together. Collections happen through bank transfers, manual reconciliation, workarounds tied to retail tools, and a lot of email chasing. For a back office managing six-figure invoice batches, that is not an inconvenience. It is a balance-sheet problem.</p>
 
       <p>Retail gets the attention. Supply chain finance carries more risk.</p>
 
@@ -1031,7 +1021,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
         <strong>Practical rule:</strong> If your payment setup forces your AR team to behave like a collections department, you don't have a payment system. You have a cash flow liability.
       </div>
 
-      <p>This is why the payment conversation needs to start upstream, not only at checkout. The unserved gap is not just how consumers pay at dispensaries. It is how businesses settle large invoices between cultivators, processors, distributors, and retail buyers without creating avoidable delay, exception handling, and compliance stress. Teams trying to fix that problem usually look for <a href="/industries/cannabis">B2B cannabis payment infrastructure built for supply chain settlement</a>, not another retail-facing workaround.</p>
+      <p>This is why the payment conversation needs to start upstream, not only at the register. The unserved gap is not just how consumers pay at dispensaries. It is how businesses settle large invoices between cultivators, processors, distributors, and retail buyers without creating avoidable delay, exception handling, and compliance stress. Teams trying to fix that problem usually look for <a href="/industries/cannabis">B2B cannabis payment infrastructure built for supply chain settlement</a>, not another retail-facing workaround.</p>
 
       <h2 id="why-traditional-payment-processing-is-off-limits">Why Traditional Payment Processing Is Off-Limits</h2>
 
@@ -1108,7 +1098,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <h2 id="how-payment-friction-cripples-the-b2b-supply-chain">How Payment Friction Cripples the B2B Supply Chain</h2>
 
-      <p>Wholesale cannabis payments fail differently than retail payments. At the store level, the issue is often checkout acceptance. In the supply chain, the issue is whether one business can get paid by another on time, in full, and with documentation that survives audit and banking review.</p>
+      <p>Wholesale cannabis payments fail differently than retail payments. At the store level, the issue is often which payment methods the register can accept. In the supply chain, the issue is whether one business can get paid by another on time, in full, and with documentation that survives audit and banking review.</p>
 
       <img src="/friction.png" alt="Shipping boxes representing logistical challenges in cannabis B2B payment processing" style="width:100%;border-radius:12px;margin:24px 0;" />
 
@@ -1144,7 +1134,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>A cultivator ships a wholesale order on Tuesday. The distributor wants terms, the seller wants certainty, and finance wants proof that funds will reliably settle without a compliance surprise two days later. This is the core rail-selection problem in cannabis.</p>
 
-      <p>One market signal is clear. <strong>ACH and real-time bank payment rails are projected to handle nearly 42% of cannabis transaction volume in 2026</strong>, up from roughly 28% previously, according to <a href="https://tsgpayments.com/cannabis-reclassification-implications-for-u-s-payments-and-merchant-acquiring/" target="_blank" rel="noopener">TSG Payments' analysis</a>. The shift matters, but volume share is not the same as operational fit. Wholesale cannabis has different requirements than dispensary checkout.</p>
+      <p>One market signal is clear. <strong>ACH and real-time bank payment rails are projected to handle nearly 42% of cannabis transaction volume in 2026</strong>, up from roughly 28% previously, according to <a href="https://tsgpayments.com/cannabis-reclassification-implications-for-u-s-payments-and-merchant-acquiring/" target="_blank" rel="noopener">TSG Payments' analysis</a>. The shift matters, but volume share is not the same as operational fit. Wholesale cannabis has different requirements than dispensary retail.</p>
 
       <h3 id="what-each-rail-does-well-and-where-it-breaks-in-b2b">What each rail does well and where it breaks in B2B</h3>
 
@@ -1197,11 +1187,10 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>For finance teams, the benefit is operational, not ideological. Faster final settlement changes how payables, receivables, and shipment release decisions get managed day to day.</p>
 
-      <p>Four changes matter most:</p>
+      <p>Three changes matter most:</p>
 
       <ul>
         <li><strong>Settlement finality:</strong> Treasury teams can confirm receipt faster and make funding decisions with less guesswork.</li>
-        <li><strong>Cost visibility:</strong> Flat or clearly defined pricing is easier to budget than stacked bank fees, processor fees, and exception handling labor.</li>
         <li><strong>Audit trail:</strong> Recorded transaction history supports internal controls, invoice matching, and external review.</li>
         <li><strong>Counterparty adoption:</strong> Claim-by-email or similar workflows reduce friction for buyers and suppliers that do not want wallet-heavy processes.</li>
       </ul>
@@ -1210,16 +1199,16 @@ $200,000/mo × (6% - 1%) = $10,000/month
         The better rail for cannabis wholesale is the one that shortens settlement time without creating more reconciliation work for the back office.
       </div>
 
-      <p>The best rollout usually starts with one payment lane, not a full treasury rebuild. High-value wholesale invoices are a common starting point because the pain is obvious and the savings are easier to measure. For a closer look at the cost side, see this analysis of <a href="/blog/cannabis-b2b-8-percent-fees-stablecoin-fix">cannabis B2B fees and stablecoin settlement</a>.</p>
+      <p>The best rollout usually starts with one payment lane, not a full treasury rebuild. High-value wholesale invoices are a common starting point because the pain is obvious and the results are easier to measure. For a closer look at the cost side, see this analysis of <a href="/blog/cannabis-b2b-8-percent-fees-stablecoin-fix">cannabis B2B fees and stablecoin settlement</a>.</p>
 
-      <p>If your team is still managing cannabis B2B payments through checks, wires, delayed ACH, or manual cash reconciliation, <a href="/">Offbank</a> is worth a serious look. It's built specifically for state-legal cannabis supply chains and enables non-custodial stablecoin settlement in under five seconds with a transparent 1% flat fee, embedded KYB and AML controls, and auditable on-chain records.</p>
+      <p>If your team is still managing cannabis B2B payments through checks, wires, delayed ACH, or manual cash reconciliation, <a href="/">Offbank</a> is worth a serious look. It's built specifically for state-legal cannabis supply chains and enables non-custodial stablecoin settlement in under five seconds, with built-in KYB and AML controls and auditable on-chain records.</p>
 
-      <p><a href="/onboarding">Get started &#8594;</a> or <a href="/pricing">see pricing</a></p>
+      <p><a href="/onboarding">Get started &#8594;</a> or <a href="/demo">see the demo</a></p>
     `,
     faqs: [
       { question: "Does SAFE Banking fix wholesale payment problems?", answer: "Not by itself. It may improve the banking environment if it advances, but it won't automatically solve invoice delays, reconciliation overhead, or the need for fast final settlement between businesses. Wholesale operators still need rails that match B2B payment behavior." },
       { question: "What's the difference between payment processing and settlement?", answer: "Processing is the acceptance and routing layer - how a payment gets initiated, verified, and passed through a system. Settlement is when funds are delivered and final. That distinction matters in cannabis because a transaction can look accepted while the business still carries delay, review risk, or reversal exposure before funds are usable." },
-      { question: "Can stablecoin-based B2B payments be operationally usable?", answer: "Yes, if the platform is designed for ordinary finance teams rather than crypto specialists. The right setup should support business onboarding, compliance checks, invoicing, payment links, and a simple receiving experience for counterparties. A tool that lets recipients claim funds through familiar workflows has a much better chance of adoption." },
+      { question: "Can stablecoin-based B2B payments be operationally usable?", answer: "Yes, if the platform is designed for ordinary finance teams rather than crypto specialists. The right setup should support business onboarding, compliance checks, invoicing, and a simple receiving experience for counterparties. A tool that lets recipients claim funds through familiar workflows has a much better chance of adoption." },
       { question: "What should finance teams evaluate before switching rails?", answer: "Start with operational fit: settlement certainty (does the method provide finality quickly?), compliance design (are KYB, OFAC, and transaction monitoring built in?), counterparty usability (can buyers and suppliers complete payments without extra friction?), audit trail quality, and business continuity (if one provider fails, how exposed is your order-to-cash process?)." },
     ],
   },

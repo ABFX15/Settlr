@@ -116,3 +116,20 @@ export async function getAcceptedStablecoins(
 ): Promise<StablecoinSymbol[]> {
     return acceptedFromSettings(await getMerchantSettings(wallet));
 }
+
+/**
+ * The platform fee attributable to a recorded payment, for reports.
+ * Payments recorded with a per-customer rate carry `platformFeeOwed` in their
+ * metadata. Older payments carry nothing and had 1% split off on-chain.
+ */
+export function recordedPlatformFee(payment: {
+    amount: number;
+    metadata?: Record<string, unknown> | null;
+}): number {
+    const raw = payment.metadata?.platformFeeOwed;
+    if (raw === undefined || raw === null || raw === "") {
+        return Math.round(payment.amount * 100 * 100) / 1_000_000;
+    }
+    const owed = Number(raw);
+    return Number.isFinite(owed) && owed > 0 ? owed : 0;
+}

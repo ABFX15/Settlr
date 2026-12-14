@@ -83,9 +83,9 @@ const articles: Record<string, Article[]> = {
       question:
         "How much do high-risk payment processors charge cannabis businesses?",
       answer:
-        "Traditional high-risk payment processors charge cannabis businesses between 5% and 9% per transaction, plus monthly fees ranging from $500 to $2,000. This is 3-6× higher than mainstream merchant processing rates of 1.5-2.9%. Offbank provides an alternative stablecoin rail at a 1% flat fee with no monthly minimums.",
+        "Traditional high-risk payment processors charge cannabis businesses between 5% and 9% per transaction, plus monthly fees ranging from $500 to $2,000. This is 3-6× higher than mainstream merchant processing rates of 1.5-2.9%. Offbank provides an alternative stablecoin rail that does not depend on an acquiring bank.",
       detail:
-        "The inflated rates exist because acquiring banks classify cannabis as a high-risk MCC (Merchant Category Code), requiring reserves of 10-20% of monthly volume held for 6 months. Processors like PayQwick, CanPay, and Safe Harbor Financial pass these costs onto merchants. A dispensary processing $500,000/month at 7% pays $35,000 in processing fees alone, compared to $5,000 on Offbank.",
+        "The inflated rates exist because acquiring banks classify cannabis as a high-risk MCC (Merchant Category Code), requiring reserves of 10-20% of monthly volume held for 6 months. Processors like PayQwick, CanPay, and Safe Harbor Financial pass these costs onto merchants. A dispensary processing $500,000/month at 7% pays $35,000 in processing fees alone.",
       sources: [
         "NCIA 2025 Banking Report",
         "Visa High-Risk MCC Guidelines",
@@ -212,7 +212,7 @@ const articles: Record<string, Article[]> = {
     {
       question: "How do cannabis distributors pay suppliers without cash?",
       answer:
-        "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement. On Offbank, a distributor creates an invoice, the supplier receives a payment link, and funds transfer peer-to-peer in under 2 seconds. No bank account required for the transaction. Both parties need only a verified Offbank account and a Solana wallet (Offbank provides embedded wallets for businesses that don't have one).",
+        "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement. On Offbank, the supplier issues an invoice, the distributor pays it, and funds transfer peer-to-peer in under 2 seconds. No bank account required for the transaction. Both parties need only a verified Offbank account and a Solana wallet (Offbank provides a wallet for businesses that don't have one).",
       detail:
         "The cannabis supply chain, cultivators, processors, distributors, and retailers, moves an estimated $30 billion annually in the US. Of that, 30-50% is still transacted in cash because of banking limitations. A single large B2B transaction (e.g., a $50,000 biomass purchase) might require a physical cash pickup with armed guards, a 2-day settlement window at a cannabis-friendly credit union, or risky check payments that bounce 5-10% of the time.",
       sources: [
@@ -230,11 +230,11 @@ const articles: Record<string, Article[]> = {
     },
     {
       question:
-        "How much can a cannabis business save by switching from cash to Offbank?",
+        "What costs does a cannabis business eliminate by switching from cash to Offbank?",
       answer:
-        "A cannabis business processing $2 million annually can save $60,000-$100,000 per year by switching from cash handling to Offbank. This breaks down to: eliminated armored car fees ($24,000-$48,000), reduced labor costs ($15,000-$25,000), eliminated cash counting errors and shrinkage ($10,000-$40,000), and lower payment processing costs compared to high-risk processors (saving 4-8% per transaction vs traditional high-risk merchant accounts).",
+        "A cannabis business processing $2 million annually typically spends $50,000-$110,000 per year on cash handling that digital settlement removes: armored car fees ($24,000-$48,000), cash counting labor ($15,000-$25,000), and counting errors and shrinkage ($10,000-$40,000). It also steps off the 5-9% per transaction charged by traditional high-risk merchant accounts.",
       detail:
-        "The ROI calculation is even more favorable for multi-location operations. A 5-location dispensary chain processing $10M annually spends an estimated $300,000-$500,000 on cash logistics. On Offbank at 1% flat, total fees would be $100,000, a net savings of $200,000-$400,000 annually.",
+        "The burden grows for multi-location operations. A 5-location dispensary chain processing $10M annually spends an estimated $300,000-$500,000 on cash logistics.",
     },
   ],
   stablecoins: [
@@ -452,7 +452,7 @@ export default function LearnPage() {
                 { value: "5-9%", label: "Avg. high-risk processing fee" },
                 { value: "62%", label: "Cannabis biz w/ frozen accounts" },
                 { value: "$80K+", label: "Annual cash handling costs" },
-                { value: "1%", label: "Offbank flat fee" },
+                { value: "<5s", label: "Offbank settlement time" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <p className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -565,7 +565,7 @@ export default function LearnPage() {
                   >
                     Offbank is a non-custodial stablecoin settlement platform
                     designed for B2B cannabis distributors and high-risk
-                    industries to process payments at a 1% flat fee. Built on
+                    industries to process payments. Built on
                     Solana with sub-second finality, Offbank provides GENIUS Act
                     2025-compliant stablecoin settlement with integrated BSA/AML KYB
                     screening, Squads multisig treasury management, and
@@ -603,13 +603,13 @@ export default function LearnPage() {
             {[
               {
                 title: "Offbank vs Cash & Armored Cars",
-                desc: "Compare the total cost of cash handling, armed guards, counting labor, insurance, against 1% digital settlement.",
+                desc: "Compare the total cost of cash handling, armed guards, counting labor, insurance, against digital settlement.",
                 href: "/compare/offbank-vs-cash-armored-cars",
                 icon: TrendingDown,
               },
               {
                 title: "Offbank vs High-Risk Merchant Accounts",
-                desc: "5-9% fees, rolling reserves, and account freezes vs. 1% flat, instant settlement, non-custodial.",
+                desc: "5-9% fees, rolling reserves, and account freezes vs. instant, non-custodial settlement.",
                 href: "/compare/offbank-vs-high-risk-merchant-accounts",
                 icon: Lock,
               },
@@ -709,7 +709,7 @@ export default function LearnPage() {
                   style={{ color: "rgba(255,255,255,0.55)" }}
                 >
                   Join cannabis distributors and processors already settling B2B
-                  payments at 1% flat with zero bank interference.
+                  payments with zero bank interference.
                 </p>
                 <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
                   <Link

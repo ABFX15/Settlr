@@ -37,7 +37,7 @@ const stats = [
   { end: 100, suffix: "+", prefix: "", label: "Testnet transactions" },
   { end: 1, suffix: "s", prefix: "<", label: "Average settlement" },
   { end: 0, suffix: "%", prefix: "", label: "Bank dependency" },
-  { end: 1, suffix: "%", prefix: "", label: "Flat fee" },
+  { end: 3, suffix: "", prefix: "", label: "Stablecoins supported" },
 ];
 
 export function SocialProof() {
@@ -63,7 +63,7 @@ export function SocialProof() {
             className="text-[32px] leading-[1.1] tracking-[-0.035em] font-normal sm:text-[48px]"
             style={{ fontFamily: t.sans, color: t.ink }}
           >
-            Built for the businesses banks won&apos;t serve
+            Built for money that crosses borders
           </h2>
         </motion.div>
 

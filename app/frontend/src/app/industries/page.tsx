@@ -15,29 +15,36 @@ import { Footer } from "@/components/ui/Footer";
 export const metadata: Metadata = {
   title: "Industries | Offbank",
   description:
-    "Stablecoin payments for businesses banks won't serve - high-risk e-commerce, iGaming, CBD, hemp, firearms, cross-border wholesale, and cannabis. Checkout, payouts, and invoicing. 1% flat. Non-custodial.",
+    "Stablecoin payments for businesses banks won't serve - cross-border wholesale, high-risk e-commerce, iGaming, CBD, hemp, firearms, and cannabis. Cross-border payments, payouts, and invoicing. Non-custodial.",
   alternates: { canonical: "/industries" },
 };
 
-// The two verticals we lead with - checkout-native and fastest to live.
+// The verticals we lead with - cross-border trade first.
 const primaryIndustries = [
+  {
+    href: "/industries/international-wholesale",
+    icon: Globe,
+    title: "International Wholesale",
+    desc: "Cross-border B2B settlement without SWIFT. Pay overseas suppliers and get paid by foreign buyers in stablecoins, by invoice or payout, with cash-out to local bank rails on either side. Seconds instead of days, weekends included.",
+    points: ["Cross-border supplier payments", "B2B invoicing", "Local cash-out"],
+  },
   {
     href: "/industries/high-risk-ecommerce",
     icon: ShoppingBag,
     title: "High-Risk E-Commerce",
-    desc: "A drop-in stablecoin checkout for online stores payment processors drop - vape hardware, smoke-shop, kratom, nutra, adult and 2A gear. Sell retail with the checkout, bill wholesale buyers with B2B invoicing. No chargebacks, global by default.",
-    points: ["Drop-in checkout widget", "B2B invoicing for wholesale", "No chargebacks"],
+    desc: "Supplier payments and wholesale invoicing for online businesses payment processors drop - vape hardware, smoke-shop, kratom, nutra, adult and 2A gear. Pay manufacturers abroad, bill wholesale buyers, cash out locally. No chargebacks, global by default.",
+    points: ["Cross-border supplier payments", "B2B invoicing for wholesale", "No chargebacks"],
   },
   {
     href: "/industries/igaming",
     icon: Gamepad2,
     title: "iGaming & Online Gaming",
-    desc: "Crypto deposits at checkout and instant stablecoin player payouts in under a second. No card processor to freeze you, no rolling reserves, no disputes weeks later. Fast withdrawals become your retention edge.",
-    points: ["Instant player payouts", "Crypto deposits", "No processor freezes"],
+    desc: "Instant stablecoin player payouts in under a second, plus cross-border affiliate and supplier settlement. No card processor to freeze you, no rolling reserves, no disputes weeks later. Fast withdrawals become your retention edge.",
+    points: ["Instant player payouts", "Affiliate payouts", "No processor freezes"],
   },
 ];
 
-// The wider restricted-commerce market we also serve (secondary to the two above).
+// The wider restricted-commerce market we also serve (secondary to the above).
 const alsoServing = [
   {
     href: "/industries/cbd-hemp",
@@ -50,12 +57,6 @@ const alsoServing = [
     icon: Crosshair,
     title: "Firearms & Ammunition",
     desc: "FFLs, ammo manufacturers, and 2A retail.",
-  },
-  {
-    href: "/industries/international-wholesale",
-    icon: Globe,
-    title: "International Wholesale",
-    desc: "Cross-border B2B settlement without SWIFT.",
   },
   {
     href: "/industries/cannabis",
@@ -86,17 +87,18 @@ export default function IndustriesHubPage() {
             Built for commerce banks won&apos;t touch.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[18px] leading-[1.6] text-white/75">
-            We focus on two: online stores payment processors drop, and iGaming.
-            1% flat stablecoin settlement, non-custodial, with USD off-ramp - checkout,
-            invoicing, and instant payouts in one rail.
+            We lead with cross-border wholesale, then online businesses payment
+            processors drop, and iGaming. Non-custodial stablecoin settlement with
+            off-ramp to local currency - cross-border payments, invoicing, and
+            instant payouts in one rail.
           </p>
         </div>
       </section>
 
-      {/* Two primary verticals - the focus */}
+      {/* Primary verticals - the focus */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-[1100px] px-6">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-3">
             {primaryIndustries.map(({ href, icon: Icon, title, desc, points }) => (
               <Link
                 key={href}
@@ -136,7 +138,7 @@ export default function IndustriesHubPage() {
           <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-[#98a2b3]">
             Also serving the wider restricted-commerce market
           </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             {alsoServing.map(({ href, icon: Icon, title, desc }) => (
               <Link
                 key={href}

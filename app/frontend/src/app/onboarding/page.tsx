@@ -244,8 +244,8 @@ function OnboardingPageInner() {
         throw new Error("Wallet does not support transaction signing");
       }
 
-      // Prefer gasless: ask the server to sponsor rent + fees so a brand-new
-      // wallet (0 SOL) can still create its vault. The fee payer + createKey
+      // Prefer sponsored: ask the server to sponsor rent + network costs so a
+      // brand-new wallet (0 SOL) can still create its vault. The payer + createKey
       // are already co-signed server-side; the user just adds their signature
       // and pays nothing. Fall back to self-pay only if no sponsor is set up.
       let multisigPda: string;
@@ -348,7 +348,7 @@ function OnboardingPageInner() {
         lc.includes("0xfffffffe")
       ) {
         friendly =
-          "Couldn't cover the network fee for your vault. Our fee sponsor may be temporarily unavailable - try again in a moment, or top up this wallet with ~0.05 SOL.";
+          "Couldn't create your vault right now. Our transaction sponsor may be temporarily unavailable - try again in a moment, or top up this wallet with ~0.05 SOL.";
       } else if (
         lc.includes("blockhash") ||
         lc.includes("expired") ||

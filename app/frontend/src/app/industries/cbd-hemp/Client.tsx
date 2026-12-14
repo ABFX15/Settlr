@@ -11,9 +11,9 @@ const config: IndustryConfig = {
   eyebrow: "CBD, Hemp & Botanical",
   title: "Payments that don't get frozen mid-launch.",
   subhead:
-    "CBD, hemp-derived cannabinoids, kratom, kava, and adjacent botanicals are technically legal, but processors keep treating you like you aren't. Settle in stablecoins instead. 1% flat. Cash out to USD on your schedule.",
+    "CBD, hemp-derived cannabinoids, kratom, kava, and adjacent botanicals are technically legal, but processors keep treating you like you aren't. Settle in stablecoins instead. Cash out to USD on your schedule.",
   heroStats: [
-    { value: "1%", label: "Flat fee, vs 4-9% high-risk" },
+    { value: "24/7", label: "Settlement, weekends included" },
     { value: "<5s", label: "Settlement finality" },
     { value: "0", label: "Custody / freeze risk" },
   ],
@@ -37,8 +37,8 @@ const config: IndustryConfig = {
   ],
   solutions: [
     {
-      title: "1% flat, every transaction",
-      desc: "No tiered pricing. No reserves. No monthly. One percent, on the invoice, on the wholesale order, on the affiliate payout.",
+      title: "No reserves, no rolling holds",
+      desc: "Nothing is withheld against future disputes. The invoice, the wholesale order, the affiliate payout - each settles in full to the recipient's wallet.",
       icon: Banknote,
     },
     {
@@ -60,7 +60,7 @@ const config: IndustryConfig = {
   useCases: [
     "DTC CBD brands paying out affiliate and influencer commissions",
     "Hemp-derived THC (Δ8/Δ9/HHC) wholesalers settling distributor invoices",
-    "Kratom and kava brands cut off by Stripe / Shopify Payments",
+    "Kratom and kava brands cut off by mainstream card processors",
     "Smoke-shop and head-shop B2B suppliers replacing cheques",
     "Botanical and nootropic brands serving subscribers post-deboarding",
     "Cross-border hemp suppliers paid in stablecoins instead of wire",

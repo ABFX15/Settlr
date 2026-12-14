@@ -7,12 +7,12 @@ import { Footer } from "@/components/ui/Footer";
 export const metadata: Metadata = {
   title: "POS Terminal - Take Stablecoin Payments In Person | Offbank",
   description:
-    "Turn any screen into a crypto point of sale. Show a QR, the customer scans and pays in stablecoins, you see it settle live in under a second. Non-custodial, 1% flat.",
+    "Turn any screen into a crypto point of sale. Show a QR, the customer scans and pays in stablecoins, you see it settle live in under a second. Non-custodial.",
   alternates: { canonical: "/products/terminal" },
   openGraph: {
     title: "Offbank POS Terminal - Take Stablecoin Payments In Person",
     description:
-      "Show a QR, customer scans, stablecoins settle to your wallet live. Non-custodial, 1% flat.",
+      "Show a QR, customer scans, stablecoins settle to your wallet live. Non-custodial.",
     url: "https://offbankpay.com/products/terminal",
   },
 };
@@ -35,8 +35,8 @@ const features = [
   },
   {
     icon: ShieldCheck,
-    title: "1% flat, no chargebacks",
-    desc: "On-chain payments are final. No card fees, no rolling reserve, no friendly fraud. One flat 1% and you keep the rest.",
+    title: "Final, no chargebacks",
+    desc: "On-chain payments are final. No rolling reserve, no friendly fraud, no disputes weeks later.",
   },
 ];
 
@@ -79,12 +79,6 @@ export default function TerminalProductPage() {
             >
               Open the terminal
               <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/sandbox"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/[0.06]"
-            >
-              Try the checkout
             </Link>
           </div>
         </div>
@@ -141,7 +135,7 @@ export default function TerminalProductPage() {
             Ready to ring up your first stablecoin sale?
           </h2>
           <p className="mt-3 text-[15px] text-[#5c5c5c]">
-            Non-custodial, 1% flat, settles to your own wallet. No hardware to buy.
+            Non-custodial, settles to your own wallet. No hardware to buy.
           </p>
           <Link
             href="/onboarding"

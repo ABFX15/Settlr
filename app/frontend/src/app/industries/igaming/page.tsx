@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import IGamingClient from "./Client";
 
 export const metadata: Metadata = {
-  title: "iGaming Payments - Instant Stablecoin Deposits & Payouts | Offbank",
+  title: "iGaming Payments - Instant Stablecoin Payouts | Offbank",
   description:
-    "Stablecoin payment infrastructure for iGaming: crypto deposits at checkout and instant player withdrawals by email or wallet. 1% flat, no chargebacks, no processor to freeze you.",
+    "Stablecoin payment infrastructure for iGaming: instant player withdrawals by email or wallet and cross-border affiliate payouts. No chargebacks, no processor to freeze you.",
   alternates: { canonical: "/industries/igaming" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "iGaming Payments - Instant Stablecoin Deposits & Payouts",
+    title: "iGaming Payments - Instant Stablecoin Payouts",
     description:
-      "Crypto deposits + instant stablecoin payouts for online gaming. 1% flat, no chargebacks, global by default.",
+      "Instant stablecoin payouts for online gaming. No chargebacks, global by default.",
     url: "https://offbankpay.com/industries/igaming",
   },
 };

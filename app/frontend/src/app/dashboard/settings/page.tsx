@@ -62,8 +62,6 @@ interface MerchantSettings {
   acceptedStablecoins?: string[];
   /** Stablecoins available on this network (read-only, from the server). */
   supportedStablecoins?: string[];
-  /** Fee rate agreed with Offbank (read-only). */
-  pricing?: { feeBps: number };
 }
 
 const DEFAULT_SETTINGS: MerchantSettings = {
@@ -732,14 +730,6 @@ export default function SettingsPage() {
             );
           })}
         </div>
-        {settings.pricing && (
-          <p className="mt-4 text-xs text-[#8a8a8a]">
-            Your fee rate:{" "}
-            {settings.pricing.feeBps > 0
-              ? `${(settings.pricing.feeBps / 100).toFixed(2)}% per payment, as agreed with Offbank.`
-              : "set with your Offbank account manager based on your volume."}
-          </p>
-        )}
       </section>
 
       {/* ─── Multichain: accept Ethereum payments ─── */}

@@ -41,13 +41,13 @@ const resourceLinks = [
     href: "/compare",
     label: "Compare Providers",
     icon: Scale,
-    description: "Offbank vs cash, high-risk processors",
+    description: "Offbank vs wires and legacy processors",
   },
   {
     href: "/demo",
     label: "Demo",
     icon: Play,
-    description: "See a live B2B settlement",
+    description: "See a live cross-border settlement",
   },
   {
     href: "/docs",
@@ -65,28 +65,22 @@ const resourceLinks = [
 
 const productLinks = [
   {
-    href: "/widget",
-    label: "Checkout Widget",
-    icon: CreditCard,
-    description: "Embeddable stablecoin checkout for any site",
+    href: "/send-payments",
+    label: "Cross-Border Payments",
+    icon: Globe,
+    description: "Pay suppliers and partners in any country in seconds",
   },
   {
-    href: "/products/payment-links",
-    label: "Payment Links",
-    icon: LinkIcon,
-    description: "Shareable links for instant settlement",
+    href: "/products/on-off-ramp",
+    label: "On & Off-Ramp",
+    icon: Zap,
+    description: "Move between local currency and stablecoins",
   },
   {
     href: "/products/invoices",
     label: "Invoices",
     icon: FileText,
-    description: "B2B invoice settlement on-chain",
-  },
-  {
-    href: "/products/terminal",
-    label: "POS Terminal",
-    icon: QrCode,
-    description: "Take stablecoin payments in person",
+    description: "Bill overseas buyers and settle on-chain",
   },
   {
     href: "/developers",
@@ -94,41 +88,21 @@ const productLinks = [
     icon: Send,
     description: "Pay anyone in stablecoins by email or wallet",
   },
-  {
-    href: "/products/instant-cashout",
-    label: "Instant Cashout",
-    icon: Zap,
-    description: "Pay players & winners in seconds",
-  },
-  {
-    href: "/sandbox",
-    label: "Try the sandbox",
-    icon: Play,
-    description: "Run the checkout live - no funds needed",
-  },
 ];
 
-// We lead with two verticals. The wider restricted-commerce market lives on the
-// /industries hub ("also serving"), not the primary nav.
+// Cross-border trade leads; other sectors live on the /industries hub.
 const industryLinks = [
   {
-    href: "/industries/high-risk-ecommerce",
-    label: "High-Risk E-Commerce",
-    icon: ShoppingBag,
-    description:
-      "Drop-in stablecoin checkout + B2B invoicing for stores Stripe drops",
-  },
-  {
-    href: "/industries/igaming",
-    label: "iGaming & Online Gaming",
-    icon: Gamepad2,
-    description: "Instant stablecoin deposits and player payouts",
+    href: "/industries/international-wholesale",
+    label: "International Wholesale",
+    icon: Globe,
+    description: "Settle cross-border B2B trade without SWIFT delays",
   },
   {
     href: "/industries",
     label: "All Industries",
-    icon: Globe,
-    description: "Cannabis, CBD, firearms, cross-border & more",
+    icon: ShoppingBag,
+    description: "Every sector Offbank serves",
   },
 ];
 

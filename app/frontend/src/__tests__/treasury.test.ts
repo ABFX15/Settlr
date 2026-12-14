@@ -27,6 +27,7 @@ import {
     refundReservedFunds,
     getTreasuryTransactions,
     calculatePayoutFee,
+    reservedFeeForPayout,
     type MerchantBalance,
 } from "../lib/db";
 
@@ -122,21 +123,25 @@ describe("Treasury — Deposit", () => {
 // ---------------------------------------------------------------------------
 
 describe("Treasury — Fee Calculation", () => {
-    it("should be 1% for amounts >= $25", () => {
-        expect(calculatePayoutFee(100)).to.equal(1);
-        expect(calculatePayoutFee(1000)).to.equal(10);
-        expect(calculatePayoutFee(50)).to.equal(0.5);
+    it("charges nothing when the customer has no agreed rate", () => {
+        expect(calculatePayoutFee(100)).to.equal(0);
+        expect(calculatePayoutFee(1, 0)).to.equal(0);
     });
 
-    it("should have a $0.25 minimum fee", () => {
-        expect(calculatePayoutFee(1)).to.equal(0.25);
-        expect(calculatePayoutFee(10)).to.equal(0.25);
-        expect(calculatePayoutFee(24)).to.equal(0.25);
+    it("applies the customer's rate in basis points, with no minimum", () => {
+        expect(calculatePayoutFee(100, 100)).to.equal(1);
+        expect(calculatePayoutFee(1000, 25)).to.equal(2.5);
+        expect(calculatePayoutFee(1, 100)).to.equal(0.01);
     });
 
-    it("should return $0.25 for $25 exactly", () => {
-        // 25 * 0.01 = 0.25, same as minimum
-        expect(calculatePayoutFee(25)).to.equal(0.25);
+    it("releases a payout at the rate it was reserved at", () => {
+        expect(reservedFeeForPayout({ amount: 200, metadata: { platformFeeBps: "50" } })).to.equal(1);
+        expect(reservedFeeForPayout({ amount: 200, metadata: { platformFeeBps: "0" } })).to.equal(0);
+    });
+
+    it("releases payouts created before per-customer rates at the old 1% (min $0.25)", () => {
+        expect(reservedFeeForPayout({ amount: 200 })).to.equal(2);
+        expect(reservedFeeForPayout({ amount: 10, metadata: {} })).to.equal(0.25);
     });
 });
 
@@ -149,7 +154,7 @@ describe("Treasury — Reserve Funds", () => {
         const mid = uid();
         await creditMerchantBalance(mid, 1000);
 
-        const fee = calculatePayoutFee(100);
+        const fee = calculatePayoutFee(100, 100);
         const result = await reservePayoutFunds(mid, 100, fee, "pay_test_001");
 
         expect(result.success).to.be.true;
@@ -161,7 +166,7 @@ describe("Treasury — Reserve Funds", () => {
         const mid = uid();
         await creditMerchantBalance(mid, 10);
 
-        const fee = calculatePayoutFee(500);
+        const fee = calculatePayoutFee(500, 100);
         const result = await reservePayoutFunds(mid, 500, fee, "pay_test_002");
 
         expect(result.success).to.be.false;
@@ -189,7 +194,7 @@ describe("Treasury — Release Funds", () => {
         await creditMerchantBalance(mid, 1000);
 
         const payoutAmount = 100;
-        const fee = calculatePayoutFee(payoutAmount);
+        const fee = calculatePayoutFee(payoutAmount, 100);
         await reservePayoutFunds(mid, payoutAmount, fee, "pay_release_001");
 
         const bal = await releasePayoutFunds(mid, payoutAmount, fee, "pay_release_001");
@@ -223,7 +228,7 @@ describe("Treasury — Refund Funds", () => {
         const mid = uid();
         await creditMerchantBalance(mid, 1000);
 
-        const fee = calculatePayoutFee(100);
+        const fee = calculatePayoutFee(100, 100);
         await reservePayoutFunds(mid, 100, fee, "pay_refund_001");
 
         const bal = await refundReservedFunds(mid, 100, fee, "pay_refund_001");
@@ -294,7 +299,7 @@ describe("Treasury — Full Payout Lifecycle", () => {
         expect(bal.available).to.equal(500);
 
         // 2. Reserve payout of $200 + fee
-        const fee = calculatePayoutFee(200); // $2
+        const fee = calculatePayoutFee(200, 100); // $2
         const res = await reservePayoutFunds(mid, 200, fee, "pay_lifecycle_001");
         expect(res.success).to.be.true;
         expect(res.balance!.available).to.equal(500 - 200 - fee);
@@ -324,7 +329,7 @@ describe("Treasury — Full Refund Lifecycle", () => {
 
         await creditMerchantBalance(mid, 300);
 
-        const fee = calculatePayoutFee(100); // $1
+        const fee = calculatePayoutFee(100, 100); // $1
         const res = await reservePayoutFunds(mid, 100, fee, "pay_refund_life_001");
         expect(res.success).to.be.true;
 
@@ -352,8 +357,8 @@ describe("Treasury — Edge Cases", () => {
         await creditMerchantBalance(mid, 1000);
 
         // Reserve two payouts
-        const fee1 = calculatePayoutFee(100); // 1
-        const fee2 = calculatePayoutFee(200); // 2
+        const fee1 = calculatePayoutFee(100, 100); // 1
+        const fee2 = calculatePayoutFee(200, 100); // 2
         await reservePayoutFunds(mid, 100, fee1, "pay_multi_001");
         await reservePayoutFunds(mid, 200, fee2, "pay_multi_002");
 

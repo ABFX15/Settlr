@@ -51,55 +51,55 @@ function AnimatedCount({
 
 const cards = [
   {
-    stat: "$34B",
-    countTo: 34,
-    prefix: "$",
-    suffix: "B",
-    desc: "US high-risk commerce TAM banks won't reliably serve, including high-risk e-commerce, iGaming, CBD, hemp, firearms, cross-border wholesale, and cannabis",
+    stat: "190+",
+    countTo: 190,
+    prefix: "",
+    suffix: "+",
+    desc: "Countries a stablecoin payment can reach, day or night, weekends included",
     img: "/nobg-globe.png",
     span: "sm:col-span-2",
     bg: "#ffffff",
     accent: false,
   },
   {
-    stat: "$4B",
-    countTo: 4,
-    prefix: "$",
-    suffix: "B",
-    desc: "Unpaid B2B receivables in high-friction wholesale verticals",
-    img: "/nobg-dollar.png",
-    span: "",
-    bg: "#ffffff",
-    accent: false,
-  },
-  {
-    stat: "300 days",
-    countTo: 300,
-    prefix: "",
+    stat: "1-5 days",
+    countTo: 5,
+    prefix: "1-",
     suffix: " days",
-    desc: "Average collection placement time",
+    desc: "What an international wire can take to land through correspondent banks",
     img: "/nobg-clock.png",
     span: "",
     bg: "#ffffff",
     accent: false,
   },
   {
-    stat: "The Opportunity",
+    stat: "3",
+    countTo: 3,
+    prefix: "",
+    suffix: "",
+    desc: "Dollar stablecoins supported: USDC, USDT, and USDG",
+    img: "/nobg-dollar.png",
+    span: "",
+    bg: "#ffffff",
+    accent: false,
+  },
+  {
+    stat: "Local to local",
     countTo: null,
     prefix: "",
     suffix: "",
-    desc: "Stablecoin settlement built for industries banks won't serve. Until now.",
+    desc: "Local currency in, stablecoins across the border, local currency out.",
     img: "/nobg-shield.png",
     span: "",
     bg: "#2b5cff",
     accent: true,
   },
   {
-    stat: "5-9%",
-    countTo: 9,
-    prefix: "5-",
-    suffix: "%",
-    desc: "What high-risk processors charge, because they can",
+    stat: "24/7",
+    countTo: 24,
+    prefix: "",
+    suffix: "/7",
+    desc: "Settlement that doesn't wait for banking hours or cut-off times",
     img: "/nobg-document.png",
     span: "",
     bg: "#ffffff",
@@ -127,14 +127,14 @@ export function BentoCards() {
             style={{ fontFamily: "var(--font-jetbrains), monospace", color: t.green }}
           >
             <span className="h-px w-7 shrink-0" style={{ background: t.green, opacity: 0.55 }} />
-            The opportunity
+            Why now
           </p>
           <h2
             className="text-[32px] leading-[1.1] tracking-[-0.035em] font-normal sm:text-[48px]"
             style={{ color: t.ink, fontFamily: t.sans }}
           >
-            Your bank can pull the plug tomorrow. The rail you settle on
-            shouldn&apos;t.
+            International payments still run on banking hours. Yours
+            don&apos;t have to.
           </h2>
         </motion.div>
 

@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Live Demo - B2B Settlement Rail for Restricted Commerce",
   description:
-    "See how Offbank settles B2B invoices in under 5 seconds. Non-custodial, 1% flat, with a cryptographic audit trail. Try payment links and invoice settlement live.",
+    "See how Offbank settles B2B invoices in under 5 seconds. Non-custodial, with a cryptographic audit trail. Try invoice settlement live.",
   keywords: [
     "cannabis B2B settlement demo",
     "stablecoin invoice settlement",
     "non-custodial payment demo",
-    "stablecoin B2B payment link",
+    "stablecoin B2B invoice",
     "restricted commerce settlement",
   ],
   alternates: { canonical: "/demo" },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: "Offbank",
     title: "Offbank Demo - B2B Settlement Rail in Action",
     description:
-      "Create a payment link or settle a B2B invoice. Non-custodial, instant, with an on-chain audit trail.",
+      "Settle a B2B invoice in stablecoins. Non-custodial, instant, with an on-chain audit trail.",
     url: "https://offbankpay.com/demo",
     images: [
       {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Offbank Demo - B2B Settlement Rail",
     description:
-      "Non-custodial B2B settlement in under 5 seconds. Try payment links and invoice settlement live.",
+      "Non-custodial B2B settlement in under 5 seconds. Try invoice settlement live.",
     images: ["/twitter-image?v=3"],
   },
 };

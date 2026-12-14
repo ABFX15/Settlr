@@ -4,7 +4,7 @@ import FirearmsClient from "./Client";
 export const metadata: Metadata = {
   title: "Firearms & Ammunition Payments, Stablecoin Settlement | Offbank",
   description:
-    "Stablecoin settlement for FFL holders, ammunition manufacturers, and firearms accessories brands. No more PayPal bans or Stripe deboards. 1% flat stablecoin settlement.",
+    "Stablecoin settlement for FFL holders, ammunition manufacturers, and firearms accessories brands. No more PayPal bans or Stripe deboards.",
   alternates: { canonical: "/industries/firearms" },
   robots: { index: false, follow: true },
   openGraph: {

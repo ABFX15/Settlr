@@ -91,7 +91,7 @@ const features: {
     ],
   },
   {
-    category: "Settlement & Cost",
+    category: "Settlement",
     rows: [
       {
         label: "Time to cash",
@@ -99,26 +99,13 @@ const features: {
         note: "Offbank settles on Solana in under 2 seconds. ACH takes 2-5 business days. High-risk processors hold funds 3-7 days plus rolling reserves.",
       },
       {
-        label: "Processing fees",
-        values: ["1% flat", "Varies", "5-9%+", "0.5-2%"],
-        note: "High-risk merchant accounts for cannabis typically charge 5-9% with rolling reserves of 10-20% held for up to 6 months.",
-      },
-      {
         label: "Rolling reserves",
         values: [false, false, "10-20%", false],
-      },
-      {
-        label: "Monthly fees",
-        values: ["$0", "Varies", "$50-$500+", "From $0"],
+        note: "High-risk merchant accounts for cannabis typically hold rolling reserves of 10-20% for up to 6 months.",
       },
       {
         label: "Weekend & holiday settlement",
         values: [true, false, false, true],
-      },
-      {
-        label: "Cost on $500K/month",
-        values: ["$5,000", "Varies", "$25K-$45K", "$2.5K-$10K"],
-        note: "A cannabis distributor processing $500K/month pays $5,000 on Offbank vs. $25,000-$45,000 on a typical high-risk processor.",
       },
     ],
   },
@@ -232,8 +219,8 @@ export default function ComparePage() {
             },
             {
               icon: DollarSign,
-              title: "Lower the cost of getting paid",
-              text: "1% flat instead of high-risk processing fees that can reach 5-9%+.",
+              title: "No rolling reserves",
+              text: "High-risk processors hold back 10-20% of your revenue for months. Final settlement means nothing is held.",
               color: "#2b5cff",
             },
             {
@@ -387,10 +374,6 @@ export default function ComparePage() {
                 {
                   icon: Bell,
                   text: "Stop chasing invoices manually",
-                },
-                {
-                  icon: DollarSign,
-                  text: "Lower high-risk processing costs from 5-9% to 1%",
                 },
                 {
                   icon: BarChart3,

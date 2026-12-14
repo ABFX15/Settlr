@@ -63,49 +63,14 @@ function R({
 /* ── Comparison data ───────────────────────────────────── */
 const comparisonRows = [
   {
-    category: "Pricing",
+    category: "Risk & Control",
     items: [
-      {
-        label: "Transaction fee",
-        highRisk: "5-9% per transaction",
-        offbank: "1% flat",
-        winner: "offbank",
-      },
-      {
-        label: "Monthly account fee",
-        highRisk: "$500-$2,000/month",
-        offbank: "$0",
-        winner: "offbank",
-      },
-      {
-        label: "Setup / onboarding fee",
-        highRisk: "$1,000-$5,000",
-        offbank: "$0",
-        winner: "offbank",
-      },
       {
         label: "Rolling reserve",
         highRisk: "10-20% held for 6 months",
         offbank: "None, non-custodial",
         winner: "offbank",
       },
-      {
-        label: "Chargeback fee",
-        highRisk: "$25-$50 per dispute",
-        offbank: "N/A, chargebacks impossible",
-        winner: "offbank",
-      },
-      {
-        label: "Annual cost on $2M revenue",
-        highRisk: "$100,000-$180,000+",
-        offbank: "$20,000",
-        winner: "offbank",
-      },
-    ],
-  },
-  {
-    category: "Risk & Control",
-    items: [
       {
         label: "Account freeze risk",
         highRisk: "High, bank can freeze anytime",
@@ -208,7 +173,7 @@ const comparisonRows = [
 const faqs = [
   {
     q: "How much do high-risk payment processors charge cannabis businesses?",
-    a: "Traditional high-risk payment processors charge cannabis businesses between 5% and 9% per transaction, plus monthly fees of $500-$2,000 and setup fees of $1,000-$5,000. A business processing $2M annually pays $100,000-$180,000+ in total processing costs. Offbank charges 1% flat with no monthly fees, setup fees, or rolling reserves, $20,000 on the same volume.",
+    a: "Traditional high-risk payment processors charge cannabis businesses between 5% and 9% per transaction, plus monthly fees of $500-$2,000 and setup fees of $1,000-$5,000. A business processing $2M annually pays $100,000-$180,000+ in total processing costs.",
   },
   {
     q: "What happens when a high-risk merchant account freezes cannabis business funds?",
@@ -220,7 +185,7 @@ const faqs = [
   },
   {
     q: "Why is Offbank better than PayQwick or Safe Harbor Financial for cannabis?",
-    a: "PayQwick and Safe Harbor Financial are traditional high-risk processors that charge 5-8% fees, require rolling reserves, and depend on banking relationships that can terminate without notice. Offbank operates on blockchain infrastructure, 1% flat fee, no reserves, no account freezes, instant settlement. The trade-off is that Offbank settles in stablecoins rather than fiat, though off-ramp integrations allow conversion to USD.",
+    a: "PayQwick and Safe Harbor Financial are traditional high-risk processors that charge 5-8% fees, require rolling reserves, and depend on banking relationships that can terminate without notice. Offbank operates on blockchain infrastructure, no reserves, no account freezes, instant settlement. The trade-off is that Offbank settles in stablecoins rather than fiat, though off-ramp integrations allow conversion to USD.",
   },
 ];
 
@@ -228,28 +193,24 @@ const faqs = [
 const processors = [
   {
     name: "PayQwick",
-    fee: "6-8%",
     reserve: "15%",
     settlement: "3-5 days",
     risk: "Bank partner terminated in 2023",
   },
   {
     name: "Safe Harbor Financial",
-    fee: "5-7%",
     reserve: "10-15%",
     settlement: "3-7 days",
     risk: "Limited state availability",
   },
   {
     name: "Aeropay",
-    fee: "3-5%",
     reserve: "10%",
     settlement: "2-3 days",
     risk: "ACH-based, NACHA rejection risk",
   },
   {
     name: "CanPay",
-    fee: "3.5-5%",
     reserve: "10%",
     settlement: "2-5 days",
     risk: "Debit-based, bank partner dependent",
@@ -295,7 +256,7 @@ export default function OffbankVsHighRiskPage() {
             headline:
               "Offbank vs High-Risk Merchant Accounts: Cannabis Payment Processing Comparison 2026",
             description:
-              "High-risk merchant processors charge cannabis businesses 5-9% with rolling reserves and account freeze risk. Offbank provides non-custodial stablecoin settlement at 1% flat with no reserves and zero freeze risk.",
+              "High-risk merchant processors charge cannabis businesses 5-9% with rolling reserves and account freeze risk. Offbank provides non-custodial stablecoin settlement with no reserves and zero freeze risk.",
             author: {
               "@type": "Organization",
               name: "Offbank",
@@ -376,8 +337,8 @@ export default function OffbankVsHighRiskPage() {
           <p className="sr-only">
             Traditional high-risk payment processors charge cannabis businesses
             between 5% and 9% per transaction with rolling reserves of 10-20%.
-            Offbank provides an alternative non-custodial stablecoin rail at a 1%
-            flat fee with no reserves, no account freeze risk, and sub-second
+            Offbank provides an alternative non-custodial stablecoin rail
+            with no reserves, no account freeze risk, and sub-second
             settlement on Solana.
           </p>
         </div>
@@ -390,9 +351,9 @@ export default function OffbankVsHighRiskPage() {
             <div className="grid grid-cols-2 gap-y-10 sm:grid-cols-4">
               {[
                 { value: "5-9%", label: "High-risk processor fee" },
-                { value: "1%", label: "Offbank flat fee" },
                 { value: "10-20%", label: "Rolling reserve (theirs)" },
                 { value: "0%", label: "Rolling reserve (ours)" },
+                { value: "< 2 sec", label: "Offbank settlement" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <p className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -422,7 +383,7 @@ export default function OffbankVsHighRiskPage() {
               How Offbank compares to named processors
             </h2>
             <p className="mt-5 text-lg" style={{ color: p.slate }}>
-              Real fee data from the top cannabis payment processors.
+              Reserve, settlement and risk data from the top cannabis payment processors.
             </p>
           </R>
 
@@ -433,18 +394,17 @@ export default function OffbankVsHighRiskPage() {
             >
               {/* Header */}
               <div
-                className="grid grid-cols-5 gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-wider"
+                className="grid grid-cols-4 gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-wider"
                 style={{ background: p.bgMuted, color: p.muted }}
               >
                 <div>Provider</div>
-                <div className="text-center">Fee</div>
                 <div className="text-center">Reserve</div>
                 <div className="text-center">Settlement</div>
                 <div className="text-center">Risk</div>
               </div>
               {/* Offbank row */}
               <div
-                className="grid grid-cols-5 gap-2 px-6 py-5 text-sm"
+                className="grid grid-cols-4 gap-2 px-6 py-5 text-sm"
                 style={{
                   background: "rgba(27,107,74,0.04)",
                   borderTop: `1px solid ${p.border}`,
@@ -452,12 +412,6 @@ export default function OffbankVsHighRiskPage() {
               >
                 <div className="font-bold" style={{ color: p.green }}>
                   Offbank
-                </div>
-                <div
-                  className="text-center font-semibold"
-                  style={{ color: p.green }}
-                >
-                  1% flat
                 </div>
                 <div
                   className="text-center font-semibold"
@@ -482,7 +436,7 @@ export default function OffbankVsHighRiskPage() {
               {processors.map((proc, i) => (
                 <div
                   key={proc.name}
-                  className="grid grid-cols-5 gap-2 px-6 py-5 text-sm"
+                  className="grid grid-cols-4 gap-2 px-6 py-5 text-sm"
                   style={{
                     background: i % 2 === 0 ? p.white : p.bgSubtle,
                     borderTop: `1px solid ${p.border}`,
@@ -490,9 +444,6 @@ export default function OffbankVsHighRiskPage() {
                 >
                   <div className="font-medium" style={{ color: p.navy }}>
                     {proc.name}
-                  </div>
-                  <div className="text-center" style={{ color: p.red }}>
-                    {proc.fee}
                   </div>
                   <div className="text-center" style={{ color: p.amber }}>
                     {proc.reserve}
@@ -733,7 +684,7 @@ export default function OffbankVsHighRiskPage() {
                   className="mx-auto mt-6 max-w-md text-lg"
                   style={{ color: "rgba(255,255,255,0.55)" }}
                 >
-                  1% flat. No reserves. No account freezes. Non-custodial
+                  No reserves. No account freezes. Non-custodial
                   stablecoin settlement that no bank can interfere with.
                 </p>
                 <div className="mt-12 flex flex-wrap items-center justify-center gap-4">

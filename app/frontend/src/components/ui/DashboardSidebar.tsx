@@ -27,7 +27,7 @@ import {
   QrCode,
   Receipt,
   Settings,
-  Link2,
+  Landmark,
   Users,
 } from "lucide-react";
 
@@ -43,12 +43,12 @@ const navItems = [
   },
   { href: "/dashboard/invoices", icon: FileText, label: "Invoices" },
   { href: "/dashboard/terminal", icon: QrCode, label: "Terminal" },
-  { href: "/dashboard/payment-links", icon: Link2, label: "Payment Links" },
   { href: "/dashboard/suppliers", icon: Send, label: "Pay Suppliers" },
   { href: "/dashboard/approvals", icon: ShieldCheck, label: "Approvals" },
   { href: "/dashboard/team", icon: Users, label: "Team" },
   { href: "/dashboard/affiliates", icon: Users, label: "Affiliate Payouts" },
   { href: "/dashboard/treasury", icon: Wallet, label: "Treasury" },
+  { href: "/dashboard/offramp", icon: Landmark, label: "Cash Out" },
   { href: "/dashboard/transactions", icon: Receipt, label: "Transactions" },
   { href: "/dashboard/analytics", icon: BarChart3, label: "Analytics" },
   { href: "/dashboard/reports", icon: ClipboardList, label: "Reports" },

@@ -339,7 +339,7 @@ export default function InvoicesPage() {
                   >
                     Settled in 3.2s ·{" "}
                     <span style={{ color: p.muted }}>
-                      Tx 5Kj8...mQ2r · Fee $475 (1%)
+                      Tx 5Kj8...mQ2r
                     </span>
                   </span>
                 </div>
@@ -356,8 +356,8 @@ export default function InvoicesPage() {
             <div className="grid grid-cols-2 gap-y-10 sm:grid-cols-4">
               {[
                 { value: "<5s", label: "Settlement time" },
-                { value: "$0", label: "Monthly fee" },
-                { value: "1%", label: "Per transaction" },
+                { value: "3", label: "Stablecoins supported" },
+                { value: "24/7", label: "Settlement availability" },
                 { value: "On-chain", label: "Audit trail" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
@@ -516,8 +516,6 @@ export default function InvoicesPage() {
                     <div className="mt-3 space-y-1.5">
                       {[
                         ["Total", "$47,500.00"],
-                        ["Fee (1%)", "$475.00"],
-                        ["Net received", "$47,025.00"],
                         ["Time to finality", "3.2s"],
                       ].map(([label, value]) => (
                         <div
@@ -633,7 +631,7 @@ export default function InvoicesPage() {
                       ["Tx Hash", "5Kj8...mQ2r"],
                       ["Block", "284,291,003"],
                       ["Amount", "$47,500 USD"],
-                      ["Fee", "$475 (1%)"],
+                      ["Status", "Finalized"],
                       ["From", "GreenLeaf Farms"],
                       ["To", "Pacific Distributors"],
                     ].map(([label, value]) => (
@@ -734,7 +732,11 @@ export default function InvoicesPage() {
                       us: "< 5 seconds",
                       them: "3-5 business days",
                     },
-                    { label: "Fees", us: "1% flat", them: "5-9% + hidden" },
+                    {
+                      label: "Availability",
+                      us: "24/7, weekends included",
+                      them: "Banking hours and cut-offs",
+                    },
                     {
                       label: "Custody risk",
                       us: "Non-custodial",

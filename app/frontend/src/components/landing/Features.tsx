@@ -8,14 +8,24 @@ import { SectionHeader } from "./SectionHeader";
 
 const features = [
   {
-    title: "Send Invoice\n→ Get Paid",
-    desc: "Send invoice → get paid instantly. No banks, no delays.",
-    img: "/nobg-document.png",
+    title: "Pay Abroad\nin Seconds",
+    desc: "Send a supplier or partner payment to any country. It settles on-chain in seconds, not days.",
+    img: "/nobg-globe.png",
   },
   {
-    title: "Plug Into\nYour OMS",
-    desc: "LeafLink, Shopify, or your custom stack. Webhook in, stablecoin payment link out. REST API for everything else.",
-    img: "/nobg-globe.png",
+    title: "On-Ramp From\nLocal Currency",
+    desc: "Move from local currency into USDC, USDT, or USDG through licensed on-ramp partners.",
+    img: "/nobg-dollar.png",
+  },
+  {
+    title: "Off-Ramp to\nLocal Rails",
+    desc: "Cash out to a local bank account by ACH, wire, SEPA, and other local payout methods.",
+    img: "/nobg-envelope.png",
+  },
+  {
+    title: "Invoice\nOverseas Buyers",
+    desc: "Send an invoice by email. Your buyer pays from anywhere and you are settled in seconds.",
+    img: "/nobg-document.png",
   },
   {
     title: "Compliance\nBuilt In",
@@ -23,19 +33,9 @@ const features = [
     img: "/nobg-shield.png",
   },
   {
-    title: "No Account\nFreezes",
-    desc: "Non-custodial means no one holds your funds. No one can freeze them.",
+    title: "You Hold\nthe Keys",
+    desc: "Non-custodial multisig vaults with approvals. No one else holds your funds in transit.",
     img: "/nobg-padlock.png",
-  },
-  {
-    title: "Cash Out\nto USD",
-    desc: "Cash out stablecoins to USD via ACH, Wire, or SEPA. Bank deposit in 1-2 business days.",
-    img: "/nobg-dollar.png",
-  },
-  {
-    title: "1% Flat\nFee",
-    desc: "Not 5-9% like high-risk processors. One percent, every transaction, no surprises.",
-    img: "/nobg-envelope.png",
   },
 ];
 
@@ -115,7 +115,7 @@ export function Features() {
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="Features"
-          title="Everything you need to settle"
+          title="Everything you need to move money across borders"
           subtitle="One platform for restricted and high-friction commerce: accept, invoice, pay out, and cash out in stablecoins."
         />
 

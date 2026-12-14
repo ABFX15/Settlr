@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Documentation, Settlement API Reference",
   description:
-    "Integrate Offbank non-custodial stablecoin settlement in under 30 minutes. REST API, webhooks, and React components for high-risk B2B settlement on Solana.",
+    "Integrate Offbank non-custodial stablecoin settlement in under 30 minutes. REST API, SDK, and webhooks for cross-border payments on Solana.",
   keywords: [
     "settlement API documentation",
     "dollar stablecoin settlement API",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Offbank",
     title: "Offbank Docs, Settlement API Reference",
     description:
-      "REST API, webhooks, and React components for non-custodial stablecoin settlement. Integrate in under 30 minutes.",
+      "REST API, SDK, and webhooks for non-custodial cross-border stablecoin payments. Integrate in under 30 minutes.",
     url: "https://offbankpay.com/docs",
     images: [
       {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Offbank Docs, Settlement API Reference",
     description:
-      "Integrate non-custodial stablecoin settlement in under 30 minutes. REST API, webhooks, React components.",
+      "Integrate non-custodial stablecoin settlement in under 30 minutes. REST API, SDK, webhooks.",
     images: ["/twitter-image?v=3"],
   },
 };
@@ -51,10 +51,9 @@ export default function DocsLayout({
         <h1>Offbank Documentation, Settlement API Reference</h1>
         <p>
           Integrate Offbank non-custodial stablecoin settlement in under 30 minutes.
-          REST API, webhooks, and React components for high-risk B2B settlement
-          on Solana. Topics include: Getting Started, LeafLink integration,
-          Invoices &amp; Payments, Dashboard, REST API reference, Webhooks,
-          Integrations, and Troubleshooting.
+          REST API, SDK, and webhooks for cross-border payments on Solana.
+          Topics include: Getting Started, Invoices &amp; Payouts, Dashboard,
+          REST API reference, Webhooks, and Troubleshooting.
         </p>
       </div>
       {children}

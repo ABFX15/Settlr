@@ -253,12 +253,7 @@ export default function PrivacyPage() {
       }));
       setCurrentStep(3);
       addLog("✅ Payment settled on Solana base layer!");
-      addLog(
-        `   Merchant receives: ${
-          (session.amount - session.feeAmount) / 1e6
-        } USDC`,
-      );
-      addLog(`   Platform fee: ${session.feeAmount / 1e6} USDC`);
+      addLog(`   Settled amount: ${session.amount / 1e6} USDC`);
     } catch (e: any) {
       setError(e.message);
       addLog(`❌ ${e.message}`);
@@ -498,30 +493,13 @@ export default function PrivacyPage() {
                   />
                 </div>
 
-                {/* Fee display */}
+                {/* Amount summary */}
                 <div className="mb-6 rounded-lg border border-[#dedede] bg-white/[0.02] p-3">
-                  <div className="flex justify-between text-xs">
+                  <div className="flex justify-between text-xs font-medium">
                     <span className="text-[#8a8a8a]">Amount</span>
-                    <span className="text-[#5c5c5c]">
+                    <span className="text-purple-300">
                       {(session.amount / 1e6).toFixed(2)} USDC
                     </span>
-                  </div>
-                  <div className="mt-1 flex justify-between text-xs">
-                    <span className="text-[#8a8a8a]">Platform fee (1%)</span>
-                    <span className="text-[#5c5c5c]">
-                      {(session.feeAmount / 1e6).toFixed(2)} USDC
-                    </span>
-                  </div>
-                  <div className="mt-2 border-t border-[#dedede] pt-2">
-                    <div className="flex justify-between text-xs font-medium">
-                      <span className="text-[#8a8a8a]">Merchant receives</span>
-                      <span className="text-purple-300">
-                        {((session.amount - session.feeAmount) / 1e6).toFixed(
-                          2,
-                        )}{" "}
-                        USDC
-                      </span>
-                    </div>
                   </div>
                 </div>
 
@@ -655,14 +633,6 @@ export default function PrivacyPage() {
                         </span>
                       </p>
                       <p className="text-[#8a8a8a]">
-                        fee:{" "}
-                        <span className="text-[#2b5cff]/60">████████</span>
-                        <span className="text-[#2b5cff]">
-                          {" "}
-                          // hidden in TEE
-                        </span>
-                      </p>
-                      <p className="text-[#8a8a8a]">
                         customer:{" "}
                         <span className="text-[#2b5cff]/60">████████████</span>
                         <span className="text-[#2b5cff]">
@@ -717,21 +687,6 @@ export default function PrivacyPage() {
                           {(session.amount / 1e6).toFixed(2)} USDC
                         </span>
                         <span className="text-[#8a8a8a]"> // revealed</span>
-                      </p>
-                      <p className="text-[#5c5c5c]">
-                        fee:{" "}
-                        <span className="text-[#d29500]">
-                          {(session.feeAmount / 1e6).toFixed(2)} USDC
-                        </span>
-                      </p>
-                      <p className="text-[#5c5c5c]">
-                        merchant_receives:{" "}
-                        <span className="text-[#2b5cff]">
-                          {((session.amount - session.feeAmount) / 1e6).toFixed(
-                            2,
-                          )}{" "}
-                          USDC
-                        </span>
                       </p>
                       <p className="text-[#5c5c5c]">
                         status: <span className="text-[#2b5cff]">Settled</span>

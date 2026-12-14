@@ -14,7 +14,6 @@ import {
   Rocket,
   ExternalLink,
   Vault,
-  Plug,
   Package,
 } from "lucide-react";
 
@@ -25,7 +24,6 @@ const docsTabs = [
   { id: "dashboard", label: "Dashboard", icon: Vault },
   { id: "api", label: "REST API", icon: Code2 },
   { id: "webhooks", label: "Webhooks", icon: Webhook },
-  { id: "integrations", label: "Integrations", icon: Plug },
   { id: "troubleshooting", label: "Troubleshooting", icon: HelpCircle },
 ];
 
@@ -36,7 +34,6 @@ type TabId =
   | "dashboard"
   | "api"
   | "webhooks"
-  | "integrations"
   | "troubleshooting";
 
 export default function DocsPage() {
@@ -129,9 +126,9 @@ function DocsPageInner() {
               <div className="mb-10">
                 <h1 className="text-4xl font-bold mb-4">Documentation</h1>
                 <p className="text-xl text-[#5c5c5c]">
-                  Accept stablecoins, send instant payouts, and invoice - from a
-                  one-line widget, the SDK, or the dashboard. Pick a section to
-                  get going.
+                  Invoice in stablecoins, send cross-border payouts, and cash
+                  out to local currency - from the SDK, the REST API, or the
+                  dashboard. Pick a section to get going.
                 </p>
                 <p className="mt-4 text-sm text-[#8a8a8a]">
                   Building an integration?{" "}
@@ -169,7 +166,6 @@ function DocsPageInner() {
                 {activeTab === "dashboard" && <DashboardContent />}
                 {activeTab === "api" && <APIContent />}
                 {activeTab === "webhooks" && <WebhooksContent />}
-                {activeTab === "integrations" && <IntegrationsContent />}
                 {activeTab === "troubleshooting" && <TroubleshootingContent />}
               </div>
             </div>
@@ -193,39 +189,30 @@ function QuickStartContent() {
       <section>
         <h2 className="text-2xl font-bold mb-4">Get started</h2>
         <p className="text-[#8a8a8a] mb-6">
-          Offbank is self-custodial stablecoin payment infrastructure for merchants
-          processors won&apos;t touch - high-risk e-commerce and iGaming. Accept
-          payments, send instant payouts, and invoice in stablecoins. Funds settle
-          straight to a wallet you control, in under a second, 1% flat.
+          Offbank is non-custodial stablecoin infrastructure for cross-border
+          B2B payments. Invoice customers abroad, pay suppliers and partners
+          by email, and cash out to local currency through local bank rails.
+          Funds settle to a vault you control, in seconds.
         </p>
 
-        {/* Three ways to integrate */}
-        <h3 className="text-xl font-semibold mb-4">Three ways to integrate</h3>
-        <div className="grid md:grid-cols-3 gap-4 mb-12">
-          <div className="rounded-xl border border-[#dedede] p-5">
-            <span className="text-2xl">🛒</span>
-            <h4 className="font-semibold mt-3 mb-1">Checkout widget</h4>
-            <p className="text-sm text-[#8a8a8a]">
-              One <code className="font-mono text-[12px]">&lt;script&gt;</code>{" "}
-              tag adds a stablecoin pay button to any store. Best for
-              e-commerce checkout.
-            </p>
-          </div>
+        {/* Two ways to integrate */}
+        <h3 className="text-xl font-semibold mb-4">Two ways to integrate</h3>
+        <div className="grid md:grid-cols-2 gap-4 mb-12">
           <div className="rounded-xl border border-[#dedede] p-5">
             <span className="text-2xl">⚡</span>
             <h4 className="font-semibold mt-3 mb-1">SDK / REST API</h4>
             <p className="text-sm text-[#8a8a8a]">
               <code className="font-mono text-[12px]">@offbank/sdk</code> for
-              invoices, checkout sessions, and instant payouts. Best for iGaming
-              &amp; backends.
+              invoices, payouts, and webhook verification. Best for backends
+              and automated payment runs.
             </p>
           </div>
           <div className="rounded-xl border border-[#dedede] p-5">
             <span className="text-2xl">🧾</span>
             <h4 className="font-semibold mt-3 mb-1">Dashboard</h4>
             <p className="text-sm text-[#8a8a8a]">
-              Create invoices and payment links by hand - no code. Best for
-              wholesale billing and one-offs.
+              Create invoices, pay suppliers, approve payments from your
+              multisig vault, and cash out - no code.
             </p>
           </div>
         </div>
@@ -249,58 +236,63 @@ function QuickStartContent() {
         <h3 className="text-xl font-semibold mb-3">2. Install the SDK</h3>
         <CodeBlock language="bash">{`npm install @offbank/sdk`}</CodeBlock>
         <p className="text-[#8a8a8a] text-sm mt-4 mb-3">
-          Create a checkout session - the amount is fixed server-side, so it
-          can&apos;t be tampered with:
+          Create an invoice - the buyer gets an email with a hosted pay page
+          and pays in stablecoins:
         </p>
         <CodeBlock language="typescript">
           {`import { Offbank } from "@offbank/sdk";
 
 const offbank = new Offbank({ apiKey: process.env.OFFBANK_API_KEY! });
 
-const session = await offbank.checkout.sessions.create({
-  merchantWallet: "DjLFeMQ3...rSQV",
-  merchantName: "My Store",
-  amount: 74.0,                      // whole USDC
-  successUrl: "https://store.com/thanks",
-  cancelUrl: "https://store.com/cart",
-  webhookUrl: "https://store.com/api/offbank-webhook",
+const invoice = await offbank.invoices.create({
+  buyerName: "Acme Imports GmbH",
+  buyerEmail: "ap@acme-imports.example",
+  lineItems: [
+    { description: "Order #4421", quantity: 1, unitPrice: 47500 },
+  ],
+  dueDate: "2027-02-01",
+  memo: "Net 30",
 });
 
-// Redirect the buyer to session.url - or hand session.id to the widget.
-console.log(session.url);`}
+// The buyer was emailed this link - you can also share it yourself.
+console.log(invoice.invoiceUrl);`}
         </CodeBlock>
 
-        {/* Widget quickstart */}
+        {/* Cross-border payout */}
         <h3 className="text-xl font-semibold mb-3 mt-10">
-          Or drop in the checkout widget
+          3. Send a cross-border payout
         </h3>
         <p className="text-[#8a8a8a] text-sm mb-3">
-          No build step - add one script and open the checkout with the live
-          cart total. Confirmation is verified on-chain server-side before your
-          webhook fires.
+          Pay a supplier, contractor, or partner anywhere by email. Payouts
+          are funded from your Offbank treasury balance.
         </p>
-        <CodeBlock language="html">
-          {`<script src="https://offbankpay.com/embed.js"></script>
-
-<button onclick="OffbankCheckout.open({
-  merchant: 'DjLFeMQ3...rSQV',   // your Solana wallet
-  amount: 74.00,
-  evm: '0x8335...2913',          // optional: also accept USDC on Base/Ethereum
-  onSuccess: (d) => console.log('paid', d.signature)
-})">Pay with USDC</button>`}
-        </CodeBlock>
-
-        {/* Instant payout */}
-        <h3 className="text-xl font-semibold mb-3 mt-10">
-          3. Pay anyone (iGaming cashouts, affiliates, suppliers)
-        </h3>
         <CodeBlock language="typescript">
           {`await offbank.payouts.create({
-  email: "player@example.com",
-  amount: 250.0,
-  memo: "Withdrawal #48210",
+  email: "finance@supplier.example",
+  amount: 12500.0,
+  currency: "USDT",          // "USDC" | "USDT" | "USDG" - defaults to USDC
+  memo: "PO-2291",
 });
-// Recipient gets a claim link and picks any wallet - settles in seconds.`}
+// The recipient gets a claim link and receives the funds in seconds.`}
+        </CodeBlock>
+
+        {/* Webhook */}
+        <h3 className="text-xl font-semibold mb-3 mt-10">
+          4. Handle the webhook
+        </h3>
+        <p className="text-[#8a8a8a] text-sm mb-3">
+          Add an endpoint under{" "}
+          <strong className="text-[#5c5c5c]">Dashboard → Webhooks</strong> and
+          verify every event before you act on it. See the SDK Reference tab
+          for a complete handler.
+        </p>
+        <CodeBlock language="typescript">
+          {`const ok = offbank.webhooks.verify(
+  rawBody,                                  // the unparsed request body
+  req.headers.get("X-Offbank-Signature"),
+  process.env.OFFBANK_WEBHOOK_SECRET!,
+  300,                                      // reject events older than 5 min
+);`}
         </CodeBlock>
 
         {/* Feature cards */}
@@ -308,17 +300,17 @@ console.log(session.url);`}
           <FeatureCard
             icon="⚡"
             title="Instant settlement"
-            description="Stablecoins settle in under 1 second on Solana. No net terms, no reserves."
+            description="Stablecoins settle in seconds on Solana. No correspondent banks, no multi-day wires."
           />
           <FeatureCard
             icon="🛡️"
             title="Can't be frozen"
-            description="Self-custodial - funds land in a wallet only you control."
+            description="Non-custodial - funds land in a vault only you control."
           />
           <FeatureCard
-            icon="🚫"
-            title="No chargebacks"
-            description="On-chain payments are final. Friendly fraud disappears."
+            icon="🏦"
+            title="Local currency out"
+            description="Cash out stablecoins to a bank account through local rails."
           />
         </div>
       </section>
@@ -395,8 +387,7 @@ function SdkContent() {
           </code>{" "}
           is a small, typed, dependency-free client for your backend. One class,{" "}
           <code className="font-mono text-[13px] text-[#5c5c5c]">Offbank</code>,
-          with four things on it:{" "}
-          <code className="font-mono text-[13px]">checkout</code>,{" "}
+          with three things on it:{" "}
           <code className="font-mono text-[13px]">invoices</code>,{" "}
           <code className="font-mono text-[13px]">payouts</code>, and{" "}
           <code className="font-mono text-[13px]">webhooks</code>. Server-side
@@ -437,32 +428,34 @@ const offbank = new Offbank({
 
         {/* Full example */}
         <h3 className="text-xl font-semibold mb-3 mt-10">
-          A complete checkout, end to end
+          A complete example, end to end
         </h3>
         <p className="text-[#8a8a8a] text-sm mb-3 leading-relaxed">
-          Two files: one creates the payment, one handles the confirmation. This
-          is the whole flow.
+          Two files: one bills a customer and pays a supplier, one handles the
+          confirmation. This is the whole flow.
         </p>
         <CodeBlock language="typescript">
-          {`// 1. checkout.ts - create a session and send the buyer to it
+          {`// 1. payments.ts - invoice a customer, then pay a supplier abroad
 import { Offbank } from "@offbank/sdk";
 const offbank = new Offbank({ apiKey: process.env.OFFBANK_API_KEY! });
 
-export async function startCheckout(cartTotal: number, orderId: string) {
-  const session = await offbank.checkout.sessions.create({
-    merchantWallet: process.env.MY_WALLET!,
-    merchantName: "My Store",
-    amount: cartTotal,                       // e.g. 74.00
-    successUrl: "https://store.com/thanks",
-    cancelUrl: "https://store.com/cart",
-    webhookUrl: "https://store.com/api/offbank-webhook",
-    metadata: { orderId },
+export async function billCustomer(orderId: string, total: number) {
+  const invoice = await offbank.invoices.create({
+    buyerName: "Acme Imports GmbH",
+    buyerEmail: "ap@acme-imports.example",
+    lineItems: [{ description: \`Order \${orderId}\`, quantity: 1, unitPrice: total }],
+    dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+    invoiceNumber: orderId,
   });
-  return session.url;   // redirect the buyer here (or pass session.id to the widget)
+  return invoice.invoiceUrl;   // hosted pay page, also emailed to the buyer
+}
+
+export async function paySupplier(email: string, amount: number, po: string) {
+  return offbank.payouts.create({ email, amount, currency: "USDC", memo: po });
 }`}
         </CodeBlock>
         <CodeBlock language="typescript">
-          {`// 2. app/api/offbank-webhook/route.ts - fulfil when Offbank confirms it
+          {`// 2. app/api/offbank-webhook/route.ts - reconcile when Offbank confirms it
 import { Offbank } from "@offbank/sdk";
 const offbank = new Offbank({ apiKey: process.env.OFFBANK_API_KEY! });
 
@@ -479,8 +472,8 @@ export async function POST(req: Request) {
 
   const event = JSON.parse(body);
   if (event.event === "payment.completed") {
-    // Offbank already verified this on-chain - safe to ship the order.
-    await fulfilOrder(event.data.metadata.orderId, event.data.paymentSignature);
+    // Offbank already verified this on-chain - safe to mark the invoice paid.
+    await markPaid(event.data.paymentId, event.data.paymentSignature);
   }
   return Response.json({ received: true });
 }`}
@@ -491,60 +484,10 @@ export async function POST(req: Request) {
           <h3 className="text-xl font-bold">Methods</h3>
         </div>
 
-        {/* checkout.sessions.create */}
-        <SdkMethod
-          signature="offbank.checkout.sessions.create(params)"
-          lead="Create a checkout session. The amount is fixed on our server, so the buyer can't change what they owe. Returns a hosted checkout URL and an id you can hand to the embed widget."
-        >
-          <p className="text-[13px] font-semibold text-[#5c5c5c] mb-2">
-            Parameters
-          </p>
-          <div className="rounded-lg border border-[#dedede] p-4 mb-4">
-            <SdkParam name="merchantWallet" type="string" required>
-              Your Solana wallet - where stablecoins settle.
-            </SdkParam>
-            <SdkParam name="merchantName" type="string" required>
-              Shown to the buyer on the checkout.
-            </SdkParam>
-            <SdkParam name="amount" type="number" required>
-              Amount in whole stablecoin units (e.g. <code className="font-mono">74.0</code>).
-            </SdkParam>
-            <SdkParam name="successUrl / cancelUrl" type="string" required>
-              Where to send the buyer after paying / cancelling.
-            </SdkParam>
-            <SdkParam name="webhookUrl" type="string">
-              Your endpoint for the <code className="font-mono">payment.completed</code>{" "}
-              webhook.
-            </SdkParam>
-            <SdkParam name="metadata" type="object">
-              Anything you want echoed back on the webhook (e.g. an order id).
-            </SdkParam>
-          </div>
-          <p className="text-[13px] font-semibold text-[#5c5c5c] mb-2">
-            Example &amp; response
-          </p>
-          <CodeBlock language="typescript">
-            {`const session = await offbank.checkout.sessions.create({
-  merchantWallet: "DjLFeMQ3...rSQV",
-  merchantName: "My Store",
-  amount: 74.0,
-  successUrl: "https://store.com/thanks",
-  cancelUrl: "https://store.com/cart",
-});
-
-// → {
-//     id: "cs_9hwbf9...",
-//     url: "https://offbankpay.com/checkout/cs_9hwbf9...",
-//     expiresAt: 1752160200000,
-//     status: "pending"
-//   }`}
-          </CodeBlock>
-        </SdkMethod>
-
         {/* invoices.create */}
         <SdkMethod
           signature="offbank.invoices.create(params)"
-          lead="Create an invoice and (by default) email the buyer a hosted stablecoin pay link. Great for wholesale and net-terms billing."
+          lead="Create an invoice and (by default) email the buyer a hosted stablecoin pay link. Built for cross-border B2B and net-terms billing."
         >
           <p className="text-[13px] font-semibold text-[#5c5c5c] mb-2">
             Parameters
@@ -563,6 +506,12 @@ export async function POST(req: Request) {
             <SdkParam name="dueDate" type="string | Date" required>
               ISO date or a <code className="font-mono">Date</code>.
             </SdkParam>
+            <SdkParam name="buyerCompany" type="string">
+              The buyer&apos;s company name.
+            </SdkParam>
+            <SdkParam name="taxRate" type="number">
+              Tax rate applied to the invoice total.
+            </SdkParam>
             <SdkParam name="memo / terms / invoiceNumber" type="string">
               Optional notes, terms, and a custom number.
             </SdkParam>
@@ -573,18 +522,18 @@ export async function POST(req: Request) {
           </div>
           <CodeBlock language="typescript">
             {`const invoice = await offbank.invoices.create({
-  buyerName: "Acme Wholesale",
-  buyerEmail: "ap@acme.com",
+  buyerName: "Acme Imports GmbH",
+  buyerEmail: "ap@acme-imports.example",
   lineItems: [
-    { description: "VonG (case of 24)", quantity: 10, unitPrice: 1200 },
+    { description: "Industrial fittings (pallet)", quantity: 10, unitPrice: 1200 },
   ],
-  dueDate: "2026-08-01",
+  dueDate: "2027-02-01",
   memo: "Net 30",
 });
 
-console.log(invoice.invoiceUrl);   // hosted USDC pay page
-// → { id, invoiceNumber: "INV-202608-7792", status: "sent",
-//     total: 12000, invoiceUrl, createdAt }`}
+console.log(invoice.invoiceUrl);   // hosted stablecoin pay page
+// → { id, invoiceNumber: "INV-202701-7792", status: "sent", total: 12000,
+//     buyerEmail, viewToken, invoiceUrl, createdAt }`}
           </CodeBlock>
         </SdkMethod>
 
@@ -606,7 +555,7 @@ const one = await offbank.invoices.get("inv_9hwbf9...");`}
         {/* payouts.create */}
         <SdkMethod
           signature="offbank.payouts.create(params)"
-          lead="Send stablecoins to anyone by email - iGaming cashouts, affiliate commissions, supplier runs. They claim with any wallet (or one we provision) and it settles in seconds."
+          lead="Send stablecoins to anyone by email - supplier payments, contractor and partner payouts, cross-border settlements. They claim with any wallet (or one we provision) and it settles in seconds. Payouts are funded from your treasury balance."
         >
           <div className="rounded-lg border border-[#dedede] p-4 mb-4">
             <SdkParam name="email" type="string" required>
@@ -615,20 +564,27 @@ const one = await offbank.invoices.get("inv_9hwbf9...");`}
             <SdkParam name="amount" type="number" required>
               Amount in whole stablecoin units.
             </SdkParam>
+            <SdkParam name="currency" type="string">
+              <code className="font-mono">&quot;USDC&quot;</code>,{" "}
+              <code className="font-mono">&quot;USDT&quot;</code> or{" "}
+              <code className="font-mono">&quot;USDG&quot;</code>. Defaults to
+              USDC.
+            </SdkParam>
             <SdkParam name="memo / metadata" type="string / object">
               Optional reference shown on the claim + returned to you.
             </SdkParam>
           </div>
           <CodeBlock language="typescript">
             {`await offbank.payouts.create({
-  email: "player@example.com",
-  amount: 250.0,
-  memo: "Withdrawal #48210",
+  email: "finance@supplier.example",
+  amount: 12500.0,
+  currency: "USDT",
+  memo: "PO-2291",
 });
 
 // Pay a whole run in parallel:
 await Promise.all(
-  winners.map((w) => offbank.payouts.create({ email: w.email, amount: w.amount })),
+  suppliers.map((s) => offbank.payouts.create({ email: s.email, amount: s.amount })),
 );`}
           </CodeBlock>
         </SdkMethod>
@@ -654,7 +610,7 @@ await Promise.all(
             </SdkParam>
           </div>
           <p className="text-[13px] text-[#8a8a8a] mb-3">
-            See the full handler in “A complete checkout” above, or the Webhooks
+            See the full handler in “A complete example” above, or the Webhooks
             tab for the payload shape.
           </p>
         </SdkMethod>
@@ -687,7 +643,8 @@ try {
             Fully typed - every method&apos;s params and return value are
             inferred, and you can import types like{" "}
             <code className="font-mono">Invoice</code> or{" "}
-            <code className="font-mono">CheckoutSession</code> from the package.
+            <code className="font-mono">CreatePayoutParams</code> from the
+            package.
           </p>
         </div>
       </section>
@@ -705,9 +662,9 @@ function InvoicesContent() {
       <section>
         <h2 className="text-2xl font-bold mb-4">Invoices &amp; Payments</h2>
         <p className="text-[#8a8a8a] mb-6">
-          Create stablecoin invoices for any B2B transaction - wholesale orders,
-          services, net-terms billing. Buyers pay via a one-click payment link
-          and funds settle to your wallet instantly.
+          Create stablecoin invoices for any B2B transaction - cross-border
+          orders, services, net-terms billing. Buyers pay from a hosted invoice
+          page and funds settle to your vault in seconds.
         </p>
 
         {/* How it works */}
@@ -717,9 +674,9 @@ function InvoicesContent() {
           </h3>
           <ol className="text-[#8a8a8a] text-sm space-y-2">
             <li>1. Create an invoice from the dashboard</li>
-            <li>2. Buyer gets an email with a payment link</li>
+            <li>2. Buyer gets an email with a link to the invoice</li>
             <li>3. They click, connect a wallet, and pay in stablecoins</li>
-            <li>4. Funds settle to your wallet instantly on Solana</li>
+            <li>4. Funds settle to your vault in seconds on Solana</li>
             <li>5. Both parties get a receipt with on-chain proof</li>
           </ol>
         </div>
@@ -729,8 +686,8 @@ function InvoicesContent() {
         <p className="text-[#8a8a8a] mb-4">
           From your dashboard, go to{" "}
           <strong className="text-[#5c5c5c]">Invoices → Create Invoice</strong>.
-          Enter the amount, memo, and buyer email. Offbank generates a unique
-          payment link and sends it to the buyer automatically.
+          Enter the line items, memo, and buyer email. Offbank generates a
+          unique invoice page and sends it to the buyer automatically.
         </p>
         <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mb-6">
           <p className="text-sm text-[#8a8a8a]">
@@ -742,36 +699,35 @@ function InvoicesContent() {
             </li>
             <li>
               • <strong>Memo</strong>, Description (e.g. &quot;PO #4821, 500
-              units Purple Haze&quot;)
+              units&quot;)
             </li>
             <li>
-              • <strong>Buyer email</strong>, Payment link auto-sent to this
+              • <strong>Buyer email</strong>, Invoice auto-sent to this
               address
             </li>
             <li>
-              • <strong>Metadata</strong>, Optional: METRC tags, license
-              numbers
+              • <strong>Currency</strong>, USDC, USDT or USDG
             </li>
           </ul>
         </div>
 
-        {/* Payment Links */}
-        <h3 className="text-xl font-semibold mb-4 mt-8">Payment Links</h3>
+        {/* Hosted invoice page */}
+        <h3 className="text-xl font-semibold mb-4 mt-8">Hosted Invoice Page</h3>
         <p className="text-[#8a8a8a] mb-4">
-          Every invoice generates a unique payment link. Share it via email,
+          Every invoice has its own hosted pay page. Share it via email,
           text, or any channel, the buyer clicks, connects a wallet, and pays.
           No app download required.
         </p>
         <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mb-6">
           <p className="text-sm text-[#8a8a8a]">
-            <strong className="text-[#5c5c5c]">Payment URL format:</strong>{" "}
+            <strong className="text-[#5c5c5c]">Invoice URL format:</strong>{" "}
             <code className="text-[#2b5cff]">
               https://offbankpay.com/invoice/&#123;token&#125;
             </code>
           </p>
           <p className="text-sm text-[#8a8a8a] mt-2">
-            Links expire after 7 days by default. The buyer sees the amount,
-            memo, and a one-click stablecoin payment button.
+            The buyer sees the line items, total, memo, and a one-click
+            stablecoin payment button.
           </p>
         </div>
 
@@ -794,39 +750,45 @@ function InvoicesContent() {
             </thead>
             <tbody className="divide-y divide-[#dedede]">
               <tr>
-                <td className="px-4 py-3 font-mono text-[#d29500]">pending</td>
+                <td className="px-4 py-3 font-mono text-[#8a8a8a]">draft</td>
                 <td className="px-4 py-3 text-[#8a8a8a]">
-                  Invoice created, awaiting payment
+                  Created but not yet sent to the buyer
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-mono text-[#2b5cff]">
-                  completed
+                <td className="px-4 py-3 font-mono text-[#d29500]">sent</td>
+                <td className="px-4 py-3 text-[#8a8a8a]">
+                  Emailed to the buyer, awaiting payment
                 </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[#d29500]">viewed</td>
+                <td className="px-4 py-3 text-[#8a8a8a]">
+                  The buyer has opened the invoice
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[#2b5cff]">paid</td>
                 <td className="px-4 py-3 text-[#8a8a8a]">
                   Payment received and confirmed on-chain
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-mono text-[#8a8a8a]">expired</td>
+                <td className="px-4 py-3 font-mono text-[#d92d20]">overdue</td>
                 <td className="px-4 py-3 text-[#8a8a8a]">
-                  Payment link expired (7 days default)
+                  Past the due date and still unpaid
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[#8a8a8a]">
+                  cancelled
+                </td>
+                <td className="px-4 py-3 text-[#8a8a8a]">
+                  Cancelled before payment
                 </td>
               </tr>
             </tbody>
           </table>
-        </div>
-
-        {/* Gasless */}
-        <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mt-8">
-          <h4 className="font-medium text-[#171717] mb-2">
-            Gasless Transactions
-          </h4>
-          <p className="text-[#8a8a8a] text-sm">
-            All Offbank payments are gasless by default. Buyers don&apos;t need
-            SOL for transaction fees, the fee payer is handled by
-            Offbank&apos;s infrastructure (powered by Kora).
-          </p>
         </div>
       </section>
     </div>
@@ -843,8 +805,8 @@ function DashboardContent() {
       <section>
         <h2 className="text-2xl font-bold mb-4">Operator Dashboard</h2>
         <p className="text-[#8a8a8a] mb-6">
-          Monitor your settlement volume, manage integrations, and track
-          compliance from the dashboard.
+          Monitor your settlement volume, pay suppliers, approve payments, and
+          cash out from the dashboard.
         </p>
 
         {/* Overview */}
@@ -869,44 +831,44 @@ function DashboardContent() {
           <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4">
             <h4 className="font-medium text-[#171717] mb-2">Treasury</h4>
             <p className="text-sm text-[#8a8a8a]">
-              On-chain treasury balance, accumulated platform fees, and
-              one-click claim to your wallet.
+              Your stablecoin balances in one place. Fund payouts and cash out
+              to a local bank account.
             </p>
           </div>
           <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4">
-            <h4 className="font-medium text-[#171717] mb-2">Compliance Logs</h4>
+            <h4 className="font-medium text-[#171717] mb-2">Audit Trail</h4>
             <p className="text-sm text-[#8a8a8a]">
-              METRC tags, license numbers, and on-chain signatures for every
-              transaction. Export-ready audit trail.
+              On-chain signatures and approval history for every transaction.
+              Export-ready records.
             </p>
           </div>
         </div>
 
-        {/* Treasury */}
-        <h3 className="text-xl font-semibold mb-4">Treasury &amp; Fees</h3>
+        {/* Vault */}
+        <h3 className="text-xl font-semibold mb-4">Vault &amp; Approvals</h3>
         <p className="text-[#8a8a8a] mb-4">
-          Every payment processed through Offbank collects a configurable
-          platform fee (default 2%) into a program-owned treasury PDA on Solana.
-          Authorized signers can claim accumulated fees at any time.
+          Your funds sit in a multisig vault that only your team controls.
+          Outgoing payments are proposed, approved by the required signers, and
+          then executed on-chain.
         </p>
         <div className="bg-[#f2f2f2] rounded-lg p-6 border border-[#dedede] mb-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div>
-              <p className="text-sm text-[#8a8a8a] mb-1">Fee Collection</p>
-              <p className="text-lg font-semibold text-[#171717]">Automatic</p>
-              <p className="text-xs text-[#8a8a8a]">On every payment</p>
+              <p className="text-sm text-[#8a8a8a] mb-1">Custody</p>
+              <p className="text-lg font-semibold text-[#171717]">
+                Non-custodial
+              </p>
+              <p className="text-xs text-[#8a8a8a]">Your keys, your vault</p>
             </div>
             <div>
-              <p className="text-sm text-[#8a8a8a] mb-1">Claim Method</p>
-              <p className="text-lg font-semibold text-[#171717]">
-                Multisig / Wallet
-              </p>
-              <p className="text-xs text-[#8a8a8a]">Authority-gated</p>
+              <p className="text-sm text-[#8a8a8a] mb-1">Approvals</p>
+              <p className="text-lg font-semibold text-[#171717]">Multisig</p>
+              <p className="text-xs text-[#8a8a8a]">Threshold you set</p>
             </div>
             <div>
               <p className="text-sm text-[#8a8a8a] mb-1">Settlement</p>
               <p className="text-lg font-semibold text-[#171717]">Stablecoins</p>
-              <p className="text-xs text-[#8a8a8a]">Direct to your wallet</p>
+              <p className="text-xs text-[#8a8a8a]">Direct to your vault</p>
             </div>
           </div>
         </div>
@@ -921,8 +883,8 @@ function DashboardContent() {
             <a href="/dashboard" className="text-[#2b5cff] hover:underline">
               /dashboard
             </a>{" "}
-            to see the live dashboard with real-time on-chain data, treasury
-            metrics, and integration status.
+            to see the live dashboard with real-time on-chain data and
+            treasury balances.
           </p>
         </div>
       </section>
@@ -1004,33 +966,6 @@ function APIContent() {
           </CodeBlock>
         </div>
 
-        {/* Checkout sessions */}
-        <h3 className="text-lg font-semibold text-[#5c5c5c] mt-10 mb-4">
-          Checkout sessions
-        </h3>
-        <Endpoint method="POST" path="/checkout/sessions">
-          <p className="text-[#8a8a8a] text-sm">
-            Create a checkout session with a server-fixed amount (untamperable).
-            Returns a hosted checkout <code className="font-mono">url</code> and
-            an <code className="font-mono">id</code> for the embed widget.
-          </p>
-          <CodeBlock language="json">
-            {`// request
-{
-  "merchantWallet": "DjLFeMQ3...rSQV",
-  "merchantName": "My Store",
-  "amount": 74.00,
-  "successUrl": "https://store.com/thanks",
-  "cancelUrl": "https://store.com/cart",
-  "webhookUrl": "https://store.com/api/offbank-webhook"
-}`}
-          </CodeBlock>
-          <CodeBlock language="json">
-            {`// response
-{ "id": "cs_9hwbf9...", "url": "https://offbankpay.com/checkout/cs_9hwbf9...", "expiresAt": 1752160200000, "status": "pending" }`}
-          </CodeBlock>
-        </Endpoint>
-
         {/* Invoices */}
         <h3 className="text-lg font-semibold text-[#5c5c5c] mt-10 mb-4">
           Invoices
@@ -1038,24 +973,28 @@ function APIContent() {
         <Endpoint method="POST" path="/invoices">
           <p className="text-[#8a8a8a] text-sm">
             Create an invoice and (by default) email the buyer a hosted stablecoin pay
-            link. Requires an API key.
+            link. Optional <code className="font-mono">currency</code>:{" "}
+            <code className="font-mono">USDC</code> (default),{" "}
+            <code className="font-mono">USDT</code> or{" "}
+            <code className="font-mono">USDG</code>. Requires an API key.
           </p>
           <CodeBlock language="json">
             {`// request
 {
-  "buyerName": "Acme Wholesale",
-  "buyerEmail": "ap@acme.com",
+  "buyerName": "Acme Imports GmbH",
+  "buyerEmail": "ap@acme-imports.example",
   "lineItems": [
     { "description": "Order #4421", "quantity": 1, "unitPrice": 47500 }
   ],
-  "dueDate": "2026-08-01",
+  "dueDate": "2027-02-01",
+  "currency": "USDC",
   "memo": "Net 30",
   "sendEmail": true
 }`}
           </CodeBlock>
           <CodeBlock language="json">
             {`// response
-{ "id": "inv_9hwbf9...", "invoiceNumber": "INV-202608-7792", "status": "sent", "total": 47500, "invoiceUrl": "https://offbankpay.com/invoice/ykh2w8...", "createdAt": "2026-07-03T10:00:00Z" }`}
+{ "id": "inv_9hwbf9...", "invoiceNumber": "INV-202701-7792", "status": "sent", "total": 47500, "buyerEmail": "ap@acme-imports.example", "viewToken": "ykh2w8...", "invoiceUrl": "https://offbankpay.com/invoice/ykh2w8...", "createdAt": "2027-01-02T10:00:00Z" }`}
           </CodeBlock>
         </Endpoint>
         <Endpoint method="GET" path="/invoices?status=&limit=&offset=">
@@ -1066,6 +1005,9 @@ function APIContent() {
             <code className="font-mono">?stats=true</code> for totals.
           </p>
         </Endpoint>
+        <Endpoint method="GET" path="/invoices/{id}">
+          <p className="text-[#8a8a8a] text-sm">Fetch a single invoice by id.</p>
+        </Endpoint>
 
         {/* Payouts */}
         <h3 className="text-lg font-semibold text-[#5c5c5c] mt-10 mb-4">
@@ -1073,14 +1015,29 @@ function APIContent() {
         </h3>
         <Endpoint method="POST" path="/payouts">
           <p className="text-[#8a8a8a] text-sm">
-            Send stablecoins to anyone by email - iGaming cashouts, affiliate
-            commissions, supplier runs. They claim with any wallet (or one we
-            provision) and it settles in seconds. Requires an API key.
+            Send stablecoins to anyone by email - supplier payments, contractor
+            and partner payouts, cross-border settlements. They claim with any
+            wallet (or one we provision) and it settles in seconds. Funded from
+            your treasury balance. Optional{" "}
+            <code className="font-mono">currency</code>:{" "}
+            <code className="font-mono">USDC</code> (default),{" "}
+            <code className="font-mono">USDT</code> or{" "}
+            <code className="font-mono">USDG</code>. Requires an API key.
           </p>
           <CodeBlock language="json">
             {`// request
-{ "email": "player@example.com", "amount": 250.00, "memo": "Withdrawal #48210" }`}
+{ "email": "finance@supplier.example", "amount": 12500.00, "currency": "USDT", "memo": "PO-2291" }`}
           </CodeBlock>
+          <CodeBlock language="json">
+            {`// response
+{ "id": "po_9hwbf9...", "email": "finance@supplier.example", "amount": 12500, "currency": "USDT", "memo": "PO-2291", "status": "sent", "delivery": "claim_link", "claimUrl": "https://offbankpay.com/claim/...", "createdAt": "2027-01-02T10:00:00Z", "expiresAt": "2027-01-09T10:00:00Z" }`}
+          </CodeBlock>
+        </Endpoint>
+        <Endpoint method="GET" path="/payouts?status=&limit=&offset=">
+          <p className="text-[#8a8a8a] text-sm">
+            List your payouts, newest first. Optional{" "}
+            <code className="font-mono">status</code> filter.
+          </p>
         </Endpoint>
 
         <p className="text-[13px] text-[#8a8a8a] mt-4">
@@ -1103,15 +1060,15 @@ function WebhooksContent() {
       <section>
         <h2 className="text-2xl font-bold mb-4">Webhooks</h2>
         <p className="text-[#8a8a8a] mb-6">
-          Get notified in real-time when payments settle or invoices change
-          state.
+          Get notified in real-time when invoices are paid and payouts are
+          claimed.
         </p>
 
         {/* Setup */}
         <h3 className="text-xl font-semibold mb-4">Setting Up Webhooks</h3>
         <p className="text-[#8a8a8a] mb-4">
           Configure your webhook endpoint in the Offbank dashboard under{" "}
-          <strong className="text-[#5c5c5c]">Settings → Webhooks</strong>.
+          <strong className="text-[#5c5c5c]">Dashboard → Webhooks</strong>.
           We&apos;ll send a POST request whenever a payment event occurs.
         </p>
 
@@ -1122,16 +1079,12 @@ function WebhooksContent() {
   "event": "payment.completed",
   "data": {
     "paymentId": "pay_abc123",
-    "sessionId": "cs_9hwbf9pvk2d1",
     "amount": 12500.00,
     "currency": "USDC",
     "customerWallet": "DjLFeMQ3...rSQV",
     "paymentSignature": "5xKj...abc",
     "completedAt": 1752158400000,
-    "receiptUrl": "https://offbankpay.com/receipts/pay_abc123",
-    "metadata": {
-      "buyer_license": "C10-0000002-LIC"
-    }
+    "receiptUrl": "https://offbankpay.com/receipts/pay_abc123"
   },
   "timestamp": 1752158401000
 }`}
@@ -1163,7 +1116,7 @@ export async function POST(req: NextRequest) {
 
   const event = JSON.parse(body);
   if (event.event === 'payment.completed') {
-    // Offbank already verified this payment on-chain - safe to fulfil.
+    // Offbank already verified this payment on-chain - safe to reconcile.
     await markPaid(event.data.paymentId, event.data.paymentSignature);
   }
 
@@ -1195,7 +1148,7 @@ export async function POST(req: NextRequest) {
                   payment.expired
                 </td>
                 <td className="px-4 py-3 text-[#8a8a8a]">
-                  Payment link expired before completion{" "}
+                  Invoice expired before payment{" "}
                   <span className="text-[#d29500]">(planned)</span>
                 </td>
               </tr>
@@ -1206,6 +1159,38 @@ export async function POST(req: NextRequest) {
                 <td className="px-4 py-3 text-[#8a8a8a]">
                   Payment failed due to an error{" "}
                   <span className="text-[#d29500]">(planned)</span>
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[#2b5cff]">
+                  payout.created
+                </td>
+                <td className="px-4 py-3 text-[#8a8a8a]">
+                  Payout created and the claim link sent to the recipient
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[#2b5cff]">
+                  payout.claimed
+                </td>
+                <td className="px-4 py-3 text-[#8a8a8a]">
+                  Recipient claimed the payout and funds were delivered
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[#8a8a8a]">
+                  payout.expired
+                </td>
+                <td className="px-4 py-3 text-[#8a8a8a]">
+                  Claim link expired before the payout was claimed
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[#8a8a8a]">
+                  payout.failed
+                </td>
+                <td className="px-4 py-3 text-[#8a8a8a]">
+                  Payout could not be delivered
                 </td>
               </tr>
             </tbody>
@@ -1219,121 +1204,6 @@ export async function POST(req: NextRequest) {
             Always verify the webhook signature before processing events. Never
             trust the payload without verification. Offbank webhooks use
             HMAC-SHA256.
-          </p>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
-   INTEGRATIONS
-   ═══════════════════════════════════════════════════════════ */
-
-function IntegrationsContent() {
-  return (
-    <div className="space-y-8">
-      <section>
-        <h2 className="text-2xl font-bold mb-4">Integrations</h2>
-        <p className="text-[#8a8a8a] mb-6">
-          Add Offbank to the stores and platforms you already run. The checkout
-          widget drops into any storefront; the SDK/REST API covers everything
-          else.
-        </p>
-
-        {/* E-commerce / storefronts */}
-        <h3 className="text-lg font-semibold text-[#5c5c5c] mb-4">
-          Online stores
-        </h3>
-        <div className="grid md:grid-cols-3 gap-4 mb-10">
-          <div className="rounded-lg border-2 border-[#2b5cff]/30 bg-[#2b5cff]/[0.05] p-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">🛒</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#2b5cff]/15 text-[#2b5cff] px-2 py-0.5 rounded-full">
-                Live
-              </span>
-            </div>
-            <h3 className="font-semibold mb-1">Checkout widget</h3>
-            <p className="text-sm text-[#8a8a8a]">
-              One <code className="font-mono text-[12px]">&lt;script&gt;</code>{" "}
-              tag on any site - Shopify, WooCommerce, or custom. See Getting
-              Started for the snippet.
-            </p>
-          </div>
-          <div className="rounded-lg border-2 border-[#2b5cff]/30 bg-[#2b5cff]/[0.05] p-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">⚡</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#2b5cff]/15 text-[#2b5cff] px-2 py-0.5 rounded-full">
-                Live
-              </span>
-            </div>
-            <h3 className="font-semibold mb-1">SDK / REST API</h3>
-            <p className="text-sm text-[#8a8a8a]">
-              <code className="font-mono text-[12px]">@offbank/sdk</code> for
-              checkout sessions, invoices, and instant payouts. See the REST API
-              tab.
-            </p>
-          </div>
-          <div className="rounded-lg border border-[#dedede] bg-[#f2f2f2]/50 p-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">🎮</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#8a8a8a]/10 text-[#8a8a8a] px-2 py-0.5 rounded-full">
-                iGaming
-              </span>
-            </div>
-            <h3 className="font-semibold mb-1">Deposits &amp; payouts</h3>
-            <p className="text-sm text-[#8a8a8a]">
-              Checkout sessions for deposits, the payouts API for instant player
-              cashouts. Webhook-driven balance crediting.
-            </p>
-          </div>
-        </div>
-
-        {/* Wholesale / POS */}
-        <h3 className="text-lg font-semibold text-[#5c5c5c] mb-4">
-          Wholesale &amp; POS
-        </h3>
-        <div className="grid md:grid-cols-3 gap-4 mb-10">
-          <div className="rounded-lg border-2 border-[#2b5cff]/30 bg-[#2b5cff]/[0.05] p-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">🌿</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#2b5cff]/15 text-[#2b5cff] px-2 py-0.5 rounded-full">
-                Live · Beta
-              </span>
-            </div>
-            <h3 className="font-semibold mb-1">LeafLink</h3>
-            <p className="text-sm text-[#8a8a8a]">
-              Wholesale B2B ordering. Auto-creates stablecoin invoices from purchase
-              orders and syncs settlement status back. Settings → LeafLink.
-            </p>
-          </div>
-          <div className="rounded-lg border border-[#dedede] bg-[#f2f2f2]/50 p-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">📊</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#8a8a8a]/10 text-[#8a8a8a] px-2 py-0.5 rounded-full">
-                Planned
-              </span>
-            </div>
-            <h3 className="font-semibold mb-1">Dutchie / Flowhub</h3>
-            <p className="text-sm text-[#8a8a8a]">
-              Dispensary POS. On the roadmap for cannabis operators.
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mt-8">
-          <h4 className="font-medium text-[#171717] mb-2">
-            Need a platform we don&apos;t list?
-          </h4>
-          <p className="text-[#8a8a8a] text-sm">
-            The SDK and REST API cover almost any flow. Tell us what you use at{" "}
-            <a
-              href="mailto:support@settlr.dev"
-              className="text-[#2b5cff] hover:underline"
-            >
-              support@settlr.dev
-            </a>
-            .
           </p>
         </div>
       </section>
@@ -1362,7 +1232,7 @@ function TroubleshootingContent() {
 
           <TroubleshootingItem
             question="'Insufficient balance' error"
-            answer={`The buyer's wallet doesn't have enough stablecoins to complete the payment. They can:\n• Transfer more from another wallet\n• Buy more using the built-in fiat on-ramp\n• Swap another token via Jupiter (built-in)`}
+            answer={`The buyer's wallet doesn't have enough stablecoins to complete the payment. They can:\n• Transfer more from another wallet\n• Buy more using the built-in fiat on-ramp`}
           />
 
           <TroubleshootingItem
@@ -1372,7 +1242,7 @@ function TroubleshootingContent() {
 
           <TroubleshootingItem
             question="How do I test without real money?"
-            answer={`Use Solana devnet for testing:\n• Get devnet SOL from faucet.solana.com\n• Get devnet stablecoins from the test faucet in our demo\n• All payment flows work identically on devnet\n• Visit /demo/store to try the full payment flow`}
+            answer={`Use Solana devnet for testing:\n• Get devnet SOL from faucet.solana.com\n• Get devnet stablecoins from the test faucet in our demo\n• All payment flows work identically on devnet\n• Visit /demo to try the invoice flow`}
           />
 
           <TroubleshootingItem

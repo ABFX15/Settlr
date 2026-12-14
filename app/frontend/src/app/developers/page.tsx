@@ -7,7 +7,6 @@ import { CodeBlock } from "@/components/CodeBlock";
 import {
   Code2,
   Webhook,
-  Plug,
   Github,
   ArrowRight,
   Rocket,
@@ -41,7 +40,7 @@ export default function DevelopersPage() {
               Build on Offbank
             </h1>
             <p className="text-xl text-[#5c5c5c] leading-relaxed">
-              Take stablecoin payments, invoice, and pay anyone - from one npm package. Install{" "}
+              Invoice in stablecoins and send cross-border payouts - from one npm package. Install{" "}
               <code className="rounded bg-[#f2f2f2] px-1.5 py-0.5 font-mono text-[15px] text-[#171717]">
                 @offbank/sdk
               </code>{" "}
@@ -72,8 +71,8 @@ export default function DevelopersPage() {
               </h2>
               <p className="text-sm text-[#5c5c5c]">
                 The complete <code className="font-mono text-[12px]">@offbank/sdk</code>{" "}
-                guide - install, initialize, and every method (checkout,
-                invoices, payouts, webhook verification) with parameters,
+                guide - install, initialize, and every method (invoices,
+                payouts, webhook verification) with parameters,
                 runnable examples, and response shapes.
               </p>
             </div>
@@ -91,8 +90,8 @@ export default function DevelopersPage() {
                 <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
-                Every SDK call over plain HTTP - checkout sessions, invoices,
-                payouts. Request + response examples, API-key auth.
+                Every SDK call over plain HTTP - invoices and payouts.
+                Request + response examples, API-key auth.
               </p>
             </Link>
 
@@ -112,20 +111,6 @@ export default function DevelopersPage() {
             </Link>
 
             <Link
-              href="/docs?tab=integrations"
-              className="group rounded-xl border border-[#dedede] p-6 hover:border-[#2b5cff] hover:bg-[#2b5cff]/5 transition-colors"
-            >
-              <Plug className="h-6 w-6 text-[#2b5cff] mb-3" />
-              <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
-                Integrations
-                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
-              </h2>
-              <p className="text-sm text-[#5c5c5c]">
-                LeafLink, Solana wallets, x402 protocol, Squads multisig.
-              </p>
-            </Link>
-
-            <Link
               href="/products/instant-cashout"
               className="group rounded-xl border border-[#dedede] p-6 hover:border-[#2b5cff] hover:bg-[#2b5cff]/5 transition-colors"
             >
@@ -135,8 +120,8 @@ export default function DevelopersPage() {
                 <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
-                Pay anyone in stablecoins by email or wallet - affiliate commissions,
-                player cashouts, supplier runs. Single or batch, instant.
+                Pay anyone in stablecoins by email - suppliers, contractors,
+                partners abroad. Single or batch, settled in seconds.
               </p>
             </Link>
 
@@ -171,12 +156,13 @@ export default function DevelopersPage() {
   -H "x-api-key: $OFFBANK_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "buyerName": "Acme Wholesale",
-    "buyerEmail": "ap@acme.com",
+    "buyerName": "Acme Imports GmbH",
+    "buyerEmail": "ap@acme-imports.example",
     "lineItems": [
-      { "description": "Wholesale order #4421", "quantity": 1, "unitPrice": 47500 }
+      { "description": "Order #4421", "quantity": 1, "unitPrice": 47500 }
     ],
-    "dueDate": "2026-08-01",
+    "dueDate": "2027-02-01",
+    "currency": "USDC",
     "memo": "Net 30"
   }'`}
             />
@@ -202,23 +188,24 @@ import { Offbank } from "@offbank/sdk";
 
 const offbank = new Offbank({ apiKey: process.env.OFFBANK_API_KEY! });
 
-// Affiliate commission, player cashout, supplier payment - same call
+// Supplier payment, contractor payout, partner settlement - same call
 await offbank.payouts.create({
-  email: "alice@example.com",
-  amount: 250.0,
-  memo: "March affiliate commission",
+  email: "finance@supplier.example",
+  amount: 12500.0,
+  currency: "USDT",          // "USDC" | "USDT" | "USDG"
+  memo: "PO-2291",
 });
 
 // Pay a whole run at once
 await Promise.all([
-  offbank.payouts.create({ email: "alice@example.com", amount: 250.0 }),
-  offbank.payouts.create({ email: "bob@example.com",   amount: 180.0 }),
+  offbank.payouts.create({ email: "ap@supplier-a.example", amount: 8200.0 }),
+  offbank.payouts.create({ email: "ap@supplier-b.example", amount: 3150.0 }),
 ]);`}
             />
             <p className="mt-4 text-sm text-[#5c5c5c]">
               Each recipient gets a claim link (and email) and claims with any
               Solana wallet - or one we provision on first claim. Your webhook
-              fires when it settles. No minimum amounts, no batch windows.
+              fires when it settles. No batch windows.
             </p>
           </div>
 
@@ -231,14 +218,15 @@ await Promise.all([
             >
               Settings → API keys
             </Link>{" "}
-            once your merchant account is set up. Prefer no code? Use{" "}
+            once your account is set up. Prefer no code? Create invoices
+            and send payments from the{" "}
             <Link
-              href="/dashboard/affiliates"
+              href="/dashboard"
               className="text-[#2b5cff] font-medium hover:underline"
             >
-              Affiliate Payouts
-            </Link>{" "}
-            in the dashboard.
+              dashboard
+            </Link>
+            .
           </div>
         </div>
       </div>

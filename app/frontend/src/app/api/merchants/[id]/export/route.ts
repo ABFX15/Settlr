@@ -1,3 +1,4 @@
+import { recordedPlatformFee } from "@/lib/pricing";
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { getPaymentsByMerchant } from "@/lib/db";
@@ -54,8 +55,6 @@ export async function GET(
             payments = payments.filter(p => p.completedAt <= to);
         }
 
-        // Calculate fee (0.5% platform fee)
-        const FEE_BPS = 50; // 0.5%
 
         if (format === "json") {
             const jsonData = payments.map(p => ({
@@ -64,8 +63,8 @@ export async function GET(
                 txSignature: p.txSignature,
                 customerWallet: p.customerWallet,
                 amount: p.amount,
-                fee: Number((p.amount * FEE_BPS / 10000).toFixed(2)),
-                netAmount: Number((p.amount * (1 - FEE_BPS / 10000)).toFixed(2)),
+                fee: Number(recordedPlatformFee(p).toFixed(2)),
+                netAmount: Number((p.amount - recordedPlatformFee(p)).toFixed(2)),
                 currency: p.currency,
                 status: p.status,
                 description: p.description || "",
@@ -101,7 +100,7 @@ export async function GET(
         ];
 
         const csvRows = payments.map(p => {
-            const fee = Number((p.amount * FEE_BPS / 10000).toFixed(2));
+            const fee = Number(recordedPlatformFee(p).toFixed(2));
             const net = Number((p.amount - fee).toFixed(2));
 
             return [
@@ -121,7 +120,7 @@ export async function GET(
 
         // Add summary row
         const totalGross = payments.reduce((sum, p) => sum + p.amount, 0);
-        const totalFees = Number((totalGross * FEE_BPS / 10000).toFixed(2));
+        const totalFees = Number(payments.reduce((sum, p) => sum + recordedPlatformFee(p), 0).toFixed(2));
         const totalNet = Number((totalGross - totalFees).toFixed(2));
         const totalRefunded = payments.reduce((sum, p) => sum + (p.refundedAmount || 0), 0);
 

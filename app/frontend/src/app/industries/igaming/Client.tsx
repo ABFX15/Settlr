@@ -11,10 +11,10 @@ const config: IndustryConfig = {
   eyebrow: "iGaming & Online Gaming",
   title: "Instant stablecoin payouts. No processor to freeze you.",
   subhead:
-    "iGaming is permanently high-risk: card processors decline, hold rolling reserves, and freeze accounts without warning - and players churn the moment a withdrawal takes days. Offbank takes crypto deposits at checkout and pays winnings out in stablecoins in under a second, 1% flat, to players anywhere. No bank that can cut you off.",
+    "iGaming is permanently high-risk: card processors decline, hold rolling reserves, and freeze accounts without warning - and players churn the moment a withdrawal takes days. Offbank pays winnings, affiliates and suppliers out in stablecoins in under a second, anywhere, with cash-out to local bank rails. No bank that can cut you off.",
   heroStats: [
     { value: "<1s", label: "Player withdrawal finality" },
-    { value: "1%", label: "Flat fee, vs high-risk card stacks" },
+    { value: "24/7", label: "Payouts, weekends included" },
     { value: "190+", label: "Countries you can pay into" },
   ],
   problems: [
@@ -42,23 +42,23 @@ const config: IndustryConfig = {
       icon: Zap,
     },
     {
-      title: "Crypto deposits at checkout",
-      desc: "Drop in the Offbank checkout - players fund their balance in stablecoins from any wallet. No card processor, no decline, no reserve held against you.",
+      title: "Affiliate and supplier settlement by invoice",
+      desc: "Pay affiliates, studios and game providers across borders against a stablecoin invoice. No card processor, no decline, no reserve held against you - and recipients cash out to their local bank.",
       icon: Banknote,
     },
     {
       title: "No chargebacks, ever",
-      desc: "On-chain payments are final. A confirmed deposit can't be clawed back weeks later. Friendly fraud disappears and your dispute ratios stop being a problem.",
+      desc: "On-chain payments are final. A confirmed payment can't be clawed back weeks later. Friendly fraud disappears and your dispute ratios stop being a problem.",
       icon: ShieldCheck,
     },
     {
       title: "Global by default",
-      desc: "Stablecoins reach a wallet anywhere on Earth at the same cost and speed. Pay a winner in Manila or Lisbon exactly like one down the street.",
+      desc: "Stablecoins reach a wallet anywhere on Earth at the same speed. Pay a winner in Manila or Lisbon exactly like one down the street.",
       icon: Globe,
     },
   ],
   useCases: [
-    "Online casinos settling player deposits and instant cashouts",
+    "Online casinos paying instant player cashouts",
     "Sportsbooks paying winning bets the moment they settle",
     "Poker and skill-gaming platforms with global player pools",
     "Daily fantasy / DFS prize payouts at scale (batch by email)",
@@ -66,10 +66,10 @@ const config: IndustryConfig = {
     "Sweepstakes and social-casino redemptions",
   ],
   complianceBullets: [
-    "Player KYC at first deposit (Sumsub) - ID + age verification",
+    "Player KYC before first payout (Sumsub) - ID + age verification",
     "AML and OFAC/sanctions wallet screening pre-payout (Range)",
     "Per-player and per-jurisdiction limits and thresholds",
-    "Full on-chain audit trail - every deposit and payout timestamped and signed",
+    "Full on-chain audit trail - every payment and payout timestamped and signed",
     "Non-custodial: funds never pool in an account a regulator can seize",
     "Compliance dossier export for your banking and licensing reviews",
   ],
@@ -84,7 +84,7 @@ const config: IndustryConfig = {
     },
     {
       q: "Does this remove chargeback risk?",
-      a: "Yes. Stablecoin deposits are final on confirmation - there's no card network to initiate a clawback weeks later. That eliminates friendly fraud and the dispute ratios that get high-risk merchants frozen.",
+      a: "Yes. Stablecoin payments are final on confirmation - there's no card network to initiate a clawback weeks later. That eliminates friendly fraud and the dispute ratios that get high-risk merchants frozen.",
     },
     {
       q: "Is Offbank a gambling license or a money transmitter?",

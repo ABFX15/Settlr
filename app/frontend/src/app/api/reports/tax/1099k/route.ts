@@ -13,12 +13,12 @@
  *   ?format=json | csv (defaults to json)
  */
 
+import { recordedPlatformFee } from "@/lib/pricing";
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { getPaymentsByMerchantWallet } from "@/lib/db";
 import { requireMerchantSession } from "@/lib/merchant-auth";
 
-const PLATFORM_FEE_BPS = 100; // 1%
 
 function csvEscape(v: string): string {
     if (v.includes(",") || v.includes('"') || v.includes("\n")) {
@@ -76,7 +76,7 @@ export async function GET(request: NextRequest) {
         for (const p of inYear) {
             const ts = p.completedAt || p.createdAt;
             const gross = p.amount;
-            const fee = +(gross * (PLATFORM_FEE_BPS / 10000)).toFixed(6);
+            const fee = recordedPlatformFee(p);
             const net = +(gross - fee).toFixed(6);
             const refunded = p.refundedAmount || 0;
 

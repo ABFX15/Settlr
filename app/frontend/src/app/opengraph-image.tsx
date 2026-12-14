@@ -141,15 +141,15 @@ export default async function Image() {
                 maxWidth: 480,
               }}
             >
-              Non-custodial stablecoin settlement for high-risk B2B supply chains. 1%
-              flat fee. Sub-second finality. No bank interference, ever.
+              Cross-border payments on stablecoin rails. On-ramp, pay abroad,
+              off-ramp to local banks. Sub-second finality, non-custodial.
             </div>
 
             {/* Stats row */}
             <div style={{ display: "flex", gap: 48 }}>
               {[
                 { value: "<1s", label: "Settlement" },
-                { value: "1%", label: "Flat Fee" },
+                { value: "3", label: "Stablecoins" },
                 { value: "24/7", label: "No Banks" },
               ].map((stat) => (
                 <div
@@ -272,7 +272,7 @@ export default async function Image() {
             offbankpay.com
           </span>
           <div style={{ display: "flex", gap: 28 }}>
-            {["Non-custodial", "Multisig", "Solana", "1% Flat Fee"].map(
+            {["Non-custodial", "Multisig", "Solana", "USDC · USDT · USDG"].map(
               (tag) => (
                 <span
                   key={tag}

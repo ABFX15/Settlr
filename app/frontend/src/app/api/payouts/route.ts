@@ -20,10 +20,12 @@ import {
     releasePayoutFunds,
     refundReservedFunds,
     calculatePayoutFee,
+    PAYOUT_FEE_BPS_KEY,
     type PayoutStatus,
 } from "@/lib/db";
 import { sendPayoutClaimEmail, sendInstantPayoutEmail } from "@/lib/email";
 import { dispatchWebhookEvent } from "@/lib/webhooks";
+import { getCustomerPricing } from "@/lib/pricing";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
@@ -70,7 +72,8 @@ export async function POST(request: NextRequest) {
         }
 
         // ── Pre-flight balance check: reserve funds from merchant treasury ──
-        const fee = calculatePayoutFee(amount);
+        const { feeBps } = await getCustomerPricing(validation.merchantWallet);
+        const fee = calculatePayoutFee(amount, feeBps);
         const reservation = await reservePayoutFunds(
             validation.merchantId,
             amount,
@@ -103,7 +106,7 @@ export async function POST(request: NextRequest) {
             amount,
             currency: token.symbol,
             memo,
-            metadata,
+            metadata: { ...(metadata ?? {}), [PAYOUT_FEE_BPS_KEY]: String(feeBps) },
         });
 
         // ── Auto-delivery: check if this recipient has a saved wallet ──

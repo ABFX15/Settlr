@@ -1643,9 +1643,9 @@ export default function CompliancePage() {
                   "Every settlement embeds compliance metadata directly in the transaction: KYB verification status and OFAC screening result. This data is immutable and auditable by any third party.",
               },
               {
-                title: "Gasless via Kora Fee Payer",
+                title: "Multi-Party Approvals (Squads)",
                 description:
-                  "Users don't need SOL for gas. Offbank's Kora integration covers transaction fees, removing friction while maintaining full self-custody. The fee payer is a signing service, not a custodian.",
+                  "Business treasuries sit in Squads multisig vaults. Outgoing payments require the approvals your team has configured, and every approval is recorded in the audit trail.",
               },
               {
                 title: "Privacy via TEE (MagicBlock PER)",

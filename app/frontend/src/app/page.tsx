@@ -24,11 +24,6 @@ const TabSection = dynamic(() =>
     default: m.TabSection,
   })),
 );
-const Pricing = dynamic(() =>
-  import("@/components/landing/Pricing").then((m) => ({
-    default: m.Pricing,
-  })),
-);
 const Testimonials = dynamic(() =>
   import("@/components/landing/Testimonials").then((m) => ({
     default: m.Testimonials,
@@ -68,7 +63,7 @@ export default function HomePage() {
                   height: 512,
                 },
                 description:
-                  "Self-custodial stablecoin payment infrastructure for merchants processors won't touch - high-risk e-commerce, iGaming, cross-border, and cannabis. Drop-in checkout, instant payouts, and invoicing. When your processor freezes or goes down, Offbank keeps settling. 1% flat, non-custodial, on Solana.",
+                  "Cross-border payment infrastructure on stablecoin rails for businesses and institutions. On-ramp from local currency, pay suppliers and partners abroad in USDC, USDT, or USDG, and off-ramp to local bank rails. Non-custodial, on Solana.",
                 foundingDate: "2025",
                 sameAs: ["https://x.com/offbankpay"],
                 contactPoint: {
@@ -76,11 +71,11 @@ export default function HomePage() {
                   email: "adam@settlr.dev",
                   contactType: "sales",
                 },
-                areaServed: "US",
+                areaServed: "Worldwide",
                 knowsAbout: [
+                  "cross-border payments",
                   "stablecoin settlement",
-                  "high-risk e-commerce checkout",
-                  "iGaming payments",
+                  "stablecoin on-ramp and off-ramp",
                   "dollar stablecoins",
                   "Solana blockchain",
                   "non-custodial payments",
@@ -105,13 +100,6 @@ export default function HomePage() {
                 name: "Offbank",
                 applicationCategory: "FinanceApplication",
                 operatingSystem: "Web",
-                offers: {
-                  "@type": "Offer",
-                  price: "0",
-                  priceCurrency: "USD",
-                  description:
-                    "1% flat fee per settlement, no monthly minimums",
-                },
                 featureList: [
                   "Non-custodial stablecoin settlement",
                   "Instant on-chain finality on Solana",
@@ -141,7 +129,6 @@ export default function HomePage() {
         <SocialProof />
         <Features />
         <TabSection />
-        <Pricing />
         <Testimonials />
         <Steps />
         <FAQ />

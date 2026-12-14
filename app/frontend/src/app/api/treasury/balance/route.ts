@@ -15,7 +15,6 @@ import {
     validateApiKey,
     getOrCreateMerchantBalance,
     getTreasuryTransactions,
-    calculatePayoutFee,
 } from "@/lib/db";
 import { requireMerchantSession } from "@/lib/merchant-auth";
 
@@ -67,16 +66,6 @@ export async function GET(request: NextRequest) {
                 totalPayouts: balance.totalPayouts,
                 totalFees: balance.totalFees,
                 totalWithdrawn: balance.totalWithdrawn,
-            },
-            // Show how much a sample payout would cost
-            feeSchedule: {
-                rate: "1%",
-                minimum: "$0.25",
-                example: {
-                    payoutAmount: 100,
-                    fee: calculatePayoutFee(100),
-                    totalCost: 100 + calculatePayoutFee(100),
-                },
             },
         };
 

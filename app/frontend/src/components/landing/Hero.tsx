@@ -11,15 +11,15 @@ const proof = [
   "Non-custodial, you hold the keys",
 ];
 
-const headline = "The payment rail nobody can shut off.";
+const headline = "Cross-border payments that settle in seconds.";
 
 /* Flat stat tiles under the stage. */
 const marqueeStats = [
   { value: "<1s", label: "settlement finality" },
   { value: "190+", label: "countries you can pay" },
-  { value: "0", label: "chargebacks, ever" },
+  { value: "3", label: "stablecoins: USDC, USDT, USDG" },
   { value: "$0", label: "frozen by a bank" },
-  { value: "24/7", label: "instant stablecoin payouts" },
+  { value: "24/7", label: "no banking hours or cut-offs" },
 ];
 
 export function Hero() {
@@ -51,7 +51,7 @@ export function Hero() {
               <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: t.green }} />
             </span>
             <span className="transition-colors group-hover:text-[#171717]">
-              Live on Solana · instant stablecoin settlement
+              Live on Solana · on-ramp, cross-border, off-ramp
             </span>
           </Link>
         </motion.div>
@@ -82,8 +82,8 @@ export function Hero() {
           className="mx-auto mt-6 max-w-[520px] text-pretty text-[16px] leading-[1.55] sm:text-[17px]"
           style={{ color: t.bodyLight }}
         >
-          Accept, invoice, and pay out in stablecoins at 1%. You hold the keys, so no
-          bank, processor, or partner can freeze you.
+          On-ramp from local currency, pay anyone abroad in stablecoins, and
+          off-ramp to a local bank account. You hold the keys the whole way.
         </motion.p>
 
         <motion.div
@@ -131,8 +131,8 @@ export function Hero() {
               Money that moves like the internet does.
             </h2>
             <p className="mx-auto mt-4 max-w-[440px] text-pretty text-[15px] leading-[1.6] text-[#b5b5b5]">
-              Pay and get paid across 190+ countries. Every transfer settles
-              on-chain in under a second, day or night.
+              Pay suppliers and partners across 190+ countries. Every transfer
+              settles on-chain in under a second, day or night.
             </p>
           </div>
 
@@ -172,13 +172,12 @@ export function Hero() {
       </div>
 
       <p className="sr-only">
-        Offbank is stablecoin payment infrastructure for businesses banks won&apos;t
-        reliably serve: high-risk e-commerce, iGaming, cross-border, and cannabis
-        merchants. Accept payments via a drop-in checkout, invoicing, or a POS
-        terminal, send instant payouts to anyone by email, and cash out to USD,
-        all through one API and dashboard. When traditional processors freeze
-        accounts, Offbank keeps settling: under a second, 1% flat, non-custodial,
-        built on Solana.
+        Offbank is cross-border payment infrastructure on stablecoin rails for
+        businesses and institutions. On-ramp from local currency, pay suppliers
+        and partners in any country in USDC, USDT, or USDG, invoice overseas
+        buyers, and off-ramp to a local bank account through local payout
+        methods, all from one API and dashboard. Settlement takes under a
+        second, runs 24/7, and is non-custodial on Solana.
       </p>
     </section>
   );
