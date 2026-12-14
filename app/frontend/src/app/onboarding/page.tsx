@@ -6,6 +6,8 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@/components/WalletModal";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
 import { signInWithWallet } from "@/hooks/useWalletSession";
+import { OffbankSignIn } from "@/components/OffbankSignIn";
+import { useTurnkeySigner } from "@/providers/TurnkeyProvider";
 import { useOnboardingStatus } from "@/hooks/useOnboardingStatus";
 import { Connection, PublicKey, Transaction } from "@solana/web3.js";
 import { SOLANA_RPC_URL } from "@/lib/constants";
@@ -92,6 +94,7 @@ function OnboardingPageInner() {
   } = useActiveWallet();
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { enabled: signerEnabled } = useTurnkeySigner();
 
   // If the connected wallet is already a registered merchant, send them
   // straight to the dashboard. This makes /onboarding safe to link from
@@ -565,17 +568,32 @@ function OnboardingPageInner() {
             ))}
           </div>
 
-          <button
-            onClick={() => setVisible(true)}
-            className="inline-flex items-center gap-3 px-8 py-4 font-semibold rounded-xl text-white transition-opacity hover:opacity-90"
-            style={{ background: c.green }}
-          >
-            <Wallet className="w-5 h-5" />
-            Connect Wallet to Start
-          </button>
-          <p className="mt-4 text-xs" style={{ color: c.muted }}>
-            Phantom · Solflare · Backpack · Hardware wallets supported
-          </p>
+          {signerEnabled ? (
+            <>
+              <OffbankSignIn defaultEmail={inviteEmail ?? undefined} />
+              <button
+                onClick={() => setVisible(true)}
+                className="mt-6 text-xs underline underline-offset-4"
+                style={{ color: c.muted }}
+              >
+                Advanced: connect an existing Solana wallet instead
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                onClick={() => setVisible(true)}
+                className="inline-flex items-center gap-3 px-8 py-4 font-semibold rounded-xl text-white transition-opacity hover:opacity-90"
+                style={{ background: c.green }}
+              >
+                <Wallet className="w-5 h-5" />
+                Connect Wallet to Start
+              </button>
+              <p className="mt-4 text-xs" style={{ color: c.muted }}>
+                Phantom · Solflare · Backpack · Hardware wallets supported
+              </p>
+            </>
+          )}
         </motion.div>
       </div>
     );

@@ -7,6 +7,9 @@ import { usePrivySession } from "@/hooks/usePrivySession";
 import { useOnboardingStatus } from "@/hooks/useOnboardingStatus";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@/components/WalletModal";
+import { OffbankSignIn } from "@/components/OffbankSignIn";
+import { useTurnkeySigner } from "@/providers/TurnkeyProvider";
+import { useActiveWallet } from "@/hooks/useActiveWallet";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Mail, Loader2, Wallet, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -49,13 +52,19 @@ function LoginPageInner() {
   const { status: sessionStatus } = usePrivySession();
   const { status: onboardingStatus } = useOnboardingStatus();
   const { connected: walletConnected } = useWallet();
+  // The Offbank signer (Turnkey). When configured it is the default way in;
+  // Privy stays available for merchants who already have an email wallet.
+  const signer = useTurnkeySigner();
+  const signerSignedIn = signer.authenticated && !!signer.address;
+  const { publicKey: activeAddress } = useActiveWallet();
   const { setVisible } = useWalletModal();
   const router = useRouter();
   const searchParams = useSearchParams();
 
   // Once we have an `offbank_session` (either via Privy verify OR via
   // wallet sign-in flow), route based on whether the merchant is onboarded.
-  const haveSession = sessionStatus === "ready" || walletConnected;
+  const haveSession =
+    sessionStatus === "ready" || walletConnected || signerSignedIn;
   useEffect(() => {
     if (!haveSession) return;
     if (onboardingStatus === "loading") return;
@@ -63,13 +72,29 @@ function LoginPageInner() {
     if (onboardingStatus === "onboarded") {
       router.replace("/dashboard");
     } else if (onboardingStatus === "needs-onboarding") {
-      router.replace(
-        token
-          ? `/onboarding?token=${encodeURIComponent(token)}`
-          : "/onboarding",
-      );
+      const toOnboarding = () =>
+        router.replace(
+          token
+            ? `/onboarding?token=${encodeURIComponent(token)}`
+            : "/onboarding",
+        );
+      // An invited team member has no merchant of their own: send them to
+      // the approvals queue for the vault they sit on, not into onboarding.
+      if (!activeAddress) return toOnboarding();
+      let cancelled = false;
+      fetch(`/api/team/membership?wallet=${encodeURIComponent(activeAddress)}`)
+        .then((r) => (r.ok ? r.json() : { member: false }))
+        .catch(() => ({ member: false }))
+        .then((d: { member?: boolean }) => {
+          if (cancelled) return;
+          if (d.member) router.replace("/dashboard/approvals");
+          else toOnboarding();
+        });
+      return () => {
+        cancelled = true;
+      };
     }
-  }, [haveSession, onboardingStatus, router, searchParams]);
+  }, [haveSession, onboardingStatus, router, searchParams, activeAddress]);
 
   // Verifying / routing state
   if (
@@ -126,10 +151,25 @@ function LoginPageInner() {
           Sign in to Offbank
         </h1>
         <p className="mb-8 text-sm text-center" style={{ color: c.muted }}>
-          Use your email - we&apos;ll send a one-time code.
+          {signer.enabled
+            ? "Use your work email or a passkey. No browser wallet needed."
+            : "Use your email - we'll send a one-time code."}
         </p>
 
+        {/* Offbank signer: email code or passkey (default when configured) */}
+        {signer.enabled && (
+          <div className="mb-4">
+            <OffbankSignIn />
+          </div>
+        )}
+
         {/* Privy email login (recommended) */}
+        {privyEnabled && signer.enabled && (
+          <p className="mb-2 text-center text-xs" style={{ color: c.muted }}>
+            Already an Offbank merchant? Your account may use the earlier
+            email wallet:
+          </p>
+        )}
         {privyEnabled && (
           <button
             type="button"
@@ -146,8 +186,16 @@ function LoginPageInner() {
               }
               login();
             }}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
-            style={{ background: c.green }}
+            className={
+              signer.enabled
+                ? "inline-flex w-full items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                : "inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            }
+            style={
+              signer.enabled
+                ? { borderColor: c.border, color: c.navy, background: "white" }
+                : { background: c.green }
+            }
           >
             {!privyReady ? (
               <>
@@ -157,13 +205,17 @@ function LoginPageInner() {
             ) : (
               <>
                 <Mail className="h-4 w-4" />
-                {authenticated ? "Sign in again" : "Continue with email"}
+                {signer.enabled
+                  ? "Continue with my existing email wallet"
+                  : authenticated
+                    ? "Sign in again"
+                    : "Continue with email"}
               </>
             )}
           </button>
         )}
 
-        {!privyEnabled && (
+        {!privyEnabled && !signer.enabled && (
           <div
             className="rounded-xl p-4 text-xs text-center"
             style={{ background: "#fef3c7", color: "#92400e" }}

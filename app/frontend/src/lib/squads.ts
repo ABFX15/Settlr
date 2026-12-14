@@ -50,6 +50,26 @@ export interface CreateVaultResult {
     transaction: Transaction;
 }
 
+/**
+ * Options shared by the proposal builders.
+ *
+ * `sponsor` pays rent and the network fee instead of the acting member, so a
+ * signer holding no SOL (an email / passkey signer) can still propose,
+ * approve and execute. The sponsor must co-sign the returned transactions.
+ */
+export interface ProposalOpts {
+    sponsor?: PublicKey;
+}
+
+/** Build a Squads `Permissions` value from a raw bit mask (1|2|4). */
+export function permissionsFromMask(mask: number): ReturnType<typeof Permissions.all> {
+    const list: Parameters<typeof Permissions.fromPermissions>[0] = [];
+    if (mask & Permission.Initiate) list.push(Permission.Initiate);
+    if (mask & Permission.Vote) list.push(Permission.Vote);
+    if (mask & Permission.Execute) list.push(Permission.Execute);
+    return Permissions.fromPermissions(list);
+}
+
 // ─── Vault Creation ────────────────────────────────────────
 
 /**
@@ -255,10 +275,16 @@ export async function buildAddMemberTransactions(
     multisigPda: PublicKey,
     currentMember: PublicKey,
     newMember: PublicKey,
-    newThreshold: number
+    newThreshold: number,
+    opts: ProposalOpts & { permissionsMask?: number } = {},
 ): Promise<AddMemberProposalResult> {
     const info = await getVaultInfo(connection, multisigPda);
     if (!info) throw new Error("Multisig not found");
+    const payer = opts.sponsor ?? currentMember;
+    const newPermissions =
+        opts.permissionsMask === undefined
+            ? Permissions.all()
+            : permissionsFromMask(opts.permissionsMask);
 
     if (newThreshold < 1 || newThreshold > info.members.length + 1) {
         throw new Error(
@@ -276,13 +302,13 @@ export async function buildAddMemberTransactions(
         multisigPda,
         transactionIndex,
         creator: currentMember,
-        rentPayer: currentMember,
+        rentPayer: payer,
         actions: [
             {
                 __kind: "AddMember",
                 newMember: {
                     key: newMember,
-                    permissions: Permissions.all(),
+                    permissions: newPermissions,
                 },
             },
             {
@@ -299,7 +325,7 @@ export async function buildAddMemberTransactions(
         multisigPda,
         transactionIndex,
         creator: currentMember,
-        rentPayer: currentMember,
+        rentPayer: payer,
         programId: SQUADS_PROGRAM_ID,
     });
 
@@ -319,7 +345,7 @@ export async function buildAddMemberTransactions(
     const buildTx = (instructions: TransactionInstruction[]) => {
         const tx = new Transaction();
         for (const ix of instructions) tx.add(ix);
-        tx.feePayer = currentMember;
+        tx.feePayer = payer;
         return tx;
     };
 
@@ -340,7 +366,7 @@ export async function buildAddMemberTransactions(
             multisigPda,
             transactionIndex,
             member: currentMember,
-            rentPayer: currentMember,
+            rentPayer: payer,
             programId: SQUADS_PROGRAM_ID,
         });
         const execTx = buildTx([executeIx]);
@@ -368,17 +394,18 @@ export async function buildExecuteProposalTransaction(
     multisigPda: PublicKey,
     member: PublicKey,
     transactionIndex: bigint,
+    opts: ProposalOpts = {},
 ): Promise<Transaction> {
     const ix = multisig.instructions.configTransactionExecute({
         multisigPda,
         transactionIndex,
         member,
-        rentPayer: member,
+        rentPayer: opts.sponsor ?? member,
         programId: SQUADS_PROGRAM_ID,
     });
     const tx = new Transaction();
     tx.add(ix);
-    tx.feePayer = member;
+    tx.feePayer = opts.sponsor ?? member;
     const { blockhash, lastValidBlockHeight } =
         await connection.getLatestBlockhash("confirmed");
     tx.recentBlockhash = blockhash;
@@ -395,6 +422,7 @@ export async function buildApproveProposalTransaction(
     multisigPda: PublicKey,
     member: PublicKey,
     transactionIndex: bigint,
+    opts: ProposalOpts = {},
 ): Promise<Transaction> {
     const ix = multisig.instructions.proposalApprove({
         multisigPda,
@@ -405,7 +433,7 @@ export async function buildApproveProposalTransaction(
     });
     const tx = new Transaction();
     tx.add(ix);
-    tx.feePayer = member;
+    tx.feePayer = opts.sponsor ?? member;
     const { blockhash, lastValidBlockHeight } =
         await connection.getLatestBlockhash("confirmed");
     tx.recentBlockhash = blockhash;
@@ -425,10 +453,12 @@ export async function buildRemoveMemberTransaction(
     multisigPda: PublicKey,
     currentMember: PublicKey,
     memberToRemove: PublicKey,
-    newThreshold: number
+    newThreshold: number,
+    opts: ProposalOpts = {},
 ): Promise<AddMemberProposalResult> {
     const info = await getVaultInfo(connection, multisigPda);
     if (!info) throw new Error("Multisig not found");
+    const payer = opts.sponsor ?? currentMember;
     if (!info.members.some((m) => m.key.equals(memberToRemove))) {
         throw new Error("Member not found in this multisig");
     }
@@ -445,7 +475,7 @@ export async function buildRemoveMemberTransaction(
         multisigPda,
         transactionIndex,
         creator: currentMember,
-        rentPayer: currentMember,
+        rentPayer: payer,
         actions: [
             { __kind: "RemoveMember", oldMember: memberToRemove },
             { __kind: "ChangeThreshold", newThreshold },
@@ -457,7 +487,7 @@ export async function buildRemoveMemberTransaction(
         multisigPda,
         transactionIndex,
         creator: currentMember,
-        rentPayer: currentMember,
+        rentPayer: payer,
         programId: SQUADS_PROGRAM_ID,
     });
     const approveIx = multisig.instructions.proposalApprove({
@@ -474,7 +504,7 @@ export async function buildRemoveMemberTransaction(
         await connection.getLatestBlockhash("confirmed");
 
     const setupTx = new Transaction().add(createIx, proposalIx, approveIx);
-    setupTx.feePayer = currentMember;
+    setupTx.feePayer = payer;
     setupTx.recentBlockhash = blockhash;
     setupTx.lastValidBlockHeight = lastValidBlockHeight;
     const transactions = [{ label: "Create + open + approve proposal", transaction: setupTx }];
@@ -484,11 +514,11 @@ export async function buildRemoveMemberTransaction(
             multisigPda,
             transactionIndex,
             member: currentMember,
-            rentPayer: currentMember,
+            rentPayer: payer,
             programId: SQUADS_PROGRAM_ID,
         });
         const execTx = new Transaction().add(executeIx);
-        execTx.feePayer = currentMember;
+        execTx.feePayer = payer;
         execTx.recentBlockhash = blockhash;
         execTx.lastValidBlockHeight = lastValidBlockHeight;
         transactions.push({ label: "Execute config change", transaction: execTx });
@@ -564,6 +594,14 @@ export async function buildVaultTransactionProposal(args: {
     instructions: TransactionInstruction[];
     memo?: string;
     vaultIndex?: number;
+    /** Pays rent + network fee instead of the creator (gasless proposals). */
+    sponsor?: PublicKey;
+    /**
+     * Instructions run in the OUTER setup transaction before the proposal is
+     * created (e.g. the sponsor creating the recipient's token account). They
+     * are not part of what the vault executes.
+     */
+    preInstructions?: TransactionInstruction[];
 }): Promise<VaultProposalResult> {
     const {
         connection,
@@ -572,7 +610,10 @@ export async function buildVaultTransactionProposal(args: {
         instructions,
         memo,
         vaultIndex = 0,
+        sponsor,
+        preInstructions = [],
     } = args;
+    const payer = sponsor ?? creator;
 
     const info = await getVaultInfo(connection, multisigPda);
     if (!info) throw new Error("Multisig not found");
@@ -600,7 +641,7 @@ export async function buildVaultTransactionProposal(args: {
         multisigPda,
         transactionIndex,
         creator,
-        rentPayer: creator,
+        rentPayer: payer,
         vaultIndex,
         ephemeralSigners: 0,
         transactionMessage: innerMessage,
@@ -613,7 +654,7 @@ export async function buildVaultTransactionProposal(args: {
         multisigPda,
         transactionIndex,
         creator,
-        rentPayer: creator,
+        rentPayer: payer,
         programId: SQUADS_PROGRAM_ID,
     });
 
@@ -626,8 +667,13 @@ export async function buildVaultTransactionProposal(args: {
         programId: SQUADS_PROGRAM_ID,
     });
 
-    const setupTx = new Transaction().add(createIx, proposalIx, approveIx);
-    setupTx.feePayer = creator;
+    const setupTx = new Transaction().add(
+        ...preInstructions,
+        createIx,
+        proposalIx,
+        approveIx,
+    );
+    setupTx.feePayer = payer;
     const { blockhash: setupBh, lastValidBlockHeight } =
         await connection.getLatestBlockhash("confirmed");
     setupTx.recentBlockhash = setupBh;
@@ -650,8 +696,9 @@ export async function buildVaultTransactionApprove(args: {
     member: PublicKey;
     transactionIndex: bigint;
     memo?: string;
+    sponsor?: PublicKey;
 }): Promise<Transaction> {
-    const { connection, multisigPda, member, transactionIndex, memo } = args;
+    const { connection, multisigPda, member, transactionIndex, memo, sponsor } = args;
     const ix = multisig.instructions.proposalApprove({
         multisigPda,
         transactionIndex,
@@ -660,7 +707,7 @@ export async function buildVaultTransactionApprove(args: {
         programId: SQUADS_PROGRAM_ID,
     });
     const tx = new Transaction().add(ix);
-    tx.feePayer = member;
+    tx.feePayer = sponsor ?? member;
     const { blockhash, lastValidBlockHeight } =
         await connection.getLatestBlockhash("confirmed");
     tx.recentBlockhash = blockhash;
@@ -678,8 +725,14 @@ export async function buildVaultTransactionExecute(args: {
     multisigPda: PublicKey;
     executor: PublicKey;
     transactionIndex: bigint;
+    /**
+     * Pays the network fee instead of the executor. Only pass this after
+     * checking what the proposal does (see `isSponsorSafeVaultMessage`): the
+     * sponsor's signature is visible to the instructions the vault runs.
+     */
+    sponsor?: PublicKey;
 }): Promise<Transaction> {
-    const { connection, multisigPda, executor, transactionIndex } = args;
+    const { connection, multisigPda, executor, transactionIndex, sponsor } = args;
     const { instruction } = await multisig.instructions.vaultTransactionExecute({
         connection,
         multisigPda,
@@ -688,7 +741,7 @@ export async function buildVaultTransactionExecute(args: {
         programId: SQUADS_PROGRAM_ID,
     });
     const tx = new Transaction().add(instruction);
-    tx.feePayer = executor;
+    tx.feePayer = sponsor ?? executor;
     const { blockhash, lastValidBlockHeight } =
         await connection.getLatestBlockhash("confirmed");
     tx.recentBlockhash = blockhash;
@@ -766,5 +819,313 @@ export async function listPendingProposals(
     for (const p of proposals) {
         if (p && (p.status === "active" || p.status === "approved")) out.push(p);
     }
+    return out;
+}
+
+// ─── Threshold-only change ─────────────────────────────────
+
+/**
+ * Propose changing only the approval threshold (members unchanged).
+ * Same shape and rules as `buildAddMemberTransactions`.
+ */
+export async function buildChangeThresholdTransactions(
+    connection: Connection,
+    multisigPda: PublicKey,
+    currentMember: PublicKey,
+    newThreshold: number,
+    opts: ProposalOpts = {},
+): Promise<AddMemberProposalResult> {
+    const info = await getVaultInfo(connection, multisigPda);
+    if (!info) throw new Error("Multisig not found");
+    const voters = info.members.filter((m) =>
+        hasPermission(m.permissions, Permission.Vote),
+    ).length;
+    if (newThreshold < 1 || newThreshold > voters) {
+        throw new Error(
+            `New threshold ${newThreshold} out of range for ${voters} approving members`,
+        );
+    }
+    const payer = opts.sponsor ?? currentMember;
+    const transactionIndex = info.transactionIndex + BigInt(1);
+
+    const setupTx = new Transaction().add(
+        multisig.instructions.configTransactionCreate({
+            multisigPda,
+            transactionIndex,
+            creator: currentMember,
+            rentPayer: payer,
+            actions: [{ __kind: "ChangeThreshold", newThreshold }],
+            memo: "Update approval threshold",
+            programId: SQUADS_PROGRAM_ID,
+        }),
+        multisig.instructions.proposalCreate({
+            multisigPda,
+            transactionIndex,
+            creator: currentMember,
+            rentPayer: payer,
+            programId: SQUADS_PROGRAM_ID,
+        }),
+        multisig.instructions.proposalApprove({
+            multisigPda,
+            transactionIndex,
+            member: currentMember,
+            memo: "Self-approve threshold change",
+            programId: SQUADS_PROGRAM_ID,
+        }),
+    );
+    const { blockhash, lastValidBlockHeight } =
+        await connection.getLatestBlockhash("confirmed");
+    setupTx.feePayer = payer;
+    setupTx.recentBlockhash = blockhash;
+    setupTx.lastValidBlockHeight = lastValidBlockHeight;
+
+    const transactions = [
+        { label: "Create + open + approve proposal", transaction: setupTx },
+    ];
+    const canExecuteImmediately = info.threshold <= 1;
+    if (canExecuteImmediately) {
+        const execTx = new Transaction().add(
+            multisig.instructions.configTransactionExecute({
+                multisigPda,
+                transactionIndex,
+                member: currentMember,
+                rentPayer: payer,
+                programId: SQUADS_PROGRAM_ID,
+            }),
+        );
+        execTx.feePayer = payer;
+        execTx.recentBlockhash = blockhash;
+        execTx.lastValidBlockHeight = lastValidBlockHeight;
+        transactions.push({ label: "Execute config change", transaction: execTx });
+    }
+    return { transactionIndex, transactions, canExecuteImmediately };
+}
+
+/** Reject an open proposal (config or vault transaction). */
+export async function buildRejectProposalTransaction(
+    connection: Connection,
+    multisigPda: PublicKey,
+    member: PublicKey,
+    transactionIndex: bigint,
+    opts: ProposalOpts = {},
+): Promise<Transaction> {
+    const tx = new Transaction().add(
+        multisig.instructions.proposalReject({
+            multisigPda,
+            transactionIndex,
+            member,
+            memo: "Reject",
+            programId: SQUADS_PROGRAM_ID,
+        }),
+    );
+    tx.feePayer = opts.sponsor ?? member;
+    const { blockhash, lastValidBlockHeight } =
+        await connection.getLatestBlockhash("confirmed");
+    tx.recentBlockhash = blockhash;
+    tx.lastValidBlockHeight = lastValidBlockHeight;
+    return tx;
+}
+
+// ─── Proposal details (approvals queue + audit trail) ──────
+
+const SPL_TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+const TRANSFER_CHECKED_IX = 12;
+
+export type ProposalAction =
+    | {
+          type: "payment";
+          /** Destination token account (the recipient's USDC account). */
+          destinationTokenAccount: string;
+          mint: string;
+          /** Raw token units (USDC has 6 decimals). */
+          amountRaw: string;
+          decimals: number;
+      }
+    | { type: "add-member"; member: string; permissions: number }
+    | { type: "remove-member"; member: string }
+    | { type: "change-threshold"; threshold: number }
+    | { type: "other"; label: string };
+
+export interface ProposalDetails {
+    transactionIndex: number;
+    kind: "payment" | "config" | "other";
+    /** draft | active | approved | rejected | executing | executed | cancelled */
+    status: string;
+    /** Unix seconds of the last status change, when the program records one. */
+    statusAt: number | null;
+    /** True if a later config change invalidated this still-open proposal. */
+    stale: boolean;
+    proposer: string | null;
+    approvers: string[];
+    rejectors: string[];
+    actions: ProposalAction[];
+    /**
+     * True when the platform may safely pay the network fee to execute it:
+     * a member/threshold change, or exactly one SPL `TransferChecked`.
+     */
+    sponsorable: boolean;
+}
+
+interface CompiledMessage {
+    accountKeys: PublicKey[];
+    instructions: { programIdIndex: number; accountIndexes: Uint8Array; data: Uint8Array }[];
+    addressTableLookups: unknown[];
+}
+
+/**
+ * Decode a stored vault message as a single SPL `TransferChecked`, or null.
+ *
+ * This is also the sponsorship gate. When the platform fee payer signs the
+ * execute transaction, that signature is visible to whatever the vault runs.
+ * So we only sponsor execution of a message that is exactly one token
+ * transfer and never mentions `forbiddenKey` (the fee payer) at all.
+ */
+export function decodeSinglePayment(
+    message: CompiledMessage,
+    forbiddenKey?: PublicKey,
+): Extract<ProposalAction, { type: "payment" }> | null {
+    if (message.addressTableLookups.length !== 0) return null;
+    if (message.instructions.length !== 1) return null;
+    if (forbiddenKey && message.accountKeys.some((k) => k.equals(forbiddenKey))) {
+        return null;
+    }
+    const ix = message.instructions[0];
+    const program = message.accountKeys[ix.programIdIndex];
+    if (!program || program.toBase58() !== SPL_TOKEN_PROGRAM) return null;
+    const data = Buffer.from(ix.data);
+    // TransferChecked: [12, amount u64 LE, decimals u8]; accounts
+    // [source, mint, destination, authority] with no extra multisig signers.
+    if (data.length !== 10 || data[0] !== TRANSFER_CHECKED_IX) return null;
+    if (ix.accountIndexes.length !== 4) return null;
+    const mint = message.accountKeys[ix.accountIndexes[1]];
+    const destination = message.accountKeys[ix.accountIndexes[2]];
+    if (!mint || !destination) return null;
+    return {
+        type: "payment",
+        destinationTokenAccount: destination.toBase58(),
+        mint: mint.toBase58(),
+        amountRaw: data.readBigUInt64LE(1).toString(),
+        decimals: data[9],
+    };
+}
+
+function describeConfigAction(a: { __kind: string } & Record<string, unknown>): ProposalAction {
+    switch (a.__kind) {
+        case "AddMember": {
+            const m = a.newMember as { key: PublicKey; permissions: { mask: number } };
+            return { type: "add-member", member: m.key.toBase58(), permissions: m.permissions.mask };
+        }
+        case "RemoveMember":
+            return { type: "remove-member", member: (a.oldMember as PublicKey).toBase58() };
+        case "ChangeThreshold":
+            return { type: "change-threshold", threshold: a.newThreshold as number };
+        default:
+            return { type: "other", label: a.__kind };
+    }
+}
+
+/**
+ * Read the last `lookback` proposals of a vault — open and finished — with
+ * what each one does and who has voted. Everything here comes from on-chain
+ * accounts, so it is the authoritative half of the audit trail.
+ *
+ * `sponsorKey` is the platform fee payer, used for the `sponsorable` flag.
+ */
+export async function listProposalDetails(
+    connection: Connection,
+    multisigPda: PublicKey,
+    opts: { lookback?: number; sponsorKey?: PublicKey } = {},
+): Promise<ProposalDetails[]> {
+    const lookback = opts.lookback ?? 25;
+    const accountInfo = await connection.getAccountInfo(multisigPda);
+    if (!accountInfo) return [];
+    const [ms] = multisig.accounts.Multisig.fromAccountInfo(accountInfo);
+    const latest = Number(ms.transactionIndex.toString());
+    const staleIndex = Number(ms.staleTransactionIndex.toString());
+    if (latest === 0) return [];
+
+    const indices: number[] = [];
+    for (let i = latest; i >= Math.max(1, latest - lookback + 1); i--) indices.push(i);
+
+    const pdas: PublicKey[] = [];
+    for (const i of indices) {
+        const idx = BigInt(i);
+        pdas.push(
+            multisig.getProposalPda({ multisigPda, transactionIndex: idx, programId: SQUADS_PROGRAM_ID })[0],
+            multisig.getTransactionPda({ multisigPda, index: idx, programId: SQUADS_PROGRAM_ID })[0],
+        );
+    }
+    const infos = await connection.getMultipleAccountsInfo(pdas, "confirmed");
+
+    const out: ProposalDetails[] = [];
+    indices.forEach((index, n) => {
+        const proposalInfo = infos[n * 2];
+        const txInfo = infos[n * 2 + 1];
+        if (!txInfo) return; // closed or never created
+
+        let kind: ProposalDetails["kind"] = "other";
+        let proposer: string | null = null;
+        let actions: ProposalAction[] = [];
+        let sponsorable = false;
+
+        try {
+            const [vt] = multisig.accounts.VaultTransaction.fromAccountInfo(txInfo);
+            proposer = vt.creator.toBase58();
+            const payment = decodeSinglePayment(vt.message, opts.sponsorKey);
+            if (payment) {
+                kind = "payment";
+                actions = [payment];
+                sponsorable = true;
+            } else {
+                actions = [{ type: "other", label: "Custom vault transaction" }];
+            }
+        } catch {
+            try {
+                const [ct] = multisig.accounts.ConfigTransaction.fromAccountInfo(txInfo);
+                kind = "config";
+                proposer = ct.creator.toBase58();
+                actions = ct.actions.map((a) =>
+                    describeConfigAction(a as { __kind: string } & Record<string, unknown>),
+                );
+                sponsorable = actions.every((a) => a.type !== "other");
+            } catch {
+                actions = [{ type: "other", label: "Unrecognised transaction" }];
+            }
+        }
+
+        let status = "draft";
+        let statusAt: number | null = null;
+        let approvers: string[] = [];
+        let rejectors: string[] = [];
+        if (proposalInfo) {
+            const [p] = multisig.accounts.Proposal.fromAccountInfo(proposalInfo);
+            const st = p.status as { __kind: string; timestamp?: { toString(): string } };
+            status = st.__kind.toLowerCase();
+            statusAt = st.timestamp ? Number(st.timestamp.toString()) : null;
+            approvers = p.approved.map((k) => k.toBase58());
+            rejectors = p.rejected.map((k) => k.toBase58());
+        }
+
+        // A config change makes every earlier open proposal stale. Approved
+        // vault transactions stay executable; approved config changes do not.
+        const open = status === "draft" || status === "active" || status === "approved";
+        const stale =
+            open &&
+            index <= staleIndex &&
+            !(status === "approved" && kind !== "config");
+
+        out.push({
+            transactionIndex: index,
+            kind,
+            status,
+            statusAt,
+            stale,
+            proposer,
+            approvers,
+            rejectors,
+            actions,
+            sponsorable,
+        });
+    });
     return out;
 }

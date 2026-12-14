@@ -3,20 +3,21 @@
 /**
  * /dashboard/team - invite controllers, accountants, and viewers.
  *
- * Uses /api/team for CRUD. Each invited member receives an email link
- * (TODO: wire lib/email to send it) that resolves to /onboarding/accept-invite
- * which in turn provisions a Privy account scoped to this merchant's vault.
+ * Uses /api/team for CRUD (stored in Supabase). Each invited member gets an
+ * email link to /team/accept, signs in with their own email or passkey, and
+ * that binds their signer address to the seat. An admin then adds the signer
+ * to the vault from /dashboard/approvals with the permissions the role maps
+ * to (lib/team-roles.ts).
  *
- * This UI is intentionally minimal - it surfaces the gap so cannabis
- * distributors with multiple staff can at least see who has access. The
- * Squads multisig configured during onboarding remains the on-chain
- * source of truth for signature thresholds.
+ * The Squads multisig remains the on-chain source of truth for who can
+ * approve payments and how many approvals are needed.
  */
 
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
 import { useWalletSession } from "@/hooks/useWalletSession";
+import Link from "next/link";
 import {
   Loader2,
   Mail,
@@ -34,13 +35,14 @@ interface TeamMember {
   email: string;
   role: Role;
   status: "invited" | "active" | "revoked";
+  signerWallet?: string | null;
   invitedAt: string;
   activatedAt?: string;
 }
 
 const ROLE_LABEL: Record<Role, string> = {
-  admin: "Admin (signer)",
-  accountant: "Accountant (read-only)",
+  admin: "Admin (proposes, approves, executes)",
+  accountant: "Accountant (prepares payments)",
   viewer: "Viewer (read-only)",
 };
 
@@ -56,6 +58,13 @@ export default function TeamPage() {
   const [inviteRole, setInviteRole] = useState<Role>("accountant");
   const [inviteBusy, setInviteBusy] = useState(false);
   const [inviteError, setInviteError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  // Shown once after an invite is created, in case the email doesn't arrive.
+  const [lastInvite, setLastInvite] = useState<{
+    email: string;
+    url: string;
+    emailed: boolean;
+  } | null>(null);
 
   const refresh = useCallback(async () => {
     if (!publicKey) {
@@ -65,9 +74,12 @@ export default function TeamPage() {
     if (sessionStatus !== "ready") return;
     try {
       const res = await fetch(`/api/team?wallet=${publicKey}`);
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        const data = await res.json();
         setMembers(data.members ?? []);
+        setLoadError(null);
+      } else {
+        setLoadError(data.error || "Could not load your team.");
       }
     } finally {
       setLoading(false);
@@ -96,6 +108,11 @@ export default function TeamPage() {
       if (!res.ok) {
         throw new Error(data.error || `Failed (${res.status})`);
       }
+      setLastInvite({
+        email: data.member?.email ?? inviteEmail.trim(),
+        url: data.inviteUrl,
+        emailed: !!data.emailed,
+      });
       setInviteOpen(false);
       setInviteEmail("");
       setInviteRole("accountant");
@@ -146,6 +163,50 @@ export default function TeamPage() {
           Invite member
         </button>
       </div>
+
+      {loadError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {loadError}
+        </div>
+      )}
+
+      {lastInvite && (
+        <div className="rounded-xl border border-[#d3d3d3] bg-white p-4 text-sm text-[#212121]">
+          <p className="font-semibold">
+            {lastInvite.emailed
+              ? `Invite sent to ${lastInvite.email}.`
+              : `Invite created for ${lastInvite.email}, but the email could not be sent.`}
+          </p>
+          <p className="mt-1 text-xs text-[#5c5c5c]">
+            You can also pass this link on yourself. It works once, expires in
+            7 days, and won&apos;t be shown again.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <input
+              readOnly
+              aria-label="Invite link"
+              value={lastInvite.url}
+              onFocus={(e) => e.currentTarget.select()}
+              className="w-full rounded-lg border border-[#d3d3d3] bg-[#f7f7f7] px-3 py-2 font-mono text-xs"
+            />
+            <button
+              onClick={() => navigator.clipboard.writeText(lastInvite.url)}
+              className="rounded-lg border border-[#d3d3d3] bg-white px-3 py-2 text-xs font-medium hover:bg-[#f2f2f2]"
+            >
+              Copy
+            </button>
+            <button
+              onClick={() => setLastInvite(null)}
+              className="rounded-lg px-3 py-2 text-xs text-[#5c5c5c] hover:bg-[#f2f2f2]"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
 
       {active.length === 0 ? (
         <motion.div
@@ -213,6 +274,16 @@ export default function TeamPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
+                    {m.status === "active" &&
+                      m.signerWallet &&
+                      m.role !== "viewer" && (
+                        <Link
+                          href={`/dashboard/approvals?add=${m.signerWallet}&role=${m.role}`}
+                          className="mr-2 inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#212121] underline underline-offset-4 hover:bg-[#f2f2f2]"
+                        >
+                          Add to vault
+                        </Link>
+                      )}
                     <button
                       onClick={() => revoke(m.id)}
                       aria-label={`Revoke access for ${m.email}`}
@@ -235,9 +306,15 @@ export default function TeamPage() {
           <div className="text-xs text-[#212121]">
             <p className="font-semibold">Roles map to your Squads multisig</p>
             <p className="mt-1 text-[#5c5c5c]">
-              Admins are added as signers; accountants and viewers see balances
-              and history but cannot move funds. Increase your settlement
-              threshold from 1-of-1 to 2-of-N once you have multiple admins.
+              Admins can propose, approve and execute payments. Accountants can
+              prepare payments for an admin to approve. Viewers have no signing
+              rights. Once a member accepts their invite, add them to the vault
+              and set how many approvals a payment needs on the{" "}
+              <Link href="/dashboard/approvals" className="underline">
+                Approvals
+              </Link>{" "}
+              page. Revoking a seat here does not remove a signer from the
+              vault; do that on the Approvals page too.
             </p>
           </div>
         </div>
@@ -286,9 +363,9 @@ export default function TeamPage() {
                   disabled={inviteBusy}
                   className="w-full rounded-xl border border-[#d3d3d3] bg-white px-4 py-3 text-sm text-[#212121] outline-none focus:border-[#34c759]"
                 >
-                  <option value="admin">Admin - co-sign settlement</option>
+                  <option value="admin">Admin - approve and send payments</option>
                   <option value="accountant">
-                    Accountant - view ledger + export
+                    Accountant - prepare payments for approval
                   </option>
                   <option value="viewer">Viewer - read-only dashboard</option>
                 </select>
