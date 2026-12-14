@@ -52,12 +52,6 @@ const comparisonRows = [
     winner: "offbank",
   },
   {
-    feature: "Per-Payout Fee",
-    offbank: "1% flat",
-    stripe: "0.25% + $0.25 (domestic) / 1% + $0.25 (intl)",
-    winner: "offbank",
-  },
-  {
     feature: "Countries Supported",
     offbank: "180+ (email-based, no bank details)",
     stripe: "~47 (requires local bank account)",
@@ -122,9 +116,9 @@ const painPoints = [
   },
   {
     icon: DollarSign,
-    title: "Hidden fees everywhere?",
+    title: "Currency conversion on every payout?",
     description:
-      "Cross-border conversions, platform fees, FX markups. With Offbank, it's 1% flat. Period. No currency conversion because a dollar stablecoin is already a dollar.",
+      "Stripe Connect converts into local currency on the way out, with FX markups on top. Offbank pays out in dollar stablecoins - a dollar stablecoin is already a dollar, and the recipient chooses when to cash out to local currency.",
   },
   {
     icon: Lock,
@@ -226,8 +220,8 @@ export default function StripeConnectComparison() {
               style={{ color: SLATE }}
             >
               Stripe Connect was built for card payments. Offbank was built for
-              non-custodial B2B settlement. Faster finality, lower fees, built
-              for the debanked.
+              non-custodial B2B settlement. Faster finality, built for the
+              debanked.
             </p>
 
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -239,7 +233,7 @@ export default function StripeConnectComparison() {
                     "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                 }}
               >
-                Start Sending - Free
+                Start Sending
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -582,8 +576,8 @@ export default function StripeConnectComparison() {
               className="mx-auto mb-10 max-w-lg text-lg"
               style={{ color: "rgba(255,255,255,0.6)" }}
             >
-              Join platforms already saving thousands per month in fees and
-              settling B2B invoices in under a second.
+              Join platforms already settling B2B invoices in under a
+              second.
             </motion.p>
             <motion.div
               custom={2}
@@ -602,11 +596,11 @@ export default function StripeConnectComparison() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/pricing"
+                href="/send-payments"
                 className="inline-flex items-center gap-2 rounded-full border px-8 py-3.5 text-base font-semibold text-white transition-colors"
                 style={{ borderColor: "rgba(255,255,255,0.15)" }}
               >
-                See Pricing
+                See Cross-Border Payments
               </Link>
             </motion.div>
           </motion.div>
@@ -622,9 +616,9 @@ export default function StripeConnectComparison() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Offbank vs Stripe Connect - Faster, Cheaper B2B Settlement",
+            name: "Offbank vs Stripe Connect - Faster B2B Settlement",
             description:
-              "Compare Offbank and Stripe Connect for B2B settlement. Offbank settles in seconds with non-custodial stablecoins, costs 1% flat, and serves high-risk industries.",
+              "Compare Offbank and Stripe Connect for B2B settlement. Offbank settles in seconds with non-custodial stablecoins and serves high-risk industries.",
             url: "https://offbankpay.com/vs/stripe-connect",
             breadcrumb: {
               "@type": "BreadcrumbList",

@@ -5,7 +5,6 @@ export { WhyUnfreezable } from "./WhyUnfreezable";
 export { SocialProof } from "./SocialProof";
 export { Features } from "./Features";
 export { TabSection } from "./TabSection";
-export { Pricing } from "./Pricing";
 export { Testimonials } from "./Testimonials";
 export { Steps } from "./Steps";
 export { FAQ } from "./FAQ";

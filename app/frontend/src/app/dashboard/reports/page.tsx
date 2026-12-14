@@ -1002,7 +1002,7 @@ export default function ReportsPage() {
                 </div>
                 <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-4">
                   <div className="text-xs text-[#5c5c5c] uppercase tracking-wider">
-                    Platform fees (1%)
+                    Platform charges
                   </div>
                   <div className="mt-1 text-2xl font-bold text-[#171717]">
                     ${fmt(taxSummary?.platformFees || 0)}
@@ -1019,7 +1019,7 @@ export default function ReportsPage() {
                     ${fmt(taxSummary?.netAmount || 0)}
                   </div>
                   <div className="mt-1 text-xs text-[#8a8a8a]">
-                    After 1% platform fee
+                    After platform charges
                   </div>
                 </div>
                 <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-4">

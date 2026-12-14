@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Developer Docs, Offbank API & Webhooks",
   description:
-    "REST API, webhooks, and SDK references for building on Offbank, non-custodial stablecoin settlement for restricted commerce.",
+    "REST API, webhooks, and SDK references for building on Offbank, non-custodial stablecoin cross-border payments for businesses.",
   alternates: { canonical: "/developers" },
   openGraph: {
     type: "website",

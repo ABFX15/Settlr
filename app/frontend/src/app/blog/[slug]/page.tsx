@@ -230,8 +230,8 @@ export default function BlogPostPage() {
                 Ready to settle without bank interference?
               </h3>
               <p className="mt-2 text-sm text-[#5c5c5c]">
-                Non-custodial, 1% flat fees, instant settlement. Integrate in
-                under 30 minutes.
+                Non-custodial, instant settlement. Integrate in under 30
+                minutes.
               </p>
               <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link

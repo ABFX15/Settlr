@@ -14,14 +14,14 @@ const steps = [
   },
   {
     num: 2,
-    title: "Create an invoice or payment link",
-    desc: "Send to any supplier or buyer by email. Set the amount, add a note, hit send.",
+    title: "Send a payment or an invoice",
+    desc: "Pay a supplier abroad or bill an overseas buyer by email. Set the amount, pick the stablecoin, hit send.",
     icon: Send,
   },
   {
     num: 3,
-    title: "Settlement in seconds",
-    desc: "Recipient clicks the link, claims stablecoins via email. No wallet needed. Done.",
+    title: "Settle, then cash out locally",
+    desc: "Funds arrive in seconds. Hold them in stablecoins or off-ramp to a local bank account.",
     icon: Zap,
   },
 ];
@@ -41,7 +41,7 @@ export function Steps() {
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="How it works"
-          title="From invoice to settled in seconds"
+          title="From one country to another in seconds"
           subtitle="Connect, send, and settle. No bank account, no wallet for your recipient, no waiting."
         />
 

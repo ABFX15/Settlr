@@ -72,8 +72,8 @@ export function Testimonials() {
                   },
                   {
                     icon: TrendingUp,
-                    label: "Fee paid",
-                    value: "1% flat",
+                    label: "Availability",
+                    value: "24/7",
                   },
                 ].map((m) => (
                   <div

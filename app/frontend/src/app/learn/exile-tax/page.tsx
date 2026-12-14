@@ -110,7 +110,7 @@ export default function ExileTaxWhitepaper() {
                 name: "How do stablecoins solve the cannabis banking problem?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Dollar stablecoins are non-custodial, no bank sits between buyer and seller. Settlement is peer-to-peer on Solana in under 5 seconds, at 1% flat vs. 8-12% charged by high-risk processors. The GENIUS Act of 2025 provides a federal regulatory framework for stablecoin issuers, giving businesses a regulated, compliant payment rail that doesn't depend on traditional banking relationships.",
+                  text: "Dollar stablecoins are non-custodial, no bank sits between buyer and seller. Settlement is peer-to-peer on Solana in under 5 seconds, without the 8-12% charged by high-risk processors. The GENIUS Act of 2025 provides a federal regulatory framework for stablecoin issuers, giving businesses a regulated, compliant payment rail that doesn't depend on traditional banking relationships.",
                 },
               },
               {
@@ -849,11 +849,10 @@ export default function ExileTaxWhitepaper() {
                 </thead>
                 <tbody className="divide-y" style={{ borderColor: p.border }}>
                   {[
-                    ["Processing fees", "5-12% per tx", "1% flat"],
                     [
                       "Cash transport",
                       "$1,200-$3,000/mo",
-                      "$0 (digital settlement)",
+                      "None (digital settlement)",
                     ],
                     [
                       "Rolling reserves",
@@ -1072,7 +1071,7 @@ export default function ExileTaxWhitepaper() {
               className="text-sm mb-6"
               style={{ color: "rgba(255,255,255,0.5)" }}
             >
-              Non-custodial stablecoin settlement. 1% flat. No bank dependency.
+              Non-custodial stablecoin settlement. No bank dependency.
             </p>
             <a
               href="/onboarding"

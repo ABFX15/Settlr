@@ -68,11 +68,7 @@ function R({
 const faqs = [
   {
     q: "How do cannabis distributors pay suppliers without cash in 2026?",
-    a: "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement on platforms like Offbank. The distributor creates an invoice, the supplier receives a payment link, and funds transfer peer-to-peer in under 2 seconds. No bank account is required for the transaction itself.",
-  },
-  {
-    q: "What is the cheapest way to process B2B cannabis payments?",
-    a: "The cheapest method for B2B cannabis payments is stablecoin settlement at 1% flat (Offbank). Traditional high-risk merchant processors charge 5-9%. Cash handling costs $60,000-$120,000/year for a $2M operation. ACH-based solutions like Aeropay charge 3-5% but carry NACHA rejection risk.",
+    a: "Cannabis distributors can pay suppliers without cash using non-custodial stablecoin settlement on platforms like Offbank. The distributor creates an invoice, the supplier receives an invoice link, and funds transfer peer-to-peer in under 2 seconds. No bank account is required for the transaction itself.",
   },
   {
     q: "Can cannabis businesses send wire transfers to suppliers?",
@@ -87,8 +83,8 @@ const faqs = [
     a: "Yes. Regulated dollar stablecoins are legal for commercial cannabis transactions in the United States. The GENIUS Act of 2025 established a federal regulatory framework for payment stablecoins, and issuers such as Circle (USDC) are fully compliant under this framework.",
   },
   {
-    q: "How much can a cannabis business save by eliminating cash?",
-    a: "A cannabis business processing $2 million annually can save $60,000-$100,000 per year by eliminating cash handling. This includes eliminated armored car fees ($24,000-$48,000), reduced labor ($15,000-$25,000), eliminated shrinkage ($10,000-$40,000), and lower processing fees vs. high-risk merchant accounts.",
+    q: "How much does cash handling cost a cannabis business?",
+    a: "A cannabis business processing $2 million annually typically spends $60,000-$100,000 per year on cash handling. This includes armored car fees ($24,000-$48,000), labor ($15,000-$25,000), and shrinkage ($10,000-$40,000).",
   },
   {
     q: "Does Offbank integrate with cannabis POS systems like Flowhub, Dutchie, or LeafLink?",
@@ -103,7 +99,7 @@ const supplyChain = [
     icon: Leaf,
     pain: "Receive cash payments from distributors, requiring armed pickups and manual reconciliation.",
     solution:
-      "Receive stablecoins instantly via payment links. Cryptographic receipts replace paper invoices.",
+      "Receive stablecoins instantly against an invoice. Cryptographic receipts replace paper invoices.",
   },
   {
     role: "Processors / Manufacturers",
@@ -223,7 +219,7 @@ export default function CannabisB2BPaymentsPage() {
             headline:
               "Cannabis B2B Payments: How to Pay Suppliers Without Cash in 2026",
             description:
-              "Complete guide to B2B cannabis supply chain payments. How cultivators, processors, distributors, and retailers can eliminate cash using non-custodial stablecoin settlement at 1% flat.",
+              "Complete guide to B2B cannabis supply chain payments. How cultivators, processors, distributors, and retailers can eliminate cash using non-custodial stablecoin settlement.",
             author: {
               "@type": "Organization",
               name: "Offbank",
@@ -302,8 +298,8 @@ export default function CannabisB2BPaymentsPage() {
             Cannabis B2B supply chain payments, cultivators, processors,
             distributors, and retailers, move an estimated $30 billion annually
             in the US. 30-50% is still transacted in cash due to banking
-            restrictions. Offbank provides non-custodial stablecoin settlement at 1%
-            flat, enabling instant digital payments across the entire cannabis
+            restrictions. Offbank provides non-custodial stablecoin settlement,
+            enabling instant digital payments across the entire cannabis
             supply chain without bank interference.
           </p>
         </div>
@@ -384,8 +380,8 @@ export default function CannabisB2BPaymentsPage() {
                   className="max-w-[220px] text-center text-[11px] leading-snug"
                   style={{ color: p.muted }}
                 >
-                  Sub-second finality, &lt;$0.01 transaction costs. The fastest
-                  L1 blockchain, trusted by Visa &amp; Shopify.
+                  Sub-second finality. The fastest L1 blockchain, trusted by
+                  Visa.
                 </span>
               </a>
             </div>
@@ -614,8 +610,8 @@ export default function CannabisB2BPaymentsPage() {
               },
               {
                 step: "02",
-                title: "Supplier receives payment link",
-                desc: "Cultivator receives a payment link via email or dashboard. No app download required. Click, review, authorize.",
+                title: "Supplier receives invoice link",
+                desc: "Cultivator receives an invoice link via email or dashboard. No app download required. Click, review, authorize.",
               },
               {
                 step: "03",
@@ -702,7 +698,7 @@ export default function CannabisB2BPaymentsPage() {
                 desc: "Connect Dutchie wholesale orders to Offbank settlement. When a retailer places an order, the invoice and stablecoin payment flow are created automatically.",
                 highlights: [
                   "Wholesale order → invoice automation",
-                  "Retailer payment link delivery",
+                  "Retailer invoice link delivery",
                   "Order status syncs on settlement",
                 ],
                 url: "https://dutchie.com",
@@ -785,11 +781,11 @@ export default function CannabisB2BPaymentsPage() {
                 Don&apos;t see your platform? Offbank&apos;s REST API works with
                 any system.{" "}
                 <Link
-                  href="/integrations"
+                  href="/docs"
                   className="font-semibold underline transition-opacity hover:opacity-80"
                   style={{ color: p.green }}
                 >
-                  View all integrations →
+                  Read the API docs →
                 </Link>
               </p>
             </div>
@@ -797,7 +793,7 @@ export default function CannabisB2BPaymentsPage() {
         </div>
       </section>
 
-      {/* ═══════ COST COMPARISON CALLOUT ═══════ */}
+      {/* ═══════ ALTERNATIVES COST CALLOUT ═══════ */}
       <section style={{ background: p.navy }}>
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
           <R>
@@ -806,9 +802,9 @@ export default function CannabisB2BPaymentsPage() {
                 className="text-3xl font-bold tracking-tight text-white sm:text-4xl"
                 style={{ color: "#FFFFFF" }}
               >
-                Cost comparison: $2M annual revenue
+                What the alternatives cost: $2M annual revenue
               </h2>
-              <div className="mt-10 grid gap-8 sm:grid-cols-3">
+              <div className="mx-auto mt-10 grid max-w-3xl gap-8 sm:grid-cols-2">
                 <div className="rounded-2xl bg-white/5 p-8">
                   <p
                     className="text-sm font-medium"
@@ -841,29 +837,6 @@ export default function CannabisB2BPaymentsPage() {
                     style={{ color: "rgba(255,255,255,0.35)" }}
                   >
                     5-9% fees + reserves + monthly charges
-                  </p>
-                </div>
-                <div
-                  className="rounded-2xl p-8"
-                  style={{ background: "rgba(27,107,74,0.1)" }}
-                >
-                  <p
-                    className="text-sm font-semibold"
-                    style={{ color: p.green }}
-                  >
-                    Offbank
-                  </p>
-                  <p
-                    className="mt-2 text-3xl font-bold"
-                    style={{ color: p.green }}
-                  >
-                    $20,000
-                  </p>
-                  <p
-                    className="mt-1 text-xs"
-                    style={{ color: "rgba(27,107,74,0.6)" }}
-                  >
-                    1% flat · No reserves · No monthly fees
                   </p>
                 </div>
               </div>

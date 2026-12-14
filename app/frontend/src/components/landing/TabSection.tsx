@@ -111,22 +111,22 @@ function ProblemTab() {
             className="text-2xl font-normal"
             style={{ color: t.navy, fontFamily: t.sans }}
           >
-            Your business is legal. Banking isn&apos;t.
+            Money crosses borders slower than email.
           </h3>
           <p
             className="mt-3 text-[15px] font-normal leading-relaxed"
             style={{ color: t.bodyLight }}
           >
-            High-risk operators (online stores Stripe drops, iGaming, CBD and
-            hemp, firearms, cross-border wholesale, cannabis) still can&apos;t
-            access basic financial infrastructure.
+            Paying a supplier in another country still means correspondent
+            banks, cut-off times, and days of waiting with no view of where
+            the money is.
           </p>
           <div className="mt-5 space-y-2.5">
             {[
-              "Banks freeze accounts without warning",
-              "High-risk processors charge 5-9%",
-              "Moving physical cash is dangerous",
-              "No recourse when funds are frozen",
+              "International wires take days to arrive",
+              "Correspondent banks sit between you and your supplier",
+              "Payments stop on weekends and holidays",
+              "No visibility once a transfer leaves your bank",
             ].map((item, i) => (
               <motion.div
                 key={item}
@@ -145,10 +145,10 @@ function ProblemTab() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           {[
-            { stat: "5-9%", label: "Processing fees" },
-            { stat: "72hrs", label: "Avg. freeze time" },
-            { stat: "$0", label: "Recourse" },
-            { stat: "100%", label: "Cash dependent" },
+            { stat: "1-5d", label: "Wire settlement" },
+            { stat: "Mon-Fri", label: "Banking hours" },
+            { stat: "Daily", label: "Cut-off times" },
+            { stat: "None", label: "In-transit tracking" },
           ].map((s, i) => (
             <motion.div
               key={s.label}
@@ -182,21 +182,21 @@ function SolutionTab() {
             className="text-2xl font-normal"
             style={{ color: t.navy, fontFamily: t.sans }}
           >
-            Stablecoin rails that don&apos;t need permission.
+            Stablecoin rails between local currencies.
           </h3>
           <p
             className="mt-3 text-[15px] font-normal leading-relaxed"
             style={{ color: t.bodyLight }}
           >
-            Non-custodial settlement on Solana. No intermediary, no custody, no
-            freeze risk.
+            On-ramp, settle across the border on Solana, off-ramp to a local
+            bank. Non-custodial from start to finish.
           </p>
           <div className="mt-5 space-y-2.5">
             {[
-              "Open accounts in stablecoins, instantly",
+              "On-ramp from local currency to stablecoins",
               "Non-custodial peer-to-peer settlement",
-              "No bank intermediary or approval",
-              "GENIUS Act 2025 compliant",
+              "Off-ramp to local bank rails",
+              "USDC, USDT, and USDG supported",
             ].map((item, i) => (
               <motion.div
                 key={item}
@@ -218,7 +218,7 @@ function SolutionTab() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           {[
-            { stat: "1%", label: "Flat fee" },
+            { stat: "3", label: "Stablecoins" },
             { stat: "<5s", label: "Settlement" },
             { stat: "0", label: "Custody" },
             { stat: "24/7", label: "Uptime" },
@@ -274,7 +274,7 @@ function HowTab() {
               },
               {
                 n: "2",
-                title: "Send an invoice",
+                title: "Send a payment or invoice",
                 desc: "Counterparty gets an email link.",
               },
               {

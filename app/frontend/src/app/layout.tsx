@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Offbank - Stablecoin payments for businesses banks won't serve",
+    default: "Offbank - Cross-border payments on stablecoin rails",
     template: "%s | Offbank",
   },
   description:
-    "Offbank is stablecoin payment infrastructure for cannabis, iGaming, high-risk and cross-border businesses. Accept payments, send instant payouts, and invoice - 1% flat, instant finality, non-custodial. No bank to freeze you.",
+    "Offbank moves money across borders on stablecoin rails. On-ramp from local currency, pay suppliers and partners abroad in seconds, and off-ramp to a local bank account. Non-custodial, open 24/7.",
   alternates: { canonical: "/" },
   authors: [{ name: "Offbank" }],
   icons: {
@@ -47,24 +47,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://offbankpay.com",
     siteName: "Offbank",
-    title: "Offbank - Stablecoin payments for businesses banks won't serve",
+    title: "Offbank - Cross-border payments on stablecoin rails",
     description:
-      "Accept payments, send instant payouts, and invoice in stablecoins - for cannabis, iGaming, high-risk and cross-border businesses. 1% flat, instant, non-custodial. No bank to freeze you.",
+      "On-ramp from local currency, pay anyone abroad in stablecoins, and off-ramp to a local bank account. Settles in seconds, non-custodial.",
     images: [
       {
         url: "/opengraph-image?v=3",
         width: 1200,
         height: 630,
-        alt: "Offbank - Stablecoin payments for businesses banks won't serve",
+        alt: "Offbank - Cross-border payments on stablecoin rails",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@offbankpay",
-    title: "Offbank - Stablecoin payments for businesses banks won't serve",
+    title: "Offbank - Cross-border payments on stablecoin rails",
     description:
-      "Accept payments, send instant payouts, and invoice in stablecoins - for cannabis, iGaming, high-risk and cross-border businesses. 1% flat, instant, non-custodial.",
+      "On-ramp, pay anyone abroad in stablecoins, and off-ramp to a local bank account. Settles in seconds, non-custodial.",
     images: ["/twitter-image?v=3"],
     creator: "@offbankpay",
   },
@@ -141,9 +141,9 @@ export default function RootLayout({
         {/* eslint-disable @next/next/no-html-link-for-pages */}
         <nav aria-label="Site navigation" className="sr-only">
           <a href="/">Home</a>
-          <a href="/products/payment-links">Payment Links</a>
+          <a href="/send-payments">Cross-Border Payments</a>
+          <a href="/products/on-off-ramp">On &amp; Off-Ramp</a>
           <a href="/products/invoices">Invoices</a>
-          <a href="/pricing">Pricing</a>
           <a href="/compare">Compare</a>
           <a href="/compare/offbank-vs-cash-armored-cars">
             Offbank vs Cash &amp; Armored Cars
@@ -154,12 +154,7 @@ export default function RootLayout({
           <a href="/demo">Demo</a>
           <a href="/learn">Knowledge Hub</a>
           <a href="/docs">Documentation</a>
-          <a href="/integrations">Integrations</a>
-          <a href="/integrations/shopify">Shopify</a>
-          <a href="/integrations/woocommerce">WooCommerce</a>
-          <a href="/integrations/zapier">Zapier</a>
-          <a href="/integrations/slack">Slack</a>
-          <a href="/integrations/bubble">Bubble</a>
+          <a href="/industries/international-wholesale">International Wholesale</a>
           <a href="/industries/cannabis">Cannabis B2B Payments</a>
           <a href="/industries/cannabis-b2b-payments">
             Cannabis B2B Supply Chain Payments

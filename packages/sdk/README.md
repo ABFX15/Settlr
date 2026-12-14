@@ -1,8 +1,8 @@
 # @offbank/sdk
 
-Server-side SDK for [Offbank](https://offbankpay.com) — self-custodial USDC payments for merchants processors won't touch (high-risk e-commerce & iGaming). Create invoices, spin up checkout sessions, send payouts, and verify webhooks.
+Server-side SDK for [Offbank](https://offbankpay.com) — non-custodial stablecoin (USDC, USDT, USDG) cross-border B2B payments. Create invoices, send payouts, and verify webhooks.
 
-> **Server-side only.** Your API key can move money — never ship it to a browser. For in-page checkout, use the `<script src="https://offbankpay.com/embed.js">` widget instead.
+> **Server-side only.** Your API key can move money — never ship it to a browser.
 
 ## Install
 
@@ -26,48 +26,33 @@ Get an API key from your dashboard → **Settings → API keys**.
 
 ```ts
 const invoice = await offbank.invoices.create({
-  buyerName: "DynaVap Wholesale",
-  buyerEmail: "ap@dynavap.com",
+  buyerName: "Acme Imports GmbH",
+  buyerEmail: "ap@acme-imports.example",
   lineItems: [
-    { description: "VonG (case of 24)", quantity: 10, unitPrice: 1200 },
+    { description: "Order #4421", quantity: 10, unitPrice: 1200 },
   ],
-  dueDate: "2026-08-01",
+  dueDate: "2027-02-01",
   memo: "Net 30",
 });
 
-console.log(invoice.invoiceUrl); // hosted USDC pay page
+console.log(invoice.invoiceUrl); // hosted stablecoin pay page
 
 await offbank.invoices.list({ status: "sent", limit: 20 });
 await offbank.invoices.get(invoice.id);
 ```
 
-## Checkout sessions
-
-Server-fixed amount (untamperable), for a hosted or embedded checkout:
-
-```ts
-const session = await offbank.checkout.sessions.create({
-  merchantWallet: "DjLF…rSQV",
-  merchantName: "DynaVap Store",
-  amount: 74.0,
-  successUrl: "https://store.com/thanks",
-  cancelUrl: "https://store.com/cart",
-  webhookUrl: "https://store.com/api/offbank-webhook",
-});
-
-// Redirect the buyer to session.url, or pass session.id to the embed widget.
-```
-
 ## Payouts
 
-Pay anyone in USDC by email — they claim via a link (great for iGaming
-withdrawals and affiliate payouts):
+Pay anyone in stablecoins by email — they claim via a link (great for
+supplier payments and cross-border partner payouts). `currency` is optional:
+`"USDC"` (default), `"USDT"` or `"USDG"`:
 
 ```ts
 await offbank.payouts.create({
-  email: "winner@example.com",
-  amount: 250.0,
-  memo: "Tournament prize",
+  email: "finance@supplier.example",
+  amount: 12500.0,
+  currency: "USDT",
+  memo: "PO-2291",
 });
 ```
 
@@ -91,7 +76,7 @@ app.post("/api/offbank-webhook", (req, res) => {
 
   const event = JSON.parse(req.body.toString("utf8"));
   if (event.event === "payment.completed") {
-    // fulfil the order — payment is verified on-chain by Offbank
+    // mark the invoice paid — payment is verified on-chain by Offbank
   }
   res.sendStatus(200);
 });

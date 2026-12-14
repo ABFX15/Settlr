@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cannabis & Marijuana B2B Payments, Stop Getting Debanked",
   description:
-    "Pay cannabis and marijuana cultivators and distributors instantly in stablecoins. No bank account needed, no debanking risk. 1% flat fee, OFAC-compliant.",
+    "Pay cannabis and marijuana cultivators and distributors instantly in stablecoins. No bank account needed, no debanking risk. OFAC-compliant.",
   keywords: [
     "cannabis B2B payments",
     "marijuana payment processing",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "Offbank",
     title: "Cannabis & Marijuana B2B Payments, Stop Getting Debanked",
     description:
-      "Pay cannabis and marijuana suppliers instantly in stablecoins. No bank account, no debanking risk. 1% flat fee with full compliance.",
+      "Pay cannabis and marijuana suppliers instantly in stablecoins. No bank account, no debanking risk. Full compliance built in.",
     url: "https://offbankpay.com/industries/cannabis",
     images: [
       {
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cannabis B2B Payments",
     description:
-      "Stop getting debanked. Pay cannabis suppliers instantly in stablecoins. 1% flat, full audit trail.",
+      "Stop getting debanked. Pay cannabis suppliers instantly in stablecoins. Full audit trail.",
     images: ["/twitter-image?v=3"],
   },
 };

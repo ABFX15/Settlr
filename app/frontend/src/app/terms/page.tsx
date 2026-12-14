@@ -63,17 +63,11 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-xl font-semibold text-[#171717] mb-2">
-                4. Fees
+                4. Charges
               </h2>
               <p>
-                Offbank charges a platform fee on each settlement transaction.
-                Current fee schedules are published on our{" "}
-                <a href="/pricing" className="text-[#2b5cff] underline">
-                  pricing page
-                </a>
-                . Fees are deducted at the smart-contract level and are visible
-                on-chain. Offbank reserves the right to modify fees with
-                reasonable notice.
+                Any charges for the Service are governed by your agreement with
+                Offbank.
               </p>
             </section>
 
@@ -132,7 +126,7 @@ export default function TermsPage() {
                 liable for any indirect, incidental, special, consequential, or
                 punitive damages arising out of or related to your use of the
                 Service. Offbank&rsquo;s total aggregate liability shall not
-                exceed the fees paid by you to Offbank in the twelve (12) months
+                exceed the amounts paid by you to Offbank in the twelve (12) months
                 preceding the claim.
               </p>
             </section>

@@ -1,32 +1,32 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Send Payments - Non-Custodial Stablecoin Settlement",
+  title: "Cross-Border Payments on Stablecoin Rails",
   description:
-    "Settle with vendors and contractors using non-custodial stablecoins on Solana. 1% flat fee, instant finality, no bank interference.",
+    "Pay suppliers and partners in any country in USDC, USDT, or USDG. Settles in seconds, non-custodial, with off-ramp to local bank rails.",
   alternates: { canonical: "/send-payments" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://offbankpay.com/send-payments",
     siteName: "Offbank",
-    title: "Send Payments - Non-Custodial Stablecoin Settlement",
+    title: "Cross-Border Payments on Stablecoin Rails",
     description:
-      "Settle with vendors and contractors using non-custodial stablecoins. 1% flat, instant finality.",
+      "Pay suppliers and partners in any country in stablecoins. Settles in seconds, non-custodial.",
     images: [
       {
         url: "/opengraph-image?v=3",
         width: 1200,
         height: 630,
-        alt: "Offbank - Non-Custodial Settlement",
+        alt: "Offbank - Cross-Border Payments",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Send Payments - Non-Custodial Stablecoin Settlement",
+    title: "Cross-Border Payments on Stablecoin Rails",
     description:
-      "Non-custodial stablecoin settlement for high-risk B2B supply chains. 1% flat, instant finality.",
+      "Cross-border payments on stablecoin rails. Settles in seconds, non-custodial.",
     images: ["/twitter-image?v=3"],
   },
 };

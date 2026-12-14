@@ -3319,11 +3319,32 @@ export async function getTreasuryTransactions(
 }
 
 /**
- * Calculate the fee for a payout amount.
- * 1% with a $0.25 minimum.
+ * Fee for a payout at the customer's own rate (basis points). There is no
+ * default rate and no minimum: a customer with no agreed rate pays nothing.
  */
-export function calculatePayoutFee(amount: number): number {
-    return Math.max(amount * 0.01, 0.25);
+export function calculatePayoutFee(amount: number, feeBps: number = 0): number {
+    if (!Number.isFinite(amount) || amount <= 0 || !(feeBps > 0)) return 0;
+    return Math.round(amount * feeBps * 100) / 1_000_000;
+}
+
+/** Metadata key recording the rate a payout's funds were reserved at. */
+export const PAYOUT_FEE_BPS_KEY = "platformFeeBps";
+
+/**
+ * The fee that was reserved when a payout was created, so release/refund
+ * moves exactly what was held. Payouts created before per-customer rates
+ * carry no recorded rate and were reserved at the old 1% (min $0.25).
+ */
+export function reservedFeeForPayout(payout: {
+    amount: number;
+    metadata?: Record<string, string> | null;
+}): number {
+    const raw = payout.metadata?.[PAYOUT_FEE_BPS_KEY];
+    if (raw === undefined || raw === null || raw === "") {
+        return Math.max(payout.amount * 0.01, 0.25);
+    }
+    const bps = Number(raw);
+    return calculatePayoutFee(payout.amount, Number.isFinite(bps) ? bps : 0);
 }
 
 // ============================================

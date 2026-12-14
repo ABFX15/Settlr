@@ -56,12 +56,12 @@ export default function SendPaymentsPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "Offbank Settlement API",
-            serviceType: "Non-custodial stablecoin settlement infrastructure",
+            name: "Offbank Cross-Border Payments",
+            serviceType: "Cross-border stablecoin payment infrastructure",
             provider: { "@id": "https://offbankpay.com/#organization" },
             url: "https://offbankpay.com/send-payments",
             description:
-              "Non-custodial stablecoin settlement for high-risk B2B supply chains. Instant finality, 1% flat fee, no bank interference.",
+              "Cross-border B2B payments on stablecoin rails. Instant finality, non-custodial, with on-ramp and off-ramp to local currency.",
             areaServed: "Worldwide",
             about: { "@id": "https://offbankpay.com/#defined-term" },
           }),
@@ -78,22 +78,22 @@ export default function SendPaymentsPage() {
           <Reveal>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#2b5cff]/[0.1] px-4 py-1.5 text-[13px] text-[#2b5cff] font-medium">
               <ArrowUpRight className="h-3.5 w-3.5" />
-              Settlement API
+              Cross-border payments
             </div>
           </Reveal>
 
           <Reveal delay={0.05}>
             <h1 className="max-w-3xl text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.1] tracking-tight">
-              Non-custodial B2B settlement{" "}
-              <span className="text-[#2b5cff]">for the debanked</span>
+              Pay anyone abroad{" "}
+              <span className="text-[#2b5cff]">in seconds, not days</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5c5c]">
-              One API call. Stablecoins settle to your vendor&apos;s wallet in under a
-              second. Non-custodial multisig, no bank interference, no
-              chargebacks. Built for cannabis and high-risk B2B.
+              Send USDC, USDT, or USDG to a supplier or partner in another
+              country and it settles in under a second. They hold it or cash
+              out to a local bank account. Non-custodial multisig, open 24/7.
             </p>
           </Reveal>
 
@@ -192,12 +192,12 @@ export default function SendPaymentsPage() {
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            Traditional payments are expensive, slow, and limited
+            International payments are slow and opaque
           </h2>
           <p className="mt-4 max-w-xl text-[#8a8a8a] leading-relaxed">
             Stablecoin payments remove the middlemen. No correspondent banks, no
-            FX desks, no 3-day settlement windows. Just stablecoins moving from your
-            platform to your recipient - instantly.
+            cut-off times, no 3-day settlement windows. Just stablecoins moving
+            from your vault to your recipient - instantly.
           </p>
         </Reveal>
 
@@ -205,8 +205,8 @@ export default function SendPaymentsPage() {
           {[
             {
               icon: DollarSign,
-              title: "From 1% per transaction",
-              text: "No wire fees ($25+), no FX markup (3-5%), no receiving fees. Stablecoin payments are radically cheaper than every alternative.",
+              title: "Local currency at both ends",
+              text: "On-ramp from your bank and let recipients off-ramp to theirs through local payout methods. Nobody has to hold crypto.",
               color: "#3B82F6",
             },
             {
@@ -298,8 +298,8 @@ export default function SendPaymentsPage() {
               },
               {
                 icon: Zap,
-                title: "Gasless for recipients",
-                text: "We cover all network fees. Recipients never pay gas - stablecoin payments are free to receive.",
+                title: "No wallet needed to receive",
+                text: "Pay by email. The recipient gets a claim link and can cash out to a local bank account.",
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
@@ -353,13 +353,6 @@ export default function SendPaymentsPage() {
               <tbody className="divide-y divide-white/[0.04]">
                 {[
                   {
-                    label: "Fee",
-                    offbank: "From 1%",
-                    wire: "$25-50",
-                    paypal: "~5%",
-                    stripe: "0.25%+$0.25",
-                  },
-                  {
                     label: "Speed",
                     offbank: "< 1 second",
                     wire: "3-7 days",
@@ -412,7 +405,7 @@ export default function SendPaymentsPage() {
               Who sends payments with Offbank
             </h2>
             <p className="mt-4 text-center text-[#8a8a8a]">
-              Any business in a debanked or high-risk industry.
+              Any business that pays or gets paid across borders.
             </p>
           </Reveal>
 

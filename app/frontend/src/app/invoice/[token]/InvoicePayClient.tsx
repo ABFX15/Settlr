@@ -438,7 +438,7 @@ export default function InvoicePayClient({
         const body = await recordResponse.json().catch(() => ({}));
         throw new Error(
           body.error ||
-            "Payment signature verification failed. Fee split may be missing.",
+            "Payment signature verification failed.",
         );
       }
 
@@ -1020,8 +1020,7 @@ export default function InvoicePayClient({
                           </div>
                           <p className="text-xs text-[#5c5c5c] leading-relaxed">
                             Your payment settles in seconds - no hold periods,
-                            no processing delays. A small network fee (typically
-                            &lt;$0.01) applies.
+                            no processing delays.
                           </p>
                         </div>
                       </>

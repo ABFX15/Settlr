@@ -11,9 +11,9 @@ const config: IndustryConfig = {
   eyebrow: "International B2B Wholesale",
   title: "Settle cross-border in seconds. Without SWIFT.",
   subhead:
-    "International B2B wholesale runs on wire, NET-30/60, and FX spreads that quietly bleed 2-4% per transaction. Offbank settles cross-border in stablecoins at 1% flat, same workflow whether your counterparty is in Houston, Hamburg, or Hanoi.",
+    "International B2B wholesale runs on wire, NET-30/60, and FX spreads that quietly bleed 2-4% per transaction. Offbank settles cross-border in stablecoins, same workflow whether your counterparty is in Houston, Hamburg, or Hanoi.",
   heroStats: [
-    { value: "1%", label: "Flat fee, vs 2-4% wire + FX stack" },
+    { value: "3", label: "Stablecoins: USDC, USDT, USDG" },
     { value: "<5s", label: "Cross-border finality" },
     { value: "190+", label: "Countries reachable" },
   ],
@@ -38,12 +38,12 @@ const config: IndustryConfig = {
   solutions: [
     {
       title: "Stablecoins settle in seconds, anywhere",
-      desc: "A stablecoin transfer on Solana costs fractions of a cent and finalises in <5s. Same-day settlement to any wallet on Earth. Skip the wire stack entirely.",
+      desc: "A stablecoin transfer on Solana finalises in <5s. Same-day settlement to any wallet on Earth. Skip the wire stack entirely.",
       icon: Zap,
     },
     {
-      title: "1% flat, no FX spread games",
-      desc: "Stablecoins are dollar-pegged. No mid-market vs. retail FX spread. Counterparty receives the dollar amount you sent, minus 1%, that's it.",
+      title: "No FX spread games",
+      desc: "Stablecoins are dollar-pegged. No mid-market vs. retail FX spread, and no correspondent bank deducting from the transfer in transit.",
       icon: Banknote,
     },
     {

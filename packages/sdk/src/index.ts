@@ -2,7 +2,7 @@
  * @offbank/sdk — server-side client for the Offbank USDC payments API.
  *
  * Self-custodial USDC payments for merchants processors won't touch. Use this
- * from your backend to create invoices, spin up checkout sessions, send
+ * from your backend to create invoices, send
  * payouts, and verify webhooks. Never expose your API key in a browser.
  *
  *   import { Offbank } from "@offbank/sdk";
@@ -71,27 +71,6 @@ export interface ListInvoicesParams {
   status?: "draft" | "sent" | "viewed" | "paid" | "overdue" | "cancelled";
   limit?: number;
   offset?: number;
-}
-
-export interface CreateCheckoutSessionParams {
-  /** Merchant's Solana receiving wallet. */
-  merchantWallet: string;
-  merchantName: string;
-  /** Amount in whole USDC (e.g. 49.99). */
-  amount: number;
-  merchantId?: string;
-  description?: string;
-  successUrl: string;
-  cancelUrl: string;
-  webhookUrl?: string;
-  metadata?: Record<string, unknown>;
-}
-
-export interface CheckoutSession {
-  id: string;
-  url: string;
-  expiresAt: number;
-  status: string;
 }
 
 export interface CreatePayoutParams {
@@ -178,24 +157,6 @@ export class Offbank {
     },
     get: (id: string): Promise<Invoice> =>
       this.request("GET", `/api/invoices/${encodeURIComponent(id)}`),
-  };
-
-  // ── Checkout sessions ─────────────────────────────────────────────────────
-  checkout = {
-    sessions: {
-      create: (params: CreateCheckoutSessionParams): Promise<CheckoutSession> =>
-        this.request<CheckoutSession>("POST", "/api/checkout/sessions", {
-          merchantId: params.merchantId || params.merchantWallet,
-          merchantName: params.merchantName,
-          merchantWallet: params.merchantWallet,
-          amount: params.amount,
-          description: params.description,
-          successUrl: params.successUrl,
-          cancelUrl: params.cancelUrl,
-          webhookUrl: params.webhookUrl,
-          metadata: params.metadata,
-        }),
-    },
   };
 
   // ── Payouts ───────────────────────────────────────────────────────────────

@@ -12,12 +12,12 @@ import { useOnboardingStatus } from "@/hooks/useOnboardingStatus";
  * at first settlement, not at signup). The waitlist still exists for
  * pre-launch interest collection but does NOT gate access.
  *
- * Only redirects from protected merchant pages (dashboard, create).
- * Customer-facing pages (checkout, invoice, demo, etc.) never redirect.
+ * Only redirects from protected merchant pages (dashboard).
+ * Customer-facing pages (invoice, demo, etc.) never redirect.
  */
 
 // Pages that require merchant onboarding - redirect fires here
-const PROTECTED_PATHS = ["/dashboard", "/create"];
+const PROTECTED_PATHS = ["/dashboard"];
 
 function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PATHS.some(

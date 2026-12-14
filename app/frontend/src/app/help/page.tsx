@@ -93,12 +93,8 @@ const faqs: Record<string, { q: string; a: string }[]> = {
       a: "Payments are settled instantly! As soon as a customer completes a payment, the funds arrive in your wallet, typically within 2 seconds.",
     },
     {
-      q: "Who pays for transaction fees?",
-      a: "We cover all gas fees for your customers. They only pay the transaction amount. No SOL required.",
-    },
-    {
       q: "Is there a minimum payment amount?",
-      a: "No minimum. Accept invoices of any size. We absorb network fees so the buyer never sees a SOL prompt.",
+      a: "No minimum. Accept invoices of any size.",
     },
   ],
   security: [
@@ -124,23 +120,15 @@ const faqs: Record<string, { q: string; a: string }[]> = {
       q: "How long do refunds take?",
       a: "Refunds are processed instantly on-chain. The customer receives their funds within seconds of you initiating the refund.",
     },
-    {
-      q: "Are there fees for refunds?",
-      a: "We don't charge additional fees for refunds. However, the original transaction fee is non-refundable.",
-    },
   ],
   integration: [
     {
       q: "How hard is it to integrate?",
-      a: "Our REST API makes integration a breeze. Most developers are up and running in under an hour. We also offer payment links for no-code solutions.",
+      a: "Our REST API makes integration a breeze. Most developers are up and running in under an hour. Prefer no code? Create invoices and send payouts straight from the dashboard.",
     },
     {
       q: "Do you support webhooks?",
       a: "Yes! We support webhooks for payment confirmations, refunds, and other events. Real-time notifications keep your systems in sync.",
-    },
-    {
-      q: "Can I customize the payment UI?",
-      a: "Absolutely! Our components are fully customizable. Match your brand colors, add custom fields, or build entirely custom experiences with our headless APIs.",
     },
   ],
 };

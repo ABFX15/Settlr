@@ -171,7 +171,7 @@ export default function SuppliersPage() {
         <div>
           <h1 className="text-2xl font-bold text-[#171717]">Pay Suppliers</h1>
           <p className="mt-0.5 text-sm text-[#94A3B8]">
-            Pay distributors and suppliers in USD - instant, no bank, no fees on the rail.
+            Pay distributors and suppliers in USD - instant, with no bank in the middle.
           </p>
         </div>
         <button

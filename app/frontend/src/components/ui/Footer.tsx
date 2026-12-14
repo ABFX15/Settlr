@@ -5,7 +5,8 @@ const columns = [
   {
     title: "Products",
     links: [
-      { href: "/products/payment-links", label: "Payment Links" },
+      { href: "/send-payments", label: "Cross-Border Payments" },
+      { href: "/products/on-off-ramp", label: "On & Off-Ramp" },
       { href: "/products/invoices", label: "Invoicing" },
       { href: "/docs?tab=api", label: "REST API" },
       { href: "/docs?tab=webhooks", label: "Webhooks" },
@@ -15,10 +16,9 @@ const columns = [
     title: "Industries",
     links: [
       {
-        href: "/industries/high-risk-ecommerce",
-        label: "High-Risk E-Commerce",
+        href: "/industries/international-wholesale",
+        label: "International Wholesale",
       },
-      { href: "/industries/igaming", label: "iGaming" },
       { href: "/industries", label: "All Industries" },
     ],
   },

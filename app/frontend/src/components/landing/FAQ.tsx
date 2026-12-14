@@ -9,23 +9,23 @@ import { SectionHeader } from "./SectionHeader";
 const faqs = [
   {
     q: "What is Offbank?",
-    a: "Non-custodial stablecoin invoicing for cannabis distributors, brands, and the wholesalers banks won't reliably serve. Send an invoice, your buyer pays it, you get paid in seconds, and cash out to USD via ACH whenever you want. 1% flat. We never hold your funds.",
+    a: "Cross-border payment infrastructure on stablecoin rails. Businesses and institutions on-ramp from local currency, pay suppliers and partners in other countries in seconds, and off-ramp to a local bank account.",
+  },
+  {
+    q: "Which stablecoins do you support?",
+    a: "USDC, USDT, and USDG on Solana. You choose which ones you accept, and every payment settles in the stablecoin it was priced in.",
+  },
+  {
+    q: "How do on-ramp and off-ramp work?",
+    a: "Licensed partners convert between local currency and stablecoins. You fund from your bank, and recipients can cash out to a local bank account through local payout methods such as ACH, wire, and SEPA.",
   },
   {
     q: "Do recipients need a crypto wallet?",
     a: "No. Recipients get an email with a claim link. They click it and receive their payment. No wallet, no app download, no crypto knowledge required.",
   },
   {
-    q: "Is this legal?",
-    a: "Yes. Offbank settles in fiat-backed dollar stablecoins and performs KYB/KYC verification at first settlement. All transactions are recorded on-chain for full auditability.",
-  },
-  {
-    q: "What if cannabis becomes federally legal?",
-    a: "Cannabis is one of several verticals we serve. Our value proposition (1% flat, instant settlement, non-custodial) holds across CBD and hemp, firearms, and international wholesale regardless of any single vertical's regulatory status.",
-  },
-  {
-    q: "How is this different from ACH or wire transfers?",
-    a: "Instant settlement vs 3-5 days. 1% flat vs 5-9% high-risk processing fees. Non-custodial means no one can freeze your funds mid-transfer.",
+    q: "How is this different from an international wire?",
+    a: "A wire moves through correspondent banks during banking hours and can take days to arrive. An Offbank payment settles on-chain in seconds, any day of the week, with a public record of the transfer.",
   },
   {
     q: "Who controls the funds?",

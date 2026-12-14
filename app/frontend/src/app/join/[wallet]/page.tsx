@@ -128,7 +128,7 @@ export default function JoinAffiliatePage() {
                 <ShieldCheck className="h-3.5 w-3.5 text-[#2b5cff]" /> Non-custodial
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Wallet className="h-3.5 w-3.5 text-[#2b5cff]" /> No fees to you
+                <Wallet className="h-3.5 w-3.5 text-[#2b5cff]" /> Cash out locally
               </span>
             </div>
           </div>

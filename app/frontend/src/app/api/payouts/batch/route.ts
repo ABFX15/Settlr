@@ -3,8 +3,9 @@
  */
 
 import { logger } from "@/lib/logger";
+import { getCustomerPricing } from "@/lib/pricing";
 import { NextRequest, NextResponse } from "next/server";
-import { createPayoutBatch, validateApiKey, getOrCreateMerchantBalance, reservePayoutFunds, calculatePayoutFee } from "@/lib/db";
+import { createPayoutBatch, validateApiKey, getOrCreateMerchantBalance, reservePayoutFunds, calculatePayoutFee, PAYOUT_FEE_BPS_KEY } from "@/lib/db";
 import { sendPayoutClaimEmail } from "@/lib/email";
 import { dispatchWebhookEvent } from "@/lib/webhooks";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -49,7 +50,8 @@ export async function POST(request: NextRequest) {
 
         // ── Pre-flight: check total balance for entire batch ──
         const totalAmount = payouts.reduce((sum: number, p: { amount: number }) => sum + p.amount, 0);
-        const totalFees = payouts.reduce((sum: number, p: { amount: number }) => sum + calculatePayoutFee(p.amount), 0);
+        const { feeBps } = await getCustomerPricing(validation.merchantWallet);
+        const totalFees = payouts.reduce((sum: number, p: { amount: number }) => sum + calculatePayoutFee(p.amount, feeBps), 0);
         const totalRequired = totalAmount + totalFees;
 
         const balance = await getOrCreateMerchantBalance(validation.merchantId);
@@ -67,7 +69,7 @@ export async function POST(request: NextRequest) {
 
         // Reserve funds for each payout individually
         for (const p of payouts) {
-            const fee = calculatePayoutFee(p.amount);
+            const fee = calculatePayoutFee(p.amount, feeBps);
             const reservation = await reservePayoutFunds(
                 validation.merchantId,
                 p.amount,
@@ -84,7 +86,10 @@ export async function POST(request: NextRequest) {
 
         const result = await createPayoutBatch(
             validation.merchantId,
-            payouts,
+            payouts.map((p: { email: string; amount: number; memo?: string; metadata?: Record<string, string> }) => ({
+                ...p,
+                metadata: { ...(p.metadata ?? {}), [PAYOUT_FEE_BPS_KEY]: String(feeBps) },
+            })),
             validation.merchantWallet
         );
 

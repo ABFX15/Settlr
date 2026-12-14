@@ -11,16 +11,16 @@ const config: IndustryConfig = {
   eyebrow: "Firearms, Ammunition & 2A",
   title: "A payment rail that won't deboard you for being lawful.",
   subhead:
-    "FFLs, ammunition manufacturers, optics, suppressors, and 2A retail keep getting cut off by Stripe, PayPal, and Square, for selling fully legal products. Offbank settles in stablecoins, peer-to-peer, at 1%. No reputational risk reviews. No surprise reserves.",
+    "FFLs, ammunition manufacturers, optics, suppressors, and 2A retail keep getting cut off by Stripe, PayPal, and Square, for selling fully legal products. Offbank settles in stablecoins, peer-to-peer. No reputational risk reviews. No surprise reserves.",
   heroStats: [
-    { value: "1%", label: "Flat fee, vs 4-8% high-risk" },
+    { value: "24/7", label: "Settlement, weekends included" },
     { value: "0", label: "Account freezes possible" },
     { value: "<5s", label: "Settlement finality" },
   ],
   problems: [
     {
       title: "Mainstream processors deboard 2A",
-      desc: "PayPal, Stripe, Square, and Shopify Payments all explicitly prohibit firearms, ammunition, and even adjacent gear. One audit and you're frozen.",
+      desc: "PayPal, Stripe, and Square all explicitly prohibit firearms, ammunition, and even adjacent gear. One audit and you're frozen.",
     },
     {
       title: "Banks pull operating accounts",
@@ -42,8 +42,8 @@ const config: IndustryConfig = {
       icon: Shield,
     },
     {
-      title: "1% flat, no reserve, no rolling hold",
-      desc: "One percent on every settlement. No PCI fees, no monthly, no chargeback reserve, chargebacks don't exist on stablecoin rails.",
+      title: "No reserve, no rolling hold",
+      desc: "Nothing is withheld against future disputes. There is no chargeback reserve, chargebacks don't exist on stablecoin rails.",
       icon: Banknote,
     },
     {
@@ -80,7 +80,7 @@ const config: IndustryConfig = {
     },
     {
       q: "Do you support consumer-facing FFL transfers?",
-      a: "Offbank is built for B2B settlement (wholesale, distributor, and manufacturer flows). For consumer DTC, you can issue payment links to verified buyers, but most operators use it for B2B where margins matter most.",
+      a: "Offbank is built for B2B settlement (wholesale, distributor, and manufacturer flows). Most operators use it for invoices and payouts between verified businesses, where margins matter most.",
     },
     {
       q: "What if a processor 'reviews' me later?",

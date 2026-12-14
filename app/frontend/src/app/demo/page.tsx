@@ -536,7 +536,6 @@ function StepBusiness({
    ================================================================= */
 function StepInvoice({ form }: { form: DemoForm }) {
   const amount = parseFloat(form.amount) || 45000;
-  const fee = amount * 0.01;
   const invId = useMemo(
     () =>
       `INV-${new Date().getFullYear()}-${String(
@@ -689,14 +688,9 @@ function StepInvoice({ form }: { form: DemoForm }) {
             </table>
           </div>
 
-          {/* Total & fee */}
+          {/* Total */}
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-xs text-[#8a8a8a]">
-                Platform fee: $
-                {fee.toLocaleString("en-US", { minimumFractionDigits: 2 })}{" "}
-                (1.00%)
-              </p>
               <p className="text-xs text-[#8a8a8a]">
                 Payment accepted in dollar stablecoins
               </p>
@@ -773,7 +767,6 @@ function StepReceipt({
   realSignature?: string | null;
 }) {
   const amount = parseFloat(form.amount) || 45000;
-  const fee = amount * 0.01;
   const [copied, setCopied] = useState(false);
 
   const isReal = !!realSignature;
@@ -860,7 +853,7 @@ function StepReceipt({
         </div>
 
         {/* Stats grid */}
-        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <div className="mb-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-[#dedede] bg-[#f2f2f2] p-4">
             <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">
               Amount
@@ -901,25 +894,6 @@ function StepReceipt({
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#dedede] bg-[#f2f2f2] p-4">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">
-              Platform Fee
-            </p>
-            <p
-              className="text-xl font-bold text-[#171717]"
-              style={{
-                fontFamily: "var(--font-heading)",
-              }}
-            >
-              $
-              {fee.toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-              })}
-            </p>
-            <p className="mt-0.5 text-xs text-[#8a8a8a]">
-              1.00% flat {"\u00B7"} No hidden fees
-            </p>
-          </div>
         </div>
 
         {/* On-chain details */}
@@ -960,7 +934,7 @@ function StepReceipt({
             </button>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <p className="text-xs text-[#8a8a8a]">Block</p>
               <p
@@ -981,17 +955,6 @@ function StepReceipt({
                 }}
               >
                 {new Date().toISOString().replace("T", " ").slice(0, 19)} UTC
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-[#8a8a8a]">Network Fee</p>
-              <p
-                className="text-sm font-medium text-[#171717]"
-                style={{
-                  fontFamily: "var(--font-jetbrains), monospace",
-                }}
-              >
-                0.000005 SOL
               </p>
             </div>
           </div>
@@ -1300,32 +1263,10 @@ export default function DemoPage() {
     return true;
   }, [step, settlementDone]);
 
-  /* ── Route settlement into real checkout (fee-bearing transfer path) ── */
-  const handleNext = useCallback(async () => {
+  const handleNext = useCallback(() => {
     if (step >= 5) return;
-
-    if (step === 2) {
-      setIsProcessing(true);
-      const merchantWallet = "DjLFeMQ3E6i5CxERRVbQZbAHP1uF4XspLMYafjz3rSQV";
-      const settlementAmount = Number(form.amount || "0");
-      const safeAmount =
-        Number.isFinite(settlementAmount) && settlementAmount > 0
-          ? settlementAmount
-          : 45000;
-      const memo = `Settlement: ${form.businessName || "Demo Business"}`;
-
-      router.push(
-        `/checkout?amount=${safeAmount.toFixed(
-          2,
-        )}&merchant=Offbank&to=${merchantWallet}&memo=${encodeURIComponent(
-          memo,
-        )}`,
-      );
-      return;
-    }
-
     setStep((s) => s + 1);
-  }, [step, form.businessName, form.amount, router]);
+  }, [step]);
 
   const handleBack = useCallback(() => {
     if (step <= 1) return;
@@ -1411,11 +1352,10 @@ export default function DemoPage() {
                         <Wallet className="h-5 w-5 shrink-0 text-[#1f47d6]" />
                         <div>
                           <p className="text-sm font-semibold text-[#171717]">
-                            Ready For Real Checkout
+                            Wallet Connected
                           </p>
                           <p className="text-xs text-[#8a8a8a]">
-                            Continue to run a real stablecoin transfer with automatic
-                            platform fee split (
+                            Continue with your connected wallet (
                             {activeWallet.address.slice(0, 4)}...
                             {activeWallet.address.slice(-4)})
                           </p>
@@ -1430,8 +1370,7 @@ export default function DemoPage() {
                               Wallet Required
                             </p>
                             <p className="text-xs text-[#8a8a8a]">
-                              Connect a wallet to continue to real checkout.
-                              This path no longer simulates settlement.
+                              Connect a wallet to continue to settlement.
                             </p>
                           </div>
                         </div>
@@ -1499,11 +1438,11 @@ export default function DemoPage() {
                 {isProcessing ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Opening Checkout...
+                    Processing...
                   </>
                 ) : step === 2 ? (
                   <>
-                    Continue To Real Checkout
+                    Continue To Settlement
                     <Zap className="h-4 w-4" />
                   </>
                 ) : step === 3 && !settlementDone ? (
