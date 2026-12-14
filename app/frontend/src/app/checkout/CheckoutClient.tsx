@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@/components/WalletModal";
 import { usePrivy } from "@privy-io/react-auth";
+import { signInWithWallet } from "@/hooks/useWalletSession";
 import { BuyerTourModal } from "@/components/buyer/BuyerTourModal";
 import {
   SOLANA_RPC_URL,
@@ -154,6 +155,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
     publicKey: walletPubkey,
     signTransaction: walletAdapterSignTransaction,
     sendTransaction: walletAdapterSendTransaction,
+    signMessage: walletAdapterSignMessage,
     disconnect,
   } = useWallet();
   const { setVisible: openWalletModal } = useWalletModal();
@@ -387,6 +389,31 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
   const hasExternalWallet = authenticated;
   const isExternalWallet = true;
 
+  // KYC endpoints only answer for the wallet that proves it is asking. This
+  // signs a one-time message (free, not a transaction) to start a session.
+  const ensurePayerSession = async () => {
+    if (!activeWallet?.address || !walletAdapterSignMessage) {
+      throw new Error(
+        "Your wallet can't sign messages, which is needed to verify your identity.",
+      );
+    }
+    await signInWithWallet(activeWallet.address, walletAdapterSignMessage);
+  };
+
+  // Fetch the payer's KYC status, signing in first if the server asks for it.
+  const fetchKycStatus = async (
+    signInIfNeeded: boolean,
+  ): Promise<string | null> => {
+    const url = `/api/kyc/status?customerId=${activeWallet?.address}&merchantId=${merchantWallet}`;
+    let response = await fetch(url);
+    if ((response.status === 401 || response.status === 403) && signInIfNeeded) {
+      await ensurePayerSession();
+      response = await fetch(url);
+    }
+    if (!response.ok) return null;
+    return (await response.json()).status || "unknown";
+  };
+
   // Check customer KYC status when merchant requires it
   useEffect(() => {
     async function checkCustomerKyc() {
@@ -395,13 +422,12 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
       setCheckingKyc(true);
       try {
-        const response = await fetch(
-          `/api/kyc/status?customerId=${activeWallet.address}&merchantId=${merchantWallet}`,
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setCustomerKycStatus(data.status || "unknown");
-          console.log("[KYC] Customer status:", data.status);
+        // No signature prompt on page load: without a session the status
+        // stays "unknown" and the payer signs when they start verification.
+        const status = await fetchKycStatus(false);
+        if (status) {
+          setCustomerKycStatus(status as typeof customerKycStatus);
+          console.log("[KYC] Customer status:", status);
         }
       } catch (err) {
         console.log("[KYC] Could not fetch customer status:", err);
@@ -1776,6 +1802,15 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 onClick={async () => {
                   // Open Sumsub verification in a new window/modal
                   try {
+                    // Prove wallet ownership, then see whether this payer is
+                    // already verified or under review before starting over.
+                    const current = await fetchKycStatus(true);
+                    if (current === "verified" || current === "pending") {
+                      setCustomerKycStatus(current);
+                      if (current === "verified") setStep("confirm");
+                      return;
+                    }
+
                     const response = await fetch("/api/kyc/token", {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
@@ -1820,13 +1855,10 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 onClick={async () => {
                   setCheckingKyc(true);
                   try {
-                    const response = await fetch(
-                      `/api/kyc/status?customerId=${activeWallet?.address}&merchantId=${merchantWallet}`,
-                    );
-                    if (response.ok) {
-                      const data = await response.json();
-                      setCustomerKycStatus(data.status || "unknown");
-                      if (data.status === "verified") {
+                    const status = await fetchKycStatus(true);
+                    if (status) {
+                      setCustomerKycStatus(status as typeof customerKycStatus);
+                      if (status === "verified") {
                         setStep("confirm");
                       }
                     }

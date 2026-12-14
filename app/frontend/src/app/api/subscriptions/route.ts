@@ -18,7 +18,7 @@ import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
-import { resolveMerchantId } from "@/lib/resolve-merchant";
+import { requireMerchantAuth, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 function generateId(prefix: string): string {
     return `${prefix}_${crypto.randomBytes(12).toString("hex")}`;
@@ -52,8 +52,16 @@ function calculatePeriodEnd(
  */
 export async function GET(request: NextRequest) {
     try {
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const params = request.nextUrl.searchParams;
         const rawMerchantId = params.get("merchantId");
+        if (rawMerchantId && !(await sessionOwnsMerchant(session, rawMerchantId))) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
         const customerWallet = params.get("customer");
         const status = params.get("status");
         const planId = params.get("planId");
@@ -62,8 +70,9 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ subscriptions: [], demo: true });
         }
 
-        // Resolve wallet address to UUID if needed
-        const merchantId = rawMerchantId ? await resolveMerchantId(rawMerchantId) : null;
+        // Always the caller's own merchant: subscriber wallets and emails are
+        // never listed across merchants.
+        const merchantId = session.merchantId;
 
         let query = supabase
             .from("subscriptions")
@@ -72,7 +81,7 @@ export async function GET(request: NextRequest) {
             )
             .order("created_at", { ascending: false });
 
-        if (merchantId) query = query.eq("merchant_id", merchantId);
+        query = query.eq("merchant_id", merchantId);
         if (customerWallet) query = query.eq("customer_wallet", customerWallet);
         if (status) query = query.eq("status", status);
         if (planId) query = query.eq("plan_id", planId);
@@ -131,6 +140,11 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
     try {
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const body = await request.json();
         const { action } = body;
 
@@ -139,6 +153,23 @@ export async function POST(request: NextRequest) {
                 { error: "Missing action" },
                 { status: 400 }
             );
+        }
+
+        // Every action targets one plan (subscribe) or one subscription
+        // (everything else); it must belong to the authenticated merchant.
+        if (isSupabaseConfigured()) {
+            const table = action === "subscribe" ? "subscription_plans" : "subscriptions";
+            const targetId = action === "subscribe" ? body.planId : body.subscriptionId;
+            if (typeof targetId === "string" && targetId) {
+                const { data: target } = await supabase
+                    .from(table)
+                    .select("merchant_id")
+                    .eq("id", targetId)
+                    .maybeSingle();
+                if (!target || target.merchant_id !== session.merchantId) {
+                    return NextResponse.json({ error: "Not found" }, { status: 404 });
+                }
+            }
         }
 
         switch (action) {

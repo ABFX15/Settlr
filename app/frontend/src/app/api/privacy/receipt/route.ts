@@ -289,6 +289,11 @@ export async function POST(request: NextRequest) {
                 if (!wallet) {
                     return NextResponse.json({ error: 'Missing wallet parameter' }, { status: 400 });
                 }
+                // `wallet` is interpolated into a PostgREST `.or()` filter
+                // below; anything but a plain base58 address could rewrite it.
+                if (typeof wallet !== 'string' || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(wallet)) {
+                    return NextResponse.json({ error: 'Invalid wallet address format' }, { status: 400 });
+                }
 
                 if (!supabase) {
                     // Return from in-memory store

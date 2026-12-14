@@ -265,3 +265,228 @@ describe("authz: merchant routes", () => {
         ).to.equal(200);
     });
 });
+
+// ---------------------------------------------------------------------------
+// Second pass: the remaining merchant-only routes found in the follow-up audit.
+// ---------------------------------------------------------------------------
+
+import { GET as teamGET, POST as teamPOST, DELETE as teamDELETE } from "../app/api/team/route";
+import { GET as complianceGET } from "../app/api/compliance/report/route";
+import { GET as pipelineExportGET } from "../app/api/pipeline/export/route";
+import { GET as pipelineStatsGET } from "../app/api/pipeline/stats/route";
+import { GET as pipelineStreamGET } from "../app/api/pipeline/stream/route";
+import { GET as offrampGET } from "../app/api/auto-offramp/route";
+import { GET as subsGET, POST as subsPOST } from "../app/api/subscriptions/route";
+import { GET as subGET } from "../app/api/subscriptions/[id]/route";
+import { POST as plansPOST } from "../app/api/subscriptions/plans/route";
+import { PATCH as planPATCH, DELETE as planDELETE } from "../app/api/subscriptions/plans/[id]/route";
+import { POST as kycTokenPOST } from "../app/api/kyc/token/route";
+import { GET as privacyReceiptGET } from "../app/api/privacy/receipt/route";
+
+describe("authz: remaining merchant-only routes", () => {
+    const merchantA = newWallet();
+    const merchantB = newWallet();
+
+    before(async () => {
+        // Make sure both merchants exist.
+        await paymentsGET(req("/api/payments", { cookie: merchantCookie(merchantA) }));
+        await paymentsGET(req("/api/payments", { cookie: merchantCookie(merchantB) }));
+    });
+
+    it("team: anonymous is 401, cross-merchant is 403, members stay per-merchant", async () => {
+        expect((await teamGET(req(`/api/team?wallet=${merchantA}`))).status).to.equal(401);
+        const invite = { wallet: merchantA, email: "cfo@example.com", role: "admin" };
+        expect((await teamPOST(req("/api/team", { method: "POST", body: invite }))).status).to.equal(401);
+        expect(
+            (await teamPOST(req("/api/team", { method: "POST", cookie: merchantCookie(merchantB), body: invite }))).status,
+        ).to.equal(403);
+
+        const created = await teamPOST(req("/api/team", { method: "POST", cookie: merchantCookie(merchantA), body: invite }));
+        expect(created.status).to.equal(201);
+        const { member } = await created.json();
+
+        const listB = await teamGET(req("/api/team", { cookie: merchantCookie(merchantB) }));
+        expect((await listB.json()).members).to.have.length(0);
+        expect(
+            (await teamDELETE(req(`/api/team?id=${member.id}`, { method: "DELETE", cookie: merchantCookie(merchantB) }))).status,
+        ).to.equal(404);
+        expect((await teamDELETE(req(`/api/team?wallet=${merchantA}&id=${member.id}`, { method: "DELETE" }))).status).to.equal(401);
+    });
+
+    it("compliance report: anonymous is 401, another merchant's wallet is 403", async () => {
+        expect((await complianceGET(req(`/api/compliance/report?wallet=${merchantA}`))).status).to.equal(401);
+        expect(
+            (await complianceGET(req(`/api/compliance/report?wallet=${merchantA}`, { cookie: merchantCookie(merchantB) }))).status,
+        ).to.equal(403);
+    });
+
+    it("pipeline: export/stats/stream need the owning merchant; platform stats need an admin", async () => {
+        for (const [handler, path] of [
+            [pipelineExportGET, "/api/pipeline/export"],
+            [pipelineStatsGET, "/api/pipeline/stats"],
+            [pipelineStreamGET, "/api/pipeline/stream"],
+        ] as const) {
+            expect((await handler(req(`${path}?merchant=${merchantA}`))).status, path).to.equal(401);
+            expect(
+                (await handler(req(`${path}?merchant=${merchantA}`, { cookie: merchantCookie(merchantB) }))).status,
+                path,
+            ).to.equal(403);
+        }
+        expect((await pipelineStatsGET(req("/api/pipeline/stats?scope=platform"))).status).to.equal(401);
+        expect(
+            (await pipelineStatsGET(req("/api/pipeline/stats?scope=platform", { cookie: merchantCookie(merchantA) }))).status,
+        ).to.equal(403);
+        expect(
+            (await pipelineStatsGET(req(`/api/pipeline/stats?merchant=${merchantA}`, { cookie: merchantCookie(merchantA) }))).status,
+        ).to.equal(200);
+    });
+
+    it("auto-offramp log: anonymous is 401, another merchant's wallet is 403", async () => {
+        expect((await offrampGET(req(`/api/auto-offramp?wallet=${merchantA}`))).status).to.equal(401);
+        expect(
+            (await offrampGET(req(`/api/auto-offramp?wallet=${merchantA}`, { cookie: merchantCookie(merchantB) }))).status,
+        ).to.equal(403);
+        expect(
+            (await offrampGET(req(`/api/auto-offramp?wallet=${merchantA}`, { cookie: merchantCookie(merchantA) }))).status,
+        ).to.equal(200);
+    });
+
+    it("subscriptions and plans: every read and write needs merchant auth", async () => {
+        expect((await subsGET(req("/api/subscriptions"))).status).to.equal(401);
+        expect(
+            (await subsGET(req(`/api/subscriptions?merchantId=${merchantA}`, { cookie: merchantCookie(merchantB) }))).status,
+        ).to.equal(403);
+        for (const action of ["subscribe", "cancel", "pause", "resume", "charge"]) {
+            const res = await subsPOST(req("/api/subscriptions", { method: "POST", body: { action, subscriptionId: "sub_x" } }));
+            expect(res.status, action).to.equal(401);
+        }
+        expect((await subGET(req("/api/subscriptions/sub_x"), idParams("sub_x"))).status).to.equal(401);
+
+        const plan = { merchantId: merchantA, name: "Pro", amount: 10 };
+        expect((await plansPOST(req("/api/subscriptions/plans", { method: "POST", body: plan }))).status).to.equal(401);
+        expect(
+            (await plansPOST(req("/api/subscriptions/plans", { method: "POST", cookie: merchantCookie(merchantB), body: plan })))
+                .status,
+        ).to.equal(403);
+        expect(
+            (await planPATCH(req("/api/subscriptions/plans/p", { method: "PATCH", body: { amount: 0 } }), idParams("p"))).status,
+        ).to.equal(401);
+        expect((await planDELETE(req("/api/subscriptions/plans/p", { method: "DELETE" }), idParams("p"))).status).to.equal(401);
+    });
+
+    it("kyc token: a merchant's own applicant id needs that merchant's session", async () => {
+        const post = (body: unknown, cookie?: string) =>
+            kycTokenPOST(req("/api/kyc/token", { method: "POST", body, cookie }));
+        expect((await post({ userId: merchantA, kyb: true })).status).to.equal(401);
+        expect((await post({ customerId: merchantA })).status).to.equal(401);
+        expect((await post({ userId: merchantA, kyb: true }, merchantCookie(merchantB))).status).to.equal(403);
+        // The payer flow needs a session for the payer's own wallet. With one,
+        // and without Sumsub configured, it reaches "not configured".
+        const payer = newWallet();
+        const payerBody = { customerId: payer, merchantId: merchantA };
+        expect((await post(payerBody)).status).to.equal(401);
+        expect((await post(payerBody, merchantCookie(newWallet()))).status).to.equal(403);
+        expect((await post({ userId: `${payer}:${merchantA}` }, merchantCookie(newWallet()))).status).to.equal(403);
+        expect((await post({ userId: `${payer}:${merchantA}`, kyb: true }, merchantCookie(payer))).status).to.equal(400);
+        expect((await post(payerBody, merchantCookie(payer))).status).to.equal(503);
+        expect((await post({ userId: merchantA, kyb: true }, merchantCookie(merchantA))).status).to.equal(503);
+    });
+
+    it("privacy receipts: rejects a wallet value that would rewrite the query filter", async () => {
+        const injected = encodeURIComponent(`${merchantA},payment_id.neq.x`);
+        expect((await privacyReceiptGET(req(`/api/privacy/receipt?wallet=${injected}`))).status).to.equal(400);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// Merchant registration: you can only register a wallet you control.
+// ---------------------------------------------------------------------------
+
+import { POST as registerPOST } from "../app/api/merchants/register/route";
+import { getMerchantByWallet } from "../lib/db";
+
+describe("authz: merchant registration", () => {
+    const post = (body: unknown, cookie?: string) =>
+        registerPOST(req("/api/merchants/register", { method: "POST", body, cookie }));
+
+    it("refuses anonymous registration", async () => {
+        const wallet = newWallet();
+        const res = await post({ name: "Squatter Ltd", walletAddress: wallet, signerWallet: wallet });
+        expect(res.status).to.equal(401);
+        expect(await getMerchantByWallet(wallet)).to.equal(null);
+    });
+
+    it("refuses registering someone else's wallet, as settlement address or as signer", async () => {
+        const attacker = newWallet();
+        const victim = newWallet();
+        const cookie = merchantCookie(attacker);
+
+        expect((await post({ name: "Squatter Ltd", walletAddress: victim }, cookie)).status).to.equal(403);
+        expect(
+            (await post({ name: "Squatter Ltd", walletAddress: victim, signerWallet: victim }, cookie)).status,
+        ).to.equal(403);
+        expect(
+            (await post({ name: "Squatter Ltd", walletAddress: attacker, signerWallet: victim }, cookie)).status,
+        ).to.equal(403);
+        // Own signer, victim's address as the settlement wallet, no vault proof.
+        expect(
+            (await post({ name: "Squatter Ltd", walletAddress: victim, signerWallet: attacker }, cookie)).status,
+        ).to.equal(400);
+        // ...or with a multisig whose vault is a different address.
+        expect(
+            (
+                await post(
+                    { name: "Squatter Ltd", walletAddress: victim, signerWallet: attacker, multisigPda: newWallet() },
+                    cookie,
+                )
+            ).status,
+        ).to.equal(400);
+        expect(await getMerchantByWallet(victim)).to.equal(null);
+    });
+
+    it("lets a signed-in wallet register itself, with itself as signer", async () => {
+        const wallet = newWallet();
+        const res = await post({ name: "Honest Co", walletAddress: wallet }, merchantCookie(wallet));
+        expect(res.status).to.equal(200);
+        const { merchant } = await res.json();
+        expect(merchant.walletAddress).to.equal(wallet);
+        expect(merchant.signerWallet).to.equal(wallet);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// Payer KYC status and the auto off-ramp trigger.
+// ---------------------------------------------------------------------------
+
+import { GET as kycStatusGET } from "../app/api/kyc/status/route";
+import { POST as offrampPOST } from "../app/api/auto-offramp/route";
+
+describe("authz: payer KYC status and auto off-ramp trigger", () => {
+    it("kyc status: only the payer, or the merchant for its own record, may read it", async () => {
+        const payer = newWallet();
+        const merchant = newWallet();
+        const payerPath = `/api/kyc/status?customerId=${payer}&merchantId=${merchant}`;
+
+        expect((await kycStatusGET(req(payerPath))).status).to.equal(401);
+        expect((await kycStatusGET(req(payerPath, { cookie: merchantCookie(newWallet()) }))).status).to.equal(403);
+        expect((await kycStatusGET(req(payerPath, { cookie: merchantCookie(payer) }))).status).to.equal(200);
+
+        const bizPath = `/api/kyc/status?userId=${merchant}`;
+        expect((await kycStatusGET(req(bizPath))).status).to.equal(401);
+        expect((await kycStatusGET(req(bizPath, { cookie: merchantCookie(payer) }))).status).to.equal(403);
+        expect((await kycStatusGET(req(bizPath, { cookie: merchantCookie(merchant) }))).status).to.equal(200);
+    });
+
+    it("auto off-ramp: a payment that cannot be verified on-chain is rejected", async () => {
+        // An address that is not valid base58 fails verification before any
+        // network call, so this runs offline.
+        const res = await offrampPOST(
+            req("/api/auto-offramp", {
+                method: "POST",
+                body: { merchantWallet: "0".repeat(44), amount: 5000, txSignature: "made-up-signature" },
+            }),
+        );
+        expect(res.status).to.equal(400);
+        expect((await res.json()).error).to.match(/verification failed/i);
+    });
+});

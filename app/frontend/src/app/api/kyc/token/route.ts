@@ -2,6 +2,7 @@ import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { generateAccessToken, KYC_LEVELS, KYCLevel } from "@/lib/sumsub";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { authorizeKycApplicant } from "@/lib/kyc-auth";
 
 /**
  * POST /api/kyc/token
@@ -31,6 +32,14 @@ export async function POST(request: NextRequest) {
                 { status: 400 }
             );
         }
+
+        // Payers may only open their own verification, merchants only their
+        // own business verification. `kyb` is merchant-only.
+        if (typeof externalUserId !== "string" || (kyb && externalUserId.includes(":"))) {
+            return NextResponse.json({ error: "Invalid userId" }, { status: 400 });
+        }
+        const denied = await authorizeKycApplicant(request, externalUserId);
+        if (denied) return denied;
 
         // Business verification (merchant verifying their own company) uses the
         // KYB level regardless of any client-supplied level — the client can't

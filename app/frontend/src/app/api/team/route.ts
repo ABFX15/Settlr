@@ -14,6 +14,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
+import { requireMerchantSession, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 type Role = "admin" | "accountant" | "viewer";
 
@@ -49,15 +50,26 @@ function isValidEmail(s: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 }
 
-export async function GET(req: NextRequest) {
-    const wallet = req.nextUrl.searchParams.get("wallet");
-    if (!wallet || wallet.length < 32) {
-        return NextResponse.json(
-            { error: "wallet query param required" },
-            { status: 400 },
-        );
+// Team data belongs to the signed-in merchant. The merchant comes from the
+// wallet session; a `wallet` supplied by the client must match it.
+async function authorize(
+    req: NextRequest,
+    wallet: string | null | undefined,
+): Promise<{ key: string } | { response: NextResponse }> {
+    const session = await requireMerchantSession(req);
+    if (!session) {
+        return { response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
     }
-    return NextResponse.json({ members: listTeam(wallet) });
+    if (wallet && !(await sessionOwnsMerchant(session, wallet))) {
+        return { response: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
+    }
+    return { key: session.merchantId };
+}
+
+export async function GET(req: NextRequest) {
+    const auth = await authorize(req, req.nextUrl.searchParams.get("wallet"));
+    if ("response" in auth) return auth.response;
+    return NextResponse.json({ members: listTeam(auth.key) });
 }
 
 export async function POST(req: NextRequest) {
@@ -68,13 +80,11 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
     }
 
-    const { wallet, email, role } = body;
-    if (!wallet || typeof wallet !== "string" || wallet.length < 32) {
-        return NextResponse.json(
-            { error: "wallet required" },
-            { status: 400 },
-        );
-    }
+    const auth = await authorize(req, typeof body.wallet === "string" ? body.wallet : null);
+    if ("response" in auth) return auth.response;
+    const wallet = auth.key;
+
+    const { email, role } = body;
     if (!email || typeof email !== "string" || !isValidEmail(email)) {
         return NextResponse.json(
             { error: "Valid email required" },
@@ -114,16 +124,13 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-    const wallet = req.nextUrl.searchParams.get("wallet");
+    const auth = await authorize(req, req.nextUrl.searchParams.get("wallet"));
+    if ("response" in auth) return auth.response;
     const memberId = req.nextUrl.searchParams.get("id");
-    if (!wallet || !memberId) {
-        return NextResponse.json(
-            { error: "wallet + id required" },
-            { status: 400 },
-        );
+    if (!memberId) {
+        return NextResponse.json({ error: "id required" }, { status: 400 });
     }
-    const team = TEAM_BY_MERCHANT.get(wallet) ?? [];
-    const target = team.find((m) => m.id === memberId);
+    const target = listTeam(auth.key).find((m) => m.id === memberId);
     if (!target) {
         return NextResponse.json({ error: "Not found" }, { status: 404 });
     }

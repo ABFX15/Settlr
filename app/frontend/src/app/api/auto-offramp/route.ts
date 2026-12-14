@@ -1,6 +1,8 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { requireMerchantSession, sessionOwnsMerchant } from "@/lib/merchant-auth";
+import { verifyOnChainPayment } from "@/lib/verify-payment";
 
 /**
  * POST /api/auto-offramp — Trigger automatic off-ramp after a payment
@@ -14,6 +16,10 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
  *   merchantWallet: string   — The merchant who received payment
  *   amount: number           — USDC amount to off-ramp
  *   txSignature: string      — On-chain payment signature (proof)
+ *
+ * The caller is the payer's browser, so nothing in the body is trusted: the
+ * signature must be a confirmed on-chain payment of `amount` to
+ * `merchantWallet`, and each signature is processed at most once.
  */
 
 async function getMerchantSettings(wallet: string) {
@@ -145,6 +151,30 @@ export async function POST(request: NextRequest) {
         if (!txSignature || typeof txSignature !== "string") {
             return NextResponse.json(
                 { error: "Transaction signature required" },
+                { status: 400 },
+            );
+        }
+
+        // One off-ramp per payment: replaying a signature must not add to a
+        // batch or start a second off-ramp.
+        if (offrampLog.some((e) => e.txSignature === txSignature)) {
+            return NextResponse.json({
+                triggered: false,
+                reason: "This payment has already been processed",
+            });
+        }
+
+        // The signature must be a real, successful payment of this amount to
+        // this merchant. Without this, anyone could trigger or inflate an
+        // off-ramp with a made-up signature.
+        const verification = await verifyOnChainPayment({
+            signature: txSignature,
+            merchantWallet,
+            totalUsdc: amount,
+        });
+        if (!verification.ok) {
+            return NextResponse.json(
+                { error: `Payment verification failed: ${verification.error}` },
                 { status: 400 },
             );
         }
@@ -287,6 +317,13 @@ export async function GET(request: NextRequest) {
             { error: "Missing wallet parameter" },
             { status: 400 },
         );
+    }
+    const session = await requireMerchantSession(request);
+    if (!session) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (!(await sessionOwnsMerchant(session, wallet))) {
+        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const events = offrampLog.filter((e) => e.merchantWallet === wallet);

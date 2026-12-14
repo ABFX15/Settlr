@@ -13,6 +13,8 @@ import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { getMerchantStats, getPlatformStats } from "@/lib/pipeline";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { requireMerchantAuth, sessionOwnsMerchant } from "@/lib/merchant-auth";
+import { requireAdmin } from "@/lib/admin-auth";
 
 export async function GET(request: NextRequest) {
     const rateLimited = await checkRateLimit(`pipeline-stats:${getClientIp(request)}`);
@@ -20,13 +22,16 @@ export async function GET(request: NextRequest) {
 
     const params = request.nextUrl.searchParams;
     const scope = params.get("scope") || "merchant";
-    const merchantId = params.get("merchant");
+    const requested = params.get("merchant");
     const days = parseInt(params.get("days") || "30", 10);
     const dateFrom = params.get("dateFrom") || daysAgo(days);
     const dateTo = params.get("dateTo") || today();
 
     try {
         if (scope === "platform") {
+            // Platform-wide totals are admin-only.
+            const admin = requireAdmin(request);
+            if (!admin.ok) return admin.response;
             const stats = await getPlatformStats({ dateFrom, dateTo, limit: days });
             return NextResponse.json({
                 scope: "platform",
@@ -37,12 +42,14 @@ export async function GET(request: NextRequest) {
             });
         }
 
-        if (!merchantId) {
-            return NextResponse.json(
-                { error: "Missing 'merchant' query parameter" },
-                { status: 400 },
-            );
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
+        if (requested && !(await sessionOwnsMerchant(session, requested))) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
+        const merchantId = session.merchantId;
 
         const stats = await getMerchantStats(merchantId, { dateFrom, dateTo, limit: days });
         return NextResponse.json({

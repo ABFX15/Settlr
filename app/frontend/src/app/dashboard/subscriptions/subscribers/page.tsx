@@ -6,6 +6,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { explorerUrl } from "@/lib/constants";
 import { useWalletModal } from "@/components/WalletModal";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { useWalletSession } from "@/hooks/useWalletSession";
 import {
   ArrowLeft,
   Users,
@@ -113,6 +114,9 @@ export default function SubscribersPage() {
   const { connected: authenticated } = useWallet();
   const { setVisible: openWalletModal } = useWalletModal();
   const { publicKey, connected } = useActiveWallet();
+  // These API calls are authenticated by the wallet-session cookie, so wait
+  // for sign-in to finish before fetching.
+  const { status: sessionStatus } = useWalletSession();
 
   const [subscriptions, setSubscriptions] = useState<SubscriptionSub[]>([]);
   const [loading, setLoading] = useState(true);
@@ -122,7 +126,7 @@ export default function SubscribersPage() {
   const [payments, setPayments] = useState<Record<string, SubPayment[]>>({});
 
   const fetchSubscriptions = useCallback(async () => {
-    if (!publicKey) return;
+    if (!publicKey || sessionStatus !== "ready") return;
 
     try {
       const params = new URLSearchParams({ merchantId: publicKey });
@@ -138,7 +142,7 @@ export default function SubscribersPage() {
     } finally {
       setLoading(false);
     }
-  }, [publicKey, statusFilter]);
+  }, [publicKey, statusFilter, sessionStatus]);
 
   useEffect(() => {
     if (connected && publicKey) {
