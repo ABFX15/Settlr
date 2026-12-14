@@ -14,6 +14,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { useWalletSession } from "@/hooks/useWalletSession";
 import {
   ShieldCheck,
   Loader2,
@@ -62,6 +63,8 @@ function loadSumsubScript(): Promise<unknown> {
 
 export function BusinessVerification() {
   const { publicKey, connected } = useActiveWallet();
+  // KYC status is only readable with the merchant's wallet session.
+  const { status: sessionStatus } = useWalletSession();
   const [status, setStatus] = useState<KybStatus>("loading");
   const [launching, setLaunching] = useState(false);
   const [open, setOpen] = useState(false);
@@ -69,7 +72,7 @@ export function BusinessVerification() {
   const launchedRef = useRef(false);
 
   const fetchStatus = useCallback(async () => {
-    if (!publicKey) return;
+    if (!publicKey || sessionStatus !== "ready") return;
     try {
       const res = await fetch(
         `/api/kyc/status?userId=${encodeURIComponent(publicKey)}`,
@@ -91,7 +94,7 @@ export function BusinessVerification() {
     } catch {
       setStatus("unknown");
     }
-  }, [publicKey]);
+  }, [publicKey, sessionStatus]);
 
   useEffect(() => {
     if (connected && publicKey) fetchStatus();

@@ -380,9 +380,15 @@ describe("authz: remaining merchant-only routes", () => {
         expect((await post({ userId: merchantA, kyb: true })).status).to.equal(401);
         expect((await post({ customerId: merchantA })).status).to.equal(401);
         expect((await post({ userId: merchantA, kyb: true }, merchantCookie(merchantB))).status).to.equal(403);
-        // The payer flow (customer:merchant id) stays open; without Sumsub
-        // configured it reaches the "not configured" response.
-        expect((await post({ customerId: newWallet(), merchantId: merchantA })).status).to.equal(503);
+        // The payer flow needs a session for the payer's own wallet. With one,
+        // and without Sumsub configured, it reaches "not configured".
+        const payer = newWallet();
+        const payerBody = { customerId: payer, merchantId: merchantA };
+        expect((await post(payerBody)).status).to.equal(401);
+        expect((await post(payerBody, merchantCookie(newWallet()))).status).to.equal(403);
+        expect((await post({ userId: `${payer}:${merchantA}` }, merchantCookie(newWallet()))).status).to.equal(403);
+        expect((await post({ userId: `${payer}:${merchantA}`, kyb: true }, merchantCookie(payer))).status).to.equal(400);
+        expect((await post(payerBody, merchantCookie(payer))).status).to.equal(503);
         expect((await post({ userId: merchantA, kyb: true }, merchantCookie(merchantA))).status).to.equal(503);
     });
 
@@ -445,5 +451,42 @@ describe("authz: merchant registration", () => {
         const { merchant } = await res.json();
         expect(merchant.walletAddress).to.equal(wallet);
         expect(merchant.signerWallet).to.equal(wallet);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// Payer KYC status and the auto off-ramp trigger.
+// ---------------------------------------------------------------------------
+
+import { GET as kycStatusGET } from "../app/api/kyc/status/route";
+import { POST as offrampPOST } from "../app/api/auto-offramp/route";
+
+describe("authz: payer KYC status and auto off-ramp trigger", () => {
+    it("kyc status: only the payer, or the merchant for its own record, may read it", async () => {
+        const payer = newWallet();
+        const merchant = newWallet();
+        const payerPath = `/api/kyc/status?customerId=${payer}&merchantId=${merchant}`;
+
+        expect((await kycStatusGET(req(payerPath))).status).to.equal(401);
+        expect((await kycStatusGET(req(payerPath, { cookie: merchantCookie(newWallet()) }))).status).to.equal(403);
+        expect((await kycStatusGET(req(payerPath, { cookie: merchantCookie(payer) }))).status).to.equal(200);
+
+        const bizPath = `/api/kyc/status?userId=${merchant}`;
+        expect((await kycStatusGET(req(bizPath))).status).to.equal(401);
+        expect((await kycStatusGET(req(bizPath, { cookie: merchantCookie(payer) }))).status).to.equal(403);
+        expect((await kycStatusGET(req(bizPath, { cookie: merchantCookie(merchant) }))).status).to.equal(200);
+    });
+
+    it("auto off-ramp: a payment that cannot be verified on-chain is rejected", async () => {
+        // An address that is not valid base58 fails verification before any
+        // network call, so this runs offline.
+        const res = await offrampPOST(
+            req("/api/auto-offramp", {
+                method: "POST",
+                body: { merchantWallet: "0".repeat(44), amount: 5000, txSignature: "made-up-signature" },
+            }),
+        );
+        expect(res.status).to.equal(400);
+        expect((await res.json()).error).to.match(/verification failed/i);
     });
 });

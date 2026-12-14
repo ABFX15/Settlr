@@ -1,6 +1,7 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { getApplicantByExternalId, isUserVerified } from "@/lib/sumsub";
+import { authorizeKycApplicant } from "@/lib/kyc-auth";
 
 /**
  * GET /api/kyc/status?customerId=xxx&merchantId=yyy
@@ -25,6 +26,11 @@ export async function GET(request: NextRequest) {
                 { status: 400 }
             );
         }
+
+        // Verification status is personal: only the payer (or, for a business
+        // record, the merchant) it belongs to may read it.
+        const denied = await authorizeKycApplicant(request, externalUserId);
+        if (denied) return denied;
 
         // Check if Sumsub is configured
         if (!process.env.SUMSUB_APP_TOKEN || !process.env.SUMSUB_SECRET_KEY) {
