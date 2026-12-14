@@ -1,28 +1,35 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
-import { getAllPayments, getPaymentsByMerchantWallet } from "@/lib/db";
-import { resolveMerchantId } from "@/lib/resolve-merchant";
+import { getPaymentsByMerchant } from "@/lib/db";
+import { requireMerchantAuth, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 /**
  * GET /api/payments
- * 
- * Fetch payments - filter by merchant wallet or merchantId
+ *
+ * Returns the authenticated merchant's payments (dashboard session cookie or
+ * API key). The merchant is taken from the session, never from the query.
  * Query params:
- *   - wallet: merchant wallet address to filter by (checks both wallet_address and signer_wallet)
- *   - merchantId: UUID or wallet address (resolved to UUID, then looks up wallet)
+ *   - wallet: optional; if present it must belong to the authenticated merchant
  */
 export async function GET(request: NextRequest) {
     try {
-        const { searchParams } = new URL(request.url);
-        const wallet = searchParams.get("wallet");
-
-        let payments;
-        if (wallet) {
-            // getMerchantByWallet now checks both wallet_address and signer_wallet
-            payments = await getPaymentsByMerchantWallet(wallet);
-        } else {
-            payments = await getAllPayments();
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json(
+                { error: "Unauthorized", payments: [] },
+                { status: 401 }
+            );
         }
+
+        const wallet = new URL(request.url).searchParams.get("wallet");
+        if (wallet && !(await sessionOwnsMerchant(session, wallet))) {
+            return NextResponse.json(
+                { error: "Forbidden", payments: [] },
+                { status: 403 }
+            );
+        }
+
+        const payments = await getPaymentsByMerchant(session.merchantId);
 
         return NextResponse.json({
             payments,

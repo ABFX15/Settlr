@@ -2,7 +2,7 @@
  * POST /api/recipients/withdraw — Withdraw balance to wallet
  *
  * Body: { amount?: number } — if omitted, withdraws full balance.
- * Authenticated by X-Recipient-Email header.
+ * Authenticated by the signed recipient session cookie.
  *
  * This executes an on-chain USDC transfer from the platform treasury
  * to the recipient's saved wallet address.
@@ -11,18 +11,13 @@ import { logger } from "@/lib/logger";
 import { SOLANA_RPC_URL, USDC_MINT_ADDRESS } from "@/lib/constants";
 
 import { NextRequest, NextResponse } from "next/server";
+import { requireRecipientSession } from "@/lib/recipient-session";
 import {
-    getRecipientByEmail,
     getOrCreateBalance,
     debitBalance,
 } from "@/lib/db";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
-async function authenticateRecipient(request: NextRequest) {
-    const recipientEmail = request.headers.get("x-recipient-email");
-    if (!recipientEmail) return null;
-    return getRecipientByEmail(recipientEmail);
-}
 
 async function executeWithdrawalTransfer(params: {
     recipientWallet: string;
@@ -73,7 +68,7 @@ export async function POST(request: NextRequest) {
         const rateLimited = await checkRateLimit(`withdraw:${getClientIp(request)}`);
         if (rateLimited) return rateLimited;
 
-        const recipient = await authenticateRecipient(request);
+        const recipient = await requireRecipientSession(request);
         if (!recipient) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }

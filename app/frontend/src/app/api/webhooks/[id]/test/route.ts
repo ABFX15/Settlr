@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import crypto from "crypto";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { requireMerchantAuth } from "@/lib/merchant-auth";
 
 /**
  * POST /api/webhooks/[id]/test - Send a test webhook event
@@ -15,9 +16,14 @@ export async function POST(
         const rateLimited = await checkRateLimit(`webhook-test:${getClientIp(request)}`);
         if (rateLimited) return rateLimited;
 
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const { id } = await params;
 
-        // Get the webhook config
+        // Get the webhook config (only if it belongs to the caller)
         let webhook: { url: string; secret: string } | null = null;
 
         if (isSupabaseConfigured()) {
@@ -25,6 +31,7 @@ export async function POST(
                 .from("webhooks")
                 .select("url, secret")
                 .eq("id", id)
+                .eq("merchant_id", session.merchantId)
                 .single();
 
             if (error || !data) {
@@ -103,7 +110,8 @@ export async function POST(
                     last_delivery_at: new Date().toISOString(),
                     last_delivery_status: deliveryStatus,
                 })
-                .eq("id", id);
+                .eq("id", id)
+                .eq("merchant_id", session.merchantId);
         }
 
         return NextResponse.json({

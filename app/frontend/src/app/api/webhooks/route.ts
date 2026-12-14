@@ -2,7 +2,7 @@ import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
-import { resolveMerchantId } from "@/lib/resolve-merchant";
+import { requireMerchantAuth, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 // In-memory storage for webhooks (fallback)
 const memoryWebhooks = new Map<string, WebhookConfig>();
@@ -27,26 +27,50 @@ function generateWebhookSecret(): string {
     return `whsec_${crypto.randomBytes(24).toString("hex")}`;
 }
 
+// The full signing secret is returned exactly once, by POST at creation.
+// Listings only carry a hint so the merchant can tell secrets apart.
+function secretHint(secret: string): string {
+    return `whsec_••••••••${secret.slice(-4)}`;
+}
+
+// Webhook targets must be public HTTPS URLs. Plain-HTTP localhost is allowed
+// outside production for local development only.
+function isAllowedWebhookUrl(raw: string): boolean {
+    let parsed: URL;
+    try {
+        parsed = new URL(raw);
+    } catch {
+        return false;
+    }
+    if (parsed.protocol === "https:") return true;
+    return (
+        process.env.NODE_ENV !== "production" &&
+        parsed.protocol === "http:" &&
+        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    );
+}
+
 /**
- * GET /api/webhooks - List webhooks for a merchant
+ * GET /api/webhooks - List the authenticated merchant's webhooks (no secrets)
  */
 export async function GET(request: NextRequest) {
     try {
-        const rawMerchantId = request.nextUrl.searchParams.get("merchantId");
-
-        if (!rawMerchantId) {
-            return NextResponse.json(
-                { error: "merchantId is required" },
-                { status: 400 }
-            );
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const merchantId = await resolveMerchantId(rawMerchantId);
+        const rawMerchantId = request.nextUrl.searchParams.get("merchantId");
+        if (rawMerchantId && !(await sessionOwnsMerchant(session, rawMerchantId))) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
+
+        const merchantId = session.merchantId;
 
         if (isSupabaseConfigured()) {
             const { data, error } = await supabase
                 .from("webhooks")
-                .select("*")
+                .select("id, merchant_id, url, secret, events, active, last_delivery_at, last_delivery_status, created_at")
                 .eq("merchant_id", merchantId)
                 .order("created_at", { ascending: false });
 
@@ -59,7 +83,7 @@ export async function GET(request: NextRequest) {
                 id: w.id,
                 merchantId: w.merchant_id,
                 url: w.url,
-                secret: w.secret,
+                secretHint: secretHint(w.secret),
                 events: w.events,
                 active: w.active,
                 lastDeliveryAt: w.last_delivery_at,
@@ -70,9 +94,9 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ webhooks });
         } else {
             // Memory fallback
-            const webhooks = Array.from(memoryWebhooks.values()).filter(
-                (w) => w.merchantId === merchantId
-            );
+            const webhooks = Array.from(memoryWebhooks.values())
+                .filter((w) => w.merchantId === merchantId)
+                .map(({ secret, ...rest }) => ({ ...rest, secretHint: secretHint(secret) }));
             return NextResponse.json({ webhooks });
         }
     } catch (error) {
@@ -85,34 +109,40 @@ export async function GET(request: NextRequest) {
 }
 
 /**
- * POST /api/webhooks - Create a new webhook
+ * POST /api/webhooks - Create a new webhook for the authenticated merchant.
+ * This response is the only time the signing secret is returned.
  */
 export async function POST(request: NextRequest) {
     try {
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const body = await request.json();
         const { merchantId: rawMerchantId, url, events } = body;
 
-        if (!rawMerchantId || !url || !events || events.length === 0) {
+        if (
+            typeof url !== "string" ||
+            !Array.isArray(events) ||
+            events.length === 0 ||
+            !events.every((e) => typeof e === "string")
+        ) {
             return NextResponse.json(
-                { error: "merchantId, url, and events are required" },
+                { error: "url and events are required" },
                 { status: 400 }
             );
         }
 
-        const merchantId = await resolveMerchantId(rawMerchantId);
+        if (rawMerchantId && !(await sessionOwnsMerchant(session, String(rawMerchantId)))) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
 
-        // Validate URL
-        try {
-            const parsedUrl = new URL(url);
-            if (parsedUrl.protocol !== "https:" && !url.includes("localhost")) {
-                return NextResponse.json(
-                    { error: "Webhook URL must use HTTPS" },
-                    { status: 400 }
-                );
-            }
-        } catch {
+        const merchantId = session.merchantId;
+
+        if (!isAllowedWebhookUrl(url)) {
             return NextResponse.json(
-                { error: "Invalid webhook URL" },
+                { error: "Webhook URL must be a valid HTTPS URL" },
                 { status: 400 }
             );
         }

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@/components/WalletModal";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { useWalletSession } from "@/hooks/useWalletSession";
 import {
   Webhook,
   Plus,
@@ -29,7 +30,11 @@ import Link from "next/link";
 interface WebhookConfig {
   id: string;
   url: string;
-  secret: string;
+  // Full signing secret: only present on the webhook just created in this
+  // page session. The API returns it once, at creation.
+  secret?: string;
+  // Masked form (e.g. whsec_••••••••ab12) returned by listings.
+  secretHint?: string;
   events: string[];
   active: boolean;
   lastDeliveryAt?: string;
@@ -78,6 +83,9 @@ const WEBHOOK_EVENTS = [
 export default function WebhooksPage() {
   const { setVisible: openWalletModal } = useWalletModal();
   const { publicKey, connected } = useActiveWallet();
+  // These API calls are authenticated by the wallet-session cookie, so wait
+  // for sign-in to finish before fetching.
+  const { status: sessionStatus } = useWalletSession();
 
   const [webhooks, setWebhooks] = useState<WebhookConfig[]>([]);
   const [loading, setLoading] = useState(true);
@@ -100,20 +108,28 @@ export default function WebhooksPage() {
   };
 
   const fetchWebhooks = useCallback(async () => {
-    if (!publicKey) return;
+    if (!publicKey || sessionStatus !== "ready") return;
 
     try {
       const response = await fetch(`/api/webhooks?merchantId=${publicKey}`);
       if (response.ok) {
         const data = await response.json();
-        setWebhooks(data.webhooks || []);
+        const listed: WebhookConfig[] = data.webhooks || [];
+        // Listings never include secrets; keep the one we were shown at
+        // creation so it stays copyable until the page is left.
+        setWebhooks((prev) =>
+          listed.map((w) => ({
+            ...w,
+            secret: prev.find((p) => p.id === w.id)?.secret,
+          })),
+        );
       }
     } catch (error) {
       console.error("Error fetching webhooks:", error);
     } finally {
       setLoading(false);
     }
-  }, [publicKey]);
+  }, [publicKey, sessionStatus]);
 
   useEffect(() => {
     if (connected && publicKey) {
@@ -387,11 +403,17 @@ export default function WebhooksPage() {
                         Signing Secret
                       </p>
                       <code className="text-sm text-[#5c5c5c] font-mono">
-                        {showSecret === webhook.id
+                        {webhook.secret && showSecret === webhook.id
                           ? webhook.secret
-                          : "whsec_••••••••••••••••"}
+                          : webhook.secretHint || "whsec_••••••••••••••••"}
                       </code>
+                      <p className="text-xs text-[#8a8a8a] mt-1">
+                        {webhook.secret
+                          ? "Copy this now. It won't be shown again after you leave this page."
+                          : "Shown once at creation. Lost it? Delete this webhook and create a new one."}
+                      </p>
                     </div>
+                    {webhook.secret && (
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() =>
@@ -410,7 +432,7 @@ export default function WebhooksPage() {
                       <button
                         onClick={() =>
                           copyToClipboard(
-                            webhook.secret,
+                            webhook.secret || "",
                             `secret-${webhook.id}`,
                           )
                         }
@@ -423,6 +445,7 @@ export default function WebhooksPage() {
                         )}
                       </button>
                     </div>
+                    )}
                   </div>
                 </div>
 

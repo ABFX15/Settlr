@@ -1,0 +1,31 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Offbank">
+  <title>Offbank profile picture</title>
+  <defs>
+    <linearGradient id="pf-ga" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ff0b0"/>
+      <stop offset="0.45" stop-color="#34c759"/>
+      <stop offset="1" stop-color="#0c6b3f"/>
+    </linearGradient>
+    <linearGradient id="pf-gb" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#59e694"/>
+      <stop offset="0.5" stop-color="#1ea451"/>
+      <stop offset="1" stop-color="#0a4f32"/>
+    </linearGradient>
+    <radialGradient id="pf-glow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#34c759" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#34c759" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="pf-weave"><polygon points="0,0 100,0 100,100"/></clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="800" fill="#0b0f0c"/>
+  <rect x="0" y="0" width="800" height="800" fill="url(#pf-glow)"/>
+
+  <g transform="translate(250 108) scale(3.0)">
+    <rect id="pf-linkA" x="18" y="18" width="44" height="44" rx="14" fill="none" stroke="url(#pf-ga)" stroke-width="11" transform="rotate(45 40 40)"/>
+    <rect x="38" y="38" width="44" height="44" rx="14" fill="none" stroke="url(#pf-gb)" stroke-width="11" transform="rotate(45 60 60)"/>
+    <use href="#pf-linkA" clip-path="url(#pf-weave)"/>
+  </g>
+
+  <text x="400" y="558" text-anchor="middle" dominant-baseline="central" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="82" letter-spacing="-3" fill="#ffffff">Offbank<tspan fill="#34c759"> Pay</tspan></text>
+</svg>

@@ -1,10 +1,12 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { requireMerchantSession, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 /**
  * GET /api/merchants/settings?wallet=xxx
- * Get merchant settings including KYC configuration
+ * Get merchant KYC configuration. Public on purpose: checkout reads it to
+ * decide whether the payer must pass KYC. Returns only the two KYC flags.
  */
 export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
@@ -52,20 +54,34 @@ export async function GET(request: NextRequest) {
     }
 }
 
+const KYC_LEVELS = new Set(["basic-kyc-level", "enhanced-kyc-level", "gaming-kyc-level"]);
+
 /**
  * PUT /api/merchants/settings
- * Update merchant settings
+ * Update the authenticated merchant's settings. The merchant comes from the
+ * wallet session; a `wallet` in the body must match it.
  */
 export async function PUT(request: NextRequest) {
     try {
+        const session = await requireMerchantSession(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const body = await request.json();
         const { wallet, kycEnabled, kycLevel } = body;
 
-        if (!wallet) {
+        if (wallet && !(await sessionOwnsMerchant(session, wallet))) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
+        if (typeof kycEnabled !== "boolean") {
             return NextResponse.json(
-                { error: "wallet is required" },
+                { error: "kycEnabled must be a boolean" },
                 { status: 400 }
             );
+        }
+        if (kycLevel !== undefined && !KYC_LEVELS.has(kycLevel)) {
+            return NextResponse.json({ error: "Invalid kycLevel" }, { status: 400 });
         }
 
         if (!isSupabaseConfigured()) {
@@ -77,10 +93,10 @@ export async function PUT(request: NextRequest) {
             .from("merchants")
             .update({
                 kyc_enabled: kycEnabled,
-                kyc_level: kycLevel,
+                ...(kycLevel !== undefined ? { kyc_level: kycLevel } : {}),
                 updated_at: new Date().toISOString(),
             })
-            .eq("wallet_address", wallet);
+            .eq("id", session.merchantId);
 
         if (error) {
             throw error;

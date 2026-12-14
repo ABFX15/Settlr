@@ -1,6 +1,7 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
-import { getPaymentsByMerchant, getPaymentsByMerchantWallet, getMerchant, getMerchantByWallet } from "@/lib/db";
+import { getPaymentsByMerchant } from "@/lib/db";
+import { requireMerchantAuth, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 /**
  * GET /api/merchants/[id]/export
@@ -8,9 +9,8 @@ import { getPaymentsByMerchant, getPaymentsByMerchantWallet, getMerchant, getMer
  * Export merchant payments as CSV for accounting software
  * Compatible with QuickBooks, Xero, Wave, FreshBooks
  * 
- * The [id] param can be either:
- * - A merchant UUID
- * - A wallet address (for dashboard usage)
+ * Requires merchant auth (dashboard session or API key). The [id] param
+ * (merchant UUID or wallet address) must belong to the authenticated merchant.
  * 
  * Query params:
  * - format: "csv" (default) | "json"
@@ -29,36 +29,21 @@ export async function GET(
         const fromDate = searchParams.get("from");
         const toDate = searchParams.get("to");
 
-        // Try to find merchant by ID first, then by wallet address
-        let merchant = await getMerchant(id);
-        let payments;
-
-        if (merchant) {
-            payments = await getPaymentsByMerchant(id);
-        } else {
-            // Try wallet address lookup
-            merchant = await getMerchantByWallet(id);
-            if (!merchant) {
-                // No merchant record, but might still have payments by wallet
-                payments = await getPaymentsByMerchantWallet(id);
-                if (payments.length === 0) {
-                    return NextResponse.json(
-                        { error: "Merchant not found" },
-                        { status: 404 }
-                    );
-                }
-                // Create a pseudo-merchant object for the export
-                merchant = {
-                    id: id,
-                    name: "Merchant",
-                    walletAddress: id,
-                    createdAt: new Date(),
-                    updatedAt: new Date(),
-                };
-            } else {
-                payments = await getPaymentsByMerchantWallet(id);
-            }
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
+        if (!(await sessionOwnsMerchant(session, id))) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
+
+        const merchant = {
+            id: session.merchantId,
+            name: session.merchantName,
+            walletAddress: session.merchantWallet,
+        };
+        let payments = await getPaymentsByMerchant(session.merchantId);
+
         // Filter by date range if provided
         if (fromDate) {
             const from = new Date(fromDate).getTime();

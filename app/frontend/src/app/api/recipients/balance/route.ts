@@ -1,26 +1,21 @@
 /**
  * GET /api/recipients/balance — Get recipient's balance and transaction history
  *
- * Authenticated by X-Recipient-Email header.
+ * Authenticated by the signed recipient session cookie.
  */
 
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
+import { requireRecipientSession } from "@/lib/recipient-session";
 import {
-    getRecipientByEmail,
     getOrCreateBalance,
     getBalanceTransactions,
 } from "@/lib/db";
 
-async function authenticateRecipient(request: NextRequest) {
-    const recipientEmail = request.headers.get("x-recipient-email");
-    if (!recipientEmail) return null;
-    return getRecipientByEmail(recipientEmail);
-}
 
 export async function GET(request: NextRequest) {
     try {
-        const recipient = await authenticateRecipient(request);
+        const recipient = await requireRecipientSession(request);
         if (!recipient) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }

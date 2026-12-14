@@ -6,6 +6,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { solscanUrl } from "@/lib/constants";
 import { useWalletModal } from "@/components/WalletModal";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { useWalletSession } from "@/hooks/useWalletSession";
 import {
   ArrowLeftRight,
   ExternalLink,
@@ -34,6 +35,9 @@ interface PaymentRecord {
 export default function TransactionsPage() {
   const { setVisible: openWalletModal } = useWalletModal();
   const { publicKey, connected } = useActiveWallet();
+  // These API calls are authenticated by the wallet-session cookie, so wait
+  // for sign-in to finish before fetching.
+  const { status: sessionStatus } = useWalletSession();
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<"all" | "completed" | "pending">("all");
@@ -44,6 +48,7 @@ export default function TransactionsPage() {
         setLoading(false);
         return;
       }
+      if (sessionStatus !== "ready") return;
 
       try {
         const res = await fetch(`/api/payments?wallet=${publicKey}`);
@@ -61,7 +66,7 @@ export default function TransactionsPage() {
     fetchPayments();
     const interval = setInterval(fetchPayments, 30000);
     return () => clearInterval(interval);
-  }, [publicKey]);
+  }, [publicKey, sessionStatus]);
 
   const filteredPayments = payments.filter((p) => {
     if (filter === "all") return true;

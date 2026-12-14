@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@/components/WalletModal";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { useWalletSession } from "@/hooks/useWalletSession";
 import { explorerUrl as buildExplorerUrl } from "@/lib/constants";
 import {
   ArrowLeft,
@@ -86,6 +87,9 @@ function explorerUrl(sig: string): string {
 export default function SettlementsPage() {
   const { setVisible: openWalletModal } = useWalletModal();
   const { publicKey, connected } = useActiveWallet();
+  // These API calls are authenticated by the wallet-session cookie, so wait
+  // for sign-in to finish before fetching.
+  const { status: sessionStatus } = useWalletSession();
 
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -100,6 +104,7 @@ export default function SettlementsPage() {
       setLoading(false);
       return;
     }
+    if (sessionStatus !== "ready") return;
     try {
       const res = await fetch(`/api/payments?wallet=${publicKey}`);
       if (res.ok) {
@@ -112,7 +117,7 @@ export default function SettlementsPage() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [publicKey]);
+  }, [publicKey, sessionStatus]);
 
   useEffect(() => {
     fetchPayments();

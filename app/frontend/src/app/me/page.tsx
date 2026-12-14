@@ -79,12 +79,11 @@ export default function RecipientDashboard() {
         setStep("error");
         return;
       }
-      // Store email for subsequent requests
+      // The server has set an httpOnly session cookie; nothing to store here.
       setEmail(data.email);
-      sessionStorage.setItem("offbank_recipient_email", data.email);
       // Clean URL
       window.history.replaceState({}, "", "/me");
-      await loadDashboard(data.email);
+      await loadDashboard();
     } catch {
       setErrorMessage("Failed to validate link");
       setStep("error");
@@ -108,36 +107,42 @@ export default function RecipientDashboard() {
     }
   }
 
-  const loadDashboard = useCallback(async (recipientEmail: string) => {
-    setStep("loading");
+  // `quiet`: used for the on-mount session probe, where "not signed in" is
+  // the normal case and should just leave the email form showing.
+  const loadDashboard = useCallback(async (quiet = false) => {
+    if (!quiet) setStep("loading");
     try {
-      const res = await fetch("/api/recipients/me", {
-        headers: { "x-recipient-email": recipientEmail },
-      });
+      const res = await fetch("/api/recipients/me");
       const data = await res.json();
       if (!res.ok) {
+        if (quiet) return;
+        if (res.status === 401) {
+          setErrorMessage("Your session has expired. Request a new sign-in link.");
+          setStep("error");
+          return;
+        }
         setErrorMessage(data.error || "Failed to load dashboard");
         setStep("error");
         return;
       }
       setProfile(data.profile);
+      setEmail(data.profile.email);
       setPayouts(data.payouts || []);
       setBalance(data.balance || null);
       setStep("dashboard");
     } catch {
+      if (quiet) return;
       setErrorMessage("Failed to load dashboard");
       setStep("error");
     }
   }, []);
 
-  // Check for stored session on mount
+  // Resume an existing session (cookie) on mount, unless a magic-link token
+  // is being validated.
   useEffect(() => {
-    const stored = sessionStorage.getItem("offbank_recipient_email");
-    if (stored && step === "email") {
-      setEmail(stored);
-      loadDashboard(stored);
-    }
-  }, [step, loadDashboard]);
+    if (new URLSearchParams(window.location.search).get("token")) return;
+    loadDashboard(true);
+  }, [loadDashboard]);
 
   async function updatePreferences(updates: Record<string, unknown>) {
     if (!email) return;
@@ -145,10 +150,7 @@ export default function RecipientDashboard() {
     try {
       const res = await fetch("/api/recipients/me", {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "x-recipient-email": email,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updates),
       });
       const data = await res.json();
@@ -169,17 +171,14 @@ export default function RecipientDashboard() {
     try {
       const res = await fetch("/api/recipients/withdraw", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-recipient-email": email,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({}),
       });
       const data = await res.json();
       if (res.ok) {
         setBalance({ currency: "USDC", amount: data.remainingBalance });
         // Refresh dashboard
-        await loadDashboard(email);
+        await loadDashboard();
       }
     } catch {
       // Silently fail
@@ -189,7 +188,7 @@ export default function RecipientDashboard() {
   }
 
   function signOut() {
-    sessionStorage.removeItem("offbank_recipient_email");
+    void fetch("/api/recipients/auth", { method: "DELETE" });
     setStep("email");
     setProfile(null);
     setPayouts([]);

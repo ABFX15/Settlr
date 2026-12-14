@@ -1,6 +1,7 @@
 /**
  * POST /api/recipients/auth — Request a magic link for recipient dashboard
- * GET  /api/recipients/auth?token=xxx — Validate magic link and return session
+ * GET  /api/recipients/auth?token=xxx — Validate magic link and start a session
+ * DELETE /api/recipients/auth — Sign out (clear the session cookie)
  *
  * No API key required — public endpoint for recipients.
  */
@@ -14,6 +15,7 @@ import {
 } from "@/lib/db";
 import { sendAuthLinkEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { setRecipientSessionCookie, clearRecipientSessionCookie } from "@/lib/recipient-session";
 
 const CLAIM_BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://offbankpay.com";
 
@@ -74,7 +76,7 @@ export async function POST(request: NextRequest) {
 /**
  * GET /api/recipients/auth?token=xxx
  * Validates the magic link token and returns recipient info.
- * The frontend stores the recipientId as a session identifier.
+ * Sets the signed recipient session cookie used by /me, /balance, /withdraw.
  */
 export async function GET(request: NextRequest) {
     try {
@@ -96,7 +98,7 @@ export async function GET(request: NextRequest) {
             );
         }
 
-        return NextResponse.json({
+        const res = NextResponse.json({
             id: recipient.id,
             email: recipient.email,
             walletAddress: recipient.walletAddress,
@@ -108,6 +110,10 @@ export async function GET(request: NextRequest) {
             createdAt: recipient.createdAt.toISOString(),
             lastPayoutAt: recipient.lastPayoutAt?.toISOString(),
         });
+        // The magic-link token is single-use; from here on the recipient is
+        // identified only by this signed, httpOnly session cookie.
+        setRecipientSessionCookie(res, recipient.email);
+        return res;
     } catch (error) {
         logger.error("[recipients/auth] Error validating token:", error);
         return NextResponse.json(
@@ -115,4 +121,14 @@ export async function GET(request: NextRequest) {
             { status: 500 }
         );
     }
+}
+
+/**
+ * DELETE /api/recipients/auth
+ * Signs the recipient out by clearing the session cookie.
+ */
+export async function DELETE() {
+    const res = NextResponse.json({ ok: true });
+    clearRecipientSessionCookie(res);
+    return res;
 }

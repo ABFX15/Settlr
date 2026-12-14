@@ -2,25 +2,19 @@
  * GET  /api/recipients/me — Get recipient profile + payout history
  * PATCH /api/recipients/me — Update wallet, preferences
  *
- * Authenticated by X-Recipient-Id header (set from magic link session on frontend).
+ * Authenticated by the signed recipient session cookie set by GET /api/recipients/auth.
  */
 
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
+import { requireRecipientSession } from "@/lib/recipient-session";
+import { isValidSolanaAddress } from "@/lib/wallet-session";
 import {
-    getRecipientByEmail,
     getPayoutsByRecipientEmail,
     updateRecipient,
     getOrCreateBalance,
 } from "@/lib/db";
 
-// Simple auth: frontend stores recipient email from magic link validation
-// and passes it as a header. Production would use signed JWT.
-async function authenticateRecipient(request: NextRequest) {
-    const recipientEmail = request.headers.get("x-recipient-email");
-    if (!recipientEmail) return null;
-    return getRecipientByEmail(recipientEmail);
-}
 
 /**
  * GET /api/recipients/me
@@ -28,7 +22,7 @@ async function authenticateRecipient(request: NextRequest) {
  */
 export async function GET(request: NextRequest) {
     try {
-        const recipient = await authenticateRecipient(request);
+        const recipient = await requireRecipientSession(request);
         if (!recipient) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -88,7 +82,7 @@ export async function GET(request: NextRequest) {
  */
 export async function PATCH(request: NextRequest) {
     try {
-        const recipient = await authenticateRecipient(request);
+        const recipient = await requireRecipientSession(request);
         if (!recipient) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -98,7 +92,7 @@ export async function PATCH(request: NextRequest) {
 
         // Validate wallet if provided
         if (walletAddress !== undefined) {
-            if (typeof walletAddress !== "string" || walletAddress.length < 32 || walletAddress.length > 44) {
+            if (!isValidSolanaAddress(walletAddress)) {
                 return NextResponse.json(
                     { error: "Invalid Solana wallet address" },
                     { status: 400 }

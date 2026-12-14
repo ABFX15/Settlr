@@ -1,0 +1,44 @@
+<svg width="1500" height="500" viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Offbank — the payment rail nobody can shut off">
+  <title>Offbank banner</title>
+  <desc>Offbank X header: the payment rail nobody can shut off. USDC payments, 1% flat, non-custodial.</desc>
+  <defs>
+    <linearGradient id="bn-ga" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ff0b0"/>
+      <stop offset="0.45" stop-color="#34c759"/>
+      <stop offset="1" stop-color="#0c6b3f"/>
+    </linearGradient>
+    <linearGradient id="bn-gb" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#59e694"/>
+      <stop offset="0.5" stop-color="#1ea451"/>
+      <stop offset="1" stop-color="#0a4f32"/>
+    </linearGradient>
+    <radialGradient id="bn-glow" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#34c759" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#34c759" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bn-glow2" cx="0.85" cy="0.85" r="0.5">
+      <stop offset="0" stop-color="#00d5b8" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#00d5b8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bn-grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M52 0H0V52" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <clipPath id="bn-weave"><polygon points="0,0 100,0 100,100"/></clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="1500" height="500" fill="#0b0f0c"/>
+  <rect x="0" y="0" width="1500" height="500" fill="url(#bn-grid)"/>
+  <rect x="0" y="0" width="1500" height="500" fill="url(#bn-glow)"/>
+  <rect x="0" y="0" width="1500" height="500" fill="url(#bn-glow2)"/>
+
+  <g transform="translate(548 96) scale(1.28)">
+    <rect id="bn-linkA" x="18" y="18" width="44" height="44" rx="14" fill="none" stroke="url(#bn-ga)" stroke-width="11" transform="rotate(45 40 40)"/>
+    <rect x="38" y="38" width="44" height="44" rx="14" fill="none" stroke="url(#bn-gb)" stroke-width="11" transform="rotate(45 60 60)"/>
+    <use href="#bn-linkA" clip-path="url(#bn-weave)"/>
+  </g>
+  <text x="702" y="158" dominant-baseline="central" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="86" letter-spacing="-3" fill="#ffffff">Offbank</text>
+
+  <text x="750" y="288" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="52" letter-spacing="-1.5" fill="#ffffff">The payment rail nobody can shut off.</text>
+
+  <text x="750" y="368" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-weight="500" font-size="23" letter-spacing="3" fill="#8fe6ab">1% FLAT&#160;&#160;&#160;·&#160;&#160;&#160;&lt;1s SETTLEMENT&#160;&#160;&#160;·&#160;&#160;&#160;NON-CUSTODIAL&#160;&#160;&#160;·&#160;&#160;&#160;190+ COUNTRIES</text>
+</svg>

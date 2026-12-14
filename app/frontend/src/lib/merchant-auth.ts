@@ -14,7 +14,7 @@
 
 import { NextRequest } from "next/server";
 import { getSessionWallet, isValidSolanaAddress } from "@/lib/wallet-session";
-import { getOrCreateMerchantByWallet, validateApiKey } from "@/lib/db";
+import { getMerchantByWallet, getOrCreateMerchantByWallet, validateApiKey } from "@/lib/db";
 
 export interface MerchantSession {
     valid: true;
@@ -85,4 +85,21 @@ export async function requireMerchantAuth(
     }
 
     return requireMerchantSession(request);
+}
+
+/**
+ * True when a client-supplied identifier (merchant UUID, settlement wallet or
+ * signer wallet) refers to the authenticated merchant. Use to reject requests
+ * that name someone else's `wallet` / `merchantId`. Never creates a merchant.
+ */
+export async function sessionOwnsMerchant(
+    session: MerchantSession,
+    idOrWallet: string,
+): Promise<boolean> {
+    if (idOrWallet === session.merchantId || idOrWallet === session.merchantWallet) {
+        return true;
+    }
+    if (!isValidSolanaAddress(idOrWallet)) return false;
+    const merchant = await getMerchantByWallet(idOrWallet);
+    return merchant?.id === session.merchantId;
 }

@@ -1,0 +1,22 @@
+<svg width="430" height="140" viewBox="0 0 430 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Offbank">
+  <title>Offbank wordmark (dark)</title>
+  <defs>
+    <linearGradient id="wd-ga" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ff0b0"/>
+      <stop offset="0.45" stop-color="#34c759"/>
+      <stop offset="1" stop-color="#0c6b3f"/>
+    </linearGradient>
+    <linearGradient id="wd-gb" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#59e694"/>
+      <stop offset="0.5" stop-color="#1ea451"/>
+      <stop offset="1" stop-color="#0a4f32"/>
+    </linearGradient>
+    <clipPath id="wd-weave"><polygon points="0,0 100,0 100,100"/></clipPath>
+  </defs>
+  <g transform="translate(14 26) scale(0.9)">
+    <rect id="wd-linkA" x="18" y="18" width="44" height="44" rx="14" fill="none" stroke="url(#wd-ga)" stroke-width="11" transform="rotate(45 40 40)"/>
+    <rect x="38" y="38" width="44" height="44" rx="14" fill="none" stroke="url(#wd-gb)" stroke-width="11" transform="rotate(45 60 60)"/>
+    <use href="#wd-linkA" clip-path="url(#wd-weave)"/>
+  </g>
+  <text x="122" y="72" dominant-baseline="central" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="64" letter-spacing="-2.5" fill="#ffffff">Offbank</text>
+</svg>
