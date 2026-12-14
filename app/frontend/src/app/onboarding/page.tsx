@@ -36,11 +36,11 @@ import { EmailFirstSignup } from "@/components/onboarding/EmailFirstSignup";
 const c = {
   bg: "#FFFFFF",
   card: "#f2f2f2",
-  navy: "#212121",
+  navy: "#171717",
   slate: "#5c5c5c",
   muted: "#8a8a8a",
-  border: "#d3d3d3",
-  green: "#34c759",
+  border: "#dedede",
+  green: "#2b5cff",
   greenBg: "rgba(27,107,74,0.06)",
   red: "#e74c3c",
 };
@@ -69,7 +69,7 @@ export default function OnboardingPageWrapper() {
         <div className="min-h-screen flex items-center justify-center">
           <Loader2
             className="w-8 h-8 animate-spin"
-            style={{ color: "#34c759" }}
+            style={{ color: "#2b5cff" }}
           />
         </div>
       }
@@ -697,11 +697,11 @@ function OnboardingPageInner() {
 
             {/* OR divider */}
             <div className="flex items-center gap-3 py-2">
-              <div className="h-px flex-1 bg-[#d3d3d3]" />
+              <div className="h-px flex-1 bg-[#dedede]" />
               <span className="text-xs font-medium uppercase tracking-wider text-[#8a8a8a]">
                 or, advanced
               </span>
-              <div className="h-px flex-1 bg-[#d3d3d3]" />
+              <div className="h-px flex-1 bg-[#dedede]" />
             </div>
 
             {/* Power-user path: connect existing wallet, set up Squads multisig */}

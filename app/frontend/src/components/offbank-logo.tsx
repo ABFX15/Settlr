@@ -20,7 +20,7 @@ export function OffbankLogo({
     xl: "text-[30px]",
   };
   const d = dims[size];
-  const textColor = variant === "light" ? "#FFFFFF" : "#212121";
+  const textColor = variant === "light" ? "#FFFFFF" : "#171717";
 
   return (
     <div className="flex items-center gap-2 select-none">
@@ -30,10 +30,12 @@ export function OffbankLogo({
         height={d}
         width={d}
         className="object-contain"
+        // Shift the mark from its original green to the brand blue.
+        style={{ filter: "hue-rotate(92deg) saturate(1.25)" }}
         priority
       />
       <span
-        className={`${textSizes[size]} font-bold leading-none tracking-tight`}
+        className={`${textSizes[size]} font-semibold leading-none tracking-[-0.03em]`}
         style={{
           color: textColor,
           fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif",

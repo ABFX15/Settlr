@@ -152,11 +152,11 @@ export default function OfframpConsolePage() {
     return (
       <Centered>
         <ShieldAlert className="mx-auto h-10 w-10 text-[#94A3B8]" />
-        <h1 className="mt-4 text-xl font-bold text-[#212121]">Off-ramp console</h1>
+        <h1 className="mt-4 text-xl font-bold text-[#171717]">Off-ramp console</h1>
         <p className="mt-1 text-sm text-[#64748B]">Admin only. Connect your wallet.</p>
         <button
           onClick={() => openWalletModal(true)}
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2ba048]"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1f47d6]"
         >
           <Wallet className="h-4 w-4" />
           Connect wallet
@@ -167,7 +167,7 @@ export default function OfframpConsolePage() {
   if (sessionStatus !== "ready" || isAdmin === null) {
     return (
       <Centered>
-        <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#34c759]" />
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#2b5cff]" />
         <p className="mt-3 text-sm text-[#64748B]">Verifying admin access…</p>
       </Centered>
     );
@@ -176,7 +176,7 @@ export default function OfframpConsolePage() {
     return (
       <Centered>
         <ShieldAlert className="mx-auto h-10 w-10 text-[#e74c3c]" />
-        <p className="mt-3 text-sm font-medium text-[#212121]">Not authorized</p>
+        <p className="mt-3 text-sm font-medium text-[#171717]">Not authorized</p>
         <p className="mt-1 text-sm text-[#64748B]">This wallet is not a platform admin.</p>
       </Centered>
     );
@@ -190,7 +190,7 @@ export default function OfframpConsolePage() {
     <div className="mx-auto max-w-4xl">
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#212121]">Off-ramp console</h1>
+          <h1 className="text-2xl font-bold text-[#171717]">Off-ramp console</h1>
           <p className="mt-0.5 text-sm text-[#94A3B8]">
             Batch pending payouts, export the compliance file for the OTC desk, and
             settle once the wire lands.
@@ -199,7 +199,7 @@ export default function OfframpConsolePage() {
         <button
           onClick={createBatch}
           disabled={working || pending.length === 0}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50"
         >
           {working ? <Loader2 className="h-4 w-4 animate-spin" /> : <Layers className="h-4 w-4" />}
           Batch {pending.length} pending → export
@@ -207,13 +207,13 @@ export default function OfframpConsolePage() {
       </div>
 
       {msg && (
-        <div className="mb-6 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm text-[#212121]">
+        <div className="mb-6 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm text-[#171717]">
           {msg}
         </div>
       )}
 
       {loading ? (
-        <Loader2 className="mx-auto mt-10 h-6 w-6 animate-spin text-[#34c759]" />
+        <Loader2 className="mx-auto mt-10 h-6 w-6 animate-spin text-[#2b5cff]" />
       ) : (
         <div className="space-y-8">
           <Section
@@ -224,7 +224,7 @@ export default function OfframpConsolePage() {
           <Section title="Processing (handed to desk)" empty="None in flight." rows={processing} />
 
           <div>
-            <h2 className="mb-3 text-sm font-semibold text-[#212121]">Open batches</h2>
+            <h2 className="mb-3 text-sm font-semibold text-[#171717]">Open batches</h2>
             {openBatches.length === 0 ? (
               <p className="text-sm text-[#94A3B8]">No open batches.</p>
             ) : (
@@ -235,7 +235,7 @@ export default function OfframpConsolePage() {
                     className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-white p-4"
                   >
                     <div>
-                      <div className="font-semibold text-[#212121]">
+                      <div className="font-semibold text-[#171717]">
                         {fmtUSD(b.totalAmount)} · {b.requestIds.length} payouts
                       </div>
                       <div className="text-xs text-[#94A3B8]">{b.id}</div>
@@ -243,7 +243,7 @@ export default function OfframpConsolePage() {
                     <button
                       onClick={() => settleBatch(b)}
                       disabled={working}
-                      className="inline-flex items-center gap-2 rounded-lg border border-[#34c759] px-3 py-1.5 text-sm font-semibold text-[#2ba048] hover:bg-[#34c759]/5 disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#2b5cff] px-3 py-1.5 text-sm font-semibold text-[#1f47d6] hover:bg-[#2b5cff]/5 disabled:opacity-50"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       Settle
@@ -270,7 +270,7 @@ function Section({
 }) {
   return (
     <div>
-      <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#212121]">
+      <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#171717]">
         <Banknote className="h-4 w-4 text-[#94A3B8]" />
         {title}
       </h2>
@@ -291,7 +291,7 @@ function Section({
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id} className="border-t border-[#F1F5F9]">
-                  <td className="px-4 py-2 font-medium text-[#212121]">{fmtUSD(r.amount)}</td>
+                  <td className="px-4 py-2 font-medium text-[#171717]">{fmtUSD(r.amount)}</td>
                   <td className="px-4 py-2 text-[#64748B]">{r.method}</td>
                   <td className="px-4 py-2 text-[#64748B]">{r.licenseNumber || "-"}</td>
                   <td className="px-4 py-2 text-[#64748B]">{shorten(r.wallet)}</td>

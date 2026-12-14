@@ -288,8 +288,8 @@ export default function AffiliatesPage() {
   if (!connected || !publicKey) {
     return (
       <div className="mx-auto max-w-md py-24 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#34c759]/10">
-          <Users className="h-7 w-7 text-[#34c759]" />
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2b5cff]/10">
+          <Users className="h-7 w-7 text-[#2b5cff]" />
         </div>
         <h1 className="mt-5 text-2xl font-bold tracking-tight text-[#101828]">
           Affiliate Payouts
@@ -299,7 +299,7 @@ export default function AffiliatesPage() {
         </p>
         <button
           onClick={() => openWalletModal(true)}
-          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2ba048]"
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1f47d6]"
         >
           <Wallet className="h-4 w-4" />
           Connect wallet
@@ -337,7 +337,7 @@ export default function AffiliatesPage() {
             <button
               onClick={() => pay(affiliates)}
               disabled={payingAll || totalPending <= 0}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50"
             >
               {payingAll ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -351,7 +351,7 @@ export default function AffiliatesPage() {
       </div>
 
       {flash && (
-        <div className="mb-4 rounded-xl border border-[#34c759]/30 bg-[#34c759]/5 px-4 py-2.5 text-sm text-[#027a48]">
+        <div className="mb-4 rounded-xl border border-[#2b5cff]/30 bg-[#2b5cff]/5 px-4 py-2.5 text-sm text-[#027a48]">
           {flash}
         </div>
       )}
@@ -387,7 +387,7 @@ export default function AffiliatesPage() {
               placeholder={
                 "Sarah Lee, sarah@aff.com, 1200\nmike@partner.io  850\njohn@casinoaffs.com,$500"
               }
-              className="w-full resize-y rounded-xl border border-[#d0d5dd] px-3.5 py-3 font-mono text-[13px] leading-relaxed outline-none focus:border-[#34c759]"
+              className="w-full resize-y rounded-xl border border-[#d0d5dd] px-3.5 py-3 font-mono text-[13px] leading-relaxed outline-none focus:border-[#2b5cff]"
             />
             <div className="mt-3 flex items-center justify-between gap-3">
               <p className="text-[12px] text-[#98a2b3]">
@@ -408,7 +408,7 @@ export default function AffiliatesPage() {
                 <button
                   onClick={importPasted}
                   disabled={pasteCount === 0}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50"
                 >
                   <Plus className="h-4 w-4" />
                   Import {pasteCount > 0 ? pasteCount : ""}
@@ -426,13 +426,13 @@ export default function AffiliatesPage() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Affiliate name"
-            className="rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+            className="rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
           />
           <input
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="affiliate@email.com"
-            className="rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+            className="rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
           />
           <button
             onClick={addAffiliate}
@@ -450,7 +450,7 @@ export default function AffiliatesPage() {
           No affiliates yet. Paste a list or add one above — or hit{" "}
           <button
             onClick={shareInvite}
-            className="font-medium text-[#34c759] hover:underline"
+            className="font-medium text-[#2b5cff] hover:underline"
           >
             Share invite link
           </button>{" "}
@@ -475,7 +475,7 @@ export default function AffiliatesPage() {
                       href={result.claimUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#34c759] hover:underline"
+                      className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#2b5cff] hover:underline"
                     >
                       <CheckCircle2 className="h-3 w-3" /> Paid · claim link
                       <ExternalLink className="h-3 w-3" />
@@ -495,13 +495,13 @@ export default function AffiliatesPage() {
                     value={a.commission}
                     onChange={(e) => updateCommission(a.email, e.target.value)}
                     placeholder="0.00"
-                    className="w-24 rounded-lg border border-[#d0d5dd] px-2.5 py-1.5 text-sm outline-none focus:border-[#34c759]"
+                    className="w-24 rounded-lg border border-[#d0d5dd] px-2.5 py-1.5 text-sm outline-none focus:border-[#2b5cff]"
                   />
                 </div>
                 <button
                   onClick={() => pay([a], a.email)}
                   disabled={payingOne === a.email}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#34c759] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b5cff] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50"
                 >
                   {payingOne === a.email ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -526,7 +526,7 @@ export default function AffiliatesPage() {
       <p className="mt-6 text-[13px] text-[#98a2b3]">
         Recipients claim with any Solana wallet - or by email if they don&rsquo;t
         have one yet. Same rails power the{" "}
-        <a href="/products/instant-cashout" className="text-[#34c759] hover:underline">
+        <a href="/products/instant-cashout" className="text-[#2b5cff] hover:underline">
           instant cashout
         </a>{" "}
         for your players. Payouts settle from your treasury balance.

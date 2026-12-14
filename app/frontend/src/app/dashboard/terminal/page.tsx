@@ -102,8 +102,8 @@ export default function TerminalPage() {
   if (!connected || !publicKey) {
     return (
       <div className="mx-auto max-w-md py-24 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#34c759]/10">
-          <QrCode className="h-7 w-7 text-[#34c759]" />
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2b5cff]/10">
+          <QrCode className="h-7 w-7 text-[#2b5cff]" />
         </div>
         <h1 className="mt-5 text-2xl font-bold tracking-tight text-[#101828]">
           Terminal
@@ -113,7 +113,7 @@ export default function TerminalPage() {
         </p>
         <button
           onClick={() => openWalletModal(true)}
-          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white transition-[transform,background-color] duration-100 ease-out hover:bg-[#2ba048] active:scale-[0.98]"
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white transition-[transform,background-color] duration-100 ease-out hover:bg-[#1f47d6] active:scale-[0.98]"
         >
           <Wallet className="h-4 w-4" />
           Connect wallet
@@ -140,11 +140,11 @@ export default function TerminalPage() {
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 320, damping: 18 }}
-            className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#34c759] shadow-[0_8px_24px_-6px_rgba(52,199,89,0.5)]"
+            className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#2b5cff] shadow-[0_8px_24px_-6px_rgba(43, 92, 255,0.5)]"
           >
             <Check className="h-10 w-10 text-white" strokeWidth={2.5} />
           </motion.div>
-          <p className="mt-5 text-sm font-medium text-[#2ba048]">
+          <p className="mt-5 text-sm font-medium text-[#1f47d6]">
             Payment received
           </p>
           <p className="mt-1 text-5xl font-bold tracking-tight tabular-nums text-[#101828]">
@@ -194,7 +194,7 @@ export default function TerminalPage() {
           <label className="text-[13px] font-medium uppercase tracking-wide text-[#98A2B3]">
             Amount
           </label>
-          <div className="mt-2.5 flex items-baseline rounded-2xl bg-[#F9FAFB] px-5 py-4 ring-1 ring-black/[0.05] focus-within:ring-2 focus-within:ring-[#34c759]/40 transition-shadow duration-100">
+          <div className="mt-2.5 flex items-baseline rounded-2xl bg-[#F9FAFB] px-5 py-4 ring-1 ring-black/[0.05] focus-within:ring-2 focus-within:ring-[#2b5cff]/40 transition-shadow duration-100">
             <span className="text-3xl font-semibold text-[#98A2B3]">$</span>
             <input
               type="number"
@@ -214,7 +214,7 @@ export default function TerminalPage() {
                 onClick={() => setAmount(String(p))}
                 className={`rounded-xl py-2.5 text-sm font-semibold tabular-nums transition-[transform,background-color,box-shadow] duration-100 ease-out active:scale-[0.97] ${
                   amount === String(p)
-                    ? "bg-[#34c759]/10 text-[#2ba048] ring-1 ring-[#34c759]/30"
+                    ? "bg-[#2b5cff]/10 text-[#1f47d6] ring-1 ring-[#2b5cff]/30"
                     : "bg-[#F9FAFB] text-[#344054] ring-1 ring-black/[0.04] hover:bg-[#F2F4F7]"
                 }`}
               >
@@ -225,7 +225,7 @@ export default function TerminalPage() {
           <button
             onClick={startSale}
             disabled={!amount || parseFloat(amount) <= 0}
-            className="mt-7 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#34c759] py-4 text-[15px] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(52,199,89,0.55)] transition-[transform,background-color,opacity] duration-100 ease-out hover:bg-[#2ba048] active:scale-[0.99] disabled:opacity-40 disabled:shadow-none"
+            className="mt-7 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2b5cff] py-4 text-[15px] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(43, 92, 255,0.55)] transition-[transform,background-color,opacity] duration-100 ease-out hover:bg-[#1f47d6] active:scale-[0.99] disabled:opacity-40 disabled:shadow-none"
           >
             <QrCode className="h-4 w-4" />
             Charge{amount && parseFloat(amount) > 0 ? ` ${fmtUSD(parseFloat(amount))}` : ""}

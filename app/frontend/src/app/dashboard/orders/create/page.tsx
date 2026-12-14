@@ -171,17 +171,17 @@ export default function CreateOrderPage() {
   if (success) {
     return (
       <div className="mx-auto max-w-lg space-y-6 py-12 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#34c759]/10">
-          <Check className="h-8 w-8 text-[#34c759]" />
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#2b5cff]/10">
+          <Check className="h-8 w-8 text-[#2b5cff]" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-[#212121]">Order Created</h1>
+          <h1 className="text-2xl font-bold text-[#171717]">Order Created</h1>
           <p className="mt-2 text-sm text-[#8a8a8a]">
-            <span className="font-mono font-medium text-[#212121]">
+            <span className="font-mono font-medium text-[#171717]">
               {success.orderNumber}
             </span>{" "}
             for{" "}
-            <span className="font-mono font-semibold text-[#34c759]">
+            <span className="font-mono font-semibold text-[#2b5cff]">
               ${total.toLocaleString("en-US", { minimumFractionDigits: 2 })}{" "}
               USDC
             </span>
@@ -190,13 +190,13 @@ export default function CreateOrderPage() {
         <div className="flex items-center justify-center gap-4 pt-2">
           <Link
             href="/dashboard/orders"
-            className="rounded-lg border border-[#d3d3d3] px-5 py-2.5 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors"
+            className="rounded-lg border border-[#dedede] px-5 py-2.5 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors"
           >
             View All Orders
           </Link>
           <Link
             href={`/dashboard/orders/${success.id}`}
-            className="rounded-lg bg-[#34c759] px-6 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+            className="rounded-lg bg-[#2b5cff] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
           >
             View Order → Convert to Invoice
           </Link>
@@ -211,15 +211,15 @@ export default function CreateOrderPage() {
         <div>
           <Link
             href="/dashboard/orders"
-            className="inline-flex items-center gap-2 text-sm text-[#5c5c5c] hover:text-[#212121] transition-colors mb-3"
+            className="inline-flex items-center gap-2 text-sm text-[#5c5c5c] hover:text-[#171717] transition-colors mb-3"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Orders
           </Link>
-          <span className="block text-[11px] text-[#34c759] uppercase tracking-[0.15em] font-semibold">
+          <span className="block text-[11px] text-[#2b5cff] uppercase tracking-[0.15em] font-semibold">
             New Purchase Order
           </span>
-          <h1 className="text-3xl font-bold text-[#212121] tracking-tight mt-1">
+          <h1 className="text-3xl font-bold text-[#171717] tracking-tight mt-1">
             Create Order
           </h1>
         </div>
@@ -236,9 +236,9 @@ export default function CreateOrderPage() {
         {/* Form */}
         <div className="lg:col-span-2 space-y-6">
           {/* Buyer */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <div className="mb-5 flex items-center gap-2">
-              <User className="h-4 w-4 text-[#34c759]" />
+              <User className="h-4 w-4 text-[#2b5cff]" />
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
                 Buyer Information
               </h2>
@@ -253,7 +253,7 @@ export default function CreateOrderPage() {
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
                   placeholder="e.g. Green Valley Dispensary"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                 />
               </div>
               <div>
@@ -265,7 +265,7 @@ export default function CreateOrderPage() {
                   value={buyerEmail}
                   onChange={(e) => setBuyerEmail(e.target.value)}
                   placeholder="buyer@example.com"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -277,24 +277,24 @@ export default function CreateOrderPage() {
                   value={buyerCompany}
                   onChange={(e) => setBuyerCompany(e.target.value)}
                   placeholder="Company name"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                 />
               </div>
             </div>
           </div>
 
           {/* Line Items */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Package className="h-4 w-4 text-[#34c759]" />
+                <Package className="h-4 w-4 text-[#2b5cff]" />
                 <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
                   Order Items
                 </h2>
               </div>
               <button
                 onClick={addLineItem}
-                className="text-[11px] font-semibold text-[#34c759] hover:text-[#2ba048] transition-colors flex items-center gap-1"
+                className="text-[11px] font-semibold text-[#2b5cff] hover:text-[#1f47d6] transition-colors flex items-center gap-1"
               >
                 + Add Item
               </button>
@@ -319,7 +319,7 @@ export default function CreateOrderPage() {
                         updateLineItem(i, "description", e.target.value)
                       }
                       placeholder="Product name"
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-2">
@@ -328,7 +328,7 @@ export default function CreateOrderPage() {
                       value={li.sku}
                       onChange={(e) => updateLineItem(i, "sku", e.target.value)}
                       placeholder="SKU"
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                     />
                   </div>
                   <div className="col-span-3 sm:col-span-2">
@@ -343,7 +343,7 @@ export default function CreateOrderPage() {
                         )
                       }
                       min={1}
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#212121] outline-none focus:border-[#34c759]/50"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#171717] outline-none focus:border-[#2b5cff]/50"
                     />
                   </div>
                   <div className="col-span-3 sm:col-span-2">
@@ -360,7 +360,7 @@ export default function CreateOrderPage() {
                       min={0}
                       step={0.01}
                       placeholder="0.00"
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                     />
                   </div>
                   <div className="col-span-2 flex items-center justify-end">
@@ -378,9 +378,9 @@ export default function CreateOrderPage() {
           </div>
 
           {/* Terms & Notes */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <div className="mb-5 flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-[#34c759]" />
+              <Calendar className="h-4 w-4 text-[#2b5cff]" />
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
                 Terms & Details
               </h2>
@@ -393,7 +393,7 @@ export default function CreateOrderPage() {
                 <select
                   value={terms}
                   onChange={(e) => setTerms(e.target.value)}
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] outline-none appearance-none cursor-pointer focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] outline-none appearance-none cursor-pointer focus:border-[#2b5cff]/50"
                 >
                   {TERMS_OPTIONS.map((t) => (
                     <option key={t} value={t}>
@@ -410,7 +410,7 @@ export default function CreateOrderPage() {
                   type="date"
                   value={expectedDate}
                   onChange={(e) => setExpectedDate(e.target.value)}
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] outline-none focus:border-[#2b5cff]/50"
                 />
               </div>
               <div>
@@ -425,7 +425,7 @@ export default function CreateOrderPage() {
                   max={50}
                   step={0.1}
                   placeholder="0"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                 />
               </div>
               <div>
@@ -437,7 +437,7 @@ export default function CreateOrderPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Internal notes or PO reference"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                 />
               </div>
             </div>
@@ -446,7 +446,7 @@ export default function CreateOrderPage() {
 
         {/* Summary */}
         <div className="space-y-4">
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6 sticky top-20">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6 sticky top-20">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#5c5c5c] mb-5">
               Order Summary
             </h3>
@@ -454,7 +454,7 @@ export default function CreateOrderPage() {
             <div className="space-y-3">
               <div className="flex justify-between text-sm">
                 <span className="text-[#8a8a8a]">Subtotal</span>
-                <span className="text-[#212121] font-mono">
+                <span className="text-[#171717] font-mono">
                   $
                   {subtotal.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -463,18 +463,18 @@ export default function CreateOrderPage() {
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-[#8a8a8a]">Tax ({taxRate || "0"}%)</span>
-                <span className="text-[#212121] font-mono">
+                <span className="text-[#171717] font-mono">
                   ${tax.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                 </span>
               </div>
-              <div className="border-t border-[#d3d3d3] pt-3">
+              <div className="border-t border-[#dedede] pt-3">
                 <div className="flex justify-between items-center">
                   <span className="text-[10px] text-[#5c5c5c] uppercase tracking-wider">
                     Total
                   </span>
                 </div>
                 <div className="text-right mt-1">
-                  <span className="text-3xl font-bold text-[#34c759]">
+                  <span className="text-3xl font-bold text-[#2b5cff]">
                     $
                     {total.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
@@ -489,7 +489,7 @@ export default function CreateOrderPage() {
               <button
                 onClick={() => handleSubmit(true)}
                 disabled={saving}
-                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#34c759] px-5 py-3 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-3 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors disabled:opacity-50"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -501,14 +501,14 @@ export default function CreateOrderPage() {
               <button
                 onClick={() => handleSubmit(false)}
                 disabled={saving}
-                className="w-full flex items-center justify-center gap-2 rounded-lg border border-[#d3d3d3] px-5 py-3 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-[#dedede] px-5 py-3 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
               >
                 <Save className="h-4 w-4" />
                 Save as Draft
               </button>
             </div>
 
-            <div className="mt-4 rounded-lg bg-[#f2f2f2] border border-[#d3d3d3] p-3">
+            <div className="mt-4 rounded-lg bg-[#f2f2f2] border border-[#dedede] p-3">
               <p className="text-[11px] text-[#8a8a8a] italic leading-relaxed">
                 After creating, you can convert this order to an invoice with
                 one click. The buyer will receive a payment link automatically.

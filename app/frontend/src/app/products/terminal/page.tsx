@@ -57,11 +57,11 @@ export default function TerminalProductPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(52,199,89,0.18) 0%, transparent 60%)",
+              "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(43, 92, 255,0.18) 0%, transparent 60%)",
           }}
         />
         <div className="relative z-10 mx-auto max-w-[900px] px-6 text-center">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#34c759]/30 bg-[#34c759]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#34c759]">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2b5cff]/30 bg-[#2b5cff]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2b5cff]">
             POS Terminal
           </p>
           <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[56px]">
@@ -75,7 +75,7 @@ export default function TerminalProductPage() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/dashboard/terminal"
-              className="inline-flex items-center gap-2 rounded-full bg-[#34c759] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2b5cff] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
             >
               Open the terminal
               <ArrowRight className="h-4 w-4" />
@@ -99,8 +99,8 @@ export default function TerminalProductPage() {
                 key={title}
                 className="rounded-2xl border border-[#eaecf0] bg-[#fafafa] p-6"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#34c759]/10">
-                  <Icon className="h-5 w-5 text-[#34c759]" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2b5cff]/10">
+                  <Icon className="h-5 w-5 text-[#2b5cff]" />
                 </div>
                 <h2 className="mt-5 text-lg font-bold">{title}</h2>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#5c5c5c]">
@@ -113,7 +113,7 @@ export default function TerminalProductPage() {
       </section>
 
       {/* How it works */}
-      <section className="bg-[#f7f7f7] py-20">
+      <section className="bg-[#f6f6f6] py-20">
         <div className="mx-auto max-w-[1000px] px-6">
           <h2 className="text-center text-[28px] font-extrabold tracking-tight sm:text-[36px]">
             Three taps to paid.
@@ -121,7 +121,7 @@ export default function TerminalProductPage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
             {steps.map((s) => (
               <div key={s.n} className="text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#34c759] text-lg font-bold text-white">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#2b5cff] text-lg font-bold text-white">
                   {s.n}
                 </div>
                 <h3 className="mt-5 text-lg font-bold">{s.t}</h3>
@@ -145,7 +145,7 @@ export default function TerminalProductPage() {
           </p>
           <Link
             href="/onboarding"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#34c759] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#2b5cff] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
           >
             Get started
             <ArrowRight className="h-4 w-4" />

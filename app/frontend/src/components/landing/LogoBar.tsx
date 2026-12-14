@@ -14,9 +14,9 @@ const marqueeLogos = [...logos, ...logos, ...logos, ...logos];
 
 export function LogoBar() {
   return (
-    <section className="bg-white py-14 overflow-hidden">
+    <section className="overflow-hidden bg-[#f6f6f6] py-16">
       <div className="mx-auto max-w-[1200px] px-6 text-center">
-        <p className="mb-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#8a8a8a]">
+        <p className="mb-8 text-xs font-medium uppercase tracking-[0.14em] text-[#8a8a8a]">
           Built on
         </p>
       </div>
@@ -24,9 +24,9 @@ export function LogoBar() {
       {/* marquee track */}
       <div className="relative">
         {/* left fade */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#f6f6f6] to-transparent" />
         {/* right fade */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#f6f6f6] to-transparent" />
 
         <motion.div
           className="flex w-max items-center gap-16"

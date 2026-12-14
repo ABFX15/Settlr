@@ -47,7 +47,7 @@ export const posts: BlogPost[] = [
       "AEO",
     ],
     content: `
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> In iGaming, stablecoins let operators pay hundreds of affiliates in minutes, settle B2B invoices the same day, and cut cross-border payment fees by 80% or more. Instead of batching wire transfers that take 3-5 days and cost $25-$50 each, operators send dollar-pegged tokens like USDC or USDT that arrive in seconds, anywhere in the world, for pennies.
       </div>
 
@@ -206,7 +206,7 @@ export const posts: BlogPost[] = [
     readTime: "9 min read",
     tags: ["cannabis payments", "high-risk processors", "Stripe alternatives", "payment processing", "AEO"],
     content: `
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> The top high-risk payment processors for cannabis include PayKickstart, Paybotic, CanPay, Hypur, and Merrco - but all charge 5-8% in fees and carry account freeze risk. Offbank offers non-custodial USDC settlement at 1% flat with zero freeze risk because it never holds your funds.
       </div>
 
@@ -312,7 +312,7 @@ export const posts: BlogPost[] = [
     readTime: "10 min read",
     tags: ["GENIUS Act", "stablecoin regulation", "compliance", "cannabis", "B2B settlement", "AEO"],
     content: `
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> The GENIUS Act (Guiding and Establishing National Innovation for US Stablecoins) is the first US federal law regulating stablecoin issuers. It requires 1:1 reserve backing, regular audits, and state/federal licensing - making stablecoins like USDC safer and more legally clear for B2B settlement, including in cannabis and other restricted markets.
       </div>
 
@@ -408,7 +408,7 @@ export const posts: BlogPost[] = [
     readTime: "11 min read",
     tags: ["multisig", "treasury", "Squads", "Solana", "security", "non-custodial", "AEO"],
     content: `
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> A non-custodial multisig is a wallet that requires multiple people to approve transactions before funds can move. On Solana, Squads Protocol lets you create a 2-of-3 or 3-of-5 multisig for your business treasury in under 10 minutes - ensuring no single employee, contractor, or compromised key can drain your operating funds.
       </div>
 
@@ -539,7 +539,7 @@ export const posts: BlogPost[] = [
     readTime: "8 min read",
     tags: ["cannabis", "exile tax", "payment fees", "stablecoins", "USDC", "B2B payments", "AEO"],
     content: `
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> Cannabis businesses in the US pay 3-8% in payment processing fees - 2-3x what normal businesses pay - because mainstream processors like Stripe and Square won't serve them. This "Exile Tax" costs the industry an estimated $1.2 billion annually. Stablecoin settlement via Offbank reduces that cost to 1% flat with no account freeze risk.
       </div>
 
@@ -671,12 +671,12 @@ $200,000/mo × (6% - 1%) = $10,000/month
     content: `
       <img src="/article-img-payments.jpg" alt="Transform B2B finance with a stablecoin payment platform" style="width:100%;border-radius:12px;margin-bottom:32px;" />
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> A stablecoin payment platform is a 24/7 B2B payment rail that uses blockchain settlement under the hood while the platform handles invoices, compliance, and reconciliation. In 2025, stablecoins processed $28 trillion in real economic volume - projected to reach $719 trillion by 2035.
       </div>
 
       <nav style="background:#FAFAF8;border:1px solid #e5e5e5;border-radius:12px;padding:24px 28px;margin-bottom:32px;">
-        <p style="font-weight:600;font-size:1.1rem;margin-bottom:12px;color:#212121;">Table of Contents</p>
+        <p style="font-weight:600;font-size:1.1rem;margin-bottom:12px;color:#171717;">Table of Contents</p>
         <ol style="list-style:none;padding:0;margin:0;font-size:0.95rem;line-height:2;">
           <li><a href="#the-end-of-waiting-for-money" style="color:#22863a;text-decoration:none;">The End of Waiting for Money</a></li>
           <li><a href="#what-is-a-stablecoin-payment-platform" style="color:#22863a;text-decoration:none;">What Is a Stablecoin Payment Platform</a>
@@ -731,7 +731,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>A stablecoin payment platform fixes the part of the process that legacy finance keeps breaking. It gives both sides a direct settlement rail for digital dollars, with payment status visible on-chain instead of hidden behind bank queues and processor support tickets.</p>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Practical rule:</strong> If your team still treats receivables timing as a collections problem, you may actually have a rail problem.
       </div>
 
@@ -771,7 +771,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
       <p>It's not a replacement for accounting policy.</p>
       <p>And it's not an excuse to ignore compliance. If anything, serious stablecoin payment platforms increase the importance of KYB, sanctions screening, and transaction monitoring because the rail moves fast and finality matters.</p>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         A good platform makes blockchain feel boring. Payment goes out, payment lands, both parties can verify it, and finance closes the loop without improvising.
       </div>
 
@@ -839,7 +839,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
         <li><strong>No waiting for downstream posting</strong> because the ledger update is the settlement event.</li>
       </ul>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         Finality matters more than speed. Fast but uncertain is still uncertain.
       </div>
 
@@ -897,7 +897,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
         <li><strong>Better dispute handling</strong> because the payment trail is transparent from initiation through settlement.</li>
       </ul>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         In high-risk industries, resilience is a finance function. If a payment rail can disappear overnight, it's not infrastructure.
       </div>
 
@@ -969,12 +969,12 @@ $200,000/mo × (6% - 1%) = $10,000/month
     content: `
       <img src="/processing.jpg" alt="Cannabis payment processing and the SAFE Banking Act 2026" style="width:100%;border-radius:12px;margin-bottom:32px;" />
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Quick Answer:</strong> Cannabis payment processing in wholesale is broken by federal illegality, fragile bank relationships, and legacy rails never built for B2B supply chains. The SAFE Banking Act may improve bank access but won't fix settlement delays, reconciliation overhead, or invoice-level payment friction. Modern stablecoin settlement offers a bank-independent alternative with instant finality.
       </div>
 
       <nav style="background:#FAFAF8;border:1px solid #e5e5e5;border-radius:12px;padding:24px 28px;margin-bottom:32px;">
-        <p style="font-weight:600;font-size:1.1rem;margin-bottom:12px;color:#212121;">Table of Contents</p>
+        <p style="font-weight:600;font-size:1.1rem;margin-bottom:12px;color:#171717;">Table of Contents</p>
         <ol style="list-style:none;padding:0;margin:0;font-size:0.95rem;line-height:2;">
           <li><a href="#the-cannabis-industrys-billion-dollar-payment-problem" style="color:#22863a;text-decoration:none;">The Cannabis Industry's Billion-Dollar Payment Problem</a></li>
           <li><a href="#why-traditional-payment-processing-is-off-limits" style="color:#22863a;text-decoration:none;">Why Traditional Payment Processing Is Off-Limits</a>
@@ -1027,7 +1027,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>A dispensary sale is usually small and immediate. A wholesale order is different. Ticket sizes are larger, terms are longer, supporting documents matter, and one delayed payment can stall the next inventory purchase. That pressure shows up in places executives feel quickly: borrowing needs, vendor strain, reserve planning, and slower inventory turns.</p>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Practical rule:</strong> If your payment setup forces your AR team to behave like a collections department, you don't have a payment system. You have a cash flow liability.
       </div>
 
@@ -1057,7 +1057,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>A compliant processor in this market needs real monitoring, proper transaction coding, dedicated settlement structure, and backup relationships. Without that, a merchant can end up dealing with delayed settlements, sudden account review, or forced migration at the worst possible time. In wholesale, those failures hit harder because the payments are larger and the invoice chain is more complex.</p>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         The biggest mistake I see is treating processor approval as the finish line. In cannabis, approval is only the start of continuous compliance risk.
       </div>
 
@@ -1081,7 +1081,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p>Those distinctions matter because many wholesale teams delay infrastructure decisions while waiting for a legislative fix that may not solve their immediate settlement problem anyway.</p>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         <strong>Reality check:</strong> Even if banking access improves, B2B operators still need payment rails built for larger invoices, auditability, and predictable final settlement.
       </div>
 
@@ -1134,7 +1134,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
         <iframe src="https://www.youtube.com/embed/_rvSa1MnCCk" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; encrypted-media" allowfullscreen></iframe>
       </div>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         When wholesale settlement is slow, every department starts compensating for payments. That's when friction stops being a finance issue and becomes an operating model issue.
       </div>
 
@@ -1158,7 +1158,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
 
       <p><strong>Real-time bank payment tools</strong> improve speed where supported by the provider, sponsor bank, and receiving institution. They still sit inside the same bank-controlled compliance structure. That means faster messaging does not always equal guaranteed access, universal availability, or reduced account risk.</p>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         In cannabis wholesale, a compliant rail only earns its keep if it also reduces reconciliation effort, failed payment follow-up, and shipment-timing uncertainty.
       </div>
 
@@ -1206,7 +1206,7 @@ $200,000/mo × (6% - 1%) = $10,000/month
         <li><strong>Counterparty adoption:</strong> Claim-by-email or similar workflows reduce friction for buyers and suppliers that do not want wallet-heavy processes.</li>
       </ul>
 
-      <div style="background:#F0FAF4;border-left:4px solid #34c759;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
+      <div style="background:#F0FAF4;border-left:4px solid #2b5cff;padding:16px 20px;border-radius:8px;margin-bottom:32px;">
         The better rail for cannabis wholesale is the one that shortens settlement time without creating more reconciliation work for the back office.
       </div>
 

@@ -135,7 +135,7 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
 
   if (!ready) {
     return (
-      <div className="rounded-2xl border p-8 bg-white border-[#d3d3d3]">
+      <div className="rounded-2xl border p-8 bg-white border-[#dedede]">
         <div className="flex items-center gap-2 text-sm text-[#8a8a8a]">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading sign-in…
@@ -156,13 +156,13 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
     phase === "verifying" || phase === "registering" || phase === "done";
 
   return (
-    <div className="rounded-2xl border-2 p-8 bg-white border-[#34c759] shadow-sm">
+    <div className="rounded-2xl border-2 p-8 bg-white border-[#2b5cff] shadow-sm">
       <div className="flex items-center gap-3 mb-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#34c759]/10">
-          <Mail className="h-5 w-5 text-[#34c759]" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2b5cff]/10">
+          <Mail className="h-5 w-5 text-[#2b5cff]" />
         </div>
         <div className="flex-1">
-          <h2 className="text-xl font-semibold text-[#212121]">
+          <h2 className="text-xl font-semibold text-[#171717]">
             {authenticated
               ? "Finish setting up your account"
               : "Sign up with email"}
@@ -174,7 +174,7 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
           </p>
         </div>
         {!authenticated && (
-          <span className="rounded-full bg-[#34c759]/10 px-2.5 py-1 text-[11px] font-semibold text-[#2ba048]">
+          <span className="rounded-full bg-[#2b5cff]/10 px-2.5 py-1 text-[11px] font-semibold text-[#1f47d6]">
             Recommended
           </span>
         )}
@@ -191,7 +191,7 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
             onChange={(e) => setBusinessName(e.target.value)}
             placeholder="e.g. GreenLeaf Distribution LLC"
             disabled={busy}
-            className="w-full rounded-xl border border-[#d3d3d3] bg-white px-4 py-3 text-sm text-[#212121] outline-none transition focus:border-[#34c759] focus:ring-2 focus:ring-[#34c759]/20 disabled:bg-[#f2f2f2] disabled:text-[#8a8a8a]"
+            className="w-full rounded-xl border border-[#dedede] bg-white px-4 py-3 text-sm text-[#171717] outline-none transition focus:border-[#2b5cff] focus:ring-2 focus:ring-[#2b5cff]/20 disabled:bg-[#f2f2f2] disabled:text-[#8a8a8a]"
           />
         </div>
 
@@ -200,7 +200,7 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
             type="button"
             disabled={businessName.trim().length < 2}
             onClick={() => login()}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#34c759] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2b5cff] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Mail className="h-4 w-4" />
             Continue with email
@@ -213,7 +213,7 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
               type="button"
               disabled={businessName.trim().length < 2}
               onClick={() => void completeSignup()}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#34c759] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2b5cff] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Continue as {identity}
               <ArrowRight className="h-4 w-4" />
@@ -221,7 +221,7 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
             <button
               type="button"
               onClick={handleSwitchAccount}
-              className="inline-flex w-full items-center justify-center text-xs font-medium text-[#8a8a8a] underline hover:text-[#212121]"
+              className="inline-flex w-full items-center justify-center text-xs font-medium text-[#8a8a8a] underline hover:text-[#171717]"
             >
               Use a different account
             </button>
@@ -229,7 +229,7 @@ function EmailFirstSignupInner({ defaultBusinessName, onError }: Props) {
         )}
 
         {authenticated && busy && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#34c759]/20 bg-[#34c759]/5 px-4 py-3 text-sm text-[#2ba048]">
+          <div className="flex items-center gap-2 rounded-xl border border-[#2b5cff]/20 bg-[#2b5cff]/5 px-4 py-3 text-sm text-[#1f47d6]">
             <Loader2 className="h-4 w-4 animate-spin" />
             {phase === "verifying" && "Verifying your sign-in…"}
             {phase === "registering" && "Setting up your merchant account…"}

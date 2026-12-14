@@ -128,7 +128,7 @@ export default function HomePage() {
       />
 
       <div
-        className="min-h-screen bg-white text-[#5c5c5c]"
+        className="min-h-screen bg-[#f6f6f6] text-[#5c5c5c]"
         style={{
           fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif",
         }}

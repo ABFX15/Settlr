@@ -178,10 +178,10 @@ export function BusinessVerification() {
     <div className="mb-6 rounded-xl border border-[#E2E8F0] bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          <Building2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#34c759]" />
+          <Building2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#2b5cff]" />
           <div>
             <div className="flex items-center gap-2">
-              <p className="font-semibold text-[#212121]">
+              <p className="font-semibold text-[#171717]">
                 Verify your business
               </p>
               <StatusBadge />
@@ -190,7 +190,7 @@ export function BusinessVerification() {
               Upload your business license and owner ID. This is the KYB step
               banks and settlement partners require - and it&rsquo;s what flips
               your compliance dossier to{" "}
-              <span className="font-medium text-[#212121]">Verified</span>.
+              <span className="font-medium text-[#171717]">Verified</span>.
             </p>
           </div>
         </div>
@@ -198,7 +198,7 @@ export function BusinessVerification() {
           <button
             onClick={startVerification}
             disabled={launching}
-            className="inline-flex flex-shrink-0 items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2ba048] disabled:opacity-50"
+            className="inline-flex flex-shrink-0 items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1f47d6] disabled:opacity-50"
           >
             {launching ? (
               <Loader2 className="h-4 w-4 animate-spin" />

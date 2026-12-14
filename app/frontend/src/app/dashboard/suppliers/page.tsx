@@ -148,13 +148,13 @@ export default function SuppliersPage() {
     return (
       <div className="mx-auto max-w-2xl py-20 text-center">
         <Building2 className="mx-auto h-10 w-10 text-[#94A3B8]" />
-        <h1 className="mt-4 text-xl font-bold text-[#212121]">Pay Suppliers</h1>
+        <h1 className="mt-4 text-xl font-bold text-[#171717]">Pay Suppliers</h1>
         <p className="mt-1 text-sm text-[#64748B]">
           Connect your wallet to pay suppliers in USD.
         </p>
         <button
           onClick={() => openWalletModal(true)}
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2ba048] transition-colors"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1f47d6] transition-colors"
         >
           <Wallet className="h-4 w-4" />
           Connect wallet
@@ -167,14 +167,14 @@ export default function SuppliersPage() {
     <div className="mx-auto max-w-3xl">
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#212121]">Pay Suppliers</h1>
+          <h1 className="text-2xl font-bold text-[#171717]">Pay Suppliers</h1>
           <p className="mt-0.5 text-sm text-[#94A3B8]">
             Pay distributors and suppliers in USD - instant, no bank, no fees on the rail.
           </p>
         </div>
         <button
           onClick={() => setShowAdd((s) => !s)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048] transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6] transition-colors"
         >
           <Plus className="h-4 w-4" />
           Add supplier
@@ -190,7 +190,7 @@ export default function SuppliersPage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Green Valley Distribution"
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus-visible:border-[#34c759]"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus-visible:border-[#2b5cff]"
               />
             </div>
             <div>
@@ -199,7 +199,7 @@ export default function SuppliersPage() {
                 value={form.walletAddress}
                 onChange={(e) => setForm({ ...form, walletAddress: e.target.value })}
                 placeholder="Solana address"
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus-visible:border-[#34c759]"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus-visible:border-[#2b5cff]"
               />
             </div>
             <div>
@@ -208,7 +208,7 @@ export default function SuppliersPage() {
                 value={form.licenseNumber}
                 onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })}
                 placeholder="C11-0000000-LIC"
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus-visible:border-[#34c759]"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus-visible:border-[#2b5cff]"
               />
             </div>
           </div>
@@ -216,14 +216,14 @@ export default function SuppliersPage() {
             <button
               onClick={addPayee}
               disabled={adding || !form.name.trim() || !form.walletAddress.trim()}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#212121] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#171717] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
             >
               {adding ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Save supplier
             </button>
             <button
               onClick={() => setShowAdd(false)}
-              className="rounded-lg border border-[#E2E8F0] px-4 py-2 text-sm text-[#64748B] hover:text-[#212121]"
+              className="rounded-lg border border-[#E2E8F0] px-4 py-2 text-sm text-[#64748B] hover:text-[#171717]"
             >
               Cancel
             </button>
@@ -240,7 +240,7 @@ export default function SuppliersPage() {
       ) : payees.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-white p-10 text-center">
           <Send className="mx-auto h-8 w-8 text-[#94A3B8]" />
-          <p className="mt-3 text-sm font-medium text-[#212121]">No suppliers yet</p>
+          <p className="mt-3 text-sm font-medium text-[#171717]">No suppliers yet</p>
           <p className="mt-1 text-sm text-[#64748B]">
             Add a distributor or supplier to pay them in USD in two clicks.
           </p>
@@ -253,7 +253,7 @@ export default function SuppliersPage() {
               className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
-                <div className="font-semibold text-[#212121]">{p.name}</div>
+                <div className="font-semibold text-[#171717]">{p.name}</div>
                 <div className="text-xs text-[#94A3B8]">
                   {shorten(p.walletAddress)}
                   {p.licenseNumber ? ` · ${p.licenseNumber}` : ""}
@@ -268,13 +268,13 @@ export default function SuppliersPage() {
                     value={payAmounts[p.id] || ""}
                     onChange={(e) => setPayAmounts((s) => ({ ...s, [p.id]: e.target.value }))}
                     placeholder="0.00"
-                    className="w-32 rounded-lg border border-[#E2E8F0] py-2 pl-6 pr-3 text-sm focus-visible:border-[#34c759]"
+                    className="w-32 rounded-lg border border-[#E2E8F0] py-2 pl-6 pr-3 text-sm focus-visible:border-[#2b5cff]"
                   />
                 </div>
                 <button
                   onClick={() => paySupplier(p)}
                   disabled={payingId === p.id}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50 transition-colors"
                 >
                   {payingId === p.id ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -299,7 +299,7 @@ export default function SuppliersPage() {
       {toast && (
         <div
           className={`fixed bottom-6 right-6 flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg ${
-            toast.kind === "ok" ? "bg-[#34c759]" : "bg-[#e74c3c]"
+            toast.kind === "ok" ? "bg-[#2b5cff]" : "bg-[#e74c3c]"
           }`}
         >
           {toast.kind === "ok" ? (

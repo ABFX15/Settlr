@@ -60,8 +60,8 @@ const rows: Row[] = [
 
 function Cell({ on }: { on: boolean }) {
   return on ? (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#34c759]/15">
-      <Check className="h-3.5 w-3.5 text-[#34c759]" strokeWidth={3} />
+    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2b5cff]/15">
+      <Check className="h-3.5 w-3.5 text-[#2b5cff]" strokeWidth={3} />
     </span>
   ) : (
     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/[0.06]">
@@ -72,7 +72,7 @@ function Cell({ on }: { on: boolean }) {
 
 export function WhyUnfreezable() {
   return (
-    <section className="bg-[#0b0f0c] py-[120px]">
+    <section className="bg-[#0e0e0e] py-[96px] sm:py-[128px]">
       <div className="mx-auto max-w-[1000px] px-6">
         <motion.div
           className="mx-auto mb-14 max-w-2xl text-center"
@@ -82,15 +82,15 @@ export function WhyUnfreezable() {
           transition={spring}
         >
           <p
-            className="mb-4 flex items-center justify-center gap-2.5 text-[12px] uppercase tracking-[0.16em] text-[#34c759]"
+            className="mb-4 flex items-center justify-center gap-2.5 text-[12px] uppercase tracking-[0.16em] text-[#2b5cff]"
             style={{ fontFamily: "var(--font-jetbrains), monospace" }}
           >
-            <span className="h-px w-7 shrink-0 bg-[#34c759]/55" />
+            <span className="h-px w-7 shrink-0 bg-[#2b5cff]/55" />
             <KeyRound className="h-3.5 w-3.5" />
             Why you can&apos;t be frozen
           </p>
           <h2
-            className="text-[34px] font-extrabold leading-[1.05] tracking-[-0.035em] text-white sm:text-[52px]"
+            className="text-[32px] font-normal leading-[1.1] tracking-[-0.035em] text-white sm:text-[48px]"
             style={{ fontFamily: t.sans }}
           >
             Everyone makes you choose. We don&apos;t.
@@ -105,7 +105,7 @@ export function WhyUnfreezable() {
 
         {/* comparison table */}
         <motion.div
-          className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+          className="overflow-hidden rounded-[6px] border border-white/10 bg-white/[0.03]"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -128,12 +128,12 @@ export function WhyUnfreezable() {
               <br />
               <span className="font-normal text-white/35">Helio&hellip;</span>
             </div>
-            <div className="relative px-2 py-4 text-[12px] font-bold leading-tight text-[#34c759] sm:text-[13px]">
-              <span className="absolute inset-0 bg-[#34c759]/[0.07]" />
+            <div className="relative px-2 py-4 text-[12px] font-medium leading-tight text-[#2b5cff] sm:text-[13px]">
+              <span className="absolute inset-0 bg-[#2b5cff]/[0.07]" />
               <span className="relative">
                 Offbank
                 <br />
-                <span className="font-normal text-[#34c759]/60">you</span>
+                <span className="font-normal text-[#2b5cff]/60">you</span>
               </span>
             </div>
           </div>
@@ -154,7 +154,7 @@ export function WhyUnfreezable() {
                 <Cell on={row.rawCrypto} />
               </div>
               <div className="relative flex justify-center px-2 py-4">
-                <span className="absolute inset-0 bg-[#34c759]/[0.07]" />
+                <span className="absolute inset-0 bg-[#2b5cff]/[0.07]" />
                 <span className="relative">
                   <Cell on={row.offbank} />
                 </span>
@@ -165,13 +165,13 @@ export function WhyUnfreezable() {
 
         {/* punchline */}
         <motion.div
-          className="mx-auto mt-12 flex max-w-2xl items-start gap-4 rounded-2xl border border-[#34c759]/20 bg-[#34c759]/[0.06] p-6"
+          className="mx-auto mt-12 flex max-w-2xl items-start gap-4 rounded-[6px] border border-[#2b5cff]/20 bg-[#2b5cff]/[0.06] p-6"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={spring}
         >
-          <Snowflake className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#34c759]" />
+          <Snowflake className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#2b5cff]" />
           <p className="text-[15px] leading-[1.6] text-white/80">
             <strong className="font-semibold text-white">
               A custodial processor structurally can&apos;t promise this.

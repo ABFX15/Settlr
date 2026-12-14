@@ -35,17 +35,17 @@ export function SectionHeader({
     <div className={`${alignCls} max-w-2xl`}>
       {eyebrow && (
         <p
-          className={`mb-4 flex items-center gap-2.5 text-[12px] uppercase tracking-[0.16em] ${
+          className={`mb-4 flex items-center gap-2.5 text-[12px] uppercase tracking-[0.14em] ${
             align === "center" ? "justify-center" : ""
           }`}
-          style={{ fontFamily: "var(--font-jetbrains), monospace", color: t.green }}
+          style={{ fontFamily: "var(--font-jetbrains), monospace", color: t.bodyLight }}
         >
-          <span className="h-px w-7 shrink-0" style={{ background: t.green, opacity: 0.55 }} />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: t.green }} />
           {eyebrow}
         </p>
       )}
       <h2
-        className="text-[34px] font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-[52px]"
+        className="text-balance text-[32px] font-normal leading-[1.1] tracking-[-0.035em] sm:text-[48px]"
         style={{ color: t.ink, fontFamily: t.sans }}
       >
         {reduceMotion
@@ -66,7 +66,7 @@ export function SectionHeader({
       </h2>
       {subtitle && (
         <p
-          className={`mt-4 text-[17px] leading-[1.6] ${align === "center" ? "mx-auto" : ""} max-w-lg`}
+          className={`mt-4 text-pretty text-[16px] leading-[1.6] ${align === "center" ? "mx-auto" : ""} max-w-lg`}
           style={{ color: t.bodyLight }}
         >
           {subtitle}

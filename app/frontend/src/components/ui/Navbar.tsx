@@ -208,34 +208,38 @@ export function Navbar() {
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
         transparent
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-[#d3d3d3] bg-white/90 backdrop-blur-sm"
+          : "bg-[#f6f6f6]/85 backdrop-blur-md"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
+      <nav className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between px-4 md:px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <OffbankLogo size="sm" variant={transparent ? "light" : "dark"} />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-1 md:flex">
+        <div
+          className={`hidden items-center gap-0.5 rounded-[6px] p-1 md:flex ${
+            transparent ? "" : "bg-white shadow-[0_1px_2px_rgba(23,23,23,0.06)]"
+          }`}
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`relative px-4 py-2 text-sm font-medium transition-colors ${
+              className={`relative rounded-[4px] px-3.5 py-2 text-sm transition-colors ${
                 transparent
                   ? "text-white/90 hover:text-white"
                   : isActive(link.href)
-                  ? "text-[#212121]"
-                  : "text-[#8a8a8a] hover:text-[#212121]"
+                  ? "text-[#171717]"
+                  : "text-[#8a8a8a] hover:text-[#171717]"
               }`}
             >
               {link.label}
               {isActive(link.href) && (
                 <motion.div
                   layoutId="navbar-indicator"
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-[#34c759]"
+                  className="absolute bottom-0 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-[#2b5cff]"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
@@ -246,12 +250,12 @@ export function Navbar() {
           <div ref={productsRef} className="relative">
             <button
               onClick={() => setProductsOpen(!productsOpen)}
-              className={`relative flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors ${
+              className={`relative flex items-center gap-1 rounded-[4px] px-3.5 py-2 text-sm transition-colors ${
                 transparent
                   ? "text-white/90 hover:text-white"
                   : isProductsActive
-                  ? "text-[#212121]"
-                  : "text-[#8a8a8a] hover:text-[#212121]"
+                  ? "text-[#171717]"
+                  : "text-[#8a8a8a] hover:text-[#171717]"
               }`}
             >
               Products
@@ -263,7 +267,7 @@ export function Navbar() {
               {isProductsActive && (
                 <motion.div
                   layoutId="navbar-indicator"
-                  className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#34c759]"
+                  className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#2b5cff]"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
@@ -276,21 +280,21 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-[#d3d3d3] bg-white/98 p-2 shadow-lg backdrop-blur-sm"
+                  className="absolute left-0 top-full mt-2 w-64 rounded-[8px] border border-[#dedede] bg-white p-1.5 shadow-[0_12px_32px_-12px_rgba(23,23,23,0.18)]"
                 >
                   {productLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setProductsOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-3 transition-colors ${
+                      className={`flex items-center gap-3 rounded-[6px] px-3 py-2.5 transition-colors ${
                         pathname === link.href
-                          ? "bg-[#34c759]/5 text-[#212121]"
-                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                          ? "bg-[#2b5cff]/5 text-[#171717]"
+                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#171717]"
                       }`}
                     >
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34c759]/10">
-                        <link.icon className="h-4 w-4 text-[#2ba048]" />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+                        <link.icon className="h-4 w-4 text-[#1f47d6]" />
                       </div>
                       <div>
                         <div className="text-sm font-medium">{link.label}</div>
@@ -309,12 +313,12 @@ export function Navbar() {
           <div ref={industriesRef} className="relative">
             <button
               onClick={() => setIndustriesOpen(!industriesOpen)}
-              className={`relative flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors ${
+              className={`relative flex items-center gap-1 rounded-[4px] px-3.5 py-2 text-sm transition-colors ${
                 transparent
                   ? "text-white/90 hover:text-white"
                   : isIndustriesActive
-                  ? "text-[#212121]"
-                  : "text-[#8a8a8a] hover:text-[#212121]"
+                  ? "text-[#171717]"
+                  : "text-[#8a8a8a] hover:text-[#171717]"
               }`}
             >
               Industries
@@ -326,7 +330,7 @@ export function Navbar() {
               {isIndustriesActive && (
                 <motion.div
                   layoutId="navbar-indicator"
-                  className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#34c759]"
+                  className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#2b5cff]"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
@@ -339,21 +343,21 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute left-0 top-full mt-2 w-72 rounded-2xl border border-[#d3d3d3] bg-white/98 p-2 shadow-lg backdrop-blur-sm"
+                  className="absolute left-0 top-full mt-2 w-72 rounded-[8px] border border-[#dedede] bg-white p-1.5 shadow-[0_12px_32px_-12px_rgba(23,23,23,0.18)]"
                 >
                   {industryLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setIndustriesOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-3 transition-colors ${
+                      className={`flex items-center gap-3 rounded-[6px] px-3 py-2.5 transition-colors ${
                         pathname === link.href
-                          ? "bg-[#34c759]/5 text-[#212121]"
-                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                          ? "bg-[#2b5cff]/5 text-[#171717]"
+                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#171717]"
                       }`}
                     >
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34c759]/10">
-                        <link.icon className="h-4 w-4 text-[#2ba048]" />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+                        <link.icon className="h-4 w-4 text-[#1f47d6]" />
                       </div>
                       <div>
                         <div className="text-sm font-medium">{link.label}</div>
@@ -372,12 +376,12 @@ export function Navbar() {
           <div ref={resourcesRef} className="relative">
             <button
               onClick={() => setResourcesOpen(!resourcesOpen)}
-              className={`relative flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors ${
+              className={`relative flex items-center gap-1 rounded-[4px] px-3.5 py-2 text-sm transition-colors ${
                 transparent
                   ? "text-white/90 hover:text-white"
                   : isResourcesActive
-                  ? "text-[#212121]"
-                  : "text-[#8a8a8a] hover:text-[#212121]"
+                  ? "text-[#171717]"
+                  : "text-[#8a8a8a] hover:text-[#171717]"
               }`}
             >
               Resources
@@ -389,7 +393,7 @@ export function Navbar() {
               {isResourcesActive && (
                 <motion.div
                   layoutId="navbar-indicator"
-                  className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#34c759]"
+                  className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#2b5cff]"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
@@ -402,22 +406,22 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-[#d3d3d3] bg-white/98 p-2 shadow-lg backdrop-blur-sm"
+                  className="absolute left-0 top-full mt-2 w-64 rounded-[8px] border border-[#dedede] bg-white p-1.5 shadow-[0_12px_32px_-12px_rgba(23,23,23,0.18)]"
                 >
                   {resourceLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setResourcesOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-3 transition-colors ${
+                      className={`flex items-center gap-3 rounded-[6px] px-3 py-2.5 transition-colors ${
                         pathname === link.href ||
                         pathname.startsWith(link.href + "/")
-                          ? "bg-[#34c759]/5 text-[#212121]"
-                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                          ? "bg-[#2b5cff]/5 text-[#171717]"
+                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#171717]"
                       }`}
                     >
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34c759]/10">
-                        <link.icon className="h-4 w-4 text-[#2ba048]" />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+                        <link.icon className="h-4 w-4 text-[#1f47d6]" />
                       </div>
                       <div>
                         <div className="text-sm font-medium">{link.label}</div>
@@ -437,17 +441,17 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             href="/login"
-            className="rounded-full px-5 py-2 text-sm font-semibold transition-all hover:opacity-80"
-            style={{ color: "#34c759" }}
+            className={`rounded-[6px] px-4 py-2.5 text-sm font-medium transition-colors ${
+              transparent
+                ? "text-white hover:bg-white/10"
+                : "bg-white text-[#171717] shadow-[0_1px_2px_rgba(23,23,23,0.06)] hover:bg-[#ececec]"
+            }`}
           >
             Sign In
           </Link>
           <Link
             href="/onboarding"
-            className="rounded-full px-5 py-2 text-sm font-semibold text-white transition-all hover:shadow-lg"
-            style={{
-              background: "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
-            }}
+            className="rounded-[6px] bg-[#171717] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2e2e2e]"
           >
             Get started
           </Link>
@@ -460,7 +464,7 @@ export function Navbar() {
           className={`rounded-lg p-2 transition-colors md:hidden ${
             transparent
               ? "text-white hover:bg-white/10"
-              : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#212121]"
+              : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#171717]"
           }`}
         >
           {mobileMenuOpen ? (
@@ -478,7 +482,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-b border-[#d3d3d3] bg-white/98 backdrop-blur-xl md:hidden"
+            className="border-b border-[#dedede] bg-white/98 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col px-4 py-4">
               {navLinks.map((link) => (
@@ -488,8 +492,8 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                     isActive(link.href)
-                      ? "bg-[#34c759]/5 text-[#212121]"
-                      : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                      ? "bg-[#2b5cff]/5 text-[#171717]"
+                      : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#171717]"
                   }`}
                 >
                   {link.label}
@@ -497,7 +501,7 @@ export function Navbar() {
               ))}
 
               {/* Mobile Products Section */}
-              <div className="mt-2 border-t border-[#d3d3d3] pt-2">
+              <div className="mt-2 border-t border-[#dedede] pt-2">
                 <div className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">
                   Products
                 </div>
@@ -508,18 +512,18 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       pathname === link.href
-                        ? "bg-[#34c759]/5 text-[#212121]"
-                        : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                        ? "bg-[#2b5cff]/5 text-[#171717]"
+                        : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#171717]"
                     }`}
                   >
-                    <link.icon className="h-4 w-4 text-[#2ba048]" />
+                    <link.icon className="h-4 w-4 text-[#1f47d6]" />
                     {link.label}
                   </Link>
                 ))}
               </div>
 
               {/* Mobile Industries Section */}
-              <div className="mt-2 border-t border-[#d3d3d3] pt-2">
+              <div className="mt-2 border-t border-[#dedede] pt-2">
                 <div className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">
                   Industries
                 </div>
@@ -530,18 +534,18 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       pathname === link.href
-                        ? "bg-[#34c759]/5 text-[#212121]"
-                        : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                        ? "bg-[#2b5cff]/5 text-[#171717]"
+                        : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#171717]"
                     }`}
                   >
-                    <link.icon className="h-4 w-4 text-[#2ba048]" />
+                    <link.icon className="h-4 w-4 text-[#1f47d6]" />
                     {link.label}
                   </Link>
                 ))}
               </div>
 
               {/* Mobile Resources Section */}
-              <div className="mt-2 border-t border-[#d3d3d3] pt-2">
+              <div className="mt-2 border-t border-[#dedede] pt-2">
                 <div className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">
                   Resources
                 </div>
@@ -552,22 +556,22 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       pathname === link.href
-                        ? "bg-[#34c759]/5 text-[#212121]"
-                        : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                        ? "bg-[#2b5cff]/5 text-[#171717]"
+                        : "text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#171717]"
                     }`}
                   >
-                    <link.icon className="h-4 w-4 text-[#2ba048]" />
+                    <link.icon className="h-4 w-4 text-[#1f47d6]" />
                     {link.label}
                   </Link>
                 ))}
               </div>
 
-              <div className="mt-4 flex flex-col gap-2 border-t border-[#d3d3d3] pt-4">
+              <div className="mt-4 flex flex-col gap-2 border-t border-[#dedede] pt-4">
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
                   className="rounded-full px-4 py-3 text-center text-sm font-semibold transition-all"
-                  style={{ color: "#34c759" }}
+                  style={{ color: "#2b5cff" }}
                 >
                   Sign In
                 </Link>
@@ -577,7 +581,7 @@ export function Navbar() {
                   className="rounded-full px-4 py-3 text-center text-sm font-semibold text-white"
                   style={{
                     background:
-                      "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
+                      "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                   }}
                 >
                   Get started

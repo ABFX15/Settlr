@@ -24,12 +24,12 @@ import {
 /* ─── palette ─── */
 const palette = {
   cream: "#FFFFFF",
-  navy: "#212121",
+  navy: "#171717",
   slate: "#5c5c5c",
   muted: "#8a8a8a",
-  green: "#2ba048",
+  green: "#1f47d6",
   gold: "#d29500",
-  cardBorder: "#d3d3d3",
+  cardBorder: "#dedede",
   red: "#B91C1C",
 };
 
@@ -73,10 +73,10 @@ function ComplianceBadge({
   icon: React.ElementType;
 }) {
   return (
-    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#34c759]/20 bg-[#34c759]/[0.08] px-3 py-1">
-      <Icon className="h-3.5 w-3.5 text-[#2ba048]" />
+    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#2b5cff]/20 bg-[#2b5cff]/[0.08] px-3 py-1">
+      <Icon className="h-3.5 w-3.5 text-[#1f47d6]" />
       <span
-        className="text-[11px] font-semibold uppercase tracking-wider text-[#2ba048]"
+        className="text-[11px] font-semibold uppercase tracking-wider text-[#1f47d6]"
         style={{ fontFamily: "var(--font-jetbrains), monospace" }}
       >
         {label}
@@ -1924,7 +1924,7 @@ export default function CompliancePage() {
                   className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:opacity-90"
                   style={{
                     background:
-                      "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
+                      "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                   }}
                 >
                   Get started

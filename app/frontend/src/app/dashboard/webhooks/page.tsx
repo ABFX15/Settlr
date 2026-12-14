@@ -220,10 +220,10 @@ export default function WebhooksPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#34c759]/10 flex items-center justify-center border border-[#8e24aa]/20">
-              <Webhook className="w-10 h-10 text-[#34c759]" />
+            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#2b5cff]/10 flex items-center justify-center border border-[#8e24aa]/20">
+              <Webhook className="w-10 h-10 text-[#2b5cff]" />
             </div>
-            <h1 className="text-3xl font-bold text-[#212121] mb-4">
+            <h1 className="text-3xl font-bold text-[#171717] mb-4">
               Webhook Configuration
             </h1>
             <p className="text-[#8a8a8a] mb-8 max-w-md mx-auto">
@@ -232,7 +232,7 @@ export default function WebhooksPage() {
             </p>
             <button
               onClick={() => openWalletModal(true)}
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-8 py-4 rounded-xl font-semibold hover:bg-[#f2f2f2] transition-all "
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-8 py-4 rounded-xl font-semibold hover:bg-[#f2f2f2] transition-all "
             >
               <LogIn className="w-5 h-5" />
               Connect Wallet
@@ -256,7 +256,7 @@ export default function WebhooksPage() {
               <ArrowLeft className="w-5 h-5 text-[#8a8a8a]" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-[#212121]">Webhooks</h1>
+              <h1 className="text-2xl font-bold text-[#171717]">Webhooks</h1>
               <p className="text-[#8a8a8a] text-sm">
                 Receive real-time payment notifications
               </p>
@@ -264,7 +264,7 @@ export default function WebhooksPage() {
           </div>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all"
+            className="flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all"
           >
             <Plus className="w-4 h-4" />
             Add Webhook
@@ -275,25 +275,25 @@ export default function WebhooksPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-[#34c759]/[0.06] border border-[#8e24aa]/20 rounded-2xl p-6 mb-8"
+          className="bg-[#2b5cff]/[0.06] border border-[#8e24aa]/20 rounded-2xl p-6 mb-8"
         >
           <div className="flex items-start gap-4">
-            <div className="p-3 rounded-xl bg-[#34c759]/15">
-              <Shield className="w-6 h-6 text-[#34c759]" />
+            <div className="p-3 rounded-xl bg-[#2b5cff]/15">
+              <Shield className="w-6 h-6 text-[#2b5cff]" />
             </div>
             <div>
-              <h3 className="font-semibold text-[#212121] mb-2">
+              <h3 className="font-semibold text-[#171717] mb-2">
                 Secure Webhook Delivery
               </h3>
               <p className="text-[#8a8a8a] text-sm">
                 All webhook payloads are signed with HMAC-SHA256. Verify the{" "}
-                <code className="bg-[#f2f2f2] px-1.5 py-0.5 rounded text-[#34c759]">
+                <code className="bg-[#f2f2f2] px-1.5 py-0.5 rounded text-[#2b5cff]">
                   X-Offbank-Signature
                 </code>{" "}
                 header to ensure authenticity. See our{" "}
                 <Link
                   href="/docs#webhooks"
-                  className="text-[#34c759] hover:underline"
+                  className="text-[#2b5cff] hover:underline"
                 >
                   webhook documentation
                 </Link>{" "}
@@ -306,18 +306,18 @@ export default function WebhooksPage() {
         {/* Webhooks List */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-[#34c759]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#2b5cff]" />
           </div>
         ) : webhooks.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-12 text-center"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-12 text-center"
           >
             <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#f2f2f2] flex items-center justify-center">
               <Webhook className="w-8 h-8 text-[#8a8a8a]" />
             </div>
-            <h3 className="text-xl font-semibold text-[#212121] mb-2">
+            <h3 className="text-xl font-semibold text-[#171717] mb-2">
               No webhooks configured
             </h3>
             <p className="text-[#8a8a8a] mb-6">
@@ -326,7 +326,7 @@ export default function WebhooksPage() {
             </p>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-6 py-3 rounded-xl font-medium hover:bg-[#f2f2f2] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-6 py-3 rounded-xl font-medium hover:bg-[#f2f2f2] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Add Your First Webhook
@@ -340,17 +340,17 @@ export default function WebhooksPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+                className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
                       <div
                         className={`w-2 h-2 rounded-full ${
-                          webhook.active ? "bg-[#34c759]" : "bg-white/30"
+                          webhook.active ? "bg-[#2b5cff]" : "bg-white/30"
                         }`}
                       />
-                      <code className="text-[#212121] font-mono text-sm bg-[#f2f2f2] px-3 py-1 rounded-lg">
+                      <code className="text-[#171717] font-mono text-sm bg-[#f2f2f2] px-3 py-1 rounded-lg">
                         {webhook.url}
                       </code>
                     </div>
@@ -361,7 +361,7 @@ export default function WebhooksPage() {
                           <span>•</span>
                           <span className="flex items-center gap-1">
                             {webhook.lastDeliveryStatus === "success" ? (
-                              <CheckCircle className="w-3 h-3 text-[#34c759]" />
+                              <CheckCircle className="w-3 h-3 text-[#2b5cff]" />
                             ) : (
                               <XCircle className="w-3 h-3 text-[#e74c3c]" />
                             )}
@@ -439,7 +439,7 @@ export default function WebhooksPage() {
                         className="p-2 rounded-lg hover:bg-[#f2f2f2] transition-colors"
                       >
                         {copied === `secret-${webhook.id}` ? (
-                          <Check className="w-4 h-4 text-[#34c759]" />
+                          <Check className="w-4 h-4 text-[#2b5cff]" />
                         ) : (
                           <Copy className="w-4 h-4 text-[#8a8a8a]" />
                         )}
@@ -454,7 +454,7 @@ export default function WebhooksPage() {
                   {webhook.events.map((event) => (
                     <span
                       key={event}
-                      className="px-2 py-1 bg-[#34c759]/10 text-[#34c759] text-xs rounded-lg"
+                      className="px-2 py-1 bg-[#2b5cff]/10 text-[#2b5cff] text-xs rounded-lg"
                     >
                       {event}
                     </span>
@@ -471,9 +471,9 @@ export default function WebhooksPage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto"
+              className="bg-[#f2f2f2] border border-[#dedede] rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto"
             >
-              <h2 className="text-xl font-semibold text-[#212121] mb-6">
+              <h2 className="text-xl font-semibold text-[#171717] mb-6">
                 Add Webhook Endpoint
               </h2>
 
@@ -488,7 +488,7 @@ export default function WebhooksPage() {
                     value={newUrl}
                     onChange={(e) => setNewUrl(e.target.value)}
                     placeholder="https://your-site.com/webhooks/offbank"
-                    className="w-full bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl px-4 py-3 text-[#212121] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa] focus:border-transparent"
+                    className="w-full bg-[#f2f2f2] border border-[#dedede] rounded-xl px-4 py-3 text-[#171717] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa] focus:border-transparent"
                   />
                   <p className="text-xs text-[#8a8a8a] mt-2">
                     Must be a valid HTTPS URL that can receive POST requests
@@ -506,7 +506,7 @@ export default function WebhooksPage() {
                         key={event.id}
                         className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-colors ${
                           selectedEvents.includes(event.id)
-                            ? "bg-[#34c759]/10 border border-[#8e24aa]/20"
+                            ? "bg-[#2b5cff]/10 border border-[#8e24aa]/20"
                             : "bg-[#f2f2f2] border border-transparent hover:bg-[#f2f2f2]"
                         }`}
                       >
@@ -514,10 +514,10 @@ export default function WebhooksPage() {
                           type="checkbox"
                           checked={selectedEvents.includes(event.id)}
                           onChange={() => toggleEvent(event.id)}
-                          className="mt-1 rounded border-[#d3d3d3]/[0.12] text-[#34c759] focus:ring-[#8e24aa]"
+                          className="mt-1 rounded border-[#dedede]/[0.12] text-[#2b5cff] focus:ring-[#8e24aa]"
                         />
                         <div>
-                          <p className="text-sm font-medium text-[#212121]">
+                          <p className="text-sm font-medium text-[#171717]">
                             {event.label}
                           </p>
                           <p className="text-xs text-[#8a8a8a]">
@@ -540,7 +540,7 @@ export default function WebhooksPage() {
                 <button
                   onClick={createWebhook}
                   disabled={creating || !newUrl || selectedEvents.length === 0}
-                  className="flex-1 px-4 py-3 rounded-xl bg-[#FFFFFF] text-[#212121] font-medium hover:bg-[#f2f2f2] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-3 rounded-xl bg-[#FFFFFF] text-[#171717] font-medium hover:bg-[#f2f2f2] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {creating ? (
                     <>

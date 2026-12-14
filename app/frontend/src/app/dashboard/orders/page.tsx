@@ -83,7 +83,7 @@ const statusConfig: Record<
   },
   paid: {
     label: "Paid",
-    color: "#34c759",
+    color: "#2b5cff",
     bg: "rgba(0,255,65,0.1)",
     icon: CheckCircle2,
   },
@@ -155,10 +155,10 @@ export default function OrdersPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center"
         >
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f2f2f2] border border-[#d3d3d3]">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f2f2f2] border border-[#dedede]">
             <Wallet className="h-6 w-6 text-[#5c5c5c]" />
           </div>
-          <h2 className="text-xl font-semibold text-[#212121] mb-2">
+          <h2 className="text-xl font-semibold text-[#171717] mb-2">
             Connect Wallet
           </h2>
           <p className="text-[#8a8a8a] mb-6 max-w-sm text-sm">
@@ -166,7 +166,7 @@ export default function OrdersPage() {
           </p>
           <button
             onClick={() => openWalletModal(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
           >
             <LogIn className="h-4 w-4" />
             Connect Wallet
@@ -181,14 +181,14 @@ export default function OrdersPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#212121]">Purchase Orders</h1>
+          <h1 className="text-2xl font-bold text-[#171717]">Purchase Orders</h1>
           <p className="mt-0.5 text-sm text-[#5c5c5c]">
             Create orders, convert to invoices, track to payment
           </p>
         </div>
         <Link
           href="/dashboard/orders/create"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
         >
           <Plus className="h-4 w-4" />
           New Order
@@ -205,7 +205,7 @@ export default function OrdersPage() {
                 minimumFractionDigits: 2,
               })}`,
               icon: DollarSign,
-              color: "#34c759",
+              color: "#2b5cff",
             },
             {
               label: "Active Orders",
@@ -225,7 +225,7 @@ export default function OrdersPage() {
               })}`,
               sub: `${stats.paid} order${stats.paid !== 1 ? "s" : ""}`,
               icon: CheckCircle2,
-              color: "#34c759",
+              color: "#2b5cff",
             },
             {
               label: "Awaiting Invoice",
@@ -236,7 +236,7 @@ export default function OrdersPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-4"
+              className="rounded-xl bg-[#ffffff] border border-[#dedede] p-4"
             >
               <div className="flex items-center gap-2">
                 <stat.icon className="h-4 w-4" style={{ color: stat.color }} />
@@ -244,7 +244,7 @@ export default function OrdersPage() {
                   {stat.label}
                 </span>
               </div>
-              <p className="mt-1 text-xl font-bold text-[#212121]">{stat.value}</p>
+              <p className="mt-1 text-xl font-bold text-[#171717]">{stat.value}</p>
               {"sub" in stat && stat.sub && (
                 <p className="text-xs text-[#5c5c5c]">{stat.sub}</p>
               )}
@@ -262,7 +262,7 @@ export default function OrdersPage() {
             placeholder="Search by order #, buyer name, or company..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] py-2.5 pl-10 pr-4 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+            className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] py-2.5 pl-10 pr-4 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
           />
         </div>
         <div className="flex items-center gap-2">
@@ -270,7 +270,7 @@ export default function OrdersPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] py-2.5 pl-3 pr-8 text-sm text-[#212121] outline-none appearance-none cursor-pointer"
+            className="rounded-lg border border-[#dedede] bg-[#f2f2f2] py-2.5 pl-3 pr-8 text-sm text-[#171717] outline-none appearance-none cursor-pointer"
           >
             <option value="">All statuses</option>
             <option value="draft">Draft</option>
@@ -284,7 +284,7 @@ export default function OrdersPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl bg-[#ffffff] border border-[#d3d3d3]">
+      <div className="overflow-hidden rounded-xl bg-[#ffffff] border border-[#dedede]">
         {loading ? (
           <div className="flex items-center justify-center gap-2 p-12 text-[#5c5c5c]">
             <Loader2 className="h-5 w-5 animate-spin" />
@@ -293,7 +293,7 @@ export default function OrdersPage() {
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center">
             <Package className="mx-auto mb-4 h-12 w-12 text-[#5c5c5c]" />
-            <h3 className="mb-2 font-semibold text-[#212121]">
+            <h3 className="mb-2 font-semibold text-[#171717]">
               {orders.length === 0
                 ? "No purchase orders yet"
                 : "No matching orders"}
@@ -306,7 +306,7 @@ export default function OrdersPage() {
             {orders.length === 0 && (
               <Link
                 href="/dashboard/orders/create"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white"
               >
                 <Plus className="h-4 w-4" />
                 Create Order
@@ -317,7 +317,7 @@ export default function OrdersPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#d3d3d3] bg-[#f7f7f7]">
+                <tr className="border-b border-[#dedede] bg-[#f6f6f6]">
                   <th className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[#8a8a8a]">
                     Order
                   </th>
@@ -346,19 +346,19 @@ export default function OrdersPage() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.03 }}
-                      className="group cursor-pointer transition-colors hover:bg-[#f2f2f2] border-b border-[#d3d3d3] last:border-0"
+                      className="group cursor-pointer transition-colors hover:bg-[#f2f2f2] border-b border-[#dedede] last:border-0"
                     >
                       <td className="px-4 py-3">
                         <Link
                           href={`/dashboard/orders/${o.id}`}
-                          className="font-mono text-sm font-medium text-[#212121] hover:text-[#34c759]"
+                          className="font-mono text-sm font-medium text-[#171717] hover:text-[#2b5cff]"
                         >
                           {o.orderNumber}
                         </Link>
                       </td>
                       <td className="px-4 py-3">
                         <div>
-                          <p className="font-medium text-[#212121]">
+                          <p className="font-medium text-[#171717]">
                             {o.buyerName}
                           </p>
                           <p className="text-xs text-[#5c5c5c]">
@@ -366,7 +366,7 @@ export default function OrdersPage() {
                           </p>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-semibold text-[#212121]">
+                      <td className="px-4 py-3 text-right font-mono font-semibold text-[#171717]">
                         $
                         {o.total.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
@@ -409,11 +409,11 @@ export default function OrdersPage() {
       </div>
 
       {/* Workflow hint */}
-      <div className="rounded-xl bg-[#34c759]/5 border border-[#34c759]/10 p-5">
+      <div className="rounded-xl bg-[#2b5cff]/5 border border-[#2b5cff]/10 p-5">
         <div className="flex items-start gap-3">
-          <ArrowRight className="h-5 w-5 text-[#34c759] mt-0.5 shrink-0" />
+          <ArrowRight className="h-5 w-5 text-[#2b5cff] mt-0.5 shrink-0" />
           <div>
-            <span className="text-[11px] font-bold text-[#34c759] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#2b5cff] uppercase tracking-wider">
               Workflow
             </span>
             <p className="text-sm text-[#8a8a8a] mt-1 leading-relaxed">

@@ -4,30 +4,31 @@ import { type Variants } from "framer-motion";
 
 /* ── design tokens ─────────────────────────────────────── */
 export const t = {
-    green: "#34c759",
-    greenHover: "#2ba048",
-    greenLight: "#D8F3DC",
-    greenPale: "#B7E4C7",
+    /** Brand accent (blue). Key names kept from the old green palette. */
+    green: "#2b5cff",
+    greenHover: "#1f47d6",
+    greenLight: "#e3ebff",
+    greenPale: "#c9d7ff",
     /** Faint green wash for tinted eyebrows / pills */
-    greenWash: "#eafaf0",
-    dark: "#212121",
-    navy: "#212121",
+    greenWash: "#eef3ff",
+    dark: "#171717",
+    navy: "#171717",
     /** Near-black for big display headlines (Metafi-style) */
-    ink: "#0d0d0f",
+    ink: "#171717",
     bodyLight: "#5c5c5c",
     bodyDark: "#8a8a8a",
     muted: "#8a8a8a",
-    border: "#d3d3d3",
+    border: "#dedede",
     /** Hairline border for airy cards */
-    hair: "#ececef",
-    cardBg: "#f2f2f2",
-    bgOff: "#f2f2f2",
+    hair: "#dedede",
+    cardBg: "#ececec",
+    bgOff: "#ececec",
     /** Page background (clean near-white) */
-    bg: "#ffffff",
+    bg: "#f6f6f6",
     /** Soft tinted inner panel that holds product mocks */
-    panel: "#f5f6f8",
+    panel: "#ececec",
     /** Dark footer / dark surfaces */
-    footer: "#0d0d0f",
+    footer: "#0e0e0e",
     /** Deep base behind dark hero imagery - keeps text legible if the
      *  background image is slow or fails to load. */
     heroBase: "#0a0a0a",
@@ -44,7 +45,7 @@ export const t = {
     /** max content width */
     maxW: "1200px",
     /** section vertical padding */
-    sectionPy: "py-[120px]",
+    sectionPy: "py-[96px] sm:py-[128px]",
 } as const;
 
 /* ── spring configs ────────────────────────────────────── */

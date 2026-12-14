@@ -71,7 +71,7 @@ const statusConfig: Record<
   },
   paid: {
     label: "Paid",
-    color: "#34c759",
+    color: "#2b5cff",
     bg: "rgba(0,255,65,0.1)",
     icon: CheckCircle2,
   },
@@ -185,14 +185,14 @@ export default function InvoicesPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#212121]">Invoices</h1>
+          <h1 className="text-2xl font-bold text-[#171717]">Invoices</h1>
           <p className="mt-0.5 text-sm text-[#5c5c5c]">
             Create and manage invoices for your buyers
           </p>
         </div>
         <Link
           href="/dashboard/invoices/create"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
         >
           <Plus className="h-4 w-4" />
           New Invoice
@@ -209,13 +209,13 @@ export default function InvoicesPage() {
                 minimumFractionDigits: 2,
               })}`,
               icon: DollarSign,
-              color: "#34c759",
+              color: "#2b5cff",
             },
             {
               label: "Paid",
               value: stats.paid.toString(),
               icon: CheckCircle2,
-              color: "#34c759",
+              color: "#2b5cff",
             },
             {
               label: "Outstanding",
@@ -237,7 +237,7 @@ export default function InvoicesPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-4"
+              className="rounded-xl bg-[#ffffff] border border-[#dedede] p-4"
             >
               <div className="flex items-center gap-2">
                 <stat.icon className="h-4 w-4" style={{ color: stat.color }} />
@@ -245,7 +245,7 @@ export default function InvoicesPage() {
                   {stat.label}
                 </span>
               </div>
-              <p className="mt-1 text-xl font-bold text-[#212121]">
+              <p className="mt-1 text-xl font-bold text-[#171717]">
                 {stat.value}
               </p>
               {stat.sub && <p className="text-xs text-[#5c5c5c]">{stat.sub}</p>}
@@ -263,7 +263,7 @@ export default function InvoicesPage() {
             placeholder="Search invoices..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] py-2.5 pl-10 pr-4 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+            className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] py-2.5 pl-10 pr-4 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
           />
         </div>
         <div className="flex items-center gap-2">
@@ -271,7 +271,7 @@ export default function InvoicesPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] py-2.5 pl-3 pr-8 text-sm text-[#212121] outline-none appearance-none cursor-pointer"
+            className="rounded-lg border border-[#dedede] bg-[#f2f2f2] py-2.5 pl-3 pr-8 text-sm text-[#171717] outline-none appearance-none cursor-pointer"
           >
             <option value="">All statuses</option>
             <option value="draft">Draft</option>
@@ -285,7 +285,7 @@ export default function InvoicesPage() {
       </div>
 
       {/* Invoice table */}
-      <div className="overflow-hidden rounded-xl bg-[#ffffff] border border-[#d3d3d3]">
+      <div className="overflow-hidden rounded-xl bg-[#ffffff] border border-[#dedede]">
         {loading ? (
           <div className="p-12 text-center text-[#5c5c5c]">
             Loading invoices...
@@ -293,7 +293,7 @@ export default function InvoicesPage() {
         ) : filteredInvoices.length === 0 ? (
           <div className="p-12 text-center">
             <FileText className="mx-auto mb-4 h-12 w-12 text-[#5c5c5c]" />
-            <h3 className="mb-2 font-semibold text-[#212121]">
+            <h3 className="mb-2 font-semibold text-[#171717]">
               {invoices.length === 0
                 ? "No invoices yet"
                 : "No matching invoices"}
@@ -306,7 +306,7 @@ export default function InvoicesPage() {
             {invoices.length === 0 && (
               <Link
                 href="/dashboard/invoices/create"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white"
               >
                 <Plus className="h-4 w-4" />
                 Create Invoice
@@ -317,7 +317,7 @@ export default function InvoicesPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#d3d3d3] bg-[#f7f7f7]">
+                <tr className="border-b border-[#dedede] bg-[#f6f6f6]">
                   <th className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[#8a8a8a]">
                     Invoice
                   </th>
@@ -357,16 +357,16 @@ export default function InvoicesPage() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.03 }}
-                      className="group cursor-pointer transition-colors hover:bg-[#f2f2f2] border-b border-[#d3d3d3] last:border-0"
+                      className="group cursor-pointer transition-colors hover:bg-[#f2f2f2] border-b border-[#dedede] last:border-0"
                     >
                       <td className="px-4 py-3">
-                        <span className="font-mono text-sm font-medium text-[#212121]">
+                        <span className="font-mono text-sm font-medium text-[#171717]">
                           {inv.invoiceNumber}
                         </span>
                       </td>
                       <td className="px-4 py-3">
                         <div>
-                          <p className="font-medium text-[#212121]">
+                          <p className="font-medium text-[#171717]">
                             {inv.buyerName}
                           </p>
                           <p className="text-xs text-[#5c5c5c]">
@@ -374,7 +374,7 @@ export default function InvoicesPage() {
                           </p>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-semibold text-[#212121]">
+                      <td className="px-4 py-3 text-right font-mono font-semibold text-[#171717]">
                         $
                         {inv.total.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
@@ -414,7 +414,7 @@ export default function InvoicesPage() {
                               e.stopPropagation();
                               copyPayLink(inv);
                             }}
-                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#34c759] hover:bg-[#34c759]/10 transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#2b5cff] hover:bg-[#2b5cff]/10 transition-colors"
                           >
                             {copiedId === inv.id ? (
                               <>
@@ -452,8 +452,8 @@ export default function InvoicesPage() {
                             ) : resendResult?.id === inv.id ? (
                               resendResult.success ? (
                                 <>
-                                  <Check className="h-3 w-3 text-[#34c759]" />
-                                  <span className="text-[#34c759]">Sent!</span>
+                                  <Check className="h-3 w-3 text-[#2b5cff]" />
+                                  <span className="text-[#2b5cff]">Sent!</span>
                                 </>
                               ) : (
                                 <>
@@ -475,7 +475,7 @@ export default function InvoicesPage() {
                               resendInvoice(inv);
                             }}
                             disabled={resendingId === inv.id}
-                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#34c759] hover:bg-[#34c759]/10 transition-colors disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#2b5cff] hover:bg-[#2b5cff]/10 transition-colors disabled:opacity-50"
                           >
                             {resendingId === inv.id ? (
                               <>
@@ -499,7 +499,7 @@ export default function InvoicesPage() {
                             aria-label={`Open invoice ${
                               inv.invoiceNumber ?? ""
                             } in new tab`}
-                            className="opacity-0 transition-opacity group-hover:opacity-100 text-[#34c759]"
+                            className="opacity-0 transition-opacity group-hover:opacity-100 text-[#2b5cff]"
                           >
                             <ExternalLink className="h-4 w-4" />
                           </Link>

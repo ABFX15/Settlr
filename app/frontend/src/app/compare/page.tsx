@@ -151,8 +151,8 @@ const features: {
 function CellValue({ value }: { value: string | boolean | null }) {
   if (value === true)
     return (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#34c759]/15">
-        <Check className="h-3.5 w-3.5 text-[#34c759]" />
+      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2b5cff]/15">
+        <Check className="h-3.5 w-3.5 text-[#2b5cff]" />
       </span>
     );
   if (value === false)
@@ -197,17 +197,17 @@ export default function ComparePage() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="absolute left-1/2 top-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#34c759]/[0.04] blur-[150px]" />
+        <div className="absolute left-1/2 top-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2b5cff]/[0.04] blur-[150px]" />
         <div className="mx-auto max-w-4xl px-6 text-center">
           <Reveal>
-            <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[#34c759]">
+            <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[#2b5cff]">
               Cannabis wholesale payments
             </p>
           </Reveal>
           <Reveal delay={0.05}>
-            <h1 className="text-4xl font-semibold tracking-tight text-[#212121] md:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-semibold tracking-tight text-[#171717] md:text-5xl lg:text-6xl">
               How Offbank compares to{" "}
-              <span className="text-[#34c759]">legacy payment workflows</span>
+              <span className="text-[#2b5cff]">legacy payment workflows</span>
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
@@ -228,13 +228,13 @@ export default function ComparePage() {
               icon: Zap,
               title: "Get paid in seconds, not days",
               text: "Instant settlement instead of waiting on ACH, wires, or processor delays.",
-              color: "#34c759",
+              color: "#2b5cff",
             },
             {
               icon: DollarSign,
               title: "Lower the cost of getting paid",
               text: "1% flat instead of high-risk processing fees that can reach 5-9%+.",
-              color: "#34c759",
+              color: "#2b5cff",
             },
             {
               icon: FileText,
@@ -258,7 +258,7 @@ export default function ComparePage() {
                   className="mb-2 h-5 w-5"
                   style={{ color: item.color }}
                 />
-                <p className="text-sm font-semibold text-[#212121]">
+                <p className="text-sm font-semibold text-[#171717]">
                   {item.title}
                 </p>
                 <p className="mt-1 text-xs text-[#8a8a8a]">{item.text}</p>
@@ -285,13 +285,13 @@ export default function ComparePage() {
         {features.map((section, si) => (
           <Reveal key={section.category} delay={si * 0.05}>
             <div className="mb-8">
-              <h2 className="mb-4 text-lg font-semibold text-[#212121]">
+              <h2 className="mb-4 text-lg font-semibold text-[#171717]">
                 {section.category}
               </h2>
-              <div className="overflow-x-auto rounded-xl border border-[#d3d3d3]">
+              <div className="overflow-x-auto rounded-xl border border-[#dedede]">
                 <table className="w-full min-w-[700px]">
                   <thead>
-                    <tr className="border-b border-[#d3d3d3] bg-[#f2f2f2]">
+                    <tr className="border-b border-[#dedede] bg-[#f2f2f2]">
                       <th className="py-3 pl-5 pr-3 text-left text-xs font-medium uppercase tracking-wider text-[#8a8a8a]">
                         Feature
                       </th>
@@ -299,7 +299,7 @@ export default function ComparePage() {
                         <th
                           key={p.name}
                           className={`px-3 py-3 text-center text-xs font-semibold uppercase tracking-wider ${
-                            p.highlight ? "text-[#34c759]" : "text-[#8a8a8a]"
+                            p.highlight ? "text-[#2b5cff]" : "text-[#8a8a8a]"
                           }`}
                         >
                           {p.name}
@@ -311,7 +311,7 @@ export default function ComparePage() {
                     {section.rows.map((row, ri) => (
                       <tr
                         key={row.label}
-                        className={`border-b border-[#d3d3d3] ${
+                        className={`border-b border-[#dedede] ${
                           ri % 2 === 0 ? "" : "bg-[#f2f2f2]"
                         }`}
                       >
@@ -329,7 +329,7 @@ export default function ComparePage() {
                           <td
                             key={vi}
                             className={`px-3 py-3.5 text-center ${
-                              vi === 0 ? "bg-[#34c759]/[0.03]" : ""
+                              vi === 0 ? "bg-[#2b5cff]/[0.03]" : ""
                             }`}
                           >
                             <CellValue value={val} />
@@ -348,7 +348,7 @@ export default function ComparePage() {
       {/* Supporting copy */}
       <section className="mx-auto max-w-3xl px-6 pb-24">
         <Reveal>
-          <div className="rounded-2xl border border-[#d3d3d3] bg-[#f2f2f2] p-8 sm:p-10">
+          <div className="rounded-2xl border border-[#dedede] bg-[#f2f2f2] p-8 sm:p-10">
             <p className="text-[15px] leading-relaxed text-[#5c5c5c]">
               Offbank is not just another way to move money. It is built to help
               cannabis wholesalers get paid faster. Instead of relying on a
@@ -363,10 +363,10 @@ export default function ComparePage() {
       </section>
 
       {/* Why wholesalers switch */}
-      <section className="border-t border-[#d3d3d3] bg-[#f2f2f2]">
+      <section className="border-t border-[#dedede] bg-[#f2f2f2]">
         <div className="mx-auto max-w-4xl px-6 py-24">
           <Reveal>
-            <h2 className="text-center text-3xl font-semibold tracking-tight text-[#212121] md:text-4xl">
+            <h2 className="text-center text-3xl font-semibold tracking-tight text-[#171717] md:text-4xl">
               Why wholesalers switch
             </h2>
           </Reveal>
@@ -404,12 +404,12 @@ export default function ComparePage() {
                 <div
                   key={i}
                   className="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm"
-                  style={{ border: "1px solid #d3d3d3" }}
+                  style={{ border: "1px solid #dedede" }}
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#34c759]/10">
-                    <item.icon className="h-5 w-5 text-[#34c759]" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+                    <item.icon className="h-5 w-5 text-[#2b5cff]" />
                   </div>
-                  <p className="text-sm font-medium text-[#212121] leading-relaxed pt-2">
+                  <p className="text-sm font-medium text-[#171717] leading-relaxed pt-2">
                     {item.text}
                   </p>
                 </div>
@@ -420,10 +420,10 @@ export default function ComparePage() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-[#d3d3d3] bg-gradient-to-b from-white to-[#f2f2f2]">
+      <section className="border-t border-[#dedede] bg-gradient-to-b from-white to-[#f2f2f2]">
         <div className="mx-auto max-w-3xl px-6 py-24 text-center">
           <Reveal>
-            <h2 className="text-3xl font-semibold tracking-tight text-[#212121] md:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#171717] md:text-4xl">
               Get paid faster on wholesale orders
             </h2>
           </Reveal>
@@ -438,10 +438,10 @@ export default function ComparePage() {
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/demo"
-                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-[#34c759]/25 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-[#2b5cff]/25 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 style={{
                   background:
-                    "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
+                    "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                 }}
               >
                 See Offbank in action
@@ -449,7 +449,7 @@ export default function ComparePage() {
               </Link>
               <Link
                 href="/onboarding"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#d3d3d3] px-7 py-3.5 text-[15px] font-medium text-[#5c5c5c] transition-colors hover:bg-[#f2f2f2] hover:text-[#212121]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#dedede] px-7 py-3.5 text-[15px] font-medium text-[#5c5c5c] transition-colors hover:bg-[#f2f2f2] hover:text-[#171717]"
               >
                 Book a demo
               </Link>

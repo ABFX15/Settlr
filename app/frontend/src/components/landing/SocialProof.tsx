@@ -42,8 +42,8 @@ const stats = [
 
 export function SocialProof() {
   return (
-    <section className="w-full" style={{ background: "#f7f7f7" }}>
-      <div className="mx-auto max-w-[1200px] px-6 py-[120px]">
+    <section className="w-full" style={{ background: "#f6f6f6" }}>
+      <div className="mx-auto max-w-[1200px] px-6 py-[96px] sm:py-[128px]">
         {/* headline */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -60,7 +60,7 @@ export function SocialProof() {
             By the numbers
           </p>
           <h2
-            className="text-[34px] leading-[1.04] tracking-[-0.035em] font-extrabold sm:text-[52px]"
+            className="text-[32px] leading-[1.1] tracking-[-0.035em] font-normal sm:text-[48px]"
             style={{ fontFamily: t.sans, color: t.ink }}
           >
             Built for the businesses banks won&apos;t serve
@@ -79,7 +79,7 @@ export function SocialProof() {
               transition={{ ...spring, delay: 0.1 + i * 0.08 }}
             >
               <div
-                className="text-[48px] font-extrabold leading-none tracking-tight text-[#212121] sm:text-[60px]"
+                className="text-[48px] font-normal leading-none tracking-tight text-[#171717] sm:text-[60px]"
                 style={{ fontFamily: t.sans }}
               >
                 {s.prefix}

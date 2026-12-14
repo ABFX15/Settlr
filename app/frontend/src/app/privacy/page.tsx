@@ -317,7 +317,7 @@ export default function PrivacyPage() {
             <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-[#FFFFFF] to-transparent" />
           </div>
           <div className="absolute right-[15%] top-[25%] h-64 w-64 rounded-full bg-purple-500/[0.07] blur-[100px]" />
-          <div className="absolute left-[10%] top-[35%] h-48 w-48 rounded-full bg-[#34c759]/[0.05] blur-[100px]" />
+          <div className="absolute left-[10%] top-[35%] h-48 w-48 rounded-full bg-[#2b5cff]/[0.05] blur-[100px]" />
 
           <div className="relative mx-auto max-w-4xl text-center">
             <motion.div
@@ -325,7 +325,7 @@ export default function PrivacyPage() {
               animate={{ opacity: 1, y: 0 }}
               className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-500/20 bg-purple-500/[0.08] px-4 py-2"
             >
-              <Shield className="h-4 w-4 text-[#34c759]" />
+              <Shield className="h-4 w-4 text-[#2b5cff]" />
               <span className="text-sm font-medium text-purple-300">
                 MagicBlock Private Ephemeral Rollups
               </span>
@@ -335,7 +335,7 @@ export default function PrivacyPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="mb-4 text-4xl font-bold tracking-tight text-[#212121] sm:text-5xl"
+              className="mb-4 text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl"
             >
               Private Payments{" "}
               <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
@@ -368,9 +368,9 @@ export default function PrivacyPage() {
               ].map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="flex items-center gap-2 rounded-full border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-1.5 text-sm text-[#8a8a8a]"
+                  className="flex items-center gap-2 rounded-full border border-[#dedede] bg-[#f2f2f2] px-3 py-1.5 text-sm text-[#8a8a8a]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#34c759]" />
+                  <Icon className="h-3.5 w-3.5 text-[#2b5cff]" />
                   {label}
                 </div>
               ))}
@@ -396,19 +396,19 @@ export default function PrivacyPage() {
                   transition={{ delay: 0.1 * i }}
                   className={`relative rounded-xl border p-4 transition-all ${
                     isCompleted
-                      ? "border-[#34c759]/30 bg-purple-500/[0.08]"
+                      ? "border-[#2b5cff]/30 bg-purple-500/[0.08]"
                       : isCurrent
-                      ? "border-[#34c759]/30 bg-[#34c759]/[0.06]"
-                      : "border-[#d3d3d3] bg-white/[0.02]"
+                      ? "border-[#2b5cff]/30 bg-[#2b5cff]/[0.06]"
+                      : "border-[#dedede] bg-white/[0.02]"
                   }`}
                 >
                   <div className="mb-2 flex items-center gap-2">
                     <div
                       className={`flex h-7 w-7 items-center justify-center rounded-full ${
                         isCompleted
-                          ? "bg-purple-500/20 text-[#34c759]"
+                          ? "bg-purple-500/20 text-[#2b5cff]"
                           : isCurrent
-                          ? "bg-[#34c759]/15 text-[#34c759]"
+                          ? "bg-[#2b5cff]/15 text-[#2b5cff]"
                           : "bg-[#f2f2f2] text-[#8a8a8a]"
                       }`}
                     >
@@ -432,7 +432,7 @@ export default function PrivacyPage() {
                   </div>
                   <h3
                     className={`text-sm font-semibold ${
-                      isActive || isCurrent ? "text-[#212121]" : "text-[#8a8a8a]"
+                      isActive || isCurrent ? "text-[#171717]" : "text-[#8a8a8a]"
                     }`}
                   >
                     {step.label}
@@ -451,8 +451,8 @@ export default function PrivacyPage() {
           <div className="grid gap-6 lg:grid-cols-5">
             {/* Control Panel */}
             <div className="lg:col-span-2">
-              <div className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-6">
-                <h2 className="mb-4 text-lg font-semibold text-[#212121]">
+              <div className="rounded-xl border border-[#dedede] bg-white/[0.02] p-6">
+                <h2 className="mb-4 text-lg font-semibold text-[#171717]">
                   Payment Details
                 </h2>
 
@@ -476,7 +476,7 @@ export default function PrivacyPage() {
                       }))
                     }
                     disabled={session.status !== "idle"}
-                    className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2 text-sm text-[#212121] placeholder-white/20 outline-none focus:border-purple-500/40 disabled:opacity-40"
+                    className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2 text-sm text-[#171717] placeholder-white/20 outline-none focus:border-purple-500/40 disabled:opacity-40"
                     placeholder="25.00"
                   />
                 </div>
@@ -493,13 +493,13 @@ export default function PrivacyPage() {
                       setSession((s) => ({ ...s, memo: e.target.value }))
                     }
                     disabled={session.status !== "idle"}
-                    className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2 text-sm text-[#212121] placeholder-white/20 outline-none focus:border-purple-500/40 disabled:opacity-40"
+                    className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2 text-sm text-[#171717] placeholder-white/20 outline-none focus:border-purple-500/40 disabled:opacity-40"
                     placeholder="Payment memo"
                   />
                 </div>
 
                 {/* Fee display */}
-                <div className="mb-6 rounded-lg border border-[#d3d3d3] bg-white/[0.02] p-3">
+                <div className="mb-6 rounded-lg border border-[#dedede] bg-white/[0.02] p-3">
                   <div className="flex justify-between text-xs">
                     <span className="text-[#8a8a8a]">Amount</span>
                     <span className="text-[#5c5c5c]">
@@ -512,7 +512,7 @@ export default function PrivacyPage() {
                       {(session.feeAmount / 1e6).toFixed(2)} USDC
                     </span>
                   </div>
-                  <div className="mt-2 border-t border-[#d3d3d3] pt-2">
+                  <div className="mt-2 border-t border-[#dedede] pt-2">
                     <div className="flex justify-between text-xs font-medium">
                       <span className="text-[#8a8a8a]">Merchant receives</span>
                       <span className="text-purple-300">
@@ -534,7 +534,7 @@ export default function PrivacyPage() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       onClick={handleReset}
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-3 text-sm font-medium text-[#212121] transition-colors hover:bg-white/[0.1]"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-3 text-sm font-medium text-[#171717] transition-colors hover:bg-white/[0.1]"
                     >
                       Reset Demo
                     </motion.button>
@@ -567,7 +567,7 @@ export default function PrivacyPage() {
                       session.status === "idle"
                         ? "bg-white/20"
                         : session.status === "settled"
-                        ? "bg-[#34c759]"
+                        ? "bg-[#2b5cff]"
                         : session.status === "active"
                         ? "bg-purple-400 animate-pulse"
                         : "bg-[#7086f2]"
@@ -590,13 +590,13 @@ export default function PrivacyPage() {
             {/* Privacy Visualization + Log */}
             <div className="space-y-6 lg:col-span-3">
               {/* Privacy state visualization */}
-              <div className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-6">
-                <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-[#212121]">
-                  <Eye className="h-5 w-5 text-[#34c759]" />
+              <div className="rounded-xl border border-[#dedede] bg-white/[0.02] p-6">
+                <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-[#171717]">
+                  <Eye className="h-5 w-5 text-[#2b5cff]" />
                   Base-Layer Observer View
                 </h2>
 
-                <div className="rounded-lg border border-[#d3d3d3] bg-[#FFFFFF]/40 p-4 font-mono text-xs">
+                <div className="rounded-lg border border-[#dedede] bg-[#FFFFFF]/40 p-4 font-mono text-xs">
                   {session.status === "idle" && (
                     <div className="text-[#8a8a8a]">
                       <p>// No active session</p>
@@ -606,12 +606,12 @@ export default function PrivacyPage() {
 
                   {session.status === "pending" && (
                     <div className="space-y-1">
-                      <p className="text-[#34c759]">
+                      <p className="text-[#2b5cff]">
                         // Session created on base layer
                       </p>
                       <p className="text-[#5c5c5c]">
                         payment_id:{" "}
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]">
                           &quot;{session.paymentId}&quot;
                         </span>
                       </p>
@@ -626,7 +626,7 @@ export default function PrivacyPage() {
                         </span>
                       </p>
                       <p className="text-[#5c5c5c]">
-                        status: <span className="text-[#34c759]">Pending</span>
+                        status: <span className="text-[#2b5cff]">Pending</span>
                       </p>
                       <p className="text-[#5c5c5c]">
                         delegated: <span className="text-[#e74c3c]">false</span>
@@ -637,53 +637,53 @@ export default function PrivacyPage() {
                   {(session.status === "active" ||
                     session.status === "processed") && (
                     <div className="space-y-1">
-                      <p className="text-[#34c759]">
+                      <p className="text-[#2b5cff]">
                         // ⚠️ Account delegated to PER - data hidden
                       </p>
                       <p className="text-[#5c5c5c]">
                         payment_id:{" "}
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]">
                           &quot;{session.paymentId}&quot;
                         </span>
                       </p>
                       <p className="text-[#8a8a8a]">
                         amount:{" "}
-                        <span className="text-[#34c759]/60">██████████</span>
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]/60">██████████</span>
+                        <span className="text-[#2b5cff]">
                           {" "}
                           // hidden in TEE
                         </span>
                       </p>
                       <p className="text-[#8a8a8a]">
                         fee:{" "}
-                        <span className="text-[#34c759]/60">████████</span>
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]/60">████████</span>
+                        <span className="text-[#2b5cff]">
                           {" "}
                           // hidden in TEE
                         </span>
                       </p>
                       <p className="text-[#8a8a8a]">
                         customer:{" "}
-                        <span className="text-[#34c759]/60">████████████</span>
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]/60">████████████</span>
+                        <span className="text-[#2b5cff]">
                           {" "}
                           // hidden in TEE
                         </span>
                       </p>
                       <p className="text-[#8a8a8a]">
                         merchant:{" "}
-                        <span className="text-[#34c759]/60">████████████</span>
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]/60">████████████</span>
+                        <span className="text-[#2b5cff]">
                           {" "}
                           // hidden in TEE
                         </span>
                       </p>
                       <p className="text-[#5c5c5c]">
-                        delegated: <span className="text-[#34c759]">true</span>
+                        delegated: <span className="text-[#2b5cff]">true</span>
                       </p>
                       <p className="text-[#5c5c5c]">
                         status:{" "}
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]">
                           {session.status === "active"
                             ? "Active (in TEE)"
                             : "Processed (in TEE)"}
@@ -702,12 +702,12 @@ export default function PrivacyPage() {
 
                   {session.status === "settled" && (
                     <div className="space-y-1">
-                      <p className="text-[#34c759]">
+                      <p className="text-[#2b5cff]">
                         // ✅ Payment settled - final state on-chain
                       </p>
                       <p className="text-[#5c5c5c]">
                         payment_id:{" "}
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]">
                           &quot;{session.paymentId}&quot;
                         </span>
                       </p>
@@ -726,7 +726,7 @@ export default function PrivacyPage() {
                       </p>
                       <p className="text-[#5c5c5c]">
                         merchant_receives:{" "}
-                        <span className="text-[#34c759]">
+                        <span className="text-[#2b5cff]">
                           {((session.amount - session.feeAmount) / 1e6).toFixed(
                             2,
                           )}{" "}
@@ -734,7 +734,7 @@ export default function PrivacyPage() {
                         </span>
                       </p>
                       <p className="text-[#5c5c5c]">
-                        status: <span className="text-[#34c759]">Settled</span>
+                        status: <span className="text-[#2b5cff]">Settled</span>
                       </p>
                       <p className="text-[#5c5c5c]">
                         delegated: <span className="text-[#e74c3c]">false</span>
@@ -748,12 +748,12 @@ export default function PrivacyPage() {
               </div>
 
               {/* Transaction log */}
-              <div className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-6">
-                <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#212121]">
-                  <Server className="h-4 w-4 text-[#34c759]" />
+              <div className="rounded-xl border border-[#dedede] bg-white/[0.02] p-6">
+                <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#171717]">
+                  <Server className="h-4 w-4 text-[#2b5cff]" />
                   Transaction Log
                 </h2>
-                <div className="max-h-48 overflow-y-auto rounded-lg border border-[#d3d3d3] bg-[#FFFFFF]/40 p-3 font-mono text-xs">
+                <div className="max-h-48 overflow-y-auto rounded-lg border border-[#dedede] bg-[#FFFFFF]/40 p-3 font-mono text-xs">
                   {logs.length === 0 ? (
                     <p className="text-[#8a8a8a]/60">Waiting for first action...</p>
                   ) : (
@@ -775,7 +775,7 @@ export default function PrivacyPage() {
                       sig ? (
                         <div
                           key={step}
-                          className="flex items-center justify-between rounded-lg border border-[#d3d3d3]/[0.04] bg-white/[0.02] px-3 py-1.5"
+                          className="flex items-center justify-between rounded-lg border border-[#dedede]/[0.04] bg-white/[0.02] px-3 py-1.5"
                         >
                           <div className="flex items-center gap-2">
                             <span className="text-xs capitalize text-[#8a8a8a]">
@@ -790,7 +790,7 @@ export default function PrivacyPage() {
                             className="text-[#8a8a8a] transition-colors hover:text-[#5c5c5c]"
                           >
                             {copied === step ? (
-                              <Check className="h-3 w-3 text-[#34c759]" />
+                              <Check className="h-3 w-3 text-[#2b5cff]" />
                             ) : (
                               <Copy className="h-3 w-3" />
                             )}
@@ -807,7 +807,7 @@ export default function PrivacyPage() {
 
         {/* How It Works */}
         <section className="relative mx-auto max-w-5xl px-4 pb-20">
-          <h2 className="mb-8 text-center text-2xl font-bold text-[#212121]">
+          <h2 className="mb-8 text-center text-2xl font-bold text-[#171717]">
             How Private Payments Work
           </h2>
 
@@ -844,22 +844,22 @@ export default function PrivacyPage() {
             ].map(({ title, description, icon: Icon, color }) => (
               <div
                 key={title}
-                className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-6"
+                className="rounded-xl border border-[#dedede] bg-white/[0.02] p-6"
               >
                 <div
                   className={`mb-3 flex h-10 w-10 items-center justify-center rounded-lg ${
                     color === "purple"
-                      ? "bg-[#34c759]/10 text-[#34c759]"
+                      ? "bg-[#2b5cff]/10 text-[#2b5cff]"
                       : color === "blue"
-                      ? "bg-[#34c759]/10 text-[#34c759]"
+                      ? "bg-[#2b5cff]/10 text-[#2b5cff]"
                       : color === "yellow"
                       ? "bg-[#d29500]/10 text-[#d29500]"
-                      : "bg-[#34c759]/10 text-[#34c759]"
+                      : "bg-[#2b5cff]/10 text-[#2b5cff]"
                   }`}
                 >
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mb-2 text-base font-semibold text-[#212121]">
+                <h3 className="mb-2 text-base font-semibold text-[#171717]">
                   {title}
                 </h3>
                 <p className="text-sm leading-relaxed text-[#8a8a8a]">
@@ -872,12 +872,12 @@ export default function PrivacyPage() {
           {/* Hackathon badge */}
           <div className="mt-12 rounded-xl border border-purple-500/20 bg-gradient-to-r from-purple-500/[0.06] to-blue-500/[0.06] p-6 text-center">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-purple-500/20 bg-purple-500/[0.08] px-3 py-1">
-              <Sparkles className="h-3.5 w-3.5 text-[#34c759]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#2b5cff]" />
               <span className="text-xs font-medium text-purple-300">
                 SolanaBlitz Hackathon
               </span>
             </div>
-            <h3 className="mb-2 text-xl font-bold text-[#212121]">
+            <h3 className="mb-2 text-xl font-bold text-[#171717]">
               Built for MagicBlock Weekend Hackathon
             </h3>
             <p className="mx-auto max-w-xl text-sm text-[#8a8a8a]">

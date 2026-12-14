@@ -206,10 +206,10 @@ export default function SubscriptionsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#34c759]/10 flex items-center justify-center border border-[#8e24aa]/20">
-              <RefreshCw className="w-10 h-10 text-[#34c759]" />
+            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#2b5cff]/10 flex items-center justify-center border border-[#8e24aa]/20">
+              <RefreshCw className="w-10 h-10 text-[#2b5cff]" />
             </div>
-            <h1 className="text-3xl font-bold text-[#212121] mb-4">
+            <h1 className="text-3xl font-bold text-[#171717] mb-4">
               Subscription Plans
             </h1>
             <p className="text-[#8a8a8a] mb-8 max-w-md mx-auto">
@@ -217,7 +217,7 @@ export default function SubscriptionsPage() {
             </p>
             <button
               onClick={() => openWalletModal(true)}
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-8 py-4 rounded-xl font-semibold hover:bg-[#f2f2f2] transition-all "
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-8 py-4 rounded-xl font-semibold hover:bg-[#f2f2f2] transition-all "
             >
               <LogIn className="w-5 h-5" />
               Connect Wallet
@@ -241,7 +241,7 @@ export default function SubscriptionsPage() {
               <ArrowLeft className="w-5 h-5 text-[#8a8a8a]" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-[#212121]">
+              <h1 className="text-2xl font-bold text-[#171717]">
                 Subscription Plans
               </h1>
               <p className="text-[#8a8a8a] text-sm">
@@ -252,14 +252,14 @@ export default function SubscriptionsPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard/subscriptions/subscribers"
-              className="flex items-center gap-2 bg-[#f2f2f2] border border-[#d3d3d3] text-[#212121] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all text-sm"
+              className="flex items-center gap-2 bg-[#f2f2f2] border border-[#dedede] text-[#171717] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all text-sm"
             >
               <Users className="w-4 h-4" />
               View Subscribers
             </Link>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all"
+              className="flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all"
             >
               <Plus className="w-4 h-4" />
               Create Plan
@@ -272,15 +272,15 @@ export default function SubscriptionsPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-[#34c759]/10">
-                <RefreshCw className="w-5 h-5 text-[#34c759]" />
+              <div className="p-2 rounded-lg bg-[#2b5cff]/10">
+                <RefreshCw className="w-5 h-5 text-[#2b5cff]" />
               </div>
               <span className="text-[#8a8a8a] text-sm">Active Plans</span>
             </div>
-            <p className="text-2xl font-bold text-[#212121]">
+            <p className="text-2xl font-bold text-[#171717]">
               {plans.filter((p) => p.active).length}
             </p>
           </motion.div>
@@ -289,7 +289,7 @@ export default function SubscriptionsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 rounded-lg bg-cyan-500/10">
@@ -297,7 +297,7 @@ export default function SubscriptionsPage() {
               </div>
               <span className="text-[#8a8a8a] text-sm">Total Subscribers</span>
             </div>
-            <p className="text-2xl font-bold text-[#212121]">
+            <p className="text-2xl font-bold text-[#171717]">
               {plans.reduce((sum, p) => sum + (p.subscriberCount || 0), 0)}
             </p>
           </motion.div>
@@ -306,33 +306,33 @@ export default function SubscriptionsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-[#34c759]/10">
-                <DollarSign className="w-5 h-5 text-[#34c759]" />
+              <div className="p-2 rounded-lg bg-[#2b5cff]/10">
+                <DollarSign className="w-5 h-5 text-[#2b5cff]" />
               </div>
               <span className="text-[#8a8a8a] text-sm">Monthly Revenue</span>
             </div>
-            <p className="text-2xl font-bold text-[#212121]">$0.00</p>
+            <p className="text-2xl font-bold text-[#171717]">$0.00</p>
           </motion.div>
         </div>
 
         {/* Plans List */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-[#34c759]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#2b5cff]" />
           </div>
         ) : plans.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-12 text-center"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-12 text-center"
           >
             <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#f2f2f2] flex items-center justify-center">
               <RefreshCw className="w-8 h-8 text-[#8a8a8a]" />
             </div>
-            <h3 className="text-xl font-semibold text-[#212121] mb-2">
+            <h3 className="text-xl font-semibold text-[#171717] mb-2">
               No subscription plans yet
             </h3>
             <p className="text-[#8a8a8a] mb-6">
@@ -341,7 +341,7 @@ export default function SubscriptionsPage() {
             </p>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-6 py-3 rounded-xl font-medium hover:bg-[#f2f2f2] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-6 py-3 rounded-xl font-medium hover:bg-[#f2f2f2] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Create Your First Plan
@@ -357,13 +357,13 @@ export default function SubscriptionsPage() {
                 transition={{ delay: index * 0.1 }}
                 className={`bg-white/[0.02] border rounded-2xl p-6 ${
                   plan.active
-                    ? "border-[#d3d3d3]"
-                    : "border-[#d3d3d3]/[0.04] opacity-60"
+                    ? "border-[#dedede]"
+                    : "border-[#dedede]/[0.04] opacity-60"
                 }`}
               >
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-[#212121]">
+                    <h3 className="text-lg font-semibold text-[#171717]">
                       {plan.name}
                     </h3>
                     {plan.description && (
@@ -374,7 +374,7 @@ export default function SubscriptionsPage() {
                   </div>
                   <button
                     onClick={() => togglePlanActive(plan.id, plan.active)}
-                    className="text-[#8a8a8a] hover:text-[#212121] transition-colors"
+                    className="text-[#8a8a8a] hover:text-[#171717] transition-colors"
                   >
                     {plan.active ? (
                       <ToggleRight className="w-6 h-6 text-cyan-400" />
@@ -385,7 +385,7 @@ export default function SubscriptionsPage() {
                 </div>
 
                 <div className="mb-4">
-                  <span className="text-3xl font-bold text-[#212121]">
+                  <span className="text-3xl font-bold text-[#171717]">
                     ${plan.amount}
                   </span>
                   <span className="text-[#8a8a8a] ml-1">
@@ -396,7 +396,7 @@ export default function SubscriptionsPage() {
                 </div>
 
                 {plan.trialDays && plan.trialDays > 0 && (
-                  <div className="flex items-center gap-2 text-sm text-[#34c759] mb-4">
+                  <div className="flex items-center gap-2 text-sm text-[#2b5cff] mb-4">
                     <Clock className="w-4 h-4" />
                     {plan.trialDays} day free trial
                   </div>
@@ -409,7 +409,7 @@ export default function SubscriptionsPage() {
                         key={i}
                         className="flex items-center gap-2 text-sm text-[#5c5c5c]"
                       >
-                        <Star className="w-3 h-3 text-[#34c759]" />
+                        <Star className="w-3 h-3 text-[#2b5cff]" />
                         {feature}
                       </li>
                     ))}
@@ -464,9 +464,9 @@ export default function SubscriptionsPage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto"
+              className="bg-[#f2f2f2] border border-[#dedede] rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto"
             >
-              <h2 className="text-xl font-semibold text-[#212121] mb-6">
+              <h2 className="text-xl font-semibold text-[#171717] mb-6">
                 Create Subscription Plan
               </h2>
 
@@ -483,7 +483,7 @@ export default function SubscriptionsPage() {
                       setNewPlan({ ...newPlan, name: e.target.value })
                     }
                     placeholder="e.g., Pro Monthly"
-                    className="w-full bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl px-4 py-3 text-[#212121] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
+                    className="w-full bg-[#f2f2f2] border border-[#dedede] rounded-xl px-4 py-3 text-[#171717] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
                   />
                 </div>
 
@@ -499,7 +499,7 @@ export default function SubscriptionsPage() {
                     }
                     placeholder="Describe what's included..."
                     rows={2}
-                    className="w-full bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl px-4 py-3 text-[#212121] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa] resize-none"
+                    className="w-full bg-[#f2f2f2] border border-[#dedede] rounded-xl px-4 py-3 text-[#171717] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa] resize-none"
                   />
                 </div>
 
@@ -517,7 +517,7 @@ export default function SubscriptionsPage() {
                         setNewPlan({ ...newPlan, amount: e.target.value })
                       }
                       placeholder="9.99"
-                      className="w-full bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl px-4 py-3 text-[#212121] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
+                      className="w-full bg-[#f2f2f2] border border-[#dedede] rounded-xl px-4 py-3 text-[#171717] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
                     />
                   </div>
                   <div>
@@ -532,7 +532,7 @@ export default function SubscriptionsPage() {
                           interval: e.target.value as typeof newPlan.interval,
                         })
                       }
-                      className="w-full bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl px-4 py-3 text-[#212121] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
+                      className="w-full bg-[#f2f2f2] border border-[#dedede] rounded-xl px-4 py-3 text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
                     >
                       <option value="daily">Daily</option>
                       <option value="weekly">Weekly</option>
@@ -557,7 +557,7 @@ export default function SubscriptionsPage() {
                       })
                     }
                     placeholder="0"
-                    className="w-full bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl px-4 py-3 text-[#212121] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
+                    className="w-full bg-[#f2f2f2] border border-[#dedede] rounded-xl px-4 py-3 text-[#171717] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function SubscriptionsPage() {
                           value={feature}
                           onChange={(e) => updateFeature(index, e.target.value)}
                           placeholder="e.g., Unlimited access"
-                          className="flex-1 bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl px-4 py-2 text-[#212121] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
+                          className="flex-1 bg-[#f2f2f2] border border-[#dedede] rounded-xl px-4 py-2 text-[#171717] placeholder-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#8e24aa]"
                         />
                         {newPlan.features.length > 1 && (
                           <button
@@ -589,7 +589,7 @@ export default function SubscriptionsPage() {
                   </div>
                   <button
                     onClick={addFeature}
-                    className="mt-2 text-sm text-[#34c759] hover:text-[#c4b5fd]"
+                    className="mt-2 text-sm text-[#2b5cff] hover:text-[#c4b5fd]"
                   >
                     + Add feature
                   </button>
@@ -606,7 +606,7 @@ export default function SubscriptionsPage() {
                 <button
                   onClick={createPlan}
                   disabled={creating || !newPlan.name || !newPlan.amount}
-                  className="flex-1 px-4 py-3 rounded-xl bg-[#FFFFFF] text-[#212121] font-medium hover:bg-[#f2f2f2] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-3 rounded-xl bg-[#FFFFFF] text-[#171717] font-medium hover:bg-[#f2f2f2] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {creating ? (
                     <>

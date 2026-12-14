@@ -25,12 +25,12 @@ const p = {
   bg: "#FFFFFF",
   bgSubtle: "#f2f2f2",
   bgMuted: "#f2f2f2",
-  navy: "#212121",
+  navy: "#171717",
   slate: "#5c5c5c",
   muted: "#8a8a8a",
-  green: "#34c759",
-  greenDark: "#2ba048",
-  border: "#d3d3d3",
+  green: "#2b5cff",
+  greenDark: "#1f47d6",
+  border: "#dedede",
   white: "#FFFFFF",
 };
 
@@ -421,7 +421,7 @@ export default function LearnPage() {
               <span
                 style={{
                   background:
-                    "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
+                    "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
@@ -696,7 +696,7 @@ export default function LearnPage() {
                   Ready to eliminate{" "}
                   <span
                     style={{
-                      background: "linear-gradient(135deg, #34c759, #2D9D6E)",
+                      background: "linear-gradient(135deg, #2b5cff, #2D9D6E)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                     }}
@@ -717,7 +717,7 @@ export default function LearnPage() {
                     className="group inline-flex items-center gap-2 rounded-full px-10 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
                     style={{
                       background:
-                        "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
+                        "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                       boxShadow: "0 4px 24px rgba(27,107,74,0.3)",
                     }}
                   >

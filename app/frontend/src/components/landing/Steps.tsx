@@ -37,7 +37,7 @@ const cardVariant = (i: number) => ({
 
 export function Steps() {
   return (
-    <section className="bg-white py-[120px]">
+    <section className="bg-[#f6f6f6] py-[96px] sm:py-[128px]">
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="How it works"
@@ -90,7 +90,7 @@ export function Steps() {
                   }}
                 />
                 <div
-                  className="relative flex h-[56px] w-[56px] items-center justify-center rounded-full text-[20px] font-bold text-white shadow-md"
+                  className="relative flex h-[56px] w-[56px] items-center justify-center rounded-full text-[20px] font-medium text-white"
                   style={{ background: t.green }}
                 >
                   {s.num}
@@ -112,7 +112,7 @@ export function Steps() {
 
               {/* text */}
               <h3
-                className="mt-5 text-[18px] font-bold leading-snug"
+                className="mt-5 text-[18px] font-medium leading-snug"
                 style={{ color: t.ink, fontFamily: t.sans }}
               >
                 {s.title}

@@ -109,24 +109,24 @@ const faqs = [
 
 export default function PricingPage() {
   return (
-    <main className="relative min-h-screen bg-[#FFFFFF] text-[#212121] antialiased">
+    <main className="relative min-h-screen bg-[#FFFFFF] text-[#171717] antialiased">
       <Navbar />
 
       {/* ── Hero ── */}
       <section className="relative pt-32 pb-20 md:pt-44 md:pb-24">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[700px] rounded-full bg-[#34c759]/[0.06] blur-[128px]" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[700px] rounded-full bg-[#2b5cff]/[0.06] blur-[128px]" />
 
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
           <Reveal>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-1.5 text-[13px] text-[#5c5c5c]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#34c759]" />
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dedede] bg-[#f2f2f2] px-4 py-1.5 text-[13px] text-[#5c5c5c]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2b5cff]" />
               No hidden fees
             </div>
           </Reveal>
           <Reveal delay={0.05}>
             <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">
               Simple, transparent{" "}
-              <span className="text-[#34c759]">pricing</span>
+              <span className="text-[#2b5cff]">pricing</span>
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
@@ -148,13 +148,13 @@ export default function PricingPage() {
                 <div
                   className={`relative flex h-full flex-col rounded-2xl border p-8 transition-colors ${
                     plan.popular
-                      ? "border-[#3B82F6]/30 bg-[#34c759]/[0.04]"
-                      : "border-[#d3d3d3] bg-white/[0.02] hover:border-[#d3d3d3]"
+                      ? "border-[#3B82F6]/30 bg-[#2b5cff]/[0.04]"
+                      : "border-[#dedede] bg-white/[0.02] hover:border-[#dedede]"
                   }`}
                 >
                   {plan.popular && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="rounded-full bg-[#34c759] px-4 py-1 text-xs font-semibold text-[#212121]">
+                      <span className="rounded-full bg-[#2b5cff] px-4 py-1 text-xs font-semibold text-[#171717]">
                         Most Popular
                       </span>
                     </div>
@@ -164,7 +164,7 @@ export default function PricingPage() {
                     <div className="mb-4 inline-flex rounded-xl bg-white/[0.05] p-2.5">
                       <Icon className="h-5 w-5 text-[#5c5c5c]" />
                     </div>
-                    <h3 className="text-lg font-semibold text-[#212121]">
+                    <h3 className="text-lg font-semibold text-[#171717]">
                       {plan.name}
                     </h3>
                     <p className="mt-1 text-sm text-[#8a8a8a]">
@@ -173,7 +173,7 @@ export default function PricingPage() {
                   </div>
 
                   <div className="mb-6">
-                    <span className="text-4xl font-semibold text-[#212121]">
+                    <span className="text-4xl font-semibold text-[#171717]">
                       {plan.price}
                     </span>
                     <span className="ml-2 text-sm text-[#8a8a8a]">
@@ -187,7 +187,7 @@ export default function PricingPage() {
                         key={feature}
                         className="flex items-center gap-3 text-sm text-[#8a8a8a]"
                       >
-                        <Check className="h-4 w-4 flex-shrink-0 text-[#34c759]" />
+                        <Check className="h-4 w-4 flex-shrink-0 text-[#2b5cff]" />
                         {feature}
                       </li>
                     ))}
@@ -197,8 +197,8 @@ export default function PricingPage() {
                     href={plan.href}
                     className={`group flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-semibold transition-all ${
                       plan.popular
-                        ? "bg-white text-[#212121] hover:bg-[#f2f2f2]"
-                        : "border border-[#d3d3d3] text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                        ? "bg-white text-[#171717] hover:bg-[#f2f2f2]"
+                        : "border border-[#dedede] text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#171717]"
                     }`}
                   >
                     {plan.cta}
@@ -212,10 +212,10 @@ export default function PricingPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="border-y border-[#d3d3d3]/[0.04] bg-white/[0.01]">
+      <section className="border-y border-[#dedede]/[0.04] bg-white/[0.01]">
         <div className="mx-auto max-w-3xl px-6 py-28">
           <Reveal>
-            <p className="text-sm font-medium uppercase tracking-widest text-[#34c759]">
+            <p className="text-sm font-medium uppercase tracking-widest text-[#2b5cff]">
               FAQ
             </p>
           </Reveal>
@@ -228,8 +228,8 @@ export default function PricingPage() {
           <div className="mt-12 space-y-4">
             {faqs.map((faq, i) => (
               <Reveal key={faq.q} delay={i * 0.06}>
-                <div className="rounded-2xl border border-[#d3d3d3] bg-white/[0.02] p-6">
-                  <h4 className="text-[15px] font-semibold text-[#212121]">
+                <div className="rounded-2xl border border-[#dedede] bg-white/[0.02] p-6">
+                  <h4 className="text-[15px] font-semibold text-[#171717]">
                     {faq.q}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-[#8a8a8a]">
@@ -251,7 +251,7 @@ export default function PricingPage() {
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
               Ready to start accepting
               <br />
-              <span className="text-[#34c759]">stablecoin payments?</span>
+              <span className="text-[#2b5cff]">stablecoin payments?</span>
             </h2>
           </Reveal>
           <Reveal delay={0.05}>
@@ -263,14 +263,14 @@ export default function PricingPage() {
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/onboarding"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-8 py-4 text-[15px] font-semibold text-[#212121] shadow-lg shadow-[#3B82F6]/25 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-8 py-4 text-[15px] font-semibold text-[#171717] shadow-lg shadow-[#3B82F6]/25 transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 Get started free
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#d3d3d3] px-8 py-4 text-[15px] font-medium text-[#5c5c5c] transition-colors hover:bg-[#f2f2f2] hover:text-[#212121]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#dedede] px-8 py-4 text-[15px] font-medium text-[#5c5c5c] transition-colors hover:bg-[#f2f2f2] hover:text-[#171717]"
               >
                 Try demo
               </Link>

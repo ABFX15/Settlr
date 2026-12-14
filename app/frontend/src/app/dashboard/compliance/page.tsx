@@ -129,14 +129,14 @@ export default function ComplianceSettingsPage() {
   @page { margin: 40px; }
   * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#0f172a; margin:0; padding:48px; max-width:760px; }
-  .brand { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #34c759; padding-bottom:16px; margin-bottom:8px; }
+  .brand { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #2b5cff; padding-bottom:16px; margin-bottom:8px; }
   .brand h1 { font-size:22px; margin:0; letter-spacing:-0.02em; }
-  .brand .sub { color:#34c759; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.08em; }
+  .brand .sub { color:#2b5cff; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.08em; }
   h2 { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; margin:32px 0 8px; }
   table { width:100%; border-collapse:collapse; }
   tr + tr td { border-top:1px solid #f1f5f9; }
   .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; word-break:break-all; }
-  .statement { margin-top:32px; padding:16px; background:#f8fafc; border-left:3px solid #34c759; font-size:13px; color:#475569; line-height:1.6; }
+  .statement { margin-top:32px; padding:16px; background:#f8fafc; border-left:3px solid #2b5cff; font-size:13px; color:#475569; line-height:1.6; }
   .footer { margin-top:40px; padding-top:16px; border-top:1px solid #e2e8f0; font-size:11px; color:#94a3b8; display:flex; justify-content:space-between; }
 </style></head>
 <body>
@@ -261,12 +261,12 @@ export default function ComplianceSettingsPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-md rounded-2xl border border-[#d3d3d3] bg-[#f2f2f2] p-8 text-center"
+          className="max-w-md rounded-2xl border border-[#dedede] bg-[#f2f2f2] p-8 text-center"
         >
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#34c759]/10">
-            <Shield className="h-8 w-8 text-[#34c759]" />
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#2b5cff]/10">
+            <Shield className="h-8 w-8 text-[#2b5cff]" />
           </div>
-          <h2 className="mb-4 text-2xl font-bold text-[#212121]">
+          <h2 className="mb-4 text-2xl font-bold text-[#171717]">
             Compliance Settings
           </h2>
           <p className="mb-6 text-[#8a8a8a]">
@@ -274,7 +274,7 @@ export default function ComplianceSettingsPage() {
           </p>
           <button
             onClick={() => openWalletModal(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-6 py-3 font-semibold text-[#212121]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-6 py-3 font-semibold text-[#171717]"
           >
             <LogIn className="h-4 w-4" />
             Sign In
@@ -287,7 +287,7 @@ export default function ComplianceSettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-[#34c759]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#2b5cff]" />
       </div>
     );
   }
@@ -298,7 +298,7 @@ export default function ComplianceSettingsPage() {
         {/* Back Link */}
         <Link
           href="/dashboard"
-          className="mb-6 inline-flex items-center gap-2 text-sm text-[#8a8a8a] hover:text-[#212121]"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-[#8a8a8a] hover:text-[#171717]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Dashboard
@@ -311,11 +311,11 @@ export default function ComplianceSettingsPage() {
           className="mb-8"
         >
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#34c759]/10">
-              <Shield className="h-6 w-6 text-[#34c759]" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#2b5cff]/10">
+              <Shield className="h-6 w-6 text-[#2b5cff]" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-[#212121]">
+              <h1 className="text-2xl font-bold text-[#171717]">
                 Compliance Settings
               </h1>
               <p className="text-sm text-[#8a8a8a]">
@@ -337,9 +337,9 @@ export default function ComplianceSettingsPage() {
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
-              <FileCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#34c759]" />
+              <FileCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#2b5cff]" />
               <div>
-                <p className="font-semibold text-[#212121]">Compliance dossier</p>
+                <p className="font-semibold text-[#171717]">Compliance dossier</p>
                 <p className="mt-0.5 text-sm text-[#8a8a8a]">
                   One report proving your funds are clean - identity, KYB, AML
                   screening, on-chain volume, and settlement history. Send it to a
@@ -350,7 +350,7 @@ export default function ComplianceSettingsPage() {
             <button
               onClick={dossier ? downloadDossier : loadDossier}
               disabled={loadingDossier}
-              className="inline-flex flex-shrink-0 items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50 transition-colors"
+              className="inline-flex flex-shrink-0 items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50 transition-colors"
             >
               {loadingDossier ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -393,7 +393,7 @@ export default function ComplianceSettingsPage() {
                 &ldquo;Save as PDF&rdquo;.{" "}
                 <button
                   onClick={downloadJson}
-                  className="underline hover:text-[#212121]"
+                  className="underline hover:text-[#171717]"
                 >
                   Export raw data (JSON)
                 </button>
@@ -409,10 +409,10 @@ export default function ComplianceSettingsPage() {
           transition={{ delay: 0.1 }}
           className="mb-6 flex items-start gap-3 rounded-xl border border-[#38bdf8]/20 bg-[#38bdf8]/5 p-4"
         >
-          <Info className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#34c759]" />
-          <div className="text-sm text-[#34c759]">
+          <Info className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#2b5cff]" />
+          <div className="text-sm text-[#2b5cff]">
             <p className="font-medium">Why enable KYC?</p>
-            <p className="mt-1 text-[#34c759]/80">
+            <p className="mt-1 text-[#2b5cff]/80">
               KYC (Know Your Customer) verification is required for licensed
               cannabis operators and helps prevent fraud. Customers complete a
               quick ID verification before their first payment.
@@ -425,12 +425,12 @@ export default function ComplianceSettingsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="rounded-2xl border border-[#d3d3d3] bg-[#f2f2f2] p-6"
+          className="rounded-2xl border border-[#dedede] bg-[#f2f2f2] p-6"
         >
           {/* KYC Toggle */}
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <h3 className="font-semibold text-[#212121]">
+              <h3 className="font-semibold text-[#171717]">
                 Enable Customer Verification
               </h3>
               <p className="text-sm text-[#8a8a8a]">
@@ -442,7 +442,7 @@ export default function ComplianceSettingsPage() {
                 setSettings((s) => ({ ...s, kycEnabled: !s.kycEnabled }))
               }
               className={`relative h-7 w-12 rounded-full transition-colors ${
-                settings.kycEnabled ? "bg-[#34c759]" : "bg-[#f2f2f2]"
+                settings.kycEnabled ? "bg-[#2b5cff]" : "bg-[#f2f2f2]"
               }`}
             >
               <div
@@ -458,9 +458,9 @@ export default function ComplianceSettingsPage() {
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
-              className="border-t border-[#d3d3d3] pt-6"
+              className="border-t border-[#dedede] pt-6"
             >
-              <h3 className="mb-4 font-semibold text-[#212121]">
+              <h3 className="mb-4 font-semibold text-[#171717]">
                 Verification Level
               </h3>
               <div className="space-y-3">
@@ -469,8 +469,8 @@ export default function ComplianceSettingsPage() {
                     key={level.id}
                     className={`flex cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors ${
                       settings.kycLevel === level.id
-                        ? "border-[#8e24aa] bg-[#34c759]/10"
-                        : "border-[#d3d3d3] hover:border-[#d3d3d3]"
+                        ? "border-[#8e24aa] bg-[#2b5cff]/10"
+                        : "border-[#dedede] hover:border-[#dedede]"
                     }`}
                   >
                     <input
@@ -488,11 +488,11 @@ export default function ComplianceSettingsPage() {
                     />
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-[#212121]">
+                        <span className="font-medium text-[#171717]">
                           {level.name}
                         </span>
                         {level.recommended && (
-                          <span className="rounded bg-[#34c759]/15 px-2 py-0.5 text-xs text-[#34c759]">
+                          <span className="rounded bg-[#2b5cff]/15 px-2 py-0.5 text-xs text-[#2b5cff]">
                             Recommended for cannabis
                           </span>
                         )}
@@ -518,7 +518,7 @@ export default function ComplianceSettingsPage() {
           {/* Save Button */}
           <div className="mt-6 flex items-center justify-end gap-4">
             {saved && (
-              <span className="flex items-center gap-2 text-sm text-[#34c759]">
+              <span className="flex items-center gap-2 text-sm text-[#2b5cff]">
                 <CheckCircle2 className="h-4 w-4" />
                 Settings saved
               </span>
@@ -526,7 +526,7 @@ export default function ComplianceSettingsPage() {
             <button
               onClick={saveSettings}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-6 py-3 font-semibold text-[#212121] transition-all hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-6 py-3 font-semibold text-[#171717] transition-all hover:opacity-90 disabled:opacity-50"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -546,7 +546,7 @@ export default function ComplianceSettingsPage() {
           className="mt-4 text-center text-sm text-[#8a8a8a]"
         >
           KYC verification is billed per successful verification.{" "}
-          <Link href="/onboarding" className="text-[#34c759] hover:underline">
+          <Link href="/onboarding" className="text-[#2b5cff] hover:underline">
             Contact us for pricing
           </Link>
         </motion.p>
@@ -569,8 +569,8 @@ function DossierStat({
       <div className="text-[11px] uppercase tracking-wide text-[#94A3B8]">
         {label}
       </div>
-      <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#212121]">
-        {ok === true && <CheckCircle2 className="h-3.5 w-3.5 text-[#34c759]" />}
+      <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#171717]">
+        {ok === true && <CheckCircle2 className="h-3.5 w-3.5 text-[#2b5cff]" />}
         {ok === false && <XCircle className="h-3.5 w-3.5 text-[#e74c3c]" />}
         {value}
       </div>

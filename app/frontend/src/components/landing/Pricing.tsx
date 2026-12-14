@@ -17,7 +17,7 @@ const features = [
 
 export function Pricing() {
   return (
-    <section className="py-[120px]" style={{ background: t.bgOff }}>
+    <section className="py-[96px] sm:py-[128px]" style={{ background: t.bgOff }}>
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="Pricing"
@@ -33,15 +33,15 @@ export function Pricing() {
           viewport={{ once: true, margin: "-60px" }}
         >
           <div
-            className="flex flex-col rounded-3xl p-8 text-white shadow-xl"
+            className="flex flex-col rounded-[6px] p-8 text-white"
             style={{ background: t.green }}
           >
-            <p className="text-lg font-bold">Pay as you go</p>
+            <p className="text-lg font-medium">Pay as you go</p>
             <p className="mt-1 text-xs text-white/70">
               No setup fees. No monthly commitment.
             </p>
             <p className="mt-5">
-              <span className="text-5xl font-bold">1%</span>
+              <span className="text-5xl font-medium">1%</span>
               <span className="text-sm text-white/70"> per transaction</span>
             </p>
             <div className="mt-6 flex-1 space-y-2.5">
@@ -54,7 +54,7 @@ export function Pricing() {
             </div>
             <Link
               href="/onboarding"
-              className="mt-8 block rounded-full bg-white py-3 text-center text-sm font-semibold shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+              className="mt-8 block rounded-full bg-white py-3 text-center text-sm font-semibold transition-all duration-200"
               style={{ color: t.green }}
             >
               Get started

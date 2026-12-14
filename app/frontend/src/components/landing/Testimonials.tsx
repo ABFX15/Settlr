@@ -8,7 +8,7 @@ import { SectionHeader } from "./SectionHeader";
 
 export function Testimonials() {
   return (
-    <section className="py-[120px]" style={{ background: t.bg }}>
+    <section className="py-[96px] sm:py-[128px]" style={{ background: t.bg }}>
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="Proof"
@@ -25,7 +25,7 @@ export function Testimonials() {
           transition={{ ...spring, delay: 0.1 }}
         >
           <div
-            className="overflow-hidden rounded-3xl border shadow-sm"
+            className="overflow-hidden rounded-[6px] border"
             style={{ borderColor: t.hair }}
           >
             {/* top accent bar */}
@@ -35,7 +35,7 @@ export function Testimonials() {
               {/* headline stat */}
               <div className="flex items-baseline gap-3">
                 <span
-                  className="text-[56px] font-extrabold leading-none tracking-tight sm:text-[72px]"
+                  className="text-[56px] font-normal leading-none tracking-tight sm:text-[72px]"
                   style={{ color: t.navy, fontFamily: t.sans }}
                 >
                   &lt;5s
@@ -92,7 +92,7 @@ export function Testimonials() {
                       {m.label}:
                     </span>
                     <span
-                      className="text-xs font-bold"
+                      className="text-xs font-medium"
                       style={{ color: t.navy }}
                     >
                       {m.value}

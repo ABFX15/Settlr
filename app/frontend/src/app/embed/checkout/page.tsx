@@ -582,7 +582,7 @@ function EmbedCheckout() {
             {cfg?.sandbox && (
               <button
                 onClick={simulatePayment}
-                className="mb-3 flex w-full max-w-[18rem] items-center justify-center gap-2 rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2ba048]"
+                className="mb-3 flex w-full max-w-[18rem] items-center justify-center gap-2 rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f47d6]"
               >
                 ✓ Simulate successful payment
               </button>
@@ -606,7 +606,7 @@ function EmbedCheckout() {
                     className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors disabled:opacity-60 ${
                       cfg?.sandbox
                         ? "border border-[#d0d5dd] bg-white text-[#344054] hover:bg-[#f9fafb]"
-                        : "bg-[#34c759] text-white hover:bg-[#2ba048]"
+                        : "bg-[#2b5cff] text-white hover:bg-[#1f47d6]"
                     }`}
                   >
                     {status === "paying" ? (
@@ -629,7 +629,7 @@ function EmbedCheckout() {
                 className={`flex w-full max-w-[18rem] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors disabled:opacity-60 ${
                   cfg?.sandbox
                     ? "border border-[#d0d5dd] bg-white text-[#344054] hover:bg-[#f9fafb]"
-                    : "bg-[#34c759] text-white hover:bg-[#2ba048]"
+                    : "bg-[#2b5cff] text-white hover:bg-[#1f47d6]"
                 }`}
               >
                 {status === "paying" ? (
@@ -670,7 +670,7 @@ function EmbedCheckout() {
                       onClick={() => setEvmChain(ch)}
                       className={`rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
                         evmChain === ch
-                          ? "border-[#34c759] bg-[#34c759]/5 text-[#027a48]"
+                          ? "border-[#2b5cff] bg-[#2b5cff]/5 text-[#027a48]"
                           : "border-[#eaecf0] text-[#667085] hover:bg-[#f9fafb]"
                       }`}
                     >
@@ -730,8 +730,8 @@ function EmbedCheckout() {
 
             <div className="mt-5 flex items-center gap-2 text-[12px] text-[#98a2b3]">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34c759] opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34c759]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2b5cff] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2b5cff]" />
               </span>
               Waiting for payment…
             </div>
@@ -740,7 +740,7 @@ function EmbedCheckout() {
 
         {cfg && status === "paid" && (
           <>
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#34c759]">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#2b5cff]">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                 <path
                   d="m5 13 4 4L19 7"

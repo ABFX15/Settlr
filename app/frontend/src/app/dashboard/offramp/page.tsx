@@ -316,7 +316,7 @@ function getMethodIcon(type: string) {
 function statusColor(status: string) {
   switch (status) {
     case "completed":
-      return "text-[#34c759] bg-[#34c759]/10";
+      return "text-[#2b5cff] bg-[#2b5cff]/10";
     case "processing":
       return "text-[#d29500] bg-[#d29500]/10";
     case "pending":
@@ -480,7 +480,7 @@ export default function OfframpPage() {
 
           <motion.div
             {...fadeInProps}
-            className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-12 text-center"
+            className="rounded-xl border border-[#dedede] bg-white/[0.02] p-12 text-center"
           >
             <ArrowDownToLine className="mx-auto h-8 w-8 text-[#8a8a8a]/60 mb-4" />
             <p className="text-sm text-[#8a8a8a] mb-4">
@@ -511,11 +511,11 @@ export default function OfframpPage() {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#34c759]/15">
-              <ArrowDownToLine className="h-5 w-5 text-[#34c759]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2b5cff]/15">
+              <ArrowDownToLine className="h-5 w-5 text-[#2b5cff]" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-[#212121]">
+              <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
                 Off-Ramp
               </h1>
               <p className="text-sm text-[#8a8a8a]">
@@ -528,14 +528,14 @@ export default function OfframpPage() {
         {/* Balance card */}
         <motion.div
           {...fadeInProps}
-          className="mb-8 rounded-xl border border-[#d3d3d3] bg-gradient-to-br from-[#34c759]/5 to-transparent p-6"
+          className="mb-8 rounded-xl border border-[#dedede] bg-gradient-to-br from-[#2b5cff]/5 to-transparent p-6"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-[#8a8a8a] mb-1">
                 Available Balance
               </p>
-              <p className="text-3xl font-semibold text-[#212121] tabular-nums">
+              <p className="text-3xl font-semibold text-[#171717] tabular-nums">
                 {formatUSD(balance)}
               </p>
               <p className="text-xs text-[#8a8a8a] mt-1">
@@ -545,7 +545,7 @@ export default function OfframpPage() {
             </div>
             <button
               onClick={fetchBalance}
-              className="rounded-lg border border-[#d3d3d3] p-2.5 text-[#8a8a8a] hover:text-[#5c5c5c] hover:bg-[#f2f2f2] transition-colors"
+              className="rounded-lg border border-[#dedede] p-2.5 text-[#8a8a8a] hover:text-[#5c5c5c] hover:bg-[#f2f2f2] transition-colors"
             >
               <RefreshCw className="h-4 w-4" />
             </button>
@@ -559,13 +559,13 @@ export default function OfframpPage() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mb-6 rounded-xl border border-[#34c759]/30 bg-[#34c759]/10 p-4 flex items-center gap-3"
+              className="mb-6 rounded-xl border border-[#2b5cff]/30 bg-[#2b5cff]/10 p-4 flex items-center gap-3"
             >
-              <Check className="h-5 w-5 text-[#34c759] shrink-0" />
-              <p className="text-sm text-[#34c759]">{success}</p>
+              <Check className="h-5 w-5 text-[#2b5cff] shrink-0" />
+              <p className="text-sm text-[#2b5cff]">{success}</p>
               <button
                 onClick={() => setSuccess("")}
-                className="ml-auto text-[#34c759]/60 hover:text-[#34c759] text-xs"
+                className="ml-auto text-[#2b5cff]/60 hover:text-[#2b5cff] text-xs"
               >
                 Dismiss
               </button>
@@ -579,10 +579,10 @@ export default function OfframpPage() {
             <motion.div
               {...fadeInProps}
               transition={{ delay: 0.05 }}
-              className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] overflow-hidden"
+              className="rounded-xl border border-[#dedede] bg-white/[0.02] overflow-hidden"
             >
               {/* Step indicators */}
-              <div className="border-b border-[#d3d3d3] px-6 py-4">
+              <div className="border-b border-[#dedede] px-6 py-4">
                 <div className="flex items-center gap-4">
                   {[
                     { num: 1, label: "Select Region" },
@@ -601,7 +601,7 @@ export default function OfframpPage() {
                       <div
                         className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium transition-colors ${
                           step >= s.num
-                            ? "bg-[#34c759] text-[#212121]"
+                            ? "bg-[#2b5cff] text-[#171717]"
                             : "bg-[#f2f2f2] text-[#8a8a8a]"
                         }`}
                       >
@@ -613,13 +613,13 @@ export default function OfframpPage() {
                       </div>
                       <span
                         className={`text-xs font-medium hidden sm:inline ${
-                          step >= s.num ? "text-[#212121]" : "text-[#8a8a8a]"
+                          step >= s.num ? "text-[#171717]" : "text-[#8a8a8a]"
                         }`}
                       >
                         {s.label}
                       </span>
                       {i < 2 && (
-                        <ArrowRight className="h-3 w-3 text-[#d3d3d3] mx-1" />
+                        <ArrowRight className="h-3 w-3 text-[#dedede] mx-1" />
                       )}
                     </button>
                   ))}
@@ -638,7 +638,7 @@ export default function OfframpPage() {
                       <div className="relative">
                         <button
                           onClick={() => setRegionOpen(!regionOpen)}
-                          className="w-full flex items-center justify-between rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-3 text-sm text-[#212121] hover:border-[#5c5c5c]/30 transition-colors"
+                          className="w-full flex items-center justify-between rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-3 text-sm text-[#171717] hover:border-[#5c5c5c]/30 transition-colors"
                         >
                           <span className="flex items-center gap-2">
                             <Globe className="h-4 w-4 text-[#8a8a8a]" />
@@ -656,7 +656,7 @@ export default function OfframpPage() {
                               initial={{ opacity: 0, y: -4 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -4 }}
-                              className="absolute z-20 mt-1 w-full rounded-lg border border-[#d3d3d3] bg-[#FFFFFF] shadow-lg max-h-60 overflow-y-auto"
+                              className="absolute z-20 mt-1 w-full rounded-lg border border-[#dedede] bg-[#FFFFFF] shadow-lg max-h-60 overflow-y-auto"
                             >
                               {REGION_LIST.map((r) => (
                                 <button
@@ -667,7 +667,7 @@ export default function OfframpPage() {
                                   }}
                                   className={`w-full text-left px-4 py-2.5 text-sm hover:bg-[#f2f2f2] transition-colors flex items-center justify-between ${
                                     r.code === selectedRegion
-                                      ? "text-[#34c759] font-medium bg-[#34c759]/5"
+                                      ? "text-[#2b5cff] font-medium bg-[#2b5cff]/5"
                                       : "text-[#5c5c5c]"
                                   }`}
                                 >
@@ -699,21 +699,21 @@ export default function OfframpPage() {
                               onClick={() => setSelectedMethod(option)}
                               className={`w-full flex items-center gap-4 rounded-lg border px-4 py-3.5 text-left transition-all ${
                                 isSelected
-                                  ? "border-[#34c759]/40 bg-[#34c759]/5 ring-1 ring-[#34c759]/20"
-                                  : "border-[#d3d3d3] bg-white/[0.02] hover:border-[#5c5c5c]/30"
+                                  ? "border-[#2b5cff]/40 bg-[#2b5cff]/5 ring-1 ring-[#2b5cff]/20"
+                                  : "border-[#dedede] bg-white/[0.02] hover:border-[#5c5c5c]/30"
                               }`}
                             >
                               <div
                                 className={`rounded-lg p-2.5 ${
                                   isSelected
-                                    ? "bg-[#34c759]/15"
+                                    ? "bg-[#2b5cff]/15"
                                     : "bg-[#f2f2f2]"
                                 }`}
                               >
                                 <Icon
                                   className={`h-4 w-4 ${
                                     isSelected
-                                      ? "text-[#34c759]"
+                                      ? "text-[#2b5cff]"
                                       : "text-[#8a8a8a]"
                                   }`}
                                 />
@@ -723,8 +723,8 @@ export default function OfframpPage() {
                                   <span
                                     className={`text-sm font-medium ${
                                       isSelected
-                                        ? "text-[#34c759]"
-                                        : "text-[#212121]"
+                                        ? "text-[#2b5cff]"
+                                        : "text-[#171717]"
                                     }`}
                                   >
                                     {option.name}
@@ -739,7 +739,7 @@ export default function OfframpPage() {
                                 </p>
                               </div>
                               {isSelected && (
-                                <Check className="h-4 w-4 text-[#34c759] shrink-0" />
+                                <Check className="h-4 w-4 text-[#2b5cff] shrink-0" />
                               )}
                             </button>
                           );
@@ -750,7 +750,7 @@ export default function OfframpPage() {
                     <button
                       onClick={() => selectedMethod && setStep(2)}
                       disabled={!selectedMethod}
-                      className="w-full rounded-lg bg-[#34c759] px-4 py-3 text-sm font-semibold text-[#212121] hover:bg-[#34c759]/90 disabled:opacity-40 transition-colors"
+                      className="w-full rounded-lg bg-[#2b5cff] px-4 py-3 text-sm font-semibold text-[#171717] hover:bg-[#2b5cff]/90 disabled:opacity-40 transition-colors"
                     >
                       Continue
                     </button>
@@ -764,10 +764,10 @@ export default function OfframpPage() {
                     <div className="flex items-center gap-3 rounded-lg bg-[#f2f2f2] px-4 py-3">
                       {(() => {
                         const Icon = getMethodIcon(selectedMethod.type);
-                        return <Icon className="h-4 w-4 text-[#34c759]" />;
+                        return <Icon className="h-4 w-4 text-[#2b5cff]" />;
                       })()}
                       <div className="flex-1">
-                        <span className="text-sm font-medium text-[#212121]">
+                        <span className="text-sm font-medium text-[#171717]">
                           {selectedMethod.name}
                         </span>
                         <span className="text-xs text-[#8a8a8a] ml-2">
@@ -776,7 +776,7 @@ export default function OfframpPage() {
                       </div>
                       <button
                         onClick={() => setStep(1)}
-                        className="text-xs text-[#34c759] hover:underline"
+                        className="text-xs text-[#2b5cff] hover:underline"
                       >
                         Change
                       </button>
@@ -797,7 +797,7 @@ export default function OfframpPage() {
                           min="1"
                           max={balance}
                           step="0.01"
-                          className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] pl-9 pr-4 py-3 text-sm text-[#212121] placeholder-[#8a8a8a] focus:border-[#34c759]/50 focus:outline-none focus:ring-1 focus:ring-[#34c759]/20"
+                          className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] pl-9 pr-4 py-3 text-sm text-[#171717] placeholder-[#8a8a8a] focus:border-[#2b5cff]/50 focus:outline-none focus:ring-1 focus:ring-[#2b5cff]/20"
                         />
                       </div>
                       <div className="flex items-center justify-between mt-2">
@@ -805,7 +805,7 @@ export default function OfframpPage() {
                           Available: {formatUSD(balance)}
                         </p>
                         {amount && parseFloat(amount) > 0 && (
-                          <p className="text-xs text-[#34c759] font-medium">
+                          <p className="text-xs text-[#2b5cff] font-medium">
                             ≈ {formatLocal(localAmount, region.currencySymbol)}{" "}
                             {region.currencyCode}
                           </p>
@@ -820,7 +820,7 @@ export default function OfframpPage() {
                               setAmount(Math.min(q, balance).toString())
                             }
                             disabled={balance < q}
-                            className="flex-1 rounded-lg border border-[#d3d3d3] px-3 py-1.5 text-xs font-medium text-[#5c5c5c] hover:bg-[#f2f2f2] hover:border-[#5c5c5c]/30 disabled:opacity-30 transition-colors"
+                            className="flex-1 rounded-lg border border-[#dedede] px-3 py-1.5 text-xs font-medium text-[#5c5c5c] hover:bg-[#f2f2f2] hover:border-[#5c5c5c]/30 disabled:opacity-30 transition-colors"
                           >
                             ${q}
                           </button>
@@ -828,7 +828,7 @@ export default function OfframpPage() {
                         <button
                           onClick={() => setAmount(balance.toString())}
                           disabled={balance <= 0}
-                          className="flex-1 rounded-lg border border-[#34c759]/30 px-3 py-1.5 text-xs font-medium text-[#34c759] hover:bg-[#34c759]/5 disabled:opacity-30 transition-colors"
+                          className="flex-1 rounded-lg border border-[#2b5cff]/30 px-3 py-1.5 text-xs font-medium text-[#2b5cff] hover:bg-[#2b5cff]/5 disabled:opacity-30 transition-colors"
                         >
                           Max
                         </button>
@@ -855,12 +855,12 @@ export default function OfframpPage() {
                             ? "+254 7XX XXX XXX"
                             : "your@email.com or account ID"
                         }
-                        className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-3 text-sm text-[#212121] placeholder-[#8a8a8a] focus:border-[#34c759]/50 focus:outline-none focus:ring-1 focus:ring-[#34c759]/20"
+                        className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-3 text-sm text-[#171717] placeholder-[#8a8a8a] focus:border-[#2b5cff]/50 focus:outline-none focus:ring-1 focus:ring-[#2b5cff]/20"
                       />
                     </div>
 
                     {/* Exchange rate */}
-                    <div className="rounded-lg border border-[#d3d3d3] bg-[#FFFFFF] p-4">
+                    <div className="rounded-lg border border-[#dedede] bg-[#FFFFFF] p-4">
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-[#8a8a8a]">Exchange Rate</span>
                         <span className="text-[#5c5c5c] font-medium">
@@ -876,14 +876,14 @@ export default function OfframpPage() {
                       </div>
                       <div className="flex items-center justify-between text-xs mt-2">
                         <span className="text-[#8a8a8a]">Off-ramp Fee</span>
-                        <span className="text-[#34c759] font-medium">Free</span>
+                        <span className="text-[#2b5cff] font-medium">Free</span>
                       </div>
                     </div>
 
                     <div className="flex gap-3">
                       <button
                         onClick={() => setStep(1)}
-                        className="rounded-lg border border-[#d3d3d3] px-4 py-3 text-sm font-medium text-[#5c5c5c] hover:bg-[#f2f2f2] transition-colors"
+                        className="rounded-lg border border-[#dedede] px-4 py-3 text-sm font-medium text-[#5c5c5c] hover:bg-[#f2f2f2] transition-colors"
                       >
                         Back
                       </button>
@@ -897,7 +897,7 @@ export default function OfframpPage() {
                           parseFloat(amount) <= 0 ||
                           parseFloat(amount) > balance
                         }
-                        className="flex-1 rounded-lg bg-[#34c759] px-4 py-3 text-sm font-semibold text-[#212121] hover:bg-[#34c759]/90 disabled:opacity-40 transition-colors"
+                        className="flex-1 rounded-lg bg-[#2b5cff] px-4 py-3 text-sm font-semibold text-[#171717] hover:bg-[#2b5cff]/90 disabled:opacity-40 transition-colors"
                       >
                         Review
                       </button>
@@ -912,22 +912,22 @@ export default function OfframpPage() {
                       <p className="text-xs text-[#8a8a8a] uppercase tracking-wider mb-2">
                         You&apos;re converting
                       </p>
-                      <p className="text-3xl font-semibold text-[#212121] tabular-nums">
+                      <p className="text-3xl font-semibold text-[#171717] tabular-nums">
                         {formatUSD(parseFloat(amount || "0"))}
                       </p>
                       <div className="flex items-center justify-center gap-2 mt-2">
-                        <ArrowDownToLine className="h-4 w-4 text-[#34c759]" />
-                        <p className="text-lg font-medium text-[#34c759]">
+                        <ArrowDownToLine className="h-4 w-4 text-[#2b5cff]" />
+                        <p className="text-lg font-medium text-[#2b5cff]">
                           {formatLocal(localAmount, region.currencySymbol)}{" "}
                           {region.currencyCode}
                         </p>
                       </div>
                     </div>
 
-                    <div className="rounded-lg border border-[#d3d3d3] divide-y divide-[#d3d3d3]">
+                    <div className="rounded-lg border border-[#dedede] divide-y divide-[#dedede]">
                       <div className="flex items-center justify-between px-4 py-3">
                         <span className="text-xs text-[#8a8a8a]">Method</span>
-                        <span className="text-sm font-medium text-[#212121]">
+                        <span className="text-sm font-medium text-[#171717]">
                           {selectedMethod.name}
                         </span>
                       </div>
@@ -935,7 +935,7 @@ export default function OfframpPage() {
                         <span className="text-xs text-[#8a8a8a]">
                           Destination
                         </span>
-                        <span className="text-sm font-medium text-[#212121]">
+                        <span className="text-sm font-medium text-[#171717]">
                           {accountInfo.length > 20
                             ? accountInfo.slice(0, 8) +
                               "..." +
@@ -945,14 +945,14 @@ export default function OfframpPage() {
                       </div>
                       <div className="flex items-center justify-between px-4 py-3">
                         <span className="text-xs text-[#8a8a8a]">Speed</span>
-                        <span className="text-sm font-medium text-[#212121] flex items-center gap-1.5">
-                          <Zap className="h-3.5 w-3.5 text-[#34c759]" />
+                        <span className="text-sm font-medium text-[#171717] flex items-center gap-1.5">
+                          <Zap className="h-3.5 w-3.5 text-[#2b5cff]" />
                           {selectedMethod.speed}
                         </span>
                       </div>
                       <div className="flex items-center justify-between px-4 py-3">
                         <span className="text-xs text-[#8a8a8a]">Rate</span>
-                        <span className="text-sm font-medium text-[#212121]">
+                        <span className="text-sm font-medium text-[#171717]">
                           1 USDC = {region.currencySymbol}
                           {region.rate.toLocaleString()}
                         </span>
@@ -969,14 +969,14 @@ export default function OfframpPage() {
                     <div className="flex gap-3">
                       <button
                         onClick={() => setStep(2)}
-                        className="rounded-lg border border-[#d3d3d3] px-4 py-3 text-sm font-medium text-[#5c5c5c] hover:bg-[#f2f2f2] transition-colors"
+                        className="rounded-lg border border-[#dedede] px-4 py-3 text-sm font-medium text-[#5c5c5c] hover:bg-[#f2f2f2] transition-colors"
                       >
                         Back
                       </button>
                       <button
                         onClick={handleSubmit}
                         disabled={submitting}
-                        className="flex-1 rounded-lg bg-[#34c759] px-4 py-3 text-sm font-semibold text-[#212121] hover:bg-[#34c759]/90 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+                        className="flex-1 rounded-lg bg-[#2b5cff] px-4 py-3 text-sm font-semibold text-[#171717] hover:bg-[#2b5cff]/90 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
                       >
                         {submitting ? (
                           <>
@@ -1003,9 +1003,9 @@ export default function OfframpPage() {
             <motion.div
               {...fadeInProps}
               transition={{ delay: 0.1 }}
-              className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-6"
+              className="rounded-xl border border-[#dedede] bg-white/[0.02] p-6"
             >
-              <h3 className="text-sm font-medium text-[#212121] mb-4">
+              <h3 className="text-sm font-medium text-[#171717] mb-4">
                 How It Works
               </h3>
               <div className="space-y-4">
@@ -1027,11 +1027,11 @@ export default function OfframpPage() {
                   },
                 ].map((item) => (
                   <div key={item.title} className="flex items-start gap-3">
-                    <div className="rounded-lg bg-[#34c759]/10 p-2 mt-0.5">
-                      <item.icon className="h-3.5 w-3.5 text-[#34c759]" />
+                    <div className="rounded-lg bg-[#2b5cff]/10 p-2 mt-0.5">
+                      <item.icon className="h-3.5 w-3.5 text-[#2b5cff]" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-[#212121]">
+                      <p className="text-sm font-medium text-[#171717]">
                         {item.title}
                       </p>
                       <p className="text-xs text-[#8a8a8a] mt-0.5">
@@ -1047,10 +1047,10 @@ export default function OfframpPage() {
             <motion.div
               {...fadeInProps}
               transition={{ delay: 0.15 }}
-              className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-6"
+              className="rounded-xl border border-[#dedede] bg-white/[0.02] p-6"
             >
-              <div className="flex items-center gap-2 text-sm font-medium text-[#212121] mb-3">
-                <Shield className="h-4 w-4 text-[#34c759]" />
+              <div className="flex items-center gap-2 text-sm font-medium text-[#171717] mb-3">
+                <Shield className="h-4 w-4 text-[#2b5cff]" />
                 Security & Compliance
               </div>
               <div className="space-y-2">
@@ -1064,7 +1064,7 @@ export default function OfframpPage() {
                     key={text}
                     className="flex items-center gap-2 text-xs text-[#8a8a8a]"
                   >
-                    <Check className="h-3 w-3 text-[#34c759] shrink-0" />
+                    <Check className="h-3 w-3 text-[#2b5cff] shrink-0" />
                     {text}
                   </div>
                 ))}
@@ -1076,14 +1076,14 @@ export default function OfframpPage() {
               <motion.div
                 {...fadeInProps}
                 transition={{ delay: 0.2 }}
-                className="rounded-xl border border-[#d3d3d3] bg-white/[0.02] overflow-hidden"
+                className="rounded-xl border border-[#dedede] bg-white/[0.02] overflow-hidden"
               >
-                <div className="border-b border-[#d3d3d3] px-6 py-4">
-                  <h3 className="text-sm font-medium text-[#212121]">
+                <div className="border-b border-[#dedede] px-6 py-4">
+                  <h3 className="text-sm font-medium text-[#171717]">
                     Recent Requests
                   </h3>
                 </div>
-                <div className="divide-y divide-[#d3d3d3]">
+                <div className="divide-y divide-[#dedede]">
                   {requests.slice(0, 5).map((req) => (
                     <div
                       key={req.id}
@@ -1092,7 +1092,7 @@ export default function OfframpPage() {
                       <ArrowDownToLine className="h-4 w-4 text-[#8a8a8a] shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium text-[#212121]">
+                          <span className="text-sm font-medium text-[#171717]">
                             {formatUSD(req.amount)}
                           </span>
                           <span className="text-xs text-[#8a8a8a]">

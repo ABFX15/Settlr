@@ -119,7 +119,7 @@ export default function TeamPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-32">
-        <Loader2 className="h-6 w-6 animate-spin text-[#34c759]" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#2b5cff]" />
       </div>
     );
   }
@@ -130,7 +130,7 @@ export default function TeamPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-[#212121] tracking-tight">
+          <h1 className="text-3xl font-bold text-[#171717] tracking-tight">
             Team
           </h1>
           <p className="mt-1 text-sm text-[#5c5c5c]">
@@ -140,7 +140,7 @@ export default function TeamPage() {
         </div>
         <button
           onClick={() => setInviteOpen(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2ba048] transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1f47d6] transition-colors"
         >
           <UserPlus className="h-4 w-4" />
           Invite member
@@ -151,10 +151,10 @@ export default function TeamPage() {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border border-dashed border-[#d3d3d3] bg-white p-12 text-center"
+          className="rounded-xl border border-dashed border-[#dedede] bg-white p-12 text-center"
         >
           <Users className="mx-auto mb-3 h-10 w-10 text-[#8a8a8a]" />
-          <h3 className="text-base font-semibold text-[#212121]">
+          <h3 className="text-base font-semibold text-[#171717]">
             Just you so far
           </h3>
           <p className="mx-auto mt-1 max-w-md text-sm text-[#5c5c5c]">
@@ -164,16 +164,16 @@ export default function TeamPage() {
           </p>
           <button
             onClick={() => setInviteOpen(true)}
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048]"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6]"
           >
             <Plus className="h-4 w-4" />
             Send first invite
           </button>
         </motion.div>
       ) : (
-        <div className="rounded-xl border border-[#d3d3d3] bg-white overflow-hidden">
+        <div className="rounded-xl border border-[#dedede] bg-white overflow-hidden">
           <table className="w-full">
-            <thead className="border-b border-[#d3d3d3] bg-[#f7f7f7]">
+            <thead className="border-b border-[#dedede] bg-[#f6f6f6]">
               <tr>
                 <th className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[#5c5c5c]">
                   Email
@@ -189,10 +189,10 @@ export default function TeamPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#d3d3d3]">
+            <tbody className="divide-y divide-[#dedede]">
               {active.map((m) => (
                 <tr key={m.id}>
-                  <td className="px-4 py-3 text-sm text-[#212121]">
+                  <td className="px-4 py-3 text-sm text-[#171717]">
                     <div className="flex items-center gap-2">
                       <Mail className="h-3.5 w-3.5 text-[#8a8a8a]" />
                       {m.email}
@@ -205,7 +205,7 @@ export default function TeamPage() {
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider border ${
                         m.status === "active"
-                          ? "text-[#34c759] bg-[#34c759]/5 border-[#34c759]/20"
+                          ? "text-[#2b5cff] bg-[#2b5cff]/5 border-[#2b5cff]/20"
                           : "text-[#d29500] bg-[#ffc107]/5 border-[#ffc107]/20"
                       }`}
                     >
@@ -229,10 +229,10 @@ export default function TeamPage() {
         </div>
       )}
 
-      <div className="rounded-xl border border-[#34c759]/20 bg-[#34c759]/5 p-4">
+      <div className="rounded-xl border border-[#2b5cff]/20 bg-[#2b5cff]/5 p-4">
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#34c759]" />
-          <div className="text-xs text-[#212121]">
+          <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#2b5cff]" />
+          <div className="text-xs text-[#171717]">
             <p className="font-semibold">Roles map to your Squads multisig</p>
             <p className="mt-1 text-[#5c5c5c]">
               Admins are added as signers; accountants and viewers see balances
@@ -254,7 +254,7 @@ export default function TeamPage() {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md rounded-2xl bg-white p-6"
           >
-            <h2 className="text-lg font-semibold text-[#212121]">
+            <h2 className="text-lg font-semibold text-[#171717]">
               Invite a team member
             </h2>
             <p className="mt-1 text-sm text-[#5c5c5c]">
@@ -273,7 +273,7 @@ export default function TeamPage() {
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="ops@yourdistro.com"
                   disabled={inviteBusy}
-                  className="w-full rounded-xl border border-[#d3d3d3] bg-white px-4 py-3 text-sm text-[#212121] outline-none focus:border-[#34c759] focus:ring-2 focus:ring-[#34c759]/20"
+                  className="w-full rounded-xl border border-[#dedede] bg-white px-4 py-3 text-sm text-[#171717] outline-none focus:border-[#2b5cff] focus:ring-2 focus:ring-[#2b5cff]/20"
                 />
               </div>
               <div>
@@ -284,7 +284,7 @@ export default function TeamPage() {
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value as Role)}
                   disabled={inviteBusy}
-                  className="w-full rounded-xl border border-[#d3d3d3] bg-white px-4 py-3 text-sm text-[#212121] outline-none focus:border-[#34c759]"
+                  className="w-full rounded-xl border border-[#dedede] bg-white px-4 py-3 text-sm text-[#171717] outline-none focus:border-[#2b5cff]"
                 >
                   <option value="admin">Admin - co-sign settlement</option>
                   <option value="accountant">
@@ -305,14 +305,14 @@ export default function TeamPage() {
               <button
                 onClick={() => setInviteOpen(false)}
                 disabled={inviteBusy}
-                className="rounded-lg border border-[#d3d3d3] bg-white px-4 py-2 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2]"
+                className="rounded-lg border border-[#dedede] bg-white px-4 py-2 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2]"
               >
                 Cancel
               </button>
               <button
                 onClick={submitInvite}
                 disabled={inviteBusy || inviteEmail.trim().length < 3}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50"
               >
                 {inviteBusy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 Send invite

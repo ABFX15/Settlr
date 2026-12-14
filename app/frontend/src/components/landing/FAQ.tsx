@@ -42,29 +42,26 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ ...spring, delay: index * 0.05 }}
-      className="rounded-2xl border bg-white transition-colors"
-      style={{ borderColor: open ? t.green : t.hair }}
+      className="border-b"
+      style={{ borderColor: t.hair }}
     >
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-4 py-5 text-left"
       >
         <span
-          className="text-[16px] font-semibold leading-snug"
+          className="text-[16px] font-medium leading-snug"
           style={{ color: t.ink, fontFamily: t.sans }}
         >
           {q}
         </span>
         <motion.div
-          animate={{ rotate: open ? 135 : 0 }}
+          animate={{ rotate: open ? 45 : 0 }}
           transition={springFast}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border"
-          style={{
-            background: open ? t.green : "#fff",
-            borderColor: open ? t.green : t.hair,
-          }}
+          className="flex h-8 w-8 shrink-0 items-center justify-center"
         >
-          <Plus className="h-4 w-4" style={{ color: open ? "#fff" : t.bodyLight }} />
+          <Plus className="h-4 w-4" style={{ color: t.ink }} strokeWidth={1.5} />
         </motion.div>
       </button>
       <AnimatePresence initial={false}>
@@ -76,7 +73,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
             transition={{ ...spring, opacity: { duration: 0.15 } }}
           >
             <p
-              className="px-6 pb-5 pr-14 text-[15px] leading-relaxed"
+              className="max-w-[60ch] pb-6 pr-10 text-[15px] leading-relaxed"
               style={{ color: t.bodyLight }}
             >
               {a}
@@ -90,14 +87,15 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
 
 export function FAQ() {
   return (
-    <section className="bg-white py-[120px]">
-      <div className="mx-auto max-w-[820px] px-6">
+    <section className={t.sectionPy} style={{ background: t.bg }}>
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <SectionHeader
+          align="left"
           eyebrow="FAQ"
           title="Frequently asked questions"
           subtitle="Answers to the common questions about how Offbank settles, stays compliant, and keeps you in control of your funds."
         />
-        <div className="mt-14 space-y-3">
+        <div className="border-t" style={{ borderColor: t.hair }}>
           {faqs.map((faq, i) => (
             <FAQItem key={faq.q} q={faq.q} a={faq.a} index={i} />
           ))}

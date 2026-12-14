@@ -67,7 +67,7 @@ export default function WidgetPage() {
     <div className="mx-auto max-w-2xl px-6 py-20">
       <Script src="/embed.js" strategy="afterInteractive" />
 
-      <p className="text-[13px] font-semibold uppercase tracking-wide text-[#34c759]">
+      <p className="text-[13px] font-semibold uppercase tracking-wide text-[#2b5cff]">
         Checkout widget
       </p>
       <h1 className="mt-2 text-4xl font-bold tracking-tight text-[#101828]">
@@ -82,7 +82,7 @@ export default function WidgetPage() {
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <button
           onClick={tryItLive}
-          className="rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2ba048]"
+          className="rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f47d6]"
         >
           Try it live ($1 demo)
         </button>
@@ -94,14 +94,14 @@ export default function WidgetPage() {
         </button>
         <a
           href="/demo/store"
-          className="rounded-xl px-5 py-3 text-sm font-semibold text-[#34c759] transition-colors hover:bg-[#34c759]/5"
+          className="rounded-xl px-5 py-3 text-sm font-semibold text-[#2b5cff] transition-colors hover:bg-[#2b5cff]/5"
         >
           See it in a live store →
         </a>
       </div>
 
       {lastPaid && (
-        <div className="mt-4 rounded-lg border border-[#34c759]/30 bg-[#34c759]/5 px-4 py-3 text-sm text-[#027a48]">
+        <div className="mt-4 rounded-lg border border-[#2b5cff]/30 bg-[#2b5cff]/5 px-4 py-3 text-sm text-[#027a48]">
           ✓ Demo payment received - signature{" "}
           <span className="font-mono">{lastPaid.slice(0, 16)}…</span>
         </div>

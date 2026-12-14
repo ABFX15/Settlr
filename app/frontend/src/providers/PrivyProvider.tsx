@@ -40,7 +40,7 @@ export const PrivyProvider: FC<Props> = ({ children }) => {
         defaultChain: undefined,
         appearance: {
           theme: "light",
-          accentColor: "#34c759",
+          accentColor: "#2b5cff",
           logo: "/new-logo-no-bg.png",
           walletChainType: "solana-only",
           showWalletLoginFirst: false,

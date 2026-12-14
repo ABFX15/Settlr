@@ -89,18 +89,18 @@ export function BuyerTourModal() {
             <button
               onClick={close}
               aria-label="Skip tour"
-              className="absolute right-4 top-4 rounded-md p-1 text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#212121]"
+              className="absolute right-4 top-4 rounded-md p-1 text-[#8a8a8a] hover:bg-[#f2f2f2] hover:text-[#171717]"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#34c759]/10">
-              <Icon className="h-6 w-6 text-[#34c759]" />
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2b5cff]/10">
+              <Icon className="h-6 w-6 text-[#2b5cff]" />
             </div>
 
             <h2
               id="buyer-tour-title"
-              className="text-xl font-semibold text-[#212121]"
+              className="text-xl font-semibold text-[#171717]"
             >
               {current.title}
             </h2>
@@ -114,7 +114,7 @@ export function BuyerTourModal() {
                   <span
                     key={i}
                     className={`h-1.5 rounded-full transition-all ${
-                      i === step ? "w-6 bg-[#34c759]" : "w-1.5 bg-[#d3d3d3]"
+                      i === step ? "w-6 bg-[#2b5cff]" : "w-1.5 bg-[#dedede]"
                     }`}
                   />
                 ))}
@@ -124,7 +124,7 @@ export function BuyerTourModal() {
                   <button
                     type="button"
                     onClick={close}
-                    className="text-xs font-medium text-[#8a8a8a] hover:text-[#212121]"
+                    className="text-xs font-medium text-[#8a8a8a] hover:text-[#171717]"
                   >
                     Skip
                   </button>
@@ -132,7 +132,7 @@ export function BuyerTourModal() {
                 <button
                   type="button"
                   onClick={next}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#34c759] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2ba048]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b5cff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f47d6]"
                 >
                   {isLast ? "Got it" : "Next"}
                   {!isLast && <ArrowRight className="h-3.5 w-3.5" />}

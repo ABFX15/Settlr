@@ -232,7 +232,7 @@ export default function PrivacyDashboardPage() {
       <div className="max-w-3xl mx-auto p-8">
         <div className="bg-white border border-[#e5e5e5] rounded-2xl p-8 text-center">
           <Lock className="w-12 h-12 text-[#8a8a8a] mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-[#212121] mb-2">
+          <h2 className="text-2xl font-bold text-[#171717] mb-2">
             Connect wallet
           </h2>
           <p className="text-[#5c5c5c] mb-6">
@@ -240,7 +240,7 @@ export default function PrivacyDashboardPage() {
           </p>
           <button
             onClick={() => openWalletModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-[#212121] text-white font-semibold rounded-xl hover:opacity-90"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-[#171717] text-white font-semibold rounded-xl hover:opacity-90"
           >
             <LogIn className="w-5 h-5" /> Connect wallet
           </button>
@@ -257,8 +257,8 @@ export default function PrivacyDashboardPage() {
     >
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-[#212121] mb-1 flex items-center gap-2">
-          <ShieldCheck className="w-7 h-7 text-[#34c759]" />
+        <h1 className="text-2xl md:text-3xl font-bold text-[#171717] mb-1 flex items-center gap-2">
+          <ShieldCheck className="w-7 h-7 text-[#2b5cff]" />
           Private receipts
         </h1>
         <p className="text-[#5c5c5c] text-sm">
@@ -271,7 +271,7 @@ export default function PrivacyDashboardPage() {
       <div className="bg-white border border-[#e5e5e5] rounded-2xl p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-lg font-semibold text-[#212121] flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-[#171717] flex items-center gap-2">
               <KeyRound className="w-5 h-5" />
               Encryption key
             </h2>
@@ -299,7 +299,7 @@ export default function PrivacyDashboardPage() {
           <button
             onClick={handleDerive}
             disabled={deriving}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#212121] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
           >
             {deriving ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -313,7 +313,7 @@ export default function PrivacyDashboardPage() {
             <button
               onClick={handlePublish}
               disabled={publishing}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#34c759] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#2b5cff] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
             >
               {publishing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -327,7 +327,7 @@ export default function PrivacyDashboardPage() {
           <button
             onClick={refreshReceipts}
             disabled={loadingReceipts}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#f2f2f2] text-[#212121] text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#f2f2f2] text-[#171717] text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
           >
             {loadingReceipts && <Loader2 className="w-4 h-4 animate-spin" />}
             Refresh receipts
@@ -353,7 +353,7 @@ export default function PrivacyDashboardPage() {
 
       {/* Receipts list */}
       <div className="bg-white border border-[#e5e5e5] rounded-2xl p-6">
-        <h2 className="text-lg font-semibold text-[#212121] mb-4">
+        <h2 className="text-lg font-semibold text-[#171717] mb-4">
           Encrypted receipts ({receipts.length})
         </h2>
 
@@ -424,7 +424,7 @@ function KeyRow({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="flex items-center justify-between gap-3 text-xs">
       <span className="text-[#8a8a8a] uppercase tracking-wide">{label}</span>
-      <code className="font-mono text-[#212121] truncate max-w-[60%]">
+      <code className="font-mono text-[#171717] truncate max-w-[60%]">
         {value || "-"}
       </code>
     </div>
@@ -449,14 +449,14 @@ function ReceiptRow({
           <div className="flex items-center gap-2 mb-1">
             {isEncrypted ? (
               plaintext ? (
-                <Unlock className="w-4 h-4 text-[#34c759]" />
+                <Unlock className="w-4 h-4 text-[#2b5cff]" />
               ) : (
                 <Lock className="w-4 h-4 text-[#8a8a8a]" />
               )
             ) : (
               <ShieldCheck className="w-4 h-4 text-[#8a8a8a]" />
             )}
-            <span className="text-sm font-medium text-[#212121]">
+            <span className="text-sm font-medium text-[#171717]">
               {plaintext
                 ? `$${plaintext.amount.toFixed(2)} ${plaintext.currency}`
                 : isEncrypted
