@@ -1,6 +1,7 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { requireMerchantAuth } from "@/lib/merchant-auth";
 
 /**
  * PATCH /api/subscriptions/plans/[id] - Update a subscription plan
@@ -10,6 +11,10 @@ export async function PATCH(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
         const { id } = await params;
         const body = await request.json();
 
@@ -23,10 +28,13 @@ export async function PATCH(
             if (body.description !== undefined) updateData.description = body.description;
             if (body.amount !== undefined) updateData.amount = body.amount;
 
-            const { error } = await supabase
+            // Scoped to the caller's merchant: someone else's plan matches no row.
+            const { data: updated, error } = await supabase
                 .from("subscription_plans")
                 .update(updateData)
-                .eq("id", id);
+                .eq("id", id)
+                .eq("merchant_id", session.merchantId)
+                .select("id");
 
             if (error) {
                 logger.error("Supabase error:", error);
@@ -34,6 +42,9 @@ export async function PATCH(
                     { error: "Failed to update subscription plan" },
                     { status: 500 }
                 );
+            }
+            if (!updated || updated.length === 0) {
+                return NextResponse.json({ error: "Plan not found" }, { status: 404 });
             }
         }
 
@@ -55,9 +66,23 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
         const { id } = await params;
 
         if (isSupabaseConfigured()) {
+            const { data: owned } = await supabase
+                .from("subscription_plans")
+                .select("id")
+                .eq("id", id)
+                .eq("merchant_id", session.merchantId)
+                .maybeSingle();
+            if (!owned) {
+                return NextResponse.json({ error: "Plan not found" }, { status: 404 });
+            }
+
             // Check if there are active subscribers
             const { data: subscribers } = await supabase
                 .from("subscriptions")
@@ -76,7 +101,8 @@ export async function DELETE(
             const { error } = await supabase
                 .from("subscription_plans")
                 .delete()
-                .eq("id", id);
+                .eq("id", id)
+                .eq("merchant_id", session.merchantId);
 
             if (error) {
                 logger.error("Supabase error:", error);

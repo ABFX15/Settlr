@@ -1,6 +1,7 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { requireMerchantSession, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 /**
  * POST /api/auto-offramp — Trigger automatic off-ramp after a payment
@@ -287,6 +288,13 @@ export async function GET(request: NextRequest) {
             { error: "Missing wallet parameter" },
             { status: 400 },
         );
+    }
+    const session = await requireMerchantSession(request);
+    if (!session) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (!(await sessionOwnsMerchant(session, wallet))) {
+        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const events = offrampLog.filter((e) => e.merchantWallet === wallet);

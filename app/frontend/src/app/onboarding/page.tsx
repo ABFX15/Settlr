@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@/components/WalletModal";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { signInWithWallet } from "@/hooks/useWalletSession";
 import { useOnboardingStatus } from "@/hooks/useOnboardingStatus";
 import { Connection, PublicKey, Transaction } from "@solana/web3.js";
 import { SOLANA_RPC_URL } from "@/lib/constants";
@@ -87,6 +88,7 @@ function OnboardingPageInner() {
     connected,
     wallet,
     signTransaction: walletSignTransaction,
+    signMessage: walletSignMessage,
   } = useActiveWallet();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -380,19 +382,34 @@ function OnboardingPageInner() {
     setState((s) => ({ ...s, error: null }));
 
     try {
-      const response = await fetch("/api/merchants/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: state.businessName.trim(),
-          websiteUrl: state.websiteUrl || null,
-          walletAddress: state.vaultPda, // Vault PDA is the settlement address
-          webhookUrl: state.webhookUrl || null,
-          multisigPda: state.multisigPda,
-          signerWallet: publicKey, // Personal wallet for auth lookups
-          licenseNumber: state.licenseNumber || null,
-        }),
-      });
+      const submit = () =>
+        fetch("/api/merchants/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: state.businessName.trim(),
+            websiteUrl: state.websiteUrl || null,
+            walletAddress: state.vaultPda, // Vault PDA is the settlement address
+            webhookUrl: state.webhookUrl || null,
+            multisigPda: state.multisigPda,
+            signerWallet: publicKey, // Personal wallet for auth lookups
+            licenseNumber: state.licenseNumber || null,
+          }),
+        });
+
+      // Registration requires proof that you own this wallet. If there is no
+      // session yet (401), or the session is for a different wallet (403),
+      // sign a one-time message (free, not a transaction) and retry once.
+      let response = await submit();
+      if (response.status === 401 || response.status === 403) {
+        if (!walletSignMessage) {
+          throw new Error(
+            "Your wallet can't sign messages. Switch to Phantom, Solflare, or use email sign-in.",
+          );
+        }
+        await signInWithWallet(publicKey, walletSignMessage);
+        response = await submit();
+      }
 
       const data = await response.json();
 

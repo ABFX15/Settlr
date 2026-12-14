@@ -8,12 +8,17 @@
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { requireMerchantAuth } from "@/lib/merchant-auth";
 
 export async function GET(
-    _request: NextRequest,
+    request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
         const { id } = await params;
 
         if (!isSupabaseConfigured()) {
@@ -29,7 +34,7 @@ export async function GET(
             .eq("id", id)
             .single();
 
-        if (error || !sub) {
+        if (error || !sub || sub.merchant_id !== session.merchantId) {
             return NextResponse.json(
                 { error: "Subscription not found" },
                 { status: 404 }

@@ -12,6 +12,7 @@ import { logger } from "@/lib/logger";
 import { NextRequest } from "next/server";
 import { getRecentEvents } from "@/lib/pipeline";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { requireMerchantAuth, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,13 +21,19 @@ export async function GET(request: NextRequest) {
     const rateLimited = await checkRateLimit(`pipeline-stream:${getClientIp(request)}`);
     if (rateLimited) return rateLimited;
 
-    const merchantId = request.nextUrl.searchParams.get("merchant");
-    if (!merchantId) {
-        return new Response(JSON.stringify({ error: "Missing 'merchant' query parameter" }), {
-            status: 400,
+    const json = (error: string, status: number) =>
+        new Response(JSON.stringify({ error }), {
+            status,
             headers: { "Content-Type": "application/json" },
         });
+    // EventSource sends the session cookie on same-origin requests.
+    const session = await requireMerchantAuth(request);
+    if (!session) return json("Unauthorized", 401);
+    const requested = request.nextUrl.searchParams.get("merchant");
+    if (requested && !(await sessionOwnsMerchant(session, requested))) {
+        return json("Forbidden", 403);
     }
+    const merchantId = session.merchantId;
 
     const encoder = new TextEncoder();
     let closed = false;

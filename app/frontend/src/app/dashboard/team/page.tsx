@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
+import { useWalletSession } from "@/hooks/useWalletSession";
 import {
   Loader2,
   Mail,
@@ -45,6 +46,9 @@ const ROLE_LABEL: Record<Role, string> = {
 
 export default function TeamPage() {
   const { publicKey } = useActiveWallet();
+  // These API calls are authenticated by the wallet-session cookie, so wait
+  // for sign-in to finish before fetching.
+  const { status: sessionStatus } = useWalletSession();
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -58,6 +62,7 @@ export default function TeamPage() {
       setLoading(false);
       return;
     }
+    if (sessionStatus !== "ready") return;
     try {
       const res = await fetch(`/api/team?wallet=${publicKey}`);
       if (res.ok) {
@@ -67,7 +72,7 @@ export default function TeamPage() {
     } finally {
       setLoading(false);
     }
-  }, [publicKey]);
+  }, [publicKey, sessionStatus]);
 
   useEffect(() => {
     refresh();

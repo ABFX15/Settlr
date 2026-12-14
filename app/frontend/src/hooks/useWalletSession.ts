@@ -24,6 +24,39 @@ import bs58 from "bs58";
 
 type Status = "idle" | "signing" | "ready" | "error";
 
+/**
+ * One wallet sign-in round trip: fetch a nonce, sign it, verify it. On
+ * success the server has set the `offbank_session` cookie. Throws on failure.
+ * Exported for flows outside the dashboard (e.g. onboarding) that need a
+ * session for a single call.
+ */
+export async function signInWithWallet(
+    wallet: string,
+    signMessage: (message: Uint8Array) => Promise<Uint8Array>,
+): Promise<void> {
+    const nonceRes = await fetch(
+        `/api/auth/wallet/nonce?wallet=${encodeURIComponent(wallet)}`,
+        { credentials: "include" },
+    );
+    if (!nonceRes.ok) {
+        throw new Error(`Failed to fetch nonce (${nonceRes.status})`);
+    }
+    const { message } = await nonceRes.json();
+
+    const signed = await signMessage(new TextEncoder().encode(message));
+
+    const verifyRes = await fetch("/api/auth/wallet/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ wallet, signature: bs58.encode(signed) }),
+    });
+    if (!verifyRes.ok) {
+        const body = await verifyRes.json().catch(() => ({}));
+        throw new Error(body?.error || `Verify failed (${verifyRes.status})`);
+    }
+}
+
 interface WalletSessionValue {
     status: Status;
     error: string | null;
@@ -51,28 +84,7 @@ function useWalletSessionInternal(): WalletSessionValue {
         setError(null);
 
         try {
-            const nonceRes = await fetch(
-                `/api/auth/wallet/nonce?wallet=${encodeURIComponent(wallet)}`,
-                { credentials: "include" },
-            );
-            if (!nonceRes.ok) {
-                throw new Error(`Failed to fetch nonce (${nonceRes.status})`);
-            }
-            const { message } = await nonceRes.json();
-
-            const signed = await signMessage(new TextEncoder().encode(message));
-            const signatureB58 = bs58.encode(signed);
-
-            const verifyRes = await fetch("/api/auth/wallet/verify", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({ wallet, signature: signatureB58 }),
-            });
-            if (!verifyRes.ok) {
-                const body = await verifyRes.json().catch(() => ({}));
-                throw new Error(body?.error || `Verify failed (${verifyRes.status})`);
-            }
+            await signInWithWallet(wallet, signMessage);
             setStatus("ready");
         } catch (e) {
             console.error("[wallet-session] sign-in failed:", e);

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { resolveMerchantId } from "@/lib/resolve-merchant";
+import { requireMerchantAuth, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 // In-memory storage for subscription plans (fallback)
 const memoryPlans = new Map<string, SubscriptionPlan>();
@@ -95,6 +96,11 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
     try {
+        const session = await requireMerchantAuth(request);
+        if (!session) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const body = await request.json();
         const {
             merchantId: rawMerchantId,
@@ -107,14 +113,18 @@ export async function POST(request: NextRequest) {
             features = [],
         } = body;
 
-        if (!rawMerchantId || !name || !amount) {
+        const amountNum = Number(amount);
+        if (!name || typeof name !== "string" || !Number.isFinite(amountNum) || amountNum <= 0) {
             return NextResponse.json(
-                { error: "merchantId, name, and amount are required" },
+                { error: "name and a positive amount are required" },
                 { status: 400 }
             );
         }
+        if (rawMerchantId && !(await sessionOwnsMerchant(session, String(rawMerchantId)))) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
 
-        const merchantId = await resolveMerchantId(rawMerchantId);
+        const merchantId = session.merchantId;
 
         const now = new Date().toISOString();
         const plan: SubscriptionPlan = {
@@ -122,7 +132,7 @@ export async function POST(request: NextRequest) {
             merchantId,
             name,
             description,
-            amount: parseFloat(amount),
+            amount: amountNum,
             currency: "USDC",
             interval,
             intervalCount,

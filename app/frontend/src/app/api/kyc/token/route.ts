@@ -2,6 +2,7 @@ import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
 import { generateAccessToken, KYC_LEVELS, KYCLevel } from "@/lib/sumsub";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { requireMerchantSession, sessionOwnsMerchant } from "@/lib/merchant-auth";
 
 /**
  * POST /api/kyc/token
@@ -30,6 +31,20 @@ export async function POST(request: NextRequest) {
                 { error: "userId or customerId is required" },
                 { status: 400 }
             );
+        }
+
+        // A bare wallet id (no ":merchant" suffix) is a merchant's own applicant
+        // record, and `kyb` opens business verification. Both are only for the
+        // signed-in merchant; otherwise anyone could open another merchant's
+        // verification session. Checkout payers use customerId:merchantId.
+        if (kyb || typeof externalUserId !== "string" || !externalUserId.includes(":")) {
+            const session = await requireMerchantSession(request);
+            if (!session) {
+                return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+            }
+            if (!(await sessionOwnsMerchant(session, String(externalUserId)))) {
+                return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+            }
         }
 
         // Business verification (merchant verifying their own company) uses the
