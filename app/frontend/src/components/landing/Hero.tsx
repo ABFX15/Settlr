@@ -1,29 +1,21 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { t, spring } from "./shared";
-import { DashboardMock } from "./DashboardMock";
+import { PaymentGlobe } from "./PaymentGlobe";
 
 const proof = [
-  "1% flat fee",
   "Settles in under a second",
   "Non-custodial, you hold the keys",
 ];
 
 const headline = "The payment rail nobody can shut off.";
 
-/* Scrolling proof band under the hero (Optimus-style marquee). */
+/* Flat stat tiles under the stage. */
 const marqueeStats = [
   { value: "<1s", label: "settlement finality" },
-  { value: "1%", label: "flat fee, all-in" },
   { value: "190+", label: "countries you can pay" },
   { value: "0", label: "chargebacks, ever" },
   { value: "$0", label: "frozen by a bank" },
@@ -32,77 +24,25 @@ const marqueeStats = [
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
-  const mockRef = useRef<HTMLDivElement>(null);
-
-  // As the dashboard scrolls up into view, straighten it from a slight
-  // back-tilt to flat and lift it up. Gives the shot real dimension.
-  const { scrollYProgress } = useScroll({
-    target: mockRef,
-    offset: ["start end", "center center"],
-  });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [18, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-  const glowOpacity = useTransform(scrollYProgress, [0, 1], [0.5, 1]);
 
   const rise = (delay: number) =>
     reduceMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 24 },
+          initial: { opacity: 0, y: 16 },
           animate: { opacity: 1, y: 0 },
           transition: { ...spring, delay },
         };
 
   return (
-    <section className="relative overflow-hidden" style={{ backgroundColor: t.bg }}>
-      {/* colored gradient wash: white at top → soft blue → mint green lower */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "linear-gradient(180deg, #ffffff 0%, #ffffff 16%, #e7f2ff 50%, #e4f8ef 100%)",
-        }}
-      />
-      {/* soft green + teal + blue aurora blobs for life */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
-        <div
-          className="absolute -left-32 top-20 h-[460px] w-[460px] rounded-full blur-[110px]"
-          style={{ background: "radial-gradient(closest-side, rgba(52,199,89,0.36), transparent 70%)" }}
-        />
-        <div
-          className="absolute right-[-6rem] top-8 h-[460px] w-[460px] rounded-full blur-[120px]"
-          style={{ background: "radial-gradient(closest-side, rgba(0,213,184,0.34), transparent 70%)" }}
-        />
-        <div
-          className="absolute left-1/2 top-[36%] h-[400px] w-[760px] -translate-x-1/2 rounded-full blur-[120px]"
-          style={{ background: "radial-gradient(closest-side, rgba(96,165,250,0.28), transparent 70%)" }}
-        />
-      </div>
-
-      {/* faint grid backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #f0f0f2 1px, transparent 1px), linear-gradient(to bottom, #f0f0f2 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage:
-            "radial-gradient(ellipse 80% 55% at 50% 20%, #000 40%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 80% 55% at 50% 20%, #000 40%, transparent 100%)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1100px] px-6 pt-24 text-center sm:pt-28">
+    <section className="relative" style={{ backgroundColor: t.bg }}>
+      <div className="mx-auto max-w-[1100px] px-6 pb-16 pt-32 text-center sm:pb-20 sm:pt-40">
         <motion.div {...rise(0)} className="mb-7 flex justify-center">
           <Link
             href="/demo"
-            className="group inline-flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors"
+            className="group inline-flex items-center gap-2.5 whitespace-nowrap text-[10.5px] uppercase tracking-[0.12em] transition-colors sm:text-[12px] sm:tracking-[0.14em]"
             style={{ fontFamily: "var(--font-jetbrains), monospace", color: t.bodyLight }}
           >
-            <span className="h-px w-8" style={{ background: t.border }} />
             <span className="relative flex h-2 w-2 items-center justify-center">
               <span
                 className="absolute inline-flex h-2 w-2 animate-ping rounded-full opacity-70"
@@ -110,14 +50,14 @@ export function Hero() {
               />
               <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: t.green }} />
             </span>
-            <span className="transition-colors group-hover:text-[#0d0d0f]">
+            <span className="transition-colors group-hover:text-[#171717]">
               Live on Solana · instant USDC settlement
             </span>
           </Link>
         </motion.div>
 
         <h1
-          className="mx-auto max-w-[960px] text-[clamp(2.75rem,8.4vw,92px)] font-extrabold leading-[0.98] tracking-[-0.035em]"
+          className="mx-auto max-w-[820px] text-balance text-[clamp(2.5rem,6.4vw,72px)] font-normal leading-[1.04] tracking-[-0.045em]"
           style={{ fontFamily: t.sans, color: t.ink }}
         >
           {reduceMotion
@@ -139,7 +79,7 @@ export function Hero() {
 
         <motion.p
           {...rise(0.12)}
-          className="mx-auto mt-6 max-w-[560px] text-[18px] leading-[1.6] sm:text-[19px]"
+          className="mx-auto mt-6 max-w-[520px] text-pretty text-[16px] leading-[1.55] sm:text-[17px]"
           style={{ color: t.bodyLight }}
         >
           Accept, invoice, and pay out in USDC at 1%. You hold the keys, so no
@@ -148,172 +88,87 @@ export function Hero() {
 
         <motion.div
           {...rise(0.18)}
-          className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4"
         >
-          <Link
-            href="/onboarding"
-            className="group inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5"
-            style={{ background: t.green }}
-          >
+          <Link href="/onboarding" className="btn-ink group">
             Get started
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
-          <Link
-            href="/demo"
-            className="inline-flex items-center rounded-xl border px-7 py-3.5 text-[15px] font-semibold transition-all duration-200 hover:bg-[#f7f7f8]"
-            style={{ borderColor: t.hair, color: t.ink }}
-          >
+          <Link href="/demo" className="link-underline">
             Watch demo
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
-        </motion.div>
-
-        <motion.div
-          {...rise(0.24)}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-2"
-        >
-          {proof.map((item) => (
-            <span
-              key={item}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium"
-              style={{ color: t.bodyLight }}
-            >
-              <Check className="h-4 w-4" style={{ color: t.green }} strokeWidth={2.5} />
-              {item}
-            </span>
-          ))}
         </motion.div>
       </div>
 
-      {/* dashboard mock — glow + 3D tilt + browser chrome */}
-      <div
-        ref={mockRef}
-        className="relative z-10 mx-auto mt-20 max-w-[1120px] px-6"
-        style={{ perspective: 1600 }}
-      >
-        {/* green aurora glow behind the frame */}
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-6 bottom-0 z-0"
-          style={{ opacity: reduceMotion ? 1 : glowOpacity }}
-        >
-          <div
-            className="absolute left-1/2 top-1/2 h-[520px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
-            style={{
-              background:
-                "radial-gradient(closest-side, rgba(52,199,89,0.55), rgba(52,199,89,0) 70%)",
-            }}
-          />
-          <div
-            className="absolute left-[22%] top-[35%] h-[360px] w-[360px] -translate-x-1/2 rounded-full blur-[80px]"
-            style={{
-              background:
-                "radial-gradient(closest-side, rgba(0,213,184,0.45), rgba(0,213,184,0) 70%)",
-            }}
-          />
-          <div
-            className="absolute left-[80%] top-[30%] h-[320px] w-[320px] -translate-x-1/2 rounded-full blur-[80px]"
-            style={{
-              background:
-                "radial-gradient(closest-side, rgba(124,240,168,0.5), rgba(124,240,168,0) 70%)",
-            }}
-          />
-          <div
-            className="absolute left-[70%] top-[55%] h-[300px] w-[300px] -translate-x-1/2 rounded-full blur-[85px]"
-            style={{
-              background:
-                "radial-gradient(closest-side, rgba(96,165,250,0.45), rgba(96,165,250,0) 70%)",
-            }}
-          />
-        </motion.div>
-
-        <motion.div
-          className="relative z-10 origin-top"
-          style={
-            reduceMotion
-              ? undefined
-              : { rotateX, scale, transformStyle: "preserve-3d" }
-          }
-        >
-          {/* gradient ring wrapper */}
-          <div
-            className="rounded-[20px] p-[1.5px] shadow-[0_50px_120px_-30px_rgba(52,199,89,0.45),0_30px_60px_-24px_rgba(13,13,15,0.35)]"
-            style={{
-              background:
-                "linear-gradient(160deg, rgba(52,199,89,0.75), rgba(96,165,250,0.45) 50%, rgba(0,213,184,0.55))",
-            }}
-          >
-            <div className="overflow-hidden rounded-[19px] bg-white">
-              {/* browser chrome bar */}
-              <div className="flex h-10 items-center gap-2 border-b bg-[#fafafb] px-4" style={{ borderColor: t.hair }}>
-                <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-                <div className="mx-auto flex items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[11px] font-medium text-[#8a8a8a] ring-1 ring-[#ececef]">
-                  <svg viewBox="0 0 24 24" className="h-3 w-3 fill-none stroke-current" strokeWidth={2}>
-                    <rect x="5" y="11" width="14" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                  </svg>
-                  app.offbankpay.com/dashboard
-                </div>
-              </div>
-              <DashboardMock />
-            </div>
-          </div>
-
-          {/* soft reflection fading below */}
+      {/* dark stage — lit globe with payments moving across it */}
+      <motion.div {...rise(0.24)} className="mx-auto max-w-[1400px] px-3 sm:px-6">
+        <div className="relative h-[560px] overflow-hidden rounded-[6px] bg-[#0e0e0e] sm:h-[680px]">
+          {/* soft blue light from below, behind the globe */}
           <div
             aria-hidden
-            className="pointer-events-none mx-auto mt-1 h-24 w-[92%] rounded-b-[40px] opacity-40 blur-md"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(52,199,89,0.18), transparent)",
+                "radial-gradient(ellipse 60% 70% at 50% 100%, rgba(43, 92, 255, 0.22), transparent 70%)",
             }}
           />
-        </motion.div>
-      </div>
+          <div className="absolute inset-x-0 top-[210px] sm:top-[190px]">
+            <PaymentGlobe />
+          </div>
+          {/* fade the globe out toward the stage floor */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
+            style={{ background: "linear-gradient(to top, #0e0e0e 10%, transparent)" }}
+          />
 
-      {/* scrolling proof band — Optimus-style marquee of key metrics */}
-      <div
-        className="relative z-10 mt-20 overflow-hidden border-y"
-        style={{ borderColor: t.hair }}
-      >
-        {/* edge fades so the strip melts into the page */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24"
-          style={{ background: "linear-gradient(to right, #ffffff, transparent)" }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24"
-          style={{ background: "linear-gradient(to left, #ffffff, transparent)" }}
-        />
-        <div className={`flex w-max${reduceMotion ? "" : " marquee-track"}`}>
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex shrink-0" aria-hidden={dup === 1}>
-              {marqueeStats.map((s) => (
-                <div
-                  key={`${dup}-${s.label}`}
-                  className="flex items-baseline gap-2.5 whitespace-nowrap px-8 py-5"
-                >
-                  <span
-                    className="text-[26px] font-extrabold tracking-[-0.02em]"
-                    style={{ color: t.ink }}
-                  >
-                    {s.value}
-                  </span>
-                  <span
-                    className="text-[12px] uppercase tracking-[0.12em]"
-                    style={{ fontFamily: "var(--font-jetbrains), monospace", color: t.bodyLight }}
-                  >
-                    {s.label}
-                  </span>
-                  <span className="ml-4 h-1 w-1 rounded-full" style={{ background: t.green }} />
-                </div>
-              ))}
-            </div>
-          ))}
+          <div className="relative z-10 px-6 pt-14 text-center sm:pt-20">
+            <h2
+              className="mx-auto max-w-[620px] text-balance text-[32px] font-normal leading-[1.08] tracking-[-0.035em] sm:text-[48px]"
+              style={{ color: "#ffffff", fontFamily: t.sans }}
+            >
+              Money that moves like the internet does.
+            </h2>
+            <p className="mx-auto mt-4 max-w-[440px] text-pretty text-[15px] leading-[1.6] text-[#b5b5b5]">
+              Pay and get paid across 190+ countries. Every transfer settles
+              on-chain in under a second, day or night.
+            </p>
+          </div>
+
+          <div className="absolute inset-x-0 bottom-6 z-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 px-6">
+            {proof.map((item) => (
+              <span
+                key={item}
+                className="inline-flex items-center gap-1.5 text-[13px] text-white/70"
+              >
+                <Check className="h-3.5 w-3.5 text-[#5c85ff]" strokeWidth={2.5} />
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
+      </motion.div>
+
+      {/* stat tiles */}
+      <div className="mx-auto mt-3 grid max-w-[1400px] grid-cols-2 gap-3 px-3 sm:px-6 md:grid-cols-5">
+        {marqueeStats.map((s) => (
+          <div
+            key={s.label}
+            className="flex min-h-[148px] flex-col justify-between rounded-[6px] p-5"
+            style={{ background: t.cardBg }}
+          >
+            <span
+              className="text-[34px] font-normal leading-none tracking-[-0.04em] tabular-nums"
+              style={{ color: t.ink }}
+            >
+              {s.value}
+            </span>
+            <span className="text-[13px] leading-snug" style={{ color: t.bodyLight }}>
+              {s.label.charAt(0).toUpperCase() + s.label.slice(1)}
+            </span>
+          </div>
+        ))}
       </div>
 
       <p className="sr-only">

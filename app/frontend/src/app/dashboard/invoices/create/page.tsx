@@ -224,17 +224,17 @@ export default function CreateInvoicePage() {
     )}`;
     return (
       <div className="mx-auto max-w-lg space-y-6 py-12 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#34c759]/10">
-          <Check className="h-8 w-8 text-[#34c759]" />
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#2b5cff]/10">
+          <Check className="h-8 w-8 text-[#2b5cff]" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-[#212121]">Invoice Sent</h1>
+          <h1 className="text-2xl font-bold text-[#171717]">Invoice Sent</h1>
           <p className="mt-2 text-sm text-[#8a8a8a]">
-            <span className="font-mono font-medium text-[#212121]">
+            <span className="font-mono font-medium text-[#171717]">
               {createdInvoice.invoiceNumber}
             </span>{" "}
             for{" "}
-            <span className="font-mono font-semibold text-[#34c759]">
+            <span className="font-mono font-semibold text-[#2b5cff]">
               $
               {createdInvoice.total.toLocaleString("en-US", {
                 minimumFractionDigits: 2,
@@ -245,14 +245,14 @@ export default function CreateInvoicePage() {
         </div>
 
         {/* Blink URL */}
-        <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-6 text-left">
+        <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-6 text-left">
           <div className="mb-3 flex items-center gap-2">
-            <Link2 className="h-4 w-4 text-[#34c759]" />
+            <Link2 className="h-4 w-4 text-[#2b5cff]" />
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#5c5c5c]">
               Pay Link (Blink)
             </h2>
           </div>
-          <div className="flex items-center gap-2 rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] p-3">
+          <div className="flex items-center gap-2 rounded-lg border border-[#dedede] bg-[#f2f2f2] p-3">
             <code className="flex-1 truncate text-xs text-[#5c5c5c]">
               {createdInvoice.blinkUrl}
             </code>
@@ -261,7 +261,7 @@ export default function CreateInvoicePage() {
               aria-label={
                 copiedField === "blink" ? "Blink URL copied" : "Copy Blink URL"
               }
-              className="shrink-0 rounded-lg p-2 text-[#34c759] hover:bg-[#34c759]/10 transition-colors"
+              className="shrink-0 rounded-lg p-2 text-[#2b5cff] hover:bg-[#2b5cff]/10 transition-colors"
             >
               {copiedField === "blink" ? (
                 <Check className="h-4 w-4" />
@@ -274,7 +274,7 @@ export default function CreateInvoicePage() {
             <p className="mb-2 text-xs font-medium text-[#5c5c5c]">
               For Twitter / X unfurl:
             </p>
-            <div className="flex items-center gap-2 rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] p-3">
+            <div className="flex items-center gap-2 rounded-lg border border-[#dedede] bg-[#f2f2f2] p-3">
               <code className="flex-1 truncate text-xs text-[#5c5c5c]">
                 {dialtoUrl}
               </code>
@@ -285,7 +285,7 @@ export default function CreateInvoicePage() {
                     ? "Dialto URL copied"
                     : "Copy Dialto URL"
                 }
-                className="shrink-0 rounded-lg p-2 text-[#34c759] hover:bg-[#34c759]/10 transition-colors"
+                className="shrink-0 rounded-lg p-2 text-[#2b5cff] hover:bg-[#2b5cff]/10 transition-colors"
               >
                 {copiedField === "dialto" ? (
                   <Check className="h-4 w-4" />
@@ -298,14 +298,14 @@ export default function CreateInvoicePage() {
         </div>
 
         {/* Invoice Link */}
-        <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-6 text-left">
+        <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-6 text-left">
           <div className="mb-3 flex items-center gap-2">
-            <FileText className="h-4 w-4 text-[#34c759]" />
+            <FileText className="h-4 w-4 text-[#2b5cff]" />
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#5c5c5c]">
               Invoice Link
             </h2>
           </div>
-          <div className="flex items-center gap-2 rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] p-3">
+          <div className="flex items-center gap-2 rounded-lg border border-[#dedede] bg-[#f2f2f2] p-3">
             <code className="flex-1 truncate text-xs text-[#5c5c5c]">
               {createdInvoice.invoiceUrl}
             </code>
@@ -318,7 +318,7 @@ export default function CreateInvoicePage() {
                   ? "Invoice link copied"
                   : "Copy invoice link"
               }
-              className="shrink-0 rounded-lg p-2 text-[#34c759] hover:bg-[#34c759]/10 transition-colors"
+              className="shrink-0 rounded-lg p-2 text-[#2b5cff] hover:bg-[#2b5cff]/10 transition-colors"
             >
               {copiedField === "invoice" ? (
                 <Check className="h-4 w-4" />
@@ -331,7 +331,7 @@ export default function CreateInvoicePage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open invoice in new tab"
-              className="shrink-0 rounded-lg p-2 text-[#34c759] hover:bg-[#34c759]/10 transition-colors"
+              className="shrink-0 rounded-lg p-2 text-[#2b5cff] hover:bg-[#2b5cff]/10 transition-colors"
             >
               <ExternalLink className="h-4 w-4" />
             </a>
@@ -341,7 +341,7 @@ export default function CreateInvoicePage() {
         <div className="flex items-center justify-center gap-4 pt-2">
           <Link
             href="/dashboard/invoices"
-            className="rounded-lg border border-[#d3d3d3] px-5 py-2.5 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors"
+            className="rounded-lg border border-[#dedede] px-5 py-2.5 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors"
           >
             View All Invoices
           </Link>
@@ -358,7 +358,7 @@ export default function CreateInvoicePage() {
               setMemo("");
               setInvoiceNumber("");
             }}
-            className="rounded-lg bg-[#34c759] px-6 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+            className="rounded-lg bg-[#2b5cff] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
           >
             Create Another
           </button>
@@ -372,10 +372,10 @@ export default function CreateInvoicePage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <span className="text-[11px] text-[#34c759] uppercase tracking-[0.15em] font-semibold">
+          <span className="text-[11px] text-[#2b5cff] uppercase tracking-[0.15em] font-semibold">
             New Transaction
           </span>
-          <h1 className="text-3xl font-bold text-[#212121] tracking-tight mt-1">
+          <h1 className="text-3xl font-bold text-[#171717] tracking-tight mt-1">
             Create Invoice
           </h1>
         </div>
@@ -398,9 +398,9 @@ export default function CreateInvoicePage() {
         {/* Left Column - Form */}
         <div className="lg:col-span-2 space-y-6">
           {/* Recipient Information */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <div className="mb-5 flex items-center gap-2">
-              <User className="h-4 w-4 text-[#34c759]" />
+              <User className="h-4 w-4 text-[#2b5cff]" />
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
                 Recipient Information
               </h2>
@@ -415,7 +415,7 @@ export default function CreateInvoicePage() {
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
                   placeholder="e.g. Ether Distribution Ltd"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none transition-colors focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none transition-colors focus:border-[#2b5cff]/50"
                 />
               </div>
               <div>
@@ -427,7 +427,7 @@ export default function CreateInvoicePage() {
                   value={buyerEmail}
                   onChange={(e) => setBuyerEmail(e.target.value)}
                   placeholder="billing@retailer.io"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none transition-colors focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none transition-colors focus:border-[#2b5cff]/50"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -440,7 +440,7 @@ export default function CreateInvoicePage() {
                     value={buyerWallet}
                     onChange={(e) => setBuyerWallet(e.target.value)}
                     placeholder="So1ana..."
-                    className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 pr-10 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none transition-colors focus:border-[#34c759]/50 font-mono"
+                    className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 pr-10 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none transition-colors focus:border-[#2b5cff]/50 font-mono"
                   />
                   <QrCode className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8a8a8a]" />
                 </div>
@@ -449,17 +449,17 @@ export default function CreateInvoicePage() {
           </div>
 
           {/* Product Details */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#34c759]" />
+                <FileText className="h-4 w-4 text-[#2b5cff]" />
                 <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
                   Product Details
                 </h2>
               </div>
               <button
                 onClick={addLineItem}
-                className="text-[11px] font-semibold text-[#34c759] hover:text-[#2ba048] transition-colors flex items-center gap-1"
+                className="text-[11px] font-semibold text-[#2b5cff] hover:text-[#1f47d6] transition-colors flex items-center gap-1"
               >
                 + Add Item
               </button>
@@ -484,7 +484,7 @@ export default function CreateInvoicePage() {
                         updateLineItem(i, "description", e.target.value)
                       }
                       placeholder="Product or service description"
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-2">
@@ -499,7 +499,7 @@ export default function CreateInvoicePage() {
                         )
                       }
                       min={1}
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#212121] outline-none focus:border-[#34c759]/50"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#171717] outline-none focus:border-[#2b5cff]/50"
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-3">
@@ -516,7 +516,7 @@ export default function CreateInvoicePage() {
                       min={0}
                       step={0.01}
                       placeholder="0.00"
-                      className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+                      className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2.5 text-center text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-2 flex items-center justify-end">
@@ -534,9 +534,9 @@ export default function CreateInvoicePage() {
           </div>
 
           {/* Settlement Options */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <div className="mb-5 flex items-center gap-2">
-              <DollarSign className="h-4 w-4 text-[#34c759]" />
+              <DollarSign className="h-4 w-4 text-[#2b5cff]" />
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
                 Settlement Options
               </h2>
@@ -549,7 +549,7 @@ export default function CreateInvoicePage() {
                 <select
                   value={requestedAsset}
                   onChange={(e) => setRequestedAsset(e.target.value)}
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] outline-none appearance-none cursor-pointer focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] outline-none appearance-none cursor-pointer focus:border-[#2b5cff]/50"
                 >
                   {ASSET_OPTIONS.map((a) => (
                     <option key={a} value={a}>
@@ -565,7 +565,7 @@ export default function CreateInvoicePage() {
                 <select
                   value={terms}
                   onChange={(e) => setTerms(e.target.value)}
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] outline-none appearance-none cursor-pointer focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] outline-none appearance-none cursor-pointer focus:border-[#2b5cff]/50"
                 >
                   {TERMS_OPTIONS.map((t) => (
                     <option key={t} value={t}>
@@ -586,7 +586,7 @@ export default function CreateInvoicePage() {
                   value={taxRate}
                   onChange={(e) => setTaxRate(e.target.value)}
                   placeholder="0"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] outline-none focus:border-[#2b5cff]/50"
                 />
                 <div className="mt-1 text-[10px] text-[#8a8a8a]">
                   Optional. Applied to subtotal. Tracked for reporting.
@@ -601,7 +601,7 @@ export default function CreateInvoicePage() {
                   value={memo}
                   onChange={(e) => setMemo(e.target.value)}
                   placeholder="Internal reference, PO number, etc."
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#212121] outline-none focus:border-[#34c759]/50"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#171717] outline-none focus:border-[#2b5cff]/50"
                 />
               </div>
             </div>
@@ -610,7 +610,7 @@ export default function CreateInvoicePage() {
 
         {/* Right Column - Invoice Summary */}
         <div className="space-y-4">
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6 sticky top-20">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6 sticky top-20">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#5c5c5c] mb-5">
               Invoice Summary
             </h3>
@@ -618,7 +618,7 @@ export default function CreateInvoicePage() {
             <div className="space-y-3">
               <div className="flex justify-between text-sm">
                 <span className="text-[#8a8a8a]">Subtotal</span>
-                <span className="text-[#212121] font-mono">
+                <span className="text-[#171717] font-mono">
                   $
                   {subtotal.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -627,7 +627,7 @@ export default function CreateInvoicePage() {
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-[#8a8a8a]">Solana Network Fee</span>
-                <span className="text-[#34c759] font-mono">
+                <span className="text-[#2b5cff] font-mono">
                   {subtotal > 0 ? "~$0.001" : "$0.00"}
                 </span>
               </div>
@@ -643,19 +643,19 @@ export default function CreateInvoicePage() {
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-[#8a8a8a]">Tax ({taxRate || "0"}%)</span>
-                <span className="text-[#212121] font-mono">
+                <span className="text-[#171717] font-mono">
                   ${tax.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="border-t border-[#d3d3d3] pt-3">
+              <div className="border-t border-[#dedede] pt-3">
                 <div className="flex justify-between items-center">
                   <span className="text-[10px] text-[#5c5c5c] uppercase tracking-wider">
                     Total Due
                   </span>
                 </div>
                 <div className="text-right mt-1">
-                  <span className="text-3xl font-bold text-[#34c759]">
+                  <span className="text-3xl font-bold text-[#2b5cff]">
                     $
                     {total.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
@@ -677,7 +677,7 @@ export default function CreateInvoicePage() {
               <button
                 onClick={() => handleSubmit(true)}
                 disabled={saving}
-                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#34c759] px-5 py-3 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-3 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors disabled:opacity-50"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -689,7 +689,7 @@ export default function CreateInvoicePage() {
               <button
                 onClick={() => handleSubmit(false)}
                 disabled={saving}
-                className="w-full flex items-center justify-center gap-2 rounded-lg border border-[#d3d3d3] px-5 py-3 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-[#dedede] px-5 py-3 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
               >
                 <Eye className="h-4 w-4" />
                 Preview PDF
@@ -700,7 +700,7 @@ export default function CreateInvoicePage() {
             </div>
 
             {/* Trust note */}
-            <div className="mt-4 rounded-lg bg-[#f2f2f2] border border-[#d3d3d3] p-3">
+            <div className="mt-4 rounded-lg bg-[#f2f2f2] border border-[#dedede] p-3">
               <p className="text-[11px] text-[#8a8a8a] italic leading-relaxed">
                 Invoices generated by Offbank are cryptographically signed.
                 Payments are settled directly via smart contract to ensure
@@ -712,10 +712,10 @@ export default function CreateInvoicePage() {
       </div>
 
       {/* Wholesale Tip */}
-      <div className="rounded-xl bg-[#34c759]/5 border border-[#34c759]/10 p-5">
+      <div className="rounded-xl bg-[#2b5cff]/5 border border-[#2b5cff]/10 p-5">
         <div className="flex items-start gap-3">
           <div>
-            <span className="text-[11px] font-bold text-[#34c759] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#2b5cff] uppercase tracking-wider">
               Wholesale Tip
             </span>
             <p className="text-sm text-[#8a8a8a] mt-1 leading-relaxed">

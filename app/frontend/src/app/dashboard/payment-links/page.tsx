@@ -45,7 +45,7 @@ function CopyButton({ text, label }: { text: string; label?: string }) {
       className="inline-flex items-center gap-1.5 rounded-lg border border-[#d0d5dd] px-3 py-2 text-sm font-medium text-[#344054] transition-colors hover:bg-[#f9fafb]"
     >
       {copied ? (
-        <Check className="h-4 w-4 text-[#34c759]" />
+        <Check className="h-4 w-4 text-[#2b5cff]" />
       ) : (
         <Copy className="h-4 w-4" />
       )}
@@ -154,8 +154,8 @@ export default function PaymentLinksPage() {
   if (!connected || !publicKey) {
     return (
       <div className="mx-auto max-w-md py-24 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#34c759]/10">
-          <Link2 className="h-7 w-7 text-[#34c759]" />
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2b5cff]/10">
+          <Link2 className="h-7 w-7 text-[#2b5cff]" />
         </div>
         <h1 className="mt-5 text-2xl font-bold tracking-tight text-[#101828]">
           Payment Links
@@ -165,7 +165,7 @@ export default function PaymentLinksPage() {
         </p>
         <button
           onClick={() => openWalletModal(true)}
-          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2ba048]"
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1f47d6]"
         >
           <Wallet className="h-4 w-4" />
           Connect wallet
@@ -196,7 +196,7 @@ export default function PaymentLinksPage() {
               value={storeName}
               onChange={(e) => setStoreName(e.target.value)}
               placeholder="Your business name"
-              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
             />
           </div>
           <div>
@@ -209,7 +209,7 @@ export default function PaymentLinksPage() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="49.99"
-              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
             />
           </div>
           <div>
@@ -220,7 +220,7 @@ export default function PaymentLinksPage() {
               value={order}
               onChange={(e) => setOrder(e.target.value)}
               placeholder="INV-1023"
-              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
             />
           </div>
         </div>
@@ -236,14 +236,14 @@ export default function PaymentLinksPage() {
             value={webhook}
             onChange={(e) => setWebhook(e.target.value)}
             placeholder="https://yoursite.com/hooks/offbank"
-            className="mt-2 w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+            className="mt-2 w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
           />
         )}
 
         <button
           onClick={generate}
           disabled={!amount || parseFloat(amount) <= 0}
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2ba048] disabled:opacity-50"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f47d6] disabled:opacity-50"
         >
           <Link2 className="h-4 w-4" />
           Generate link
@@ -252,7 +252,7 @@ export default function PaymentLinksPage() {
 
       {/* Result */}
       {generated && (
-        <div className="mt-5 rounded-2xl border border-[#34c759]/30 bg-white p-6">
+        <div className="mt-5 rounded-2xl border border-[#2b5cff]/30 bg-white p-6">
           <p className="text-sm font-semibold text-[#101828]">
             {fmtUSD(generated.amount)} · {generated.name}
             {generated.order ? ` · ${generated.order}` : ""}
@@ -296,7 +296,7 @@ export default function PaymentLinksPage() {
                   href={generated.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#34c759] px-3 py-2 text-sm font-medium text-white hover:bg-[#2ba048]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b5cff] px-3 py-2 text-sm font-medium text-white hover:bg-[#1f47d6]"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Open

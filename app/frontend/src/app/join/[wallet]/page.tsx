@@ -53,8 +53,8 @@ export default function JoinAffiliatePage() {
       <div className="w-full max-w-[440px]">
         {status === "done" ? (
           <div className="rounded-2xl border border-[#eaecf0] bg-white p-8 text-center shadow-sm">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#34c759]/12">
-              <CheckCircle2 className="h-7 w-7 text-[#34c759]" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#2b5cff]/12">
+              <CheckCircle2 className="h-7 w-7 text-[#2b5cff]" />
             </div>
             <h1 className="mt-5 text-[22px] font-bold tracking-tight text-[#0d0d0f]">
               You&apos;re all set
@@ -67,7 +67,7 @@ export default function JoinAffiliatePage() {
           </div>
         ) : (
           <div className="rounded-2xl border border-[#eaecf0] bg-white p-8 shadow-sm">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#34c759]">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#2b5cff]">
               Get paid in USDC
             </p>
             <h1 className="mt-2 text-[24px] font-bold leading-tight tracking-tight text-[#0d0d0f]">
@@ -83,21 +83,21 @@ export default function JoinAffiliatePage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your name or company"
-                className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+                className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
               />
               <input
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="you@email.com"
-                className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+                className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
               />
               <div>
                 <input
                   value={form.payoutWallet}
                   onChange={(e) => setForm({ ...form, payoutWallet: e.target.value })}
                   placeholder="Solana wallet address (optional)"
-                  className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+                  className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
                 />
                 <p className="mt-1.5 text-[12px] text-[#98a2b3]">
                   No wallet? Leave this blank — you can claim by email later.
@@ -112,7 +112,7 @@ export default function JoinAffiliatePage() {
             <button
               onClick={submit}
               disabled={status === "saving"}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#34c759] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2ba048] disabled:opacity-60"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2b5cff] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f47d6] disabled:opacity-60"
             >
               {status === "saving" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -122,13 +122,13 @@ export default function JoinAffiliatePage() {
 
             <div className="mt-6 flex items-center justify-center gap-5 text-[12px] text-[#98a2b3]">
               <span className="inline-flex items-center gap-1.5">
-                <Zap className="h-3.5 w-3.5 text-[#34c759]" /> Instant
+                <Zap className="h-3.5 w-3.5 text-[#2b5cff]" /> Instant
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#34c759]" /> Non-custodial
+                <ShieldCheck className="h-3.5 w-3.5 text-[#2b5cff]" /> Non-custodial
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Wallet className="h-3.5 w-3.5 text-[#34c759]" /> No fees to you
+                <Wallet className="h-3.5 w-3.5 text-[#2b5cff]" /> No fees to you
               </span>
             </div>
           </div>

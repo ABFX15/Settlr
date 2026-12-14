@@ -21,13 +21,13 @@ import { Footer } from "@/components/ui/Footer";
 
 /* ─── Palette ─── */
 const CREAM = "#FFFFFF";
-const NAVY = "#212121";
+const NAVY = "#171717";
 const SLATE = "#5c5c5c";
 const MUTED = "#8a8a8a";
-const GREEN = "#34c759";
-const ACCENT_LIGHT = "#2ba048";
+const GREEN = "#2b5cff";
+const ACCENT_LIGHT = "#1f47d6";
 const TOPO = "#E8E4DA";
-const CARD_BORDER = "#d3d3d3";
+const CARD_BORDER = "#dedede";
 
 /* ─── Animation variants ─── */
 const fadeUp = {
@@ -236,7 +236,7 @@ export default function StripeConnectComparison() {
                 className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:shadow-xl"
                 style={{
                   background:
-                    "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
+                    "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                 }}
               >
                 Start Sending - Free
@@ -595,7 +595,7 @@ export default function StripeConnectComparison() {
                 className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:shadow-xl"
                 style={{
                   background:
-                    "linear-gradient(135deg, #34c759 0%, #2ba048 100%)",
+                    "linear-gradient(135deg, #2b5cff 0%, #1f47d6 100%)",
                 }}
               >
                 Get Early Access

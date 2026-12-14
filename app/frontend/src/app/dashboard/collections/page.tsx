@@ -115,9 +115,9 @@ const TYPE_LABELS: Record<
 
 const STATUS_ICONS: Record<string, { icon: typeof Send; color: string }> = {
   scheduled: { icon: Clock, color: "text-[#8a8a8a]" },
-  sent: { icon: CheckCircle2, color: "text-[#34c759]" },
+  sent: { icon: CheckCircle2, color: "text-[#2b5cff]" },
   failed: { icon: XCircle, color: "text-[#e74c3c]" },
-  skipped: { icon: Ban, color: "text-[#d3d3d3]" },
+  skipped: { icon: Ban, color: "text-[#dedede]" },
 };
 
 type Tab = "overview" | "overdue" | "reminders";
@@ -216,7 +216,7 @@ export default function CollectionsPage() {
         </p>
         <button
           onClick={() => setVisible(true)}
-          className="rounded-lg bg-[#34c759] px-6 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+          className="rounded-lg bg-[#2b5cff] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
         >
           Connect Wallet
         </button>
@@ -233,10 +233,10 @@ export default function CollectionsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <span className="text-[11px] text-[#34c759] uppercase tracking-[0.15em] font-semibold">
+          <span className="text-[11px] text-[#2b5cff] uppercase tracking-[0.15em] font-semibold">
             Accounts Receivable
           </span>
-          <h1 className="text-3xl font-bold text-[#212121] tracking-tight mt-1">
+          <h1 className="text-3xl font-bold text-[#171717] tracking-tight mt-1">
             Collections
           </h1>
           <p className="text-sm text-[#8a8a8a] mt-1">
@@ -248,7 +248,7 @@ export default function CollectionsPage() {
           <button
             onClick={fetchData}
             disabled={loading}
-            className="flex items-center gap-2 rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#8a8a8a] hover:text-[#212121] hover:border-[#8a8a8a] transition-colors"
+            className="flex items-center gap-2 rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm text-[#8a8a8a] hover:text-[#171717] hover:border-[#8a8a8a] transition-colors"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -256,7 +256,7 @@ export default function CollectionsPage() {
           <button
             onClick={handleSendReminders}
             disabled={sending || scheduledCount === 0}
-            className="flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             {sending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -270,10 +270,10 @@ export default function CollectionsPage() {
 
       {/* Send result toast */}
       {sendResult && (
-        <div className="rounded-xl border border-[#34c759]/20 bg-[#34c759]/5 px-5 py-3 flex items-center justify-between">
+        <div className="rounded-xl border border-[#2b5cff]/20 bg-[#2b5cff]/5 px-5 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-5 w-5 text-[#34c759]" />
-            <span className="text-sm text-[#212121]">
+            <CheckCircle2 className="h-5 w-5 text-[#2b5cff]" />
+            <span className="text-sm text-[#171717]">
               <strong>{sendResult.sent}</strong> reminder
               {sendResult.sent !== 1 ? "s" : ""} sent
               {sendResult.skipped > 0 && (
@@ -292,7 +292,7 @@ export default function CollectionsPage() {
           </div>
           <button
             onClick={() => setSendResult(null)}
-            className="text-[#8a8a8a] hover:text-[#212121]"
+            className="text-[#8a8a8a] hover:text-[#171717]"
           >
             <XCircle className="h-4 w-4" />
           </button>
@@ -300,7 +300,7 @@ export default function CollectionsPage() {
       )}
 
       {/* Tab bar */}
-      <div className="flex rounded-lg bg-[#ffffff] border border-[#d3d3d3] p-1">
+      <div className="flex rounded-lg bg-[#ffffff] border border-[#dedede] p-1">
         {[
           { id: "overview" as Tab, label: "Overview", icon: TrendingUp },
           {
@@ -319,8 +319,8 @@ export default function CollectionsPage() {
             onClick={() => setTab(t.id)}
             className={`flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
               tab === t.id
-                ? "bg-[#34c759]/10 text-[#34c759] border border-[#34c759]/20"
-                : "text-[#5c5c5c] hover:text-[#212121] border border-transparent"
+                ? "bg-[#2b5cff]/10 text-[#2b5cff] border border-[#2b5cff]/20"
+                : "text-[#5c5c5c] hover:text-[#171717] border border-transparent"
             }`}
           >
             <t.icon className="h-3.5 w-3.5" />
@@ -331,7 +331,7 @@ export default function CollectionsPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-6 w-6 animate-spin text-[#34c759]" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#2b5cff]" />
         </div>
       ) : (
         <>
@@ -357,13 +357,13 @@ export default function CollectionsPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#ffffff] border border-[#34c759]/10 p-5">
+                <div className="rounded-xl bg-[#ffffff] border border-[#2b5cff]/10 p-5">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34c759]/10">
-                      <DollarSign className="h-4 w-4 text-[#34c759]" />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+                      <DollarSign className="h-4 w-4 text-[#2b5cff]" />
                     </div>
                   </div>
-                  <div className="text-3xl font-bold text-[#34c759] font-mono">
+                  <div className="text-3xl font-bold text-[#2b5cff] font-mono">
                     ${fmt(stats.collectedAmount)}
                   </div>
                   <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
@@ -375,13 +375,13 @@ export default function CollectionsPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5">
+                <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7086f2]/10">
                       <Send className="h-4 w-4 text-[#7086f2]" />
                     </div>
                   </div>
-                  <div className="text-3xl font-bold text-[#212121] font-mono">
+                  <div className="text-3xl font-bold text-[#171717] font-mono">
                     {stats.sent}
                   </div>
                   <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
@@ -392,13 +392,13 @@ export default function CollectionsPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5">
+                <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10">
                       <Timer className="h-4 w-4 text-purple-400" />
                     </div>
                   </div>
-                  <div className="text-3xl font-bold text-[#212121] font-mono">
+                  <div className="text-3xl font-bold text-[#171717] font-mono">
                     {stats.avgDaysToCollect}
                     <span className="text-sm text-[#5c5c5c] ml-0.5">d</span>
                   </div>
@@ -414,11 +414,11 @@ export default function CollectionsPage() {
               {/* Two columns: Due Soon + Recent Activity */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Due Soon */}
-                <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3]">
-                  <div className="flex items-center justify-between px-5 py-4 border-b border-[#d3d3d3]">
+                <div className="rounded-xl bg-[#ffffff] border border-[#dedede]">
+                  <div className="flex items-center justify-between px-5 py-4 border-b border-[#dedede]">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-[#d29500]" />
-                      <span className="text-sm font-semibold text-[#212121]">
+                      <span className="text-sm font-semibold text-[#171717]">
                         Due Soon
                       </span>
                       {dueSoon.length > 0 && (
@@ -428,7 +428,7 @@ export default function CollectionsPage() {
                       )}
                     </div>
                   </div>
-                  <div className="divide-y divide-[#d3d3d3]">
+                  <div className="divide-y divide-[#dedede]">
                     {dueSoon.length === 0 ? (
                       <div className="px-5 py-8 text-center text-[#8a8a8a] text-sm">
                         No invoices due in the next 3 days
@@ -441,7 +441,7 @@ export default function CollectionsPage() {
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-mono text-[#212121]">
+                              <span className="text-xs font-mono text-[#171717]">
                                 {inv.invoiceNumber}
                               </span>
                               <span className="rounded-full bg-[#d29500]/10 border border-[#d29500]/20 px-2 py-0.5 text-[9px] font-bold text-[#d29500] uppercase">
@@ -455,13 +455,13 @@ export default function CollectionsPage() {
                             </div>
                           </div>
                           <div className="flex items-center gap-3">
-                            <span className="text-sm font-mono text-[#212121]">
+                            <span className="text-sm font-mono text-[#171717]">
                               ${fmt(inv.total)}
                             </span>
                             <button
                               onClick={() => handleSchedule(inv.id)}
                               disabled={scheduling === inv.id}
-                              className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-1.5 text-[10px] font-semibold text-[#8a8a8a] hover:text-[#34c759] hover:border-[#34c759]/30 transition-colors"
+                              className="rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-1.5 text-[10px] font-semibold text-[#8a8a8a] hover:text-[#2b5cff] hover:border-[#2b5cff]/30 transition-colors"
                             >
                               {scheduling === inv.id ? (
                                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -477,11 +477,11 @@ export default function CollectionsPage() {
                 </div>
 
                 {/* Reminder Pipeline */}
-                <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3]">
-                  <div className="flex items-center justify-between px-5 py-4 border-b border-[#d3d3d3]">
+                <div className="rounded-xl bg-[#ffffff] border border-[#dedede]">
+                  <div className="flex items-center justify-between px-5 py-4 border-b border-[#dedede]">
                     <div className="flex items-center gap-2">
                       <Mail className="h-4 w-4 text-[#7086f2]" />
-                      <span className="text-sm font-semibold text-[#212121]">
+                      <span className="text-sm font-semibold text-[#171717]">
                         Reminder Pipeline
                       </span>
                     </div>
@@ -538,7 +538,7 @@ export default function CollectionsPage() {
                           </div>
                           <div className="flex-1 flex items-center justify-between">
                             <div>
-                              <div className="text-xs font-semibold text-[#212121]">
+                              <div className="text-xs font-semibold text-[#171717]">
                                 {step.label}
                               </div>
                               <div className="text-[10px] text-[#8a8a8a]">
@@ -563,11 +563,11 @@ export default function CollectionsPage() {
 
           {/* ════ OVERDUE TAB ════ */}
           {tab === "overdue" && (
-            <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] overflow-hidden">
+            <div className="rounded-xl bg-[#ffffff] border border-[#dedede] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[#d3d3d3] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
+                    <tr className="border-b border-[#dedede] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
                       <th className="px-4 py-3 text-left font-semibold">
                         Invoice
                       </th>
@@ -591,14 +591,14 @@ export default function CollectionsPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#d3d3d3]">
+                  <tbody className="divide-y divide-[#dedede]">
                     {overdueInvoices.length === 0 ? (
                       <tr>
                         <td
                           colSpan={7}
                           className="px-4 py-12 text-center text-[#8a8a8a]"
                         >
-                          <CheckCircle2 className="h-8 w-8 mx-auto text-[#34c759] mb-2" />
+                          <CheckCircle2 className="h-8 w-8 mx-auto text-[#2b5cff] mb-2" />
                           No overdue invoices - all caught up!
                         </td>
                       </tr>
@@ -620,20 +620,20 @@ export default function CollectionsPage() {
                             <td className="px-4 py-3">
                               <Link
                                 href={`/dashboard/invoices/${inv.id}`}
-                                className="text-xs font-mono text-[#212121] hover:text-[#34c759] transition-colors"
+                                className="text-xs font-mono text-[#171717] hover:text-[#2b5cff] transition-colors"
                               >
                                 {inv.invoiceNumber}
                               </Link>
                             </td>
                             <td className="px-4 py-3">
-                              <div className="text-sm text-[#212121]">
+                              <div className="text-sm text-[#171717]">
                                 {inv.buyerCompany || inv.buyerName}
                               </div>
                               <div className="text-[11px] text-[#8a8a8a]">
                                 {inv.buyerEmail}
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-right font-mono text-[#212121]">
+                            <td className="px-4 py-3 text-right font-mono text-[#171717]">
                               ${fmt(inv.total)}
                             </td>
                             <td className="px-4 py-3 text-center text-xs text-[#5c5c5c]">
@@ -653,7 +653,7 @@ export default function CollectionsPage() {
                                   {inv.viewCount}×
                                 </span>
                               ) : (
-                                <span className="text-[11px] text-[#d3d3d3]">
+                                <span className="text-[11px] text-[#dedede]">
                                   Not viewed
                                 </span>
                               )}
@@ -662,7 +662,7 @@ export default function CollectionsPage() {
                               <button
                                 onClick={() => handleSchedule(inv.id)}
                                 disabled={scheduling === inv.id}
-                                className="rounded-lg bg-[#34c759]/10 border border-[#34c759]/20 px-3 py-1.5 text-[10px] font-bold text-[#34c759] uppercase tracking-wider hover:bg-[#34c759]/20 transition-colors"
+                                className="rounded-lg bg-[#2b5cff]/10 border border-[#2b5cff]/20 px-3 py-1.5 text-[10px] font-bold text-[#2b5cff] uppercase tracking-wider hover:bg-[#2b5cff]/20 transition-colors"
                               >
                                 {scheduling === inv.id ? (
                                   <Loader2 className="h-3 w-3 animate-spin inline" />
@@ -686,7 +686,7 @@ export default function CollectionsPage() {
 
           {/* ════ REMINDERS TAB ════ */}
           {tab === "reminders" && (
-            <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] divide-y divide-[#d3d3d3]">
+            <div className="rounded-xl bg-[#ffffff] border border-[#dedede] divide-y divide-[#dedede]">
               {reminders.length === 0 ? (
                 <div className="px-5 py-12 text-center text-[#8a8a8a] text-sm">
                   <BellRing className="h-8 w-8 mx-auto text-[#5c5c5c] mb-2" />
@@ -715,7 +715,7 @@ export default function CollectionsPage() {
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono text-[#212121]">
+                          <span className="text-xs font-mono text-[#171717]">
                             {r.invoiceNumber}
                           </span>
                           <span
@@ -726,11 +726,11 @@ export default function CollectionsPage() {
                           <span
                             className={`text-[10px] uppercase ${
                               r.status === "sent"
-                                ? "text-[#34c759]"
+                                ? "text-[#2b5cff]"
                                 : r.status === "failed"
                                 ? "text-[#e74c3c]"
                                 : r.status === "skipped"
-                                ? "text-[#d3d3d3]"
+                                ? "text-[#dedede]"
                                 : "text-[#5c5c5c]"
                             }`}
                           >

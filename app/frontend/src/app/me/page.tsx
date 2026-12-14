@@ -201,13 +201,13 @@ export default function RecipientDashboard() {
   // ---------------------------------------------------------------------------
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#212121] flex items-start justify-center pt-12 px-4 pb-20">
+    <main className="min-h-screen bg-[#FFFFFF] text-[#171717] flex items-start justify-center pt-12 px-4 pb-20">
       <div className="w-full max-w-2xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#34c759]/15 flex items-center justify-center">
-              <span className="text-[#34c759] font-bold text-sm">S</span>
+            <div className="w-8 h-8 rounded-lg bg-[#2b5cff]/15 flex items-center justify-center">
+              <span className="text-[#2b5cff] font-bold text-sm">S</span>
             </div>
             <h1 className="text-xl font-semibold">Offbank</h1>
           </div>
@@ -242,12 +242,12 @@ export default function RecipientDashboard() {
                   onChange={(e) => setEmail(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && requestMagicLink()}
                   placeholder="you@example.com"
-                  className="flex-1 bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg px-4 py-3 text-[#212121] placeholder:text-[#8a8a8a] focus:outline-none focus:border-[#34c759]/50"
+                  className="flex-1 bg-[#f2f2f2] border border-[#dedede] rounded-lg px-4 py-3 text-[#171717] placeholder:text-[#8a8a8a] focus:outline-none focus:border-[#2b5cff]/50"
                 />
                 <button
                   onClick={requestMagicLink}
                   disabled={!email.includes("@")}
-                  className="bg-[#34c759] hover:bg-[#34c759] disabled:opacity-40 text-white font-medium px-6 py-3 rounded-lg transition"
+                  className="bg-[#2b5cff] hover:bg-[#2b5cff] disabled:opacity-40 text-white font-medium px-6 py-3 rounded-lg transition"
                 >
                   Sign in
                 </button>
@@ -264,13 +264,13 @@ export default function RecipientDashboard() {
               exit={{ opacity: 0, y: -20 }}
               className="text-center"
             >
-              <div className="w-16 h-16 bg-[#34c759]/15 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-[#2b5cff]/15 rounded-full flex items-center justify-center mx-auto mb-6">
                 <span className="text-3xl">✉️</span>
               </div>
               <h2 className="text-2xl font-bold mb-2">Check your email</h2>
               <p className="text-[#8a8a8a] mb-4">
                 We sent a sign-in link to{" "}
-                <strong className="text-[#212121]">{email}</strong>
+                <strong className="text-[#171717]">{email}</strong>
               </p>
               <p className="text-[#8a8a8a] text-sm">
                 The link expires in 15 minutes. Check your spam folder if you
@@ -278,7 +278,7 @@ export default function RecipientDashboard() {
               </p>
               <button
                 onClick={() => setStep("email")}
-                className="mt-6 text-sm text-[#34c759] hover:text-[#7086f2] transition"
+                className="mt-6 text-sm text-[#2b5cff] hover:text-[#7086f2] transition"
               >
                 ← Use a different email
               </button>
@@ -315,7 +315,7 @@ export default function RecipientDashboard() {
               <p className="text-[#8a8a8a] mb-6">{errorMessage}</p>
               <button
                 onClick={() => setStep("email")}
-                className="text-[#34c759] hover:text-[#7086f2] transition text-sm"
+                className="text-[#2b5cff] hover:text-[#7086f2] transition text-sm"
               >
                 ← Try again
               </button>
@@ -333,7 +333,7 @@ export default function RecipientDashboard() {
             >
               {/* Stats row */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl p-4">
+                <div className="bg-[#f2f2f2] border border-[#dedede] rounded-xl p-4">
                   <p className="text-[#8a8a8a] text-xs uppercase tracking-wider mb-1">
                     Total received
                   </p>
@@ -341,13 +341,13 @@ export default function RecipientDashboard() {
                     ${profile.totalReceived.toFixed(2)}
                   </p>
                 </div>
-                <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl p-4">
+                <div className="bg-[#f2f2f2] border border-[#dedede] rounded-xl p-4">
                   <p className="text-[#8a8a8a] text-xs uppercase tracking-wider mb-1">
                     Settlements
                   </p>
                   <p className="text-2xl font-bold">{profile.totalPayouts}</p>
                 </div>
-                <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl p-4">
+                <div className="bg-[#f2f2f2] border border-[#dedede] rounded-xl p-4">
                   <p className="text-[#8a8a8a] text-xs uppercase tracking-wider mb-1">
                     Balance
                   </p>
@@ -359,7 +359,7 @@ export default function RecipientDashboard() {
 
               {/* Balance card + withdraw */}
               {balance && balance.amount > 0 && (
-                <div className="bg-gradient-to-r from-blue-500/10 to-emerald-500/10 border border-[#34c759]/20 rounded-xl p-5">
+                <div className="bg-gradient-to-r from-blue-500/10 to-sky-500/10 border border-[#2b5cff]/20 rounded-xl p-5">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[#8a8a8a] text-sm">
@@ -375,7 +375,7 @@ export default function RecipientDashboard() {
                     <button
                       onClick={handleWithdraw}
                       disabled={withdrawing}
-                      className="bg-[#34c759] hover:bg-[#2ba048] disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-lg transition"
+                      className="bg-[#2b5cff] hover:bg-[#1f47d6] disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-lg transition"
                     >
                       {withdrawing ? "Withdrawing…" : "Withdraw all"}
                     </button>
@@ -384,7 +384,7 @@ export default function RecipientDashboard() {
               )}
 
               {/* Settings card */}
-              <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl p-5 space-y-4">
+              <div className="bg-[#f2f2f2] border border-[#dedede] rounded-xl p-5 space-y-4">
                 <h3 className="font-semibold text-lg">Settings</h3>
 
                 {/* Wallet */}
@@ -398,14 +398,14 @@ export default function RecipientDashboard() {
                         value={newWallet}
                         onChange={(e) => setNewWallet(e.target.value)}
                         placeholder="Solana wallet address"
-                        className="flex-1 bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg px-3 py-2 text-sm text-[#212121] placeholder:text-[#5c5c5c] focus:outline-none focus:border-[#34c759]/50"
+                        className="flex-1 bg-[#f2f2f2] border border-[#dedede] rounded-lg px-3 py-2 text-sm text-[#171717] placeholder:text-[#5c5c5c] focus:outline-none focus:border-[#2b5cff]/50"
                       />
                       <button
                         onClick={() =>
                           updatePreferences({ walletAddress: newWallet })
                         }
                         disabled={saving || newWallet.length < 32}
-                        className="bg-[#34c759] hover:bg-[#34c759] disabled:opacity-40 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
+                        className="bg-[#2b5cff] hover:bg-[#2b5cff] disabled:opacity-40 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
                       >
                         {saving ? "…" : "Save"}
                       </button>
@@ -431,7 +431,7 @@ export default function RecipientDashboard() {
                           setNewWallet(profile.walletAddress || "");
                           setEditingWallet(true);
                         }}
-                        className="text-[#34c759] hover:text-[#7086f2] text-sm transition"
+                        className="text-[#2b5cff] hover:text-[#7086f2] text-sm transition"
                       >
                         Edit
                       </button>
@@ -452,7 +452,7 @@ export default function RecipientDashboard() {
                       updatePreferences({ autoWithdraw: !profile.autoWithdraw })
                     }
                     className={`w-11 h-6 rounded-full transition ${
-                      profile.autoWithdraw ? "bg-[#34c759]" : "bg-white/10"
+                      profile.autoWithdraw ? "bg-[#2b5cff]" : "bg-white/10"
                     } relative`}
                   >
                     <span
@@ -478,7 +478,7 @@ export default function RecipientDashboard() {
                     }
                     className={`w-11 h-6 rounded-full transition ${
                       profile.notificationsEnabled
-                        ? "bg-[#34c759]"
+                        ? "bg-[#2b5cff]"
                         : "bg-white/10"
                     } relative`}
                   >
@@ -492,7 +492,7 @@ export default function RecipientDashboard() {
               </div>
 
               {/* Settlement history */}
-              <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl p-5">
+              <div className="bg-[#f2f2f2] border border-[#dedede] rounded-xl p-5">
                 <h3 className="font-semibold text-lg mb-4">
                   Settlement History
                 </h3>
@@ -505,7 +505,7 @@ export default function RecipientDashboard() {
                     {payouts.map((p) => (
                       <div
                         key={p.id}
-                        className="flex items-center justify-between py-2 border-b border-[#d3d3d3] last:border-0"
+                        className="flex items-center justify-between py-2 border-b border-[#dedede] last:border-0"
                       >
                         <div>
                           <p className="font-medium">
@@ -529,7 +529,7 @@ export default function RecipientDashboard() {
                           <span
                             className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
                               p.status === "claimed"
-                                ? "bg-[#34c759]/20 text-[#34c759]"
+                                ? "bg-[#2b5cff]/20 text-[#2b5cff]"
                                 : p.status === "sent"
                                 ? "bg-[#d29500]/20 text-[#d29500]"
                                 : p.status === "expired"
@@ -545,7 +545,7 @@ export default function RecipientDashboard() {
                                 href={explorerUrl(p.txSignature)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="block text-xs text-[#34c759] hover:text-[#7086f2] mt-1"
+                                className="block text-xs text-[#2b5cff] hover:text-[#7086f2] mt-1"
                               >
                                 View tx ↗
                               </a>
@@ -562,7 +562,7 @@ export default function RecipientDashboard() {
                 Powered by{" "}
                 <a
                   href="https://offbankpay.com"
-                  className="text-[#34c759] hover:text-[#7086f2] transition"
+                  className="text-[#2b5cff] hover:text-[#7086f2] transition"
                 >
                   Offbank
                 </a>{" "}

@@ -91,7 +91,7 @@ const cards = [
     desc: "Stablecoin settlement built for industries banks won't serve. Until now.",
     img: "/nobg-shield.png",
     span: "",
-    bg: "#34c759",
+    bg: "#2b5cff",
     accent: true,
   },
   {
@@ -112,7 +112,7 @@ export function BentoCards() {
   const inView = useInView(gridRef, { once: true, margin: "-80px" });
 
   return (
-    <section className="bg-white py-[120px]">
+    <section className="bg-[#f6f6f6] py-[96px] sm:py-[128px]">
       <div className="mx-auto max-w-[1200px] px-6">
         {/* heading */}
         <motion.div
@@ -130,7 +130,7 @@ export function BentoCards() {
             The opportunity
           </p>
           <h2
-            className="text-[34px] leading-[1.04] tracking-[-0.035em] font-extrabold sm:text-[52px]"
+            className="text-[32px] leading-[1.1] tracking-[-0.035em] font-normal sm:text-[48px]"
             style={{ color: t.ink, fontFamily: t.sans }}
           >
             Your bank can pull the plug tomorrow. The rail you settle on
@@ -155,7 +155,7 @@ export function BentoCards() {
                 scale: 1.02,
                 transition: { duration: 0.25 },
               }}
-              className={`relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl border p-7 ${card.span}`}
+              className={`relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[6px] border p-7 ${card.span}`}
               style={{
                 background: card.bg,
                 borderColor: card.accent ? "transparent" : t.hair,
@@ -164,7 +164,7 @@ export function BentoCards() {
               {/* pulsing glow on accent card */}
               {card.accent && (
                 <motion.div
-                  className="pointer-events-none absolute inset-0 z-0 rounded-2xl"
+                  className="pointer-events-none absolute inset-0 z-0 rounded-[6px]"
                   animate={{
                     boxShadow: [
                       "inset 0 0 30px rgba(216,243,220,0.05)",
@@ -183,13 +183,13 @@ export function BentoCards() {
               {/* text */}
               <div className="relative z-10">
                 <div
-                  className={`font-extrabold leading-none tracking-tight ${
+                  className={`font-normal leading-none tracking-tight ${
                     card.accent
                       ? "text-[28px] sm:text-[32px]"
                       : "text-[48px] sm:text-[56px]"
                   }`}
                   style={{
-                    color: card.accent ? "#FFFFFF" : "#212121",
+                    color: card.accent ? "#FFFFFF" : "#171717",
                     fontFamily: t.sans,
                   }}
                 >
@@ -231,6 +231,7 @@ export function BentoCards() {
                   height={120}
                   loading="lazy"
                   className="h-24 w-24 object-contain sm:h-28 sm:w-28"
+                  style={{ filter: "hue-rotate(92deg)" }}
                 />
               </motion.div>
             </motion.div>

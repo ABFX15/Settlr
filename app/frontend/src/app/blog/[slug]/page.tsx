@@ -51,7 +51,7 @@ export default function BlogPostPage() {
 
   if (!post) {
     return (
-      <main className="relative min-h-screen bg-[#FFFFFF] text-[#212121] antialiased">
+      <main className="relative min-h-screen bg-[#FFFFFF] text-[#171717] antialiased">
         <Navbar />
         <div className="flex min-h-[60vh] items-center justify-center">
           <div className="text-center">
@@ -61,7 +61,7 @@ export default function BlogPostPage() {
             </p>
             <Link
               href="/blog"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#34c759]"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#2b5cff]"
             >
               <ArrowLeft className="h-4 w-4" /> Back to blog
             </Link>
@@ -74,7 +74,7 @@ export default function BlogPostPage() {
 
   return (
     <main
-      className="relative min-h-screen bg-[#FFFFFF] text-[#212121] antialiased"
+      className="relative min-h-screen bg-[#FFFFFF] text-[#171717] antialiased"
       style={{
         fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif",
       }}
@@ -128,7 +128,7 @@ export default function BlogPostPage() {
       <Navbar />
 
       <article className="relative pt-32 pb-24 md:pt-40">
-        <div className="absolute left-1/2 top-32 -z-10 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-[#34c759]/[0.03] blur-[120px]" />
+        <div className="absolute left-1/2 top-32 -z-10 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-[#2b5cff]/[0.03] blur-[120px]" />
 
         <div className="mx-auto max-w-3xl px-6">
           {/* Back link */}
@@ -201,16 +201,16 @@ export default function BlogPostPage() {
             <Reveal delay={0.3}>
               <div className="mt-14">
                 <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold">
-                  <HelpCircle className="h-5 w-5 text-[#34c759]" />
+                  <HelpCircle className="h-5 w-5 text-[#2b5cff]" />
                   Frequently Asked Questions
                 </h2>
                 <div className="space-y-5">
                   {post.faqs.map((faq, i) => (
                     <div
                       key={i}
-                      className="rounded-lg border border-[#d3d3d3] bg-[#FAFAF8] p-5"
+                      className="rounded-lg border border-[#dedede] bg-[#FAFAF8] p-5"
                     >
-                      <h3 className="text-[15px] font-semibold text-[#212121]">
+                      <h3 className="text-[15px] font-semibold text-[#171717]">
                         {faq.question}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#5c5c5c]">
@@ -225,8 +225,8 @@ export default function BlogPostPage() {
 
           {/* Bottom CTA */}
           <Reveal delay={0.1}>
-            <div className="mt-16 rounded-xl border border-[#d3d3d3] bg-[#fafafa] p-8 text-center">
-              <h3 className="text-xl font-semibold text-[#212121]">
+            <div className="mt-16 rounded-xl border border-[#dedede] bg-[#fafafa] p-8 text-center">
+              <h3 className="text-xl font-semibold text-[#171717]">
                 Ready to settle without bank interference?
               </h3>
               <p className="mt-2 text-sm text-[#5c5c5c]">
@@ -236,13 +236,13 @@ export default function BlogPostPage() {
               <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link
                   href="/onboarding"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#2ba048] hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1f47d6] hover:scale-[1.02]"
                 >
                   Get started free
                 </Link>
                 <Link
                   href="/docs"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#d3d3d3] bg-white px-6 py-3 text-sm font-medium text-[#212121] transition-colors hover:bg-[#f2f2f2]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#dedede] bg-white px-6 py-3 text-sm font-medium text-[#171717] transition-colors hover:bg-[#f2f2f2]"
                 >
                   Read the docs
                 </Link>

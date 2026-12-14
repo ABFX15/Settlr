@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 /* ──── Design tokens ──── */
 const p = {
   bg: "#FFFFFF",
-  navy: "#212121",
+  navy: "#171717",
   slate: "#5c5c5c",
   muted: "#8a8a8a",
-  border: "#d3d3d3",
+  border: "#dedede",
   card: "#f2f2f2",
-  green: "#34c759",
+  green: "#2b5cff",
   greenBg: "rgba(27,107,74,0.06)",
 };
 

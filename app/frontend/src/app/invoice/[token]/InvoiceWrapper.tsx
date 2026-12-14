@@ -8,9 +8,9 @@ import { Loader2 } from "lucide-react";
 const InvoicePayClient = dynamic(() => import("./InvoicePayClient"), {
   ssr: false,
   loading: () => (
-    <div className="min-h-screen bg-[#f7f7f7] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#f6f6f6] flex items-center justify-center p-4">
       <div className="text-center">
-        <Loader2 className="w-12 h-12 text-[#34c759] animate-spin mx-auto mb-4" />
+        <Loader2 className="w-12 h-12 text-[#2b5cff] animate-spin mx-auto mb-4" />
         <p className="text-[#5c5c5c]">Loading invoice...</p>
       </div>
     </div>

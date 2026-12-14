@@ -63,10 +63,10 @@ function DocsPageInner() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-[#FFFFFF] text-[#212121] pt-16">
+      <div className="min-h-screen bg-[#FFFFFF] text-[#171717] pt-16">
         <div className="flex">
           {/* Sidebar */}
-          <aside className="hidden lg:block fixed left-0 top-16 bottom-0 w-64 border-r border-[#d3d3d3] bg-[#f2f2f2] overflow-y-auto">
+          <aside className="hidden lg:block fixed left-0 top-16 bottom-0 w-64 border-r border-[#dedede] bg-[#f2f2f2] overflow-y-auto">
             <div className="p-4">
               {/* Search */}
               <div className="relative mb-6">
@@ -76,7 +76,7 @@ function DocsPageInner() {
                   placeholder="Search docs..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] py-2 pl-10 pr-4 text-sm text-[#212121] placeholder:text-[#8a8a8a] focus:border-[#3B82F6]/50 focus:outline-none"
+                  className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] py-2 pl-10 pr-4 text-sm text-[#171717] placeholder:text-[#8a8a8a] focus:border-[#3B82F6]/50 focus:outline-none"
                 />
               </div>
 
@@ -91,8 +91,8 @@ function DocsPageInner() {
                       onClick={() => setActiveTab(tab.id as typeof activeTab)}
                       className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all ${
                         isActive
-                          ? "bg-[#34c759]/10 text-[#34c759]"
-                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                          ? "bg-[#2b5cff]/10 text-[#2b5cff]"
+                          : "text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#171717]"
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -103,7 +103,7 @@ function DocsPageInner() {
               </nav>
 
               {/* External Links */}
-              <div className="mt-8 border-t border-[#d3d3d3] pt-6">
+              <div className="mt-8 border-t border-[#dedede] pt-6">
                 <p className="mb-3 text-xs font-semibold uppercase text-[#8a8a8a]">
                   Resources
                 </p>
@@ -112,7 +112,7 @@ function DocsPageInner() {
                     href="https://github.com/ABFX15/x402-hack-payment"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#212121]"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#5c5c5c] hover:bg-[#f2f2f2] hover:text-[#171717]"
                   >
                     GitHub
                     <ExternalLink className="h-3 w-3" />
@@ -137,7 +137,7 @@ function DocsPageInner() {
                   Building an integration?{" "}
                   <Link
                     href="/developers"
-                    className="text-[#34c759] font-medium hover:underline"
+                    className="text-[#2b5cff] font-medium hover:underline"
                   >
                     See the developer docs →
                   </Link>
@@ -145,15 +145,15 @@ function DocsPageInner() {
               </div>
 
               {/* Mobile Navigation Tabs */}
-              <div className="flex gap-1 mb-8 border-b border-[#d3d3d3] overflow-x-auto lg:hidden">
+              <div className="flex gap-1 mb-8 border-b border-[#dedede] overflow-x-auto lg:hidden">
                 {docsTabs.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as typeof activeTab)}
                     className={`px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors ${
                       activeTab === tab.id
-                        ? "text-[#34c759] border-b-2 border-[#34c759]"
-                        : "text-[#8a8a8a] hover:text-[#212121]"
+                        ? "text-[#2b5cff] border-b-2 border-[#2b5cff]"
+                        : "text-[#8a8a8a] hover:text-[#171717]"
                     }`}
                   >
                     {tab.label}
@@ -202,7 +202,7 @@ function QuickStartContent() {
         {/* Three ways to integrate */}
         <h3 className="text-xl font-semibold mb-4">Three ways to integrate</h3>
         <div className="grid md:grid-cols-3 gap-4 mb-12">
-          <div className="rounded-xl border border-[#d3d3d3] p-5">
+          <div className="rounded-xl border border-[#dedede] p-5">
             <span className="text-2xl">🛒</span>
             <h4 className="font-semibold mt-3 mb-1">Checkout widget</h4>
             <p className="text-sm text-[#8a8a8a]">
@@ -211,7 +211,7 @@ function QuickStartContent() {
               e-commerce checkout.
             </p>
           </div>
-          <div className="rounded-xl border border-[#d3d3d3] p-5">
+          <div className="rounded-xl border border-[#dedede] p-5">
             <span className="text-2xl">⚡</span>
             <h4 className="font-semibold mt-3 mb-1">SDK / REST API</h4>
             <p className="text-sm text-[#8a8a8a]">
@@ -220,7 +220,7 @@ function QuickStartContent() {
               &amp; backends.
             </p>
           </div>
-          <div className="rounded-xl border border-[#d3d3d3] p-5">
+          <div className="rounded-xl border border-[#dedede] p-5">
             <span className="text-2xl">🧾</span>
             <h4 className="font-semibold mt-3 mb-1">Dashboard</h4>
             <p className="text-sm text-[#8a8a8a]">
@@ -231,8 +231,8 @@ function QuickStartContent() {
         </div>
 
         {/* Get an API key */}
-        <div className="rounded-xl border border-[#34c759]/20 bg-[#34c759]/[0.05] p-5 mb-10">
-          <h3 className="text-lg font-semibold text-[#212121] mb-1">
+        <div className="rounded-xl border border-[#2b5cff]/20 bg-[#2b5cff]/[0.05] p-5 mb-10">
+          <h3 className="text-lg font-semibold text-[#171717] mb-1">
             1. Get your API key
           </h3>
           <p className="text-sm text-[#8a8a8a]">
@@ -344,7 +344,7 @@ function SdkParam({
   return (
     <div className="flex flex-col sm:flex-row sm:gap-4 py-2.5 border-b border-[#f2f2f2] last:border-0">
       <div className="flex items-baseline gap-2 sm:w-52 flex-shrink-0">
-        <code className="font-mono text-[13px] text-[#212121]">{name}</code>
+        <code className="font-mono text-[13px] text-[#171717]">{name}</code>
         {required ? (
           <span className="text-[10px] font-bold uppercase tracking-wide text-[#d92d20]">
             required
@@ -419,7 +419,7 @@ const offbank = new Offbank({
   apiKey: process.env.OFFBANK_API_KEY!,   // from Settings → API keys
 });`}
         </CodeBlock>
-        <div className="mt-4 rounded-lg border border-[#d3d3d3] p-4">
+        <div className="mt-4 rounded-lg border border-[#dedede] p-4">
           <SdkParam name="apiKey" type="string" required>
             Your secret key (<code className="font-mono">sk_live_…</code> /{" "}
             <code className="font-mono">sk_test_…</code>). Never ship it to a
@@ -487,7 +487,7 @@ export async function POST(req: Request) {
         </CodeBlock>
 
         {/* ── Method reference ── */}
-        <div className="mt-14 mb-2 border-t border-[#d3d3d3] pt-8">
+        <div className="mt-14 mb-2 border-t border-[#dedede] pt-8">
           <h3 className="text-xl font-bold">Methods</h3>
         </div>
 
@@ -499,7 +499,7 @@ export async function POST(req: Request) {
           <p className="text-[13px] font-semibold text-[#5c5c5c] mb-2">
             Parameters
           </p>
-          <div className="rounded-lg border border-[#d3d3d3] p-4 mb-4">
+          <div className="rounded-lg border border-[#dedede] p-4 mb-4">
             <SdkParam name="merchantWallet" type="string" required>
               Your Solana wallet - where USDC settles.
             </SdkParam>
@@ -549,7 +549,7 @@ export async function POST(req: Request) {
           <p className="text-[13px] font-semibold text-[#5c5c5c] mb-2">
             Parameters
           </p>
-          <div className="rounded-lg border border-[#d3d3d3] p-4 mb-4">
+          <div className="rounded-lg border border-[#dedede] p-4 mb-4">
             <SdkParam name="buyerName" type="string" required>
               Who the invoice is for.
             </SdkParam>
@@ -608,7 +608,7 @@ const one = await offbank.invoices.get("inv_9hwbf9...");`}
           signature="offbank.payouts.create(params)"
           lead="Send USDC to anyone by email - iGaming cashouts, affiliate commissions, supplier runs. They claim with any wallet (or one we provision) and it settles in seconds."
         >
-          <div className="rounded-lg border border-[#d3d3d3] p-4 mb-4">
+          <div className="rounded-lg border border-[#dedede] p-4 mb-4">
             <SdkParam name="email" type="string" required>
               Recipient - they get a claim link.
             </SdkParam>
@@ -638,7 +638,7 @@ await Promise.all(
           signature="offbank.webhooks.verify(rawBody, signatureHeader, secret, toleranceSeconds?)"
           lead="Verify a webhook is genuinely from Offbank before you trust it. Returns true only if the HMAC-SHA256 signature matches (constant-time) and - if you pass a tolerance - the timestamp is fresh. Always pass the RAW request body, not a re-serialized object."
         >
-          <div className="rounded-lg border border-[#d3d3d3] p-4 mb-4">
+          <div className="rounded-lg border border-[#dedede] p-4 mb-4">
             <SdkParam name="rawBody" type="string" required>
               The exact request body, unparsed.
             </SdkParam>
@@ -660,7 +660,7 @@ await Promise.all(
         </SdkMethod>
 
         {/* Errors */}
-        <div className="mt-14 border-t border-[#d3d3d3] pt-8">
+        <div className="mt-14 border-t border-[#dedede] pt-8">
           <h3 className="text-xl font-bold mb-3">Error handling</h3>
           <p className="text-[#8a8a8a] text-sm mb-3 leading-relaxed">
             Any failed request throws an{" "}
@@ -711,8 +711,8 @@ function InvoicesContent() {
         </p>
 
         {/* How it works */}
-        <div className="bg-[#34c759]/10 border border-[#34c759]/30 rounded-lg p-4 mb-8">
-          <h3 className="text-lg font-semibold text-[#34c759] mb-2">
+        <div className="bg-[#2b5cff]/10 border border-[#2b5cff]/30 rounded-lg p-4 mb-8">
+          <h3 className="text-lg font-semibold text-[#2b5cff] mb-2">
             Settlement Flow
           </h3>
           <ol className="text-[#8a8a8a] text-sm space-y-2">
@@ -732,7 +732,7 @@ function InvoicesContent() {
           Enter the amount, memo, and buyer email. Offbank generates a unique
           payment link and sends it to the buyer automatically.
         </p>
-        <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4 mb-6">
+        <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mb-6">
           <p className="text-sm text-[#8a8a8a]">
             <strong className="text-[#5c5c5c]">Invoice fields:</strong>
           </p>
@@ -762,10 +762,10 @@ function InvoicesContent() {
           text, or any channel, the buyer clicks, connects a wallet, and pays.
           No app download required.
         </p>
-        <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4 mb-6">
+        <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mb-6">
           <p className="text-sm text-[#8a8a8a]">
             <strong className="text-[#5c5c5c]">Payment URL format:</strong>{" "}
-            <code className="text-[#34c759]">
+            <code className="text-[#2b5cff]">
               https://offbankpay.com/invoice/&#123;token&#125;
             </code>
           </p>
@@ -792,7 +792,7 @@ function InvoicesContent() {
                 <th className="px-4 py-3 font-medium">Meaning</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#d3d3d3]">
+            <tbody className="divide-y divide-[#dedede]">
               <tr>
                 <td className="px-4 py-3 font-mono text-[#d29500]">pending</td>
                 <td className="px-4 py-3 text-[#8a8a8a]">
@@ -800,7 +800,7 @@ function InvoicesContent() {
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-mono text-[#34c759]">
+                <td className="px-4 py-3 font-mono text-[#2b5cff]">
                   completed
                 </td>
                 <td className="px-4 py-3 text-[#8a8a8a]">
@@ -818,8 +818,8 @@ function InvoicesContent() {
         </div>
 
         {/* Gasless */}
-        <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4 mt-8">
-          <h4 className="font-medium text-[#212121] mb-2">
+        <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mt-8">
+          <h4 className="font-medium text-[#171717] mb-2">
             Gasless Transactions
           </h4>
           <p className="text-[#8a8a8a] text-sm">
@@ -850,8 +850,8 @@ function DashboardContent() {
         {/* Overview */}
         <h3 className="text-xl font-semibold mb-4">Dashboard Features</h3>
         <div className="grid md:grid-cols-2 gap-4 mb-8">
-          <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4">
-            <h4 className="font-medium text-[#212121] mb-2">
+          <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4">
+            <h4 className="font-medium text-[#171717] mb-2">
               Settlement Volume
             </h4>
             <p className="text-sm text-[#8a8a8a]">
@@ -859,22 +859,22 @@ function DashboardContent() {
               history across all channels.
             </p>
           </div>
-          <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4">
-            <h4 className="font-medium text-[#212121] mb-2">Invoices</h4>
+          <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4">
+            <h4 className="font-medium text-[#171717] mb-2">Invoices</h4>
             <p className="text-sm text-[#8a8a8a]">
               Create, track, and manage USDC invoices. View payment status,
               re-send links, and export records.
             </p>
           </div>
-          <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4">
-            <h4 className="font-medium text-[#212121] mb-2">Treasury</h4>
+          <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4">
+            <h4 className="font-medium text-[#171717] mb-2">Treasury</h4>
             <p className="text-sm text-[#8a8a8a]">
               On-chain treasury balance, accumulated platform fees, and
               one-click claim to your wallet.
             </p>
           </div>
-          <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4">
-            <h4 className="font-medium text-[#212121] mb-2">Compliance Logs</h4>
+          <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4">
+            <h4 className="font-medium text-[#171717] mb-2">Compliance Logs</h4>
             <p className="text-sm text-[#8a8a8a]">
               METRC tags, license numbers, and on-chain signatures for every
               transaction. Export-ready audit trail.
@@ -889,36 +889,36 @@ function DashboardContent() {
           platform fee (default 2%) into a program-owned treasury PDA on Solana.
           Authorized signers can claim accumulated fees at any time.
         </p>
-        <div className="bg-[#f2f2f2] rounded-lg p-6 border border-[#d3d3d3] mb-6">
+        <div className="bg-[#f2f2f2] rounded-lg p-6 border border-[#dedede] mb-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div>
               <p className="text-sm text-[#8a8a8a] mb-1">Fee Collection</p>
-              <p className="text-lg font-semibold text-[#212121]">Automatic</p>
+              <p className="text-lg font-semibold text-[#171717]">Automatic</p>
               <p className="text-xs text-[#8a8a8a]">On every payment</p>
             </div>
             <div>
               <p className="text-sm text-[#8a8a8a] mb-1">Claim Method</p>
-              <p className="text-lg font-semibold text-[#212121]">
+              <p className="text-lg font-semibold text-[#171717]">
                 Multisig / Wallet
               </p>
               <p className="text-xs text-[#8a8a8a]">Authority-gated</p>
             </div>
             <div>
               <p className="text-sm text-[#8a8a8a] mb-1">Settlement</p>
-              <p className="text-lg font-semibold text-[#212121]">USDC</p>
+              <p className="text-lg font-semibold text-[#171717]">USDC</p>
               <p className="text-xs text-[#8a8a8a]">Direct to your wallet</p>
             </div>
           </div>
         </div>
 
         {/* Dashboard link */}
-        <div className="bg-[#34c759]/10 border border-[#34c759]/20 rounded-lg p-4 mt-8">
-          <h4 className="font-medium text-[#34c759] mb-2">
+        <div className="bg-[#2b5cff]/10 border border-[#2b5cff]/20 rounded-lg p-4 mt-8">
+          <h4 className="font-medium text-[#2b5cff] mb-2">
             Access the Dashboard
           </h4>
           <p className="text-[#8a8a8a] text-sm">
             Visit{" "}
-            <a href="/dashboard" className="text-[#34c759] hover:underline">
+            <a href="/dashboard" className="text-[#2b5cff] hover:underline">
               /dashboard
             </a>{" "}
             to see the live dashboard with real-time on-chain data, treasury
@@ -945,17 +945,17 @@ function Endpoint({
 }) {
   const color =
     method === "POST"
-      ? "text-[#34c759] bg-[#34c759]/15"
+      ? "text-[#2b5cff] bg-[#2b5cff]/15"
       : method === "DELETE"
         ? "text-[#d92d20] bg-[#d92d20]/10"
         : "text-[#2970ff] bg-[#2970ff]/10";
   return (
-    <div className="border border-[#d3d3d3] rounded-lg overflow-hidden mb-6">
+    <div className="border border-[#dedede] rounded-lg overflow-hidden mb-6">
       <div className="bg-[#f2f2f2] px-4 py-3 flex items-center gap-3">
         <span className={`px-2 py-1 rounded text-sm font-mono ${color}`}>
           {method}
         </span>
-        <code className="text-[#212121]">{path}</code>
+        <code className="text-[#171717]">{path}</code>
       </div>
       <div className="p-4 space-y-3">{children}</div>
     </div>
@@ -979,12 +979,12 @@ function APIContent() {
         {/* Base URL */}
         <div className="bg-[#f2f2f2] rounded-lg p-4 mb-6">
           <p className="text-[#8a8a8a] text-sm mb-1">Base URL</p>
-          <code className="text-[#34c759]">https://offbankpay.com/api</code>
+          <code className="text-[#2b5cff]">https://offbankpay.com/api</code>
         </div>
 
         {/* Authentication */}
-        <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4 mb-8">
-          <h3 className="text-lg font-semibold text-[#212121] mb-2">
+        <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mb-8">
+          <h3 className="text-lg font-semibold text-[#171717] mb-2">
             Authentication
           </h3>
           <p className="text-[#8a8a8a] text-sm mb-3">
@@ -1181,9 +1181,9 @@ export async function POST(req: NextRequest) {
                 <th className="px-4 py-3 font-medium">Description</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#d3d3d3]">
+            <tbody className="divide-y divide-[#dedede]">
               <tr>
-                <td className="px-4 py-3 font-mono text-[#34c759]">
+                <td className="px-4 py-3 font-mono text-[#2b5cff]">
                   payment.completed
                 </td>
                 <td className="px-4 py-3 text-[#8a8a8a]">
@@ -1246,10 +1246,10 @@ function IntegrationsContent() {
           Online stores
         </h3>
         <div className="grid md:grid-cols-3 gap-4 mb-10">
-          <div className="rounded-lg border-2 border-[#34c759]/30 bg-[#34c759]/[0.05] p-5">
+          <div className="rounded-lg border-2 border-[#2b5cff]/30 bg-[#2b5cff]/[0.05] p-5">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">🛒</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#34c759]/15 text-[#34c759] px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#2b5cff]/15 text-[#2b5cff] px-2 py-0.5 rounded-full">
                 Live
               </span>
             </div>
@@ -1260,10 +1260,10 @@ function IntegrationsContent() {
               Started for the snippet.
             </p>
           </div>
-          <div className="rounded-lg border-2 border-[#34c759]/30 bg-[#34c759]/[0.05] p-5">
+          <div className="rounded-lg border-2 border-[#2b5cff]/30 bg-[#2b5cff]/[0.05] p-5">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">⚡</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#34c759]/15 text-[#34c759] px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#2b5cff]/15 text-[#2b5cff] px-2 py-0.5 rounded-full">
                 Live
               </span>
             </div>
@@ -1274,7 +1274,7 @@ function IntegrationsContent() {
               tab.
             </p>
           </div>
-          <div className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2]/50 p-5">
+          <div className="rounded-lg border border-[#dedede] bg-[#f2f2f2]/50 p-5">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">🎮</span>
               <span className="text-[10px] font-bold tracking-widest uppercase bg-[#8a8a8a]/10 text-[#8a8a8a] px-2 py-0.5 rounded-full">
@@ -1294,10 +1294,10 @@ function IntegrationsContent() {
           Wholesale &amp; POS
         </h3>
         <div className="grid md:grid-cols-3 gap-4 mb-10">
-          <div className="rounded-lg border-2 border-[#34c759]/30 bg-[#34c759]/[0.05] p-5">
+          <div className="rounded-lg border-2 border-[#2b5cff]/30 bg-[#2b5cff]/[0.05] p-5">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">🌿</span>
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#34c759]/15 text-[#34c759] px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold tracking-widest uppercase bg-[#2b5cff]/15 text-[#2b5cff] px-2 py-0.5 rounded-full">
                 Live · Beta
               </span>
             </div>
@@ -1307,7 +1307,7 @@ function IntegrationsContent() {
               orders and syncs settlement status back. Settings → LeafLink.
             </p>
           </div>
-          <div className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2]/50 p-5">
+          <div className="rounded-lg border border-[#dedede] bg-[#f2f2f2]/50 p-5">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">📊</span>
               <span className="text-[10px] font-bold tracking-widest uppercase bg-[#8a8a8a]/10 text-[#8a8a8a] px-2 py-0.5 rounded-full">
@@ -1321,15 +1321,15 @@ function IntegrationsContent() {
           </div>
         </div>
 
-        <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-4 mt-8">
-          <h4 className="font-medium text-[#212121] mb-2">
+        <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-4 mt-8">
+          <h4 className="font-medium text-[#171717] mb-2">
             Need a platform we don&apos;t list?
           </h4>
           <p className="text-[#8a8a8a] text-sm">
             The SDK and REST API cover almost any flow. Tell us what you use at{" "}
             <a
               href="mailto:support@settlr.dev"
-              className="text-[#34c759] hover:underline"
+              className="text-[#2b5cff] hover:underline"
             >
               support@settlr.dev
             </a>
@@ -1399,14 +1399,14 @@ function TroubleshootingItem({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="border border-[#d3d3d3] rounded-lg overflow-hidden">
+    <div className="border border-[#dedede] rounded-lg overflow-hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full px-4 py-4 flex items-center justify-between text-left hover:bg-[#f2f2f2] transition-colors"
       >
         <span className="font-medium">{question}</span>
         <span
-          className={`text-[#34c759] transition-transform ${
+          className={`text-[#2b5cff] transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
         >
@@ -1446,7 +1446,7 @@ function CodeBlock({
           ) : (
             <>
               <span className="text-[#8a8a8a]">$ </span>
-              <span className="text-[#34c759]">{line}</span>
+              <span className="text-[#2b5cff]">{line}</span>
             </>
           )}
         </div>
@@ -1456,12 +1456,12 @@ function CodeBlock({
     if (lang === "json") {
       return code.split("\n").map((line, i) => {
         const highlighted = line
-          .replace(/"([^"]+)":/g, '<span class="text-[#34c759]">"$1"</span>:')
-          .replace(/: "([^"]+)"/g, ': <span class="text-[#34c759]">"$1"</span>')
+          .replace(/"([^"]+)":/g, '<span class="text-[#2b5cff]">"$1"</span>:')
+          .replace(/: "([^"]+)"/g, ': <span class="text-[#2b5cff]">"$1"</span>')
           .replace(/: (\d+)/g, ': <span class="text-[#d29500]">$1</span>')
           .replace(
             /: (true|false|null)/g,
-            ': <span class="text-[#34c759]">$1</span>',
+            ': <span class="text-[#2b5cff]">$1</span>',
           );
         return (
           <div key={i} dangerouslySetInnerHTML={{ __html: highlighted }} />
@@ -1617,7 +1617,7 @@ function CodeBlock({
                 );
               case "string":
                 return (
-                  <span key={tokenIndex} className="text-[#34c759]">
+                  <span key={tokenIndex} className="text-[#2b5cff]">
                     {token.value}
                   </span>
                 );
@@ -1635,13 +1635,13 @@ function CodeBlock({
                 );
               case "builtin":
                 return (
-                  <span key={tokenIndex} className="text-[#34c759]">
+                  <span key={tokenIndex} className="text-[#2b5cff]">
                     {token.value}
                   </span>
                 );
               case "react":
                 return (
-                  <span key={tokenIndex} className="text-[#34c759]">
+                  <span key={tokenIndex} className="text-[#2b5cff]">
                     {token.value}
                   </span>
                 );
@@ -1653,7 +1653,7 @@ function CodeBlock({
                 );
               case "tag":
                 return (
-                  <span key={tokenIndex} className="text-[#34c759]">
+                  <span key={tokenIndex} className="text-[#2b5cff]">
                     {token.value}
                   </span>
                 );
@@ -1671,14 +1671,14 @@ function CodeBlock({
   };
 
   return (
-    <div className="relative bg-[#f2f2f2] rounded-lg overflow-hidden mb-4 border border-[#d3d3d3]">
-      <div className="flex items-center justify-between px-4 py-2 bg-white/70 border-b border-[#d3d3d3]">
+    <div className="relative bg-[#f2f2f2] rounded-lg overflow-hidden mb-4 border border-[#dedede]">
+      <div className="flex items-center justify-between px-4 py-2 bg-white/70 border-b border-[#dedede]">
         <span className="text-xs text-[#8a8a8a] uppercase font-medium">
           {language}
         </span>
         <button
           onClick={handleCopy}
-          className="text-xs text-[#8a8a8a] hover:text-[#212121] transition-colors px-2 py-1 rounded hover:bg-[#E8E4Da]"
+          className="text-xs text-[#8a8a8a] hover:text-[#171717] transition-colors px-2 py-1 rounded hover:bg-[#E8E4Da]"
         >
           {copied ? "✓ Copied" : "Copy"}
         </button>
@@ -1700,7 +1700,7 @@ function FeatureCard({
   description: string;
 }) {
   return (
-    <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded-lg p-6">
+    <div className="bg-[#f2f2f2] border border-[#dedede] rounded-lg p-6">
       <div className="text-3xl mb-3">{icon}</div>
       <h3 className="font-semibold mb-2">{title}</h3>
       <p className="text-[#8a8a8a] text-sm">{description}</p>

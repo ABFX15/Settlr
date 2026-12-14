@@ -161,7 +161,7 @@ const cannabisPOS = [
 export default function IntegrationsPage() {
   return (
     <main
-      className="relative min-h-screen bg-[#FFFFFF] text-[#212121] antialiased"
+      className="relative min-h-screen bg-[#FFFFFF] text-[#171717] antialiased"
       style={{
         fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif",
       }}
@@ -232,11 +232,11 @@ export default function IntegrationsPage() {
 
       {/* Hero */}
       <section className="relative isolate pt-28 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-[#34c759]/[0.06] blur-[120px]" />
+        <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-[#2b5cff]/[0.06] blur-[120px]" />
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
           <Reveal>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#34c759]/[0.1] px-4 py-1.5 text-[13px] text-[#34c759] font-medium">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#2b5cff]/[0.1] px-4 py-1.5 text-[13px] text-[#2b5cff] font-medium">
               <Globe className="h-3.5 w-3.5" />
               Integrations
             </div>
@@ -245,7 +245,7 @@ export default function IntegrationsPage() {
           <Reveal delay={0.05}>
             <h1 className="mx-auto max-w-3xl text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.1] tracking-tight">
               Stablecoin payments,{" "}
-              <span className="text-[#34c759]">everywhere you work</span>
+              <span className="text-[#2b5cff]">everywhere you work</span>
             </h1>
           </Reveal>
 
@@ -268,7 +268,7 @@ export default function IntegrationsPage() {
               <Reveal key={integration.slug} delay={i * 0.06}>
                 <Link
                   href={`/integrations/${integration.slug}`}
-                  className="group relative flex h-full flex-col rounded-2xl border border-[#d3d3d3] bg-white/[0.02] p-8 transition-all hover:border-[#d3d3d3]/[0.12] hover:bg-[#f2f2f2]"
+                  className="group relative flex h-full flex-col rounded-2xl border border-[#dedede] bg-white/[0.02] p-8 transition-all hover:border-[#dedede]/[0.12] hover:bg-[#f2f2f2]"
                 >
                   <div className="mb-6 flex items-center gap-4">
                     <div
@@ -282,7 +282,7 @@ export default function IntegrationsPage() {
                     </div>
                   </div>
 
-                  <h2 className="text-xl font-semibold text-[#212121]">
+                  <h2 className="text-xl font-semibold text-[#171717]">
                     {integration.name}
                   </h2>
                   <p
@@ -312,7 +312,7 @@ export default function IntegrationsPage() {
                   </ul>
 
                   <div
-                    className="mt-6 inline-flex items-center gap-1 text-sm font-medium transition-colors group-hover:text-[#212121]"
+                    className="mt-6 inline-flex items-center gap-1 text-sm font-medium transition-colors group-hover:text-[#171717]"
                     style={{ color: integration.color }}
                   >
                     Learn more
@@ -330,15 +330,15 @@ export default function IntegrationsPage() {
         <Reveal>
           <div className="mb-10">
             <div
-              className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#34c759]/20 bg-[#34c759]/[0.08] px-4 py-1.5 text-[13px] font-medium"
-              style={{ color: "#2ba048" }}
+              className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2b5cff]/20 bg-[#2b5cff]/[0.08] px-4 py-1.5 text-[13px] font-medium"
+              style={{ color: "#1f47d6" }}
             >
               <Leaf className="h-3.5 w-3.5" />
               Cannabis Industry
             </div>
             <h2
               className="text-[clamp(1.5rem,3vw,2.25rem)] font-semibold leading-tight tracking-tight"
-              style={{ color: "#212121" }}
+              style={{ color: "#171717" }}
             >
               Cannabis POS &amp; marketplace integrations
             </h2>
@@ -358,19 +358,19 @@ export default function IntegrationsPage() {
             <Reveal key={platform.name} delay={i * 0.06}>
               <div
                 className="group relative flex h-full flex-col rounded-2xl border p-8 transition-all hover:shadow-md"
-                style={{ borderColor: "#d3d3d3", background: "#f2f2f2" }}
+                style={{ borderColor: "#dedede", background: "#f2f2f2" }}
               >
                 <div className="mb-5 flex items-center gap-3">
                   <div
                     className="inline-flex rounded-xl p-3"
                     style={{ background: "rgba(27,107,74,0.1)" }}
                   >
-                    <Monitor className="h-5 w-5" style={{ color: "#2ba048" }} />
+                    <Monitor className="h-5 w-5" style={{ color: "#1f47d6" }} />
                   </div>
                   <div>
                     <h3
                       className="text-lg font-semibold"
-                      style={{ color: "#212121" }}
+                      style={{ color: "#171717" }}
                     >
                       {platform.name}
                     </h3>
@@ -399,7 +399,7 @@ export default function IntegrationsPage() {
                     >
                       <Check
                         className="mt-0.5 h-3.5 w-3.5 flex-shrink-0"
-                        style={{ color: "#2ba048" }}
+                        style={{ color: "#1f47d6" }}
                       />
                       {h}
                     </li>
@@ -411,7 +411,7 @@ export default function IntegrationsPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-1 text-sm font-medium transition-colors hover:opacity-80"
-                  style={{ color: "#2ba048" }}
+                  style={{ color: "#1f47d6" }}
                 >
                   About {platform.name}
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -423,7 +423,7 @@ export default function IntegrationsPage() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-[#d3d3d3]/[0.04]">
+      <section className="border-t border-[#dedede]/[0.04]">
         <div className="mx-auto max-w-3xl px-6 py-28 text-center">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
@@ -440,14 +440,14 @@ export default function IntegrationsPage() {
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/docs"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#34c759] px-8 py-4 text-[15px] font-semibold text-[#212121] shadow-lg shadow-[#3B82F6]/25 hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2b5cff] px-8 py-4 text-[15px] font-semibold text-[#171717] shadow-lg shadow-[#3B82F6]/25 hover:scale-[1.02]"
               >
                 View the API docs
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/onboarding"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#d3d3d3] px-8 py-4 text-[15px] font-medium text-[#5c5c5c] hover:bg-[#f2f2f2]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#dedede] px-8 py-4 text-[15px] font-medium text-[#5c5c5c] hover:bg-[#f2f2f2]"
               >
                 Get started
               </Link>

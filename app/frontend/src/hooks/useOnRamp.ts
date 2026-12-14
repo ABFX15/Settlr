@@ -148,7 +148,7 @@ export function useOnRamp(amount: number = 0): UseOnRampReturn {
                 baseCurrencyCode: currency,
                 baseCurrencyAmount: buyAmount.toString(),
                 walletAddress,
-                colorCode: "#34c759",
+                colorCode: "#2b5cff",
                 language: "en",
                 redirectURL: window.location.href,
                 showWalletAddressForm: "false",

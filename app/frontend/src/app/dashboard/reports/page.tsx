@@ -128,9 +128,9 @@ const MATCH_COLORS: Record<
   { bg: string; text: string; border: string; label: string }
 > = {
   matched: {
-    bg: "bg-[#34c759]/10",
-    text: "text-[#34c759]",
-    border: "border-[#34c759]/20",
+    bg: "bg-[#2b5cff]/10",
+    text: "text-[#2b5cff]",
+    border: "border-[#2b5cff]/20",
     label: "Matched",
   },
   unmatched_invoice: {
@@ -342,7 +342,7 @@ export default function ReportsPage() {
         </p>
         <button
           onClick={() => setVisible(true)}
-          className="rounded-lg bg-[#34c759] px-6 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+          className="rounded-lg bg-[#2b5cff] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
         >
           Connect Wallet
         </button>
@@ -355,10 +355,10 @@ export default function ReportsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <span className="text-[11px] text-[#34c759] uppercase tracking-[0.15em] font-semibold">
+          <span className="text-[11px] text-[#2b5cff] uppercase tracking-[0.15em] font-semibold">
             Payment Operations
           </span>
-          <h1 className="text-3xl font-bold text-[#212121] tracking-tight mt-1">
+          <h1 className="text-3xl font-bold text-[#171717] tracking-tight mt-1">
             Reports
           </h1>
           <p className="text-sm text-[#8a8a8a] mt-1">
@@ -379,19 +379,19 @@ export default function ReportsPage() {
             )
           }
           disabled={!!exporting}
-          className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5 text-left hover:border-[#d3d3d3] transition-colors group"
+          className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5 text-left hover:border-[#dedede] transition-colors group"
         >
           <div className="flex items-center justify-between mb-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34c759]/10">
-              <CheckCircle2 className="h-4 w-4 text-[#34c759]" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+              <CheckCircle2 className="h-4 w-4 text-[#2b5cff]" />
             </div>
             <Download
-              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] transition-colors ${
+              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] transition-colors ${
                 exporting === "reconciliation" ? "animate-bounce" : ""
               }`}
             />
           </div>
-          <div className="text-sm font-semibold text-[#212121]">
+          <div className="text-sm font-semibold text-[#171717]">
             Reconciliation
           </div>
           <div className="text-[11px] text-[#8a8a8a] mt-0.5">
@@ -402,19 +402,19 @@ export default function ReportsPage() {
         <button
           onClick={handlePaymentExport}
           disabled={!!exporting}
-          className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5 text-left hover:border-[#d3d3d3] transition-colors group"
+          className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5 text-left hover:border-[#dedede] transition-colors group"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10">
               <FileText className="h-4 w-4 text-purple-400" />
             </div>
             <Download
-              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] transition-colors ${
+              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] transition-colors ${
                 exporting === "payments" ? "animate-bounce" : ""
               }`}
             />
           </div>
-          <div className="text-sm font-semibold text-[#212121]">
+          <div className="text-sm font-semibold text-[#171717]">
             Payments CSV
           </div>
           <div className="text-[11px] text-[#8a8a8a] mt-0.5">
@@ -430,19 +430,19 @@ export default function ReportsPage() {
             )
           }
           disabled={!!exporting}
-          className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5 text-left hover:border-[#d3d3d3] transition-colors group"
+          className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5 text-left hover:border-[#dedede] transition-colors group"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7086f2]/10">
               <Activity className="h-4 w-4 text-[#7086f2]" />
             </div>
             <Download
-              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] transition-colors ${
+              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] transition-colors ${
                 exporting === "audit-log" ? "animate-bounce" : ""
               }`}
             />
           </div>
-          <div className="text-sm font-semibold text-[#212121]">Audit Log</div>
+          <div className="text-sm font-semibold text-[#171717]">Audit Log</div>
           <div className="text-[11px] text-[#8a8a8a] mt-0.5">
             Full event trail
           </div>
@@ -458,19 +458,19 @@ export default function ReportsPage() {
             )
           }
           disabled={!!exporting}
-          className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5 text-left hover:border-[#d3d3d3] transition-colors group"
+          className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5 text-left hover:border-[#dedede] transition-colors group"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#d29500]/10">
               <Users className="h-4 w-4 text-[#d29500]" />
             </div>
             <Download
-              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] transition-colors ${
+              className={`h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] transition-colors ${
                 exporting === "buyers" ? "animate-bounce" : ""
               }`}
             />
           </div>
-          <div className="text-sm font-semibold text-[#212121]">
+          <div className="text-sm font-semibold text-[#171717]">
             Buyer History
           </div>
           <div className="text-[11px] text-[#8a8a8a] mt-0.5">
@@ -481,7 +481,7 @@ export default function ReportsPage() {
 
       {/* Tab Bar + Date Filter */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex rounded-lg bg-[#ffffff] border border-[#d3d3d3] p-1">
+        <div className="flex rounded-lg bg-[#ffffff] border border-[#dedede] p-1">
           {[
             {
               id: "reconciliation" as Tab,
@@ -497,8 +497,8 @@ export default function ReportsPage() {
               onClick={() => setTab(t.id)}
               className={`flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 tab === t.id
-                  ? "bg-[#34c759]/10 text-[#34c759] border border-[#34c759]/20"
-                  : "text-[#5c5c5c] hover:text-[#212121] border border-transparent"
+                  ? "bg-[#2b5cff]/10 text-[#2b5cff] border border-[#2b5cff]/20"
+                  : "text-[#5c5c5c] hover:text-[#171717] border border-transparent"
               }`}
             >
               <t.icon className="h-3.5 w-3.5" />
@@ -512,7 +512,7 @@ export default function ReportsPage() {
             type="date"
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
-            className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2 text-xs text-[#212121] outline-none focus:border-[#34c759]/50"
+            className="rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2 text-xs text-[#171717] outline-none focus:border-[#2b5cff]/50"
             placeholder="From"
           />
           <span className="text-[#8a8a8a] text-xs">→</span>
@@ -520,7 +520,7 @@ export default function ReportsPage() {
             type="date"
             value={dateTo}
             onChange={(e) => setDateTo(e.target.value)}
-            className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-3 py-2 text-xs text-[#212121] outline-none focus:border-[#34c759]/50"
+            className="rounded-lg border border-[#dedede] bg-[#f2f2f2] px-3 py-2 text-xs text-[#171717] outline-none focus:border-[#2b5cff]/50"
             placeholder="To"
           />
         </div>
@@ -528,7 +528,7 @@ export default function ReportsPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-6 w-6 animate-spin text-[#34c759]" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#2b5cff]" />
         </div>
       ) : (
         <>
@@ -538,16 +538,16 @@ export default function ReportsPage() {
               {/* Summary Cards */}
               {reconSummary && (
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-                  <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-4">
-                    <div className="text-2xl font-bold text-[#34c759] font-mono">
+                  <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-4">
+                    <div className="text-2xl font-bold text-[#2b5cff] font-mono">
                       {reconSummary.matchRate}%
                     </div>
                     <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
                       Match Rate
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-4">
-                    <div className="text-2xl font-bold text-[#212121] font-mono">
+                  <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-4">
+                    <div className="text-2xl font-bold text-[#171717] font-mono">
                       {reconSummary.matched}
                     </div>
                     <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
@@ -579,8 +579,8 @@ export default function ReportsPage() {
                       ${fmt(reconSummary.overdueAmount)}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-4">
-                    <div className="text-2xl font-bold text-[#212121] font-mono">
+                  <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-4">
+                    <div className="text-2xl font-bold text-[#171717] font-mono">
                       {reconSummary.avgDaysToPayment}
                       <span className="text-sm text-[#5c5c5c] ml-0.5">d</span>
                     </div>
@@ -607,8 +607,8 @@ export default function ReportsPage() {
                     onClick={() => setReconFilter(f)}
                     className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                       reconFilter === f
-                        ? "bg-[#34c759]/10 text-[#34c759] border border-[#34c759]/20"
-                        : "text-[#5c5c5c] border border-[#d3d3d3] hover:text-[#212121]"
+                        ? "bg-[#2b5cff]/10 text-[#2b5cff] border border-[#2b5cff]/20"
+                        : "text-[#5c5c5c] border border-[#dedede] hover:text-[#171717]"
                     }`}
                   >
                     {f === "all"
@@ -623,11 +623,11 @@ export default function ReportsPage() {
               </div>
 
               {/* Table */}
-              <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] overflow-hidden">
+              <div className="rounded-xl bg-[#ffffff] border border-[#dedede] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-[#d3d3d3] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
+                      <tr className="border-b border-[#dedede] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
                         <th className="px-4 py-3 text-left font-semibold">
                           Status
                         </th>
@@ -657,7 +657,7 @@ export default function ReportsPage() {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#d3d3d3]">
+                    <tbody className="divide-y divide-[#dedede]">
                       {reconRows.length === 0 ? (
                         <tr>
                           <td
@@ -683,11 +683,11 @@ export default function ReportsPage() {
                                   {mc.label}
                                 </span>
                               </td>
-                              <td className="px-4 py-3 font-mono text-xs text-[#212121]">
+                              <td className="px-4 py-3 font-mono text-xs text-[#171717]">
                                 {r.invoiceNumber || "-"}
                               </td>
                               <td className="px-4 py-3">
-                                <div className="text-xs text-[#212121]">
+                                <div className="text-xs text-[#171717]">
                                   {r.buyerName}
                                 </div>
                                 {r.buyerCompany && (
@@ -696,12 +696,12 @@ export default function ReportsPage() {
                                   </div>
                                 )}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono text-[#212121]">
+                              <td className="px-4 py-3 text-right font-mono text-[#171717]">
                                 {r.invoiceAmount !== null
                                   ? `$${fmt(r.invoiceAmount)}`
                                   : "-"}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono text-[#34c759]">
+                              <td className="px-4 py-3 text-right font-mono text-[#2b5cff]">
                                 {r.paymentAmount !== null
                                   ? `$${fmt(r.paymentAmount)}`
                                   : "-"}
@@ -723,7 +723,7 @@ export default function ReportsPage() {
                                     href={`https://explorer.solana.com/tx/${r.paymentSignature}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-[#8a8a8a] hover:text-[#34c759] transition-colors"
+                                    className="text-[#8a8a8a] hover:text-[#2b5cff] transition-colors"
                                   >
                                     <ExternalLink className="h-3.5 w-3.5 inline" />
                                   </a>
@@ -744,11 +744,11 @@ export default function ReportsPage() {
 
           {/* ════ BUYERS TAB ════ */}
           {tab === "buyers" && (
-            <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] overflow-hidden">
+            <div className="rounded-xl bg-[#ffffff] border border-[#dedede] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[#d3d3d3] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
+                    <tr className="border-b border-[#dedede] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
                       <th className="px-4 py-3 text-left font-semibold">
                         Buyer
                       </th>
@@ -775,7 +775,7 @@ export default function ReportsPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#d3d3d3]">
+                  <tbody className="divide-y divide-[#dedede]">
                     {buyers.length === 0 ? (
                       <tr>
                         <td
@@ -792,17 +792,17 @@ export default function ReportsPage() {
                           className="hover:bg-[#f2f2f2] transition-colors"
                         >
                           <td className="px-4 py-3">
-                            <div className="text-sm text-[#212121] font-medium">
+                            <div className="text-sm text-[#171717] font-medium">
                               {b.company || b.name}
                             </div>
                             <div className="text-[11px] text-[#8a8a8a]">
                               {b.email}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-right font-mono text-[#212121]">
+                          <td className="px-4 py-3 text-right font-mono text-[#171717]">
                             ${fmt(b.totalInvoiced)}
                           </td>
-                          <td className="px-4 py-3 text-right font-mono text-[#34c759]">
+                          <td className="px-4 py-3 text-right font-mono text-[#2b5cff]">
                             ${fmt(b.totalPaid)}
                           </td>
                           <td className="px-4 py-3 text-right font-mono">
@@ -859,8 +859,8 @@ export default function ReportsPage() {
                     onClick={() => setAuditTypeFilter(f)}
                     className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                       auditTypeFilter === f
-                        ? "bg-[#34c759]/10 text-[#34c759] border border-[#34c759]/20"
-                        : "text-[#5c5c5c] border border-[#d3d3d3] hover:text-[#212121]"
+                        ? "bg-[#2b5cff]/10 text-[#2b5cff] border border-[#2b5cff]/20"
+                        : "text-[#5c5c5c] border border-[#dedede] hover:text-[#171717]"
                     }`}
                   >
                     {f === "all"
@@ -871,7 +871,7 @@ export default function ReportsPage() {
               </div>
 
               {/* Event List */}
-              <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] divide-y divide-[#d3d3d3]">
+              <div className="rounded-xl bg-[#ffffff] border border-[#dedede] divide-y divide-[#dedede]">
                 {auditEvents.length === 0 ? (
                   <div className="px-4 py-12 text-center text-[#8a8a8a]">
                     No audit events found
@@ -887,7 +887,7 @@ export default function ReportsPage() {
                       </span>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono text-[#34c759]">
+                          <span className="text-xs font-mono text-[#2b5cff]">
                             {e.reference}
                           </span>
                           <span
@@ -895,7 +895,7 @@ export default function ReportsPage() {
                               e.type === "invoice"
                                 ? "bg-purple-500/10 text-purple-400"
                                 : e.type === "payment"
-                                ? "bg-[#34c759]/10 text-[#34c759]"
+                                ? "bg-[#2b5cff]/10 text-[#2b5cff]"
                                 : "bg-[#7086f2]/10 text-[#7086f2]"
                             }`}
                           >
@@ -911,7 +911,7 @@ export default function ReportsPage() {
                       </div>
                       <div className="text-right shrink-0">
                         {e.amount !== null && (
-                          <div className="text-sm font-mono text-[#212121]">
+                          <div className="text-sm font-mono text-[#171717]">
                             ${fmt(e.amount)}
                           </div>
                         )}
@@ -931,7 +931,7 @@ export default function ReportsPage() {
                           href={`https://explorer.solana.com/tx/${e.txSignature}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#8a8a8a] hover:text-[#34c759] transition-colors shrink-0"
+                          className="text-[#8a8a8a] hover:text-[#2b5cff] transition-colors shrink-0"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -949,7 +949,7 @@ export default function ReportsPage() {
               {/* Year selector + disclaimer */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                  <h3 className="text-lg font-semibold text-[#212121]">
+                  <h3 className="text-lg font-semibold text-[#171717]">
                     Tax year {taxYear}
                   </h3>
                   <p className="text-xs text-[#5c5c5c] mt-1">
@@ -972,7 +972,7 @@ export default function ReportsPage() {
                 <select
                   value={taxYear}
                   onChange={(e) => setTaxYear(parseInt(e.target.value, 10))}
-                  className="rounded-lg border border-[#d3d3d3] bg-[#ffffff] px-3 py-2 text-sm text-[#212121] outline-none focus:border-[#34c759]/50"
+                  className="rounded-lg border border-[#dedede] bg-[#ffffff] px-3 py-2 text-sm text-[#171717] outline-none focus:border-[#2b5cff]/50"
                 >
                   {[
                     currentYear,
@@ -989,44 +989,44 @@ export default function ReportsPage() {
 
               {/* Summary cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-4">
+                <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-4">
                   <div className="text-xs text-[#5c5c5c] uppercase tracking-wider">
                     Gross volume
                   </div>
-                  <div className="mt-1 text-2xl font-bold text-[#212121]">
+                  <div className="mt-1 text-2xl font-bold text-[#171717]">
                     ${fmt(taxSummary?.grossAmount || 0)}
                   </div>
                   <div className="mt-1 text-xs text-[#8a8a8a]">
                     {taxSummary?.transactionCount || 0} settlements
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-4">
+                <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-4">
                   <div className="text-xs text-[#5c5c5c] uppercase tracking-wider">
                     Platform fees (1%)
                   </div>
-                  <div className="mt-1 text-2xl font-bold text-[#212121]">
+                  <div className="mt-1 text-2xl font-bold text-[#171717]">
                     ${fmt(taxSummary?.platformFees || 0)}
                   </div>
                   <div className="mt-1 text-xs text-[#8a8a8a]">
                     Deductible business expense
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-4">
+                <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-4">
                   <div className="text-xs text-[#5c5c5c] uppercase tracking-wider">
                     Net to merchant
                   </div>
-                  <div className="mt-1 text-2xl font-bold text-[#34c759]">
+                  <div className="mt-1 text-2xl font-bold text-[#2b5cff]">
                     ${fmt(taxSummary?.netAmount || 0)}
                   </div>
                   <div className="mt-1 text-xs text-[#8a8a8a]">
                     After 1% platform fee
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-4">
+                <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-4">
                   <div className="text-xs text-[#5c5c5c] uppercase tracking-wider">
                     Counterparties
                   </div>
-                  <div className="mt-1 text-2xl font-bold text-[#212121]">
+                  <div className="mt-1 text-2xl font-bold text-[#171717]">
                     {taxSummary?.uniqueCounterparties || 0}
                   </div>
                   <div className="mt-1 text-xs text-[#8a8a8a]">
@@ -1045,17 +1045,17 @@ export default function ReportsPage() {
                     )
                   }
                   disabled={exporting !== null}
-                  className="text-left rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-5 hover:border-[#34c759]/40 hover:shadow-sm transition-all disabled:opacity-50"
+                  className="text-left rounded-xl border border-[#dedede] bg-[#ffffff] p-5 hover:border-[#2b5cff]/40 hover:shadow-sm transition-all disabled:opacity-50"
                 >
-                  <FileSpreadsheet className="h-6 w-6 text-[#34c759] mb-2" />
-                  <div className="font-semibold text-[#212121]">
+                  <FileSpreadsheet className="h-6 w-6 text-[#2b5cff] mb-2" />
+                  <div className="font-semibold text-[#171717]">
                     Transaction CSV
                   </div>
                   <div className="text-xs text-[#5c5c5c] mt-1">
                     Every settlement: gross, fee, net, counterparty, tx hash.
                     Hand to your bookkeeper.
                   </div>
-                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#34c759]">
+                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2b5cff]">
                     <Download className="h-3.5 w-3.5" />
                     Download CSV
                   </div>
@@ -1069,17 +1069,17 @@ export default function ReportsPage() {
                     )
                   }
                   disabled={exporting !== null}
-                  className="text-left rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-5 hover:border-[#34c759]/40 hover:shadow-sm transition-all disabled:opacity-50"
+                  className="text-left rounded-xl border border-[#dedede] bg-[#ffffff] p-5 hover:border-[#2b5cff]/40 hover:shadow-sm transition-all disabled:opacity-50"
                 >
-                  <Receipt className="h-6 w-6 text-[#34c759] mb-2" />
-                  <div className="font-semibold text-[#212121]">
+                  <Receipt className="h-6 w-6 text-[#2b5cff] mb-2" />
+                  <div className="font-semibold text-[#171717]">
                     1099-K summary
                   </div>
                   <div className="text-xs text-[#5c5c5c] mt-1">
                     Per-counterparty totals + monthly gross. Mirrors IRS Form
                     1099-K boxes 1, 5a-5l.
                   </div>
-                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#34c759]">
+                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2b5cff]">
                     <Download className="h-3.5 w-3.5" />
                     Download CSV
                   </div>
@@ -1093,17 +1093,17 @@ export default function ReportsPage() {
                     )
                   }
                   disabled={exporting !== null}
-                  className="text-left rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-5 hover:border-[#34c759]/40 hover:shadow-sm transition-all disabled:opacity-50"
+                  className="text-left rounded-xl border border-[#dedede] bg-[#ffffff] p-5 hover:border-[#2b5cff]/40 hover:shadow-sm transition-all disabled:opacity-50"
                 >
-                  <FileText className="h-6 w-6 text-[#34c759] mb-2" />
-                  <div className="font-semibold text-[#212121]">
+                  <FileText className="h-6 w-6 text-[#2b5cff] mb-2" />
+                  <div className="font-semibold text-[#171717]">
                     Form 8949 (cost basis)
                   </div>
                   <div className="text-xs text-[#5c5c5c] mt-1">
                     USDC dispositions with proceeds, basis, and gain/loss. For
                     Schedule D filings.
                   </div>
-                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#34c759]">
+                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2b5cff]">
                     <Download className="h-3.5 w-3.5" />
                     Download CSV
                   </div>
@@ -1112,9 +1112,9 @@ export default function ReportsPage() {
 
               {/* Monthly bar (1099-K boxes 5a-5l) */}
               {taxSummary && taxSummary.transactionCount > 0 && (
-                <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-5">
+                <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-5">
                   <div className="flex items-center justify-between mb-4">
-                    <h4 className="font-semibold text-[#212121]">
+                    <h4 className="font-semibold text-[#171717]">
                       Monthly gross
                     </h4>
                     <span className="text-xs text-[#8a8a8a]">
@@ -1146,7 +1146,7 @@ export default function ReportsPage() {
                         >
                           <div className="flex-1 w-full flex items-end">
                             <div
-                              className="w-full rounded-t bg-[#34c759]/60 hover:bg-[#34c759] transition-colors"
+                              className="w-full rounded-t bg-[#2b5cff]/60 hover:bg-[#2b5cff] transition-colors"
                               style={{
                                 height: `${h}%`,
                                 minHeight: v > 0 ? "2px" : "0",
@@ -1166,9 +1166,9 @@ export default function ReportsPage() {
 
               {/* Top counterparties */}
               {taxCounterparties.length > 0 && (
-                <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] overflow-hidden">
+                <div className="rounded-xl border border-[#dedede] bg-[#ffffff] overflow-hidden">
                   <div className="px-5 py-4 border-b border-[#e5e5e5]">
-                    <h4 className="font-semibold text-[#212121]">
+                    <h4 className="font-semibold text-[#171717]">
                       Top counterparties
                     </h4>
                     <p className="text-xs text-[#8a8a8a] mt-0.5">
@@ -1197,17 +1197,17 @@ export default function ReportsPage() {
                       <tbody className="divide-y divide-[#e5e5e5]">
                         {taxCounterparties.slice(0, 25).map((c) => (
                           <tr key={c.customerWallet}>
-                            <td className="px-5 py-2.5 font-mono text-xs text-[#212121]">
+                            <td className="px-5 py-2.5 font-mono text-xs text-[#171717]">
                               {c.customerWallet.slice(0, 8)}…
                               {c.customerWallet.slice(-6)}
                             </td>
                             <td className="px-5 py-2.5 text-right text-[#5c5c5c]">
                               {c.transactionCount}
                             </td>
-                            <td className="px-5 py-2.5 text-right text-[#212121] font-medium">
+                            <td className="px-5 py-2.5 text-right text-[#171717] font-medium">
                               ${fmt(c.grossAmount)}
                             </td>
-                            <td className="px-5 py-2.5 text-right text-[#34c759] font-medium">
+                            <td className="px-5 py-2.5 text-right text-[#2b5cff] font-medium">
                               ${fmt(c.netAmount)}
                             </td>
                           </tr>
@@ -1220,9 +1220,9 @@ export default function ReportsPage() {
 
               {/* Empty state */}
               {taxSummary && taxSummary.transactionCount === 0 && (
-                <div className="rounded-xl border border-[#d3d3d3] bg-[#ffffff] p-10 text-center">
+                <div className="rounded-xl border border-[#dedede] bg-[#ffffff] p-10 text-center">
                   <Receipt className="h-8 w-8 text-[#5c5c5c] mx-auto mb-3" />
-                  <div className="font-medium text-[#212121]">
+                  <div className="font-medium text-[#171717]">
                     No settlements in {taxYear}
                   </div>
                   <div className="text-xs text-[#5c5c5c] mt-1">
@@ -1237,7 +1237,7 @@ export default function ReportsPage() {
                 <div className="flex gap-2">
                   <AlertTriangle className="h-4 w-4 text-[#d29500] shrink-0 mt-0.5" />
                   <div className="text-xs text-[#5c5c5c] leading-relaxed">
-                    <strong className="text-[#212121]">
+                    <strong className="text-[#171717]">
                       Offbank does not provide tax advice.
                     </strong>{" "}
                     Offbank is a non-custodial settlement protocol and is{" "}

@@ -161,10 +161,10 @@ export default function SettlementsPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center"
         >
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f2f2f2] border border-[#d3d3d3]">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f2f2f2] border border-[#dedede]">
             <Wallet className="h-6 w-6 text-[#5c5c5c]" />
           </div>
-          <h2 className="text-xl font-semibold text-[#212121] mb-2">
+          <h2 className="text-xl font-semibold text-[#171717] mb-2">
             Connect Wallet
           </h2>
           <p className="text-[#8a8a8a] mb-6 max-w-sm text-sm">
@@ -172,7 +172,7 @@ export default function SettlementsPage() {
           </p>
           <button
             onClick={() => openWalletModal(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
           >
             <LogIn className="h-4 w-4" />
             Connect Wallet
@@ -189,7 +189,7 @@ export default function SettlementsPage() {
       <div className="space-y-6">
         <button
           onClick={() => setSelected(null)}
-          className="inline-flex items-center gap-2 text-sm text-[#5c5c5c] hover:text-[#212121] transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-[#5c5c5c] hover:text-[#171717] transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Settlements
@@ -197,12 +197,12 @@ export default function SettlementsPage() {
 
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
-            <span className="text-[11px] text-[#34c759] uppercase tracking-[0.15em] font-semibold">
+            <span className="text-[11px] text-[#2b5cff] uppercase tracking-[0.15em] font-semibold">
               {p.status === "completed"
                 ? "Transaction Verified"
                 : "Pending Settlement"}
             </span>
-            <h1 className="text-3xl font-bold text-[#212121] tracking-tight mt-1">
+            <h1 className="text-3xl font-bold text-[#171717] tracking-tight mt-1">
               Settlement Detail
             </h1>
             <p className="text-sm text-[#5c5c5c] mt-1">
@@ -212,7 +212,7 @@ export default function SettlementsPage() {
               on Solana Devnet.
             </p>
           </div>
-          <div className="rounded-xl bg-[#34c759] px-6 py-4 text-center shrink-0">
+          <div className="rounded-xl bg-[#2b5cff] px-6 py-4 text-center shrink-0">
             <div className="text-[10px] text-black/60 uppercase tracking-wider font-semibold mb-1">
               Settled Amount
             </div>
@@ -228,7 +228,7 @@ export default function SettlementsPage() {
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6"
+            className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6"
           >
             <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider font-semibold">
               Status
@@ -237,12 +237,12 @@ export default function SettlementsPage() {
               <div
                 className={`h-10 w-10 rounded-full flex items-center justify-center ${
                   p.status === "completed"
-                    ? "bg-[#34c759]/10"
+                    ? "bg-[#2b5cff]/10"
                     : "bg-[#ffc107]/10"
                 }`}
               >
                 {p.status === "completed" ? (
-                  <CheckCircle2 className="h-5 w-5 text-[#34c759]" />
+                  <CheckCircle2 className="h-5 w-5 text-[#2b5cff]" />
                 ) : (
                   <Clock className="h-5 w-5 text-[#d29500]" />
                 )}
@@ -251,7 +251,7 @@ export default function SettlementsPage() {
                 <span
                   className={`text-xl font-bold ${
                     p.status === "completed"
-                      ? "text-[#34c759]"
+                      ? "text-[#2b5cff]"
                       : "text-[#d29500]"
                   }`}
                 >
@@ -260,15 +260,15 @@ export default function SettlementsPage() {
                 <div className="text-xs text-[#5c5c5c]">Solana Devnet</div>
               </div>
             </div>
-            <div className="space-y-3 border-t border-[#d3d3d3] pt-4">
+            <div className="space-y-3 border-t border-[#dedede] pt-4">
               <div className="flex justify-between">
                 <span className="text-sm text-[#5c5c5c]">Network</span>
-                <span className="text-sm text-[#212121]">Solana Devnet</span>
+                <span className="text-sm text-[#171717]">Solana Devnet</span>
               </div>
               {p.description && (
                 <div className="flex justify-between">
                   <span className="text-sm text-[#5c5c5c]">Description</span>
-                  <span className="text-sm text-[#212121]">
+                  <span className="text-sm text-[#171717]">
                     {p.description}
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export default function SettlementsPage() {
               {p.isPrivate && (
                 <div className="flex justify-between">
                   <span className="text-sm text-[#5c5c5c]">Privacy</span>
-                  <span className="text-sm text-[#34c759] flex items-center gap-1">
+                  <span className="text-sm text-[#2b5cff] flex items-center gap-1">
                     <Shield className="h-3 w-3" /> Private Transaction
                   </span>
                 </div>
@@ -288,7 +288,7 @@ export default function SettlementsPage() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
-            className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6"
+            className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6"
           >
             <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider font-semibold">
               Transaction Signature
@@ -298,13 +298,13 @@ export default function SettlementsPage() {
                 <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider">
                   Tx Signature
                 </span>
-                <div className="flex items-center gap-2 mt-1.5 rounded-lg bg-[#f2f2f2] border border-[#d3d3d3] px-3 py-2">
+                <div className="flex items-center gap-2 mt-1.5 rounded-lg bg-[#f2f2f2] border border-[#dedede] px-3 py-2">
                   <code className="flex-1 truncate text-xs text-[#5c5c5c] font-mono">
                     {p.txSignature}
                   </code>
                   <button
                     onClick={() => copySig(p.txSignature)}
-                    className="shrink-0 text-[#5c5c5c] hover:text-[#34c759] transition-colors"
+                    className="shrink-0 text-[#5c5c5c] hover:text-[#2b5cff] transition-colors"
                   >
                     {copiedSig ? (
                       <Check className="h-3.5 w-3.5" />
@@ -327,7 +327,7 @@ export default function SettlementsPage() {
                   <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider">
                     To (Merchant)
                   </span>
-                  <div className="text-sm font-medium text-[#212121] mt-1">
+                  <div className="text-sm font-medium text-[#171717] mt-1">
                     {p.merchantName}
                   </div>
                   <div className="text-xs text-[#5c5c5c] font-mono">
@@ -345,14 +345,14 @@ export default function SettlementsPage() {
             href={explorerUrl(p.txSignature)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl bg-[#34c759] p-4 flex items-center justify-center gap-2 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+            className="rounded-xl bg-[#2b5cff] p-4 flex items-center justify-center gap-2 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
           >
             <ExternalLink className="h-4 w-4" />
             View on Solana Explorer
           </a>
           <button
             onClick={() => copySig(p.txSignature)}
-            className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-4 flex items-center justify-center gap-2 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors"
+            className="rounded-xl bg-[#ffffff] border border-[#dedede] p-4 flex items-center justify-center gap-2 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors"
           >
             <Copy className="h-4 w-4" />
             {copiedSig ? "Copied!" : "Copy Signature"}
@@ -368,7 +368,7 @@ export default function SettlementsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#212121]">Settlements</h1>
+          <h1 className="text-2xl font-bold text-[#171717]">Settlements</h1>
           <p className="mt-0.5 text-sm text-[#5c5c5c]">
             All on-chain payments received by your wallet
           </p>
@@ -376,7 +376,7 @@ export default function SettlementsPage() {
         <button
           onClick={handleRefresh}
           disabled={refreshing}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#d3d3d3] px-4 py-2.5 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#dedede] px-4 py-2.5 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
         >
           <RefreshCw
             className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
@@ -393,19 +393,19 @@ export default function SettlementsPage() {
             value: `$${totalSettled.toLocaleString("en-US", {
               minimumFractionDigits: 2,
             })}`,
-            color: "#34c759",
+            color: "#2b5cff",
           },
           {
             label: "Transactions",
             value: payments.length.toString(),
-            color: "#34c759",
+            color: "#2b5cff",
           },
           {
             label: "Completed",
             value: payments
               .filter((p) => p.status === "completed")
               .length.toString(),
-            color: "#34c759",
+            color: "#2b5cff",
           },
           {
             label: "Pending",
@@ -419,12 +419,12 @@ export default function SettlementsPage() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-4"
+            className="rounded-xl bg-[#ffffff] border border-[#dedede] p-4"
           >
             <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5c5c5c]">
               {stat.label}
             </span>
-            <p className="mt-1 text-xl font-bold text-[#212121]">
+            <p className="mt-1 text-xl font-bold text-[#171717]">
               {stat.value}
             </p>
           </div>
@@ -440,7 +440,7 @@ export default function SettlementsPage() {
             placeholder="Search by signature, wallet, or description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] py-2.5 pl-10 pr-4 text-sm text-[#212121] placeholder-[#8a8a8a] outline-none focus:border-[#34c759]/50"
+            className="w-full rounded-lg border border-[#dedede] bg-[#f2f2f2] py-2.5 pl-10 pr-4 text-sm text-[#171717] placeholder-[#8a8a8a] outline-none focus:border-[#2b5cff]/50"
           />
         </div>
         <div className="flex items-center gap-2">
@@ -448,7 +448,7 @@ export default function SettlementsPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] py-2.5 pl-3 pr-8 text-sm text-[#212121] outline-none appearance-none cursor-pointer"
+            className="rounded-lg border border-[#dedede] bg-[#f2f2f2] py-2.5 pl-3 pr-8 text-sm text-[#171717] outline-none appearance-none cursor-pointer"
           >
             <option value="">All statuses</option>
             <option value="completed">Completed</option>
@@ -458,7 +458,7 @@ export default function SettlementsPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl bg-[#ffffff] border border-[#d3d3d3]">
+      <div className="overflow-hidden rounded-xl bg-[#ffffff] border border-[#dedede]">
         {loading ? (
           <div className="flex items-center justify-center gap-2 p-12 text-[#5c5c5c]">
             <Loader2 className="h-5 w-5 animate-spin" />
@@ -467,7 +467,7 @@ export default function SettlementsPage() {
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center">
             <Shield className="mx-auto mb-4 h-12 w-12 text-[#5c5c5c]" />
-            <h3 className="mb-2 font-semibold text-[#212121]">
+            <h3 className="mb-2 font-semibold text-[#171717]">
               {payments.length === 0
                 ? "No settlements yet"
                 : "No matching settlements"}
@@ -482,7 +482,7 @@ export default function SettlementsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#d3d3d3] bg-[#f7f7f7]">
+                <tr className="border-b border-[#dedede] bg-[#f6f6f6]">
                   <th className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[#8a8a8a]">
                     Date
                   </th>
@@ -512,10 +512,10 @@ export default function SettlementsPage() {
                     animate={{ opacity: 1 }}
                     transition={{ delay: i * 0.02 }}
                     onClick={() => setSelected(p)}
-                    className="group cursor-pointer transition-colors hover:bg-[#f2f2f2] border-b border-[#d3d3d3] last:border-0"
+                    className="group cursor-pointer transition-colors hover:bg-[#f2f2f2] border-b border-[#dedede] last:border-0"
                   >
                     <td className="px-4 py-3">
-                      <div className="text-sm text-[#212121]">
+                      <div className="text-sm text-[#171717]">
                         {formatDate(p.completedAt)}
                       </div>
                       <div className="text-[11px] text-[#8a8a8a]">
@@ -528,18 +528,18 @@ export default function SettlementsPage() {
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-sm text-[#212121]">
+                      <span className="text-sm text-[#171717]">
                         {p.description || "Payment"}
                       </span>
                       {p.isPrivate && (
-                        <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[#34c759]/10 border border-[#34c759]/20 px-1.5 py-0.5 text-[9px] font-bold text-[#34c759] uppercase">
+                        <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[#2b5cff]/10 border border-[#2b5cff]/20 px-1.5 py-0.5 text-[9px] font-bold text-[#2b5cff] uppercase">
                           <Shield className="h-2.5 w-2.5" />
                           Private
                         </span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <span className="text-sm font-mono font-semibold text-[#212121]">
+                      <span className="text-sm font-mono font-semibold text-[#171717]">
                         $
                         {p.amount.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
@@ -553,7 +553,7 @@ export default function SettlementsPage() {
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider border ${
                           p.status === "completed"
-                            ? "text-[#34c759] bg-[#34c759]/5 border-[#34c759]/20"
+                            ? "text-[#2b5cff] bg-[#2b5cff]/5 border-[#2b5cff]/20"
                             : "text-[#d29500] bg-[#ffc107]/5 border-[#ffc107]/20"
                         }`}
                       >
@@ -572,7 +572,7 @@ export default function SettlementsPage() {
                         rel="noopener noreferrer"
                         aria-label="View transaction on Solana Explorer"
                         onClick={(e) => e.stopPropagation()}
-                        className="text-[#34c759] hover:text-[#2ba048] transition-colors"
+                        className="text-[#2b5cff] hover:text-[#1f47d6] transition-colors"
                       >
                         <ExternalLink className="h-4 w-4" />
                       </a>

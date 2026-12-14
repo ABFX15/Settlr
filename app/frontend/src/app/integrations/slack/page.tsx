@@ -44,7 +44,7 @@ export default function SlackPage() {
 
   return (
     <main
-      className="relative min-h-screen bg-[#FFFFFF] text-[#212121] antialiased"
+      className="relative min-h-screen bg-[#FFFFFF] text-[#171717] antialiased"
       style={{ fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif" }}
     >
       <script
@@ -117,7 +117,7 @@ export default function SlackPage() {
                 href="/docs"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-semibold text-[#212121] shadow-lg transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-semibold text-[#171717] shadow-lg transition-transform hover:scale-[1.02]"
                 style={{
                   background: colorLight,
                   boxShadow: `0 10px 25px ${colorLight}40`,
@@ -128,7 +128,7 @@ export default function SlackPage() {
               </a>
               <Link
                 href="/docs"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d3d3d3] px-7 py-3.5 text-[15px] font-medium text-[#5c5c5c] hover:bg-[#f2f2f2]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dedede] px-7 py-3.5 text-[15px] font-medium text-[#5c5c5c] hover:bg-[#f2f2f2]"
               >
                 Setup docs
               </Link>
@@ -138,7 +138,7 @@ export default function SlackPage() {
       </section>
 
       {/* Slash commands */}
-      <section className="border-y border-[#d3d3d3]/[0.04] bg-white/[0.01]">
+      <section className="border-y border-[#dedede]/[0.04] bg-white/[0.01]">
         <div className="mx-auto max-w-5xl px-6 py-24">
           <Reveal>
             <p
@@ -178,7 +178,7 @@ export default function SlackPage() {
               },
             ].map((item, i) => (
               <Reveal key={item.command} delay={i * 0.06}>
-                <div className="rounded-2xl border border-[#d3d3d3] bg-[#212121] p-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+                <div className="rounded-2xl border border-[#dedede] bg-[#171717] p-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
                   <code
                     className="shrink-0 rounded-lg bg-[#f2f2f2] px-4 py-2 text-sm font-mono"
                     style={{ color: colorLight }}
@@ -233,7 +233,7 @@ export default function SlackPage() {
             },
           ].map((item, i) => (
             <Reveal key={item.title} delay={i * 0.06}>
-              <div className="group relative overflow-hidden rounded-2xl bg-[#212121] p-6 transition-all duration-300 hover:bg-[#2a2a2a]">
+              <div className="group relative overflow-hidden rounded-2xl bg-[#171717] p-6 transition-all duration-300 hover:bg-[#2a2a2a]">
                 <div
                   className="absolute left-0 top-3 bottom-3 w-[2px] rounded-full"
                   style={{ background: colorLight }}
@@ -247,7 +247,7 @@ export default function SlackPage() {
                     style={{ color: colorLight }}
                   />
                 </div>
-                <h3 className="text-[15px] font-semibold text-[#212121]">
+                <h3 className="text-[15px] font-semibold text-[#171717]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#8a8a8a]">
@@ -260,7 +260,7 @@ export default function SlackPage() {
       </section>
 
       {/* Use cases */}
-      <section className="border-y border-[#d3d3d3]/[0.04]">
+      <section className="border-y border-[#dedede]/[0.04]">
         <div className="mx-auto max-w-5xl px-6 py-28">
           <Reveal>
             <h2 className="text-center text-3xl font-semibold tracking-tight md:text-4xl">
@@ -284,8 +284,8 @@ export default function SlackPage() {
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 0.08}>
-                <div className="rounded-2xl border border-[#d3d3d3] bg-white/[0.02] p-6">
-                  <h3 className="text-[15px] font-semibold text-[#212121]">
+                <div className="rounded-2xl border border-[#dedede] bg-white/[0.02] p-6">
+                  <h3 className="text-[15px] font-semibold text-[#171717]">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#8a8a8a]">
@@ -318,7 +318,7 @@ export default function SlackPage() {
             "Full audit log visible in Slack threads",
           ].map((feature, i) => (
             <Reveal key={feature} delay={i * 0.04}>
-              <div className="flex items-center gap-3 rounded-xl border border-[#d3d3d3] bg-white/[0.02] p-4">
+              <div className="flex items-center gap-3 rounded-xl border border-[#dedede] bg-white/[0.02] p-4">
                 <Check
                   className="h-4 w-4 flex-shrink-0"
                   style={{ color: colorLight }}
@@ -357,7 +357,7 @@ export default function SlackPage() {
                 href="/docs"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl px-8 py-4 text-[15px] font-semibold text-[#212121] hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-xl px-8 py-4 text-[15px] font-semibold text-[#171717] hover:scale-[1.02]"
                 style={{
                   background: colorLight,
                   boxShadow: `0 10px 25px ${colorLight}40`,
@@ -368,7 +368,7 @@ export default function SlackPage() {
               </a>
               <Link
                 href="/onboarding"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#d3d3d3] px-8 py-4 text-[15px] font-medium text-[#5c5c5c] hover:bg-[#f2f2f2]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#dedede] px-8 py-4 text-[15px] font-medium text-[#5c5c5c] hover:bg-[#f2f2f2]"
               >
                 Get API key
               </Link>

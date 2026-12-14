@@ -47,7 +47,7 @@ export default async function Image() {
             left: 0,
             right: 0,
             height: 5,
-            background: "linear-gradient(90deg, #34c759, #2ba048)",
+            background: "linear-gradient(90deg, #2b5cff, #1f47d6)",
           }}
         />
 
@@ -96,7 +96,7 @@ export default async function Image() {
                 background: "rgba(27,107,74,0.08)",
                 padding: "8px 18px",
                 fontSize: 15,
-                color: "#34c759",
+                color: "#2b5cff",
                 fontWeight: 500,
                 marginBottom: 28,
               }}
@@ -106,7 +106,7 @@ export default async function Image() {
                   width: 6,
                   height: 6,
                   borderRadius: "50%",
-                  backgroundColor: "#34c759",
+                  backgroundColor: "#2b5cff",
                 }}
               />
               Non-Custodial Settlement
@@ -125,9 +125,9 @@ export default async function Image() {
                 fontFamily: "serif",
               }}
             >
-              <span style={{ color: "#212121" }}>Enterprise payments</span>
-              <span style={{ color: "#212121" }}>
-                for the <span style={{ color: "#34c759" }}>debanked</span>.
+              <span style={{ color: "#171717" }}>Enterprise payments</span>
+              <span style={{ color: "#171717" }}>
+                for the <span style={{ color: "#2b5cff" }}>debanked</span>.
               </span>
             </div>
 
@@ -160,7 +160,7 @@ export default async function Image() {
                     style={{
                       fontSize: 34,
                       fontWeight: 700,
-                      color: "#34c759",
+                      color: "#2b5cff",
                       letterSpacing: "-0.02em",
                     }}
                   >
@@ -181,8 +181,8 @@ export default async function Image() {
               flexDirection: "column",
               width: 340,
               borderRadius: 16,
-              border: "1px solid #d3d3d3",
-              background: "#212121",
+              border: "1px solid #dedede",
+              background: "#171717",
               padding: "24px 28px",
               boxShadow: "0 24px 48px rgba(12,24,41,0.15)",
             }}
@@ -221,7 +221,7 @@ export default async function Image() {
               </span>
               <span style={{ fontSize: 14, color: "rgba(255,255,255,0.6)" }}>
                 {"const "}
-                <span style={{ color: "#2ba048" }}>settlement</span>
+                <span style={{ color: "#1f47d6" }}>settlement</span>
                 {" = await"}
               </span>
               <span style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>
@@ -230,7 +230,7 @@ export default async function Image() {
               <span style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>
                 {'    to: "vendor.sol",'}
               </span>
-              <span style={{ fontSize: 13, color: "#2ba048" }}>
+              <span style={{ fontSize: 13, color: "#1f47d6" }}>
                 {"    amount: 5_000,"}
               </span>
               <span style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>
@@ -255,7 +255,7 @@ export default async function Image() {
             left: 0,
             right: 0,
             height: 48,
-            background: "#212121",
+            background: "#171717",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",

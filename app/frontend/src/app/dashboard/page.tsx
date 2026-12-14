@@ -222,10 +222,10 @@ export default function DashboardPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center"
         >
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f2f2f2] border border-[#d3d3d3]">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f2f2f2] border border-[#dedede]">
             <Wallet className="h-6 w-6 text-[#5c5c5c]" />
           </div>
-          <h2 className="text-xl font-semibold text-[#212121] mb-2">
+          <h2 className="text-xl font-semibold text-[#171717] mb-2">
             Welcome to Offbank
           </h2>
           <p className="text-[#8a8a8a] mb-6 max-w-sm text-sm">
@@ -233,7 +233,7 @@ export default function DashboardPage() {
           </p>
           <button
             onClick={() => openWalletModal(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
           >
             <LogIn className="h-4 w-4" />
             Connect Wallet
@@ -242,7 +242,7 @@ export default function DashboardPage() {
             New to Offbank?{" "}
             <Link
               href="/onboarding"
-              className="text-[#34c759] font-medium hover:underline"
+              className="text-[#2b5cff] font-medium hover:underline"
             >
               Get started
             </Link>
@@ -259,7 +259,7 @@ export default function DashboardPage() {
   if (onboarding.status === "loading") {
     return (
       <div className="flex items-center justify-center py-32">
-        <Loader2 className="h-6 w-6 text-[#34c759] animate-spin" />
+        <Loader2 className="h-6 w-6 text-[#2b5cff] animate-spin" />
       </div>
     );
   }
@@ -272,10 +272,10 @@ export default function DashboardPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center max-w-md"
         >
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#34c759]/10 border border-[#34c759]/20">
-            <Plus className="h-6 w-6 text-[#34c759]" />
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2b5cff]/10 border border-[#2b5cff]/20">
+            <Plus className="h-6 w-6 text-[#2b5cff]" />
           </div>
-          <h2 className="text-xl font-semibold text-[#212121] mb-2">
+          <h2 className="text-xl font-semibold text-[#171717] mb-2">
             Finish setting up your account
           </h2>
           <p className="text-[#8a8a8a] mb-6 text-sm">
@@ -285,14 +285,14 @@ export default function DashboardPage() {
           <div className="flex gap-2 justify-center">
             <Link
               href="/onboarding"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
             >
               Start onboarding
               <ArrowRight className="h-4 w-4" />
             </Link>
             <button
               onClick={() => openWalletModal(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#d3d3d3] bg-white px-5 py-2.5 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#dedede] bg-white px-5 py-2.5 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors"
             >
               Switch wallet
             </button>
@@ -301,7 +301,7 @@ export default function DashboardPage() {
             Want to see how it works first?{" "}
             <Link
               href="/demo"
-              className="text-[#34c759] font-medium hover:underline"
+              className="text-[#2b5cff] font-medium hover:underline"
             >
               Try the 60-second demo
             </Link>{" "}
@@ -315,7 +315,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-32">
-        <Loader2 className="h-6 w-6 animate-spin text-[#34c759]" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#2b5cff]" />
         <span className="ml-2 text-sm text-[#5c5c5c]">
           Loading dashboard...
         </span>
@@ -334,7 +334,7 @@ export default function DashboardPage() {
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fff5f0] border border-[#ffd6c2]">
             <AlertTriangle className="h-6 w-6 text-[#e74c3c]" />
           </div>
-          <h2 className="text-xl font-semibold text-[#212121] mb-2">
+          <h2 className="text-xl font-semibold text-[#171717] mb-2">
             Your session expired
           </h2>
           <p className="text-[#8a8a8a] mb-6 text-sm">
@@ -343,7 +343,7 @@ export default function DashboardPage() {
           </p>
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#2ba048] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
           >
             <LogIn className="h-4 w-4" />
             Sign back in
@@ -368,7 +368,7 @@ export default function DashboardPage() {
             type="button"
             onClick={() => setFetchError(null)}
             aria-label="Dismiss notification"
-            className="text-[#a04b1f] hover:text-[#212121]"
+            className="text-[#a04b1f] hover:text-[#171717]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -378,7 +378,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-[#212121] tracking-tight">
+          <h1 className="text-3xl font-bold text-[#171717] tracking-tight">
             Vault Overview
           </h1>
           <p className="text-sm text-[#5c5c5c] mt-1 uppercase tracking-wider">
@@ -388,14 +388,14 @@ export default function DashboardPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/invoices/create"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2ba048] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1f47d6] transition-colors"
           >
             <Plus className="h-4 w-4" />
             Create invoice
           </Link>
           <Link
             href="/dashboard/offramp"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#d3d3d3] bg-white px-4 py-2.5 text-sm font-semibold text-[#212121] hover:bg-[#f2f2f2] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#dedede] bg-white px-4 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#f2f2f2] transition-colors"
           >
             <ArrowDownToLine className="h-4 w-4" />
             Cash Out
@@ -403,7 +403,7 @@ export default function DashboardPage() {
           <button
             onClick={fetchData}
             aria-label="Refresh dashboard data"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#d3d3d3] px-4 py-2.5 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#dedede] px-4 py-2.5 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors"
           >
             <RefreshCw className="h-4 w-4" />
             Refresh
@@ -415,15 +415,15 @@ export default function DashboardPage() {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-xl border-2 border-[#34c759]/30 bg-gradient-to-br from-[#34c759]/[0.08] via-[#34c759]/[0.04] to-transparent p-6"
+          className="relative overflow-hidden rounded-xl border-2 border-[#2b5cff]/30 bg-gradient-to-br from-[#2b5cff]/[0.08] via-[#2b5cff]/[0.04] to-transparent p-6"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#34c759] text-white">
+              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#2b5cff] text-white">
                 <FileText className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-[#212121]">
+                <h2 className="text-lg font-semibold text-[#171717]">
                   You’re set up. Send your first invoice.
                 </h2>
                 <p className="mt-1 text-sm text-[#5c5c5c]">
@@ -436,14 +436,14 @@ export default function DashboardPage() {
             <div className="flex flex-shrink-0 gap-2">
               <Link
                 href="/dashboard/invoices/create"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#2ba048] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
               >
                 Create your first invoice
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#d3d3d3] bg-white px-5 py-2.5 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#dedede] bg-white px-5 py-2.5 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors"
               >
                 See it first
               </Link>
@@ -458,28 +458,28 @@ export default function DashboardPage() {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-2 rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6"
+          className="lg:col-span-2 rounded-xl bg-[#ffffff] border border-[#dedede] p-6"
         >
           <div className="flex items-center justify-between mb-4">
             <span className="text-[11px] text-[#5c5c5c] uppercase tracking-[0.15em] font-semibold">
               Treasury Balance
             </span>
-            <div className="h-8 w-8 rounded-lg bg-[#34c759]/10 flex items-center justify-center">
-              <TrendingUp className="h-4 w-4 text-[#34c759]" />
+            <div className="h-8 w-8 rounded-lg bg-[#2b5cff]/10 flex items-center justify-center">
+              <TrendingUp className="h-4 w-4 text-[#2b5cff]" />
             </div>
           </div>
           <div className="flex items-baseline gap-3 mb-6">
-            <span className="text-4xl font-bold text-[#212121] tracking-tight">
+            <span className="text-4xl font-bold text-[#171717] tracking-tight">
               {formatUSD(balance?.total ?? 0)}
             </span>
-            <span className="text-lg font-semibold text-[#34c759]">USDC</span>
+            <span className="text-lg font-semibold text-[#2b5cff]">USDC</span>
           </div>
-          <div className="grid grid-cols-3 gap-6 pt-4 border-t border-[#d3d3d3]">
+          <div className="grid grid-cols-3 gap-6 pt-4 border-t border-[#dedede]">
             <div>
               <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block mb-1">
                 Available
               </span>
-              <span className="text-lg font-semibold text-[#212121]">
+              <span className="text-lg font-semibold text-[#171717]">
                 {formatUSD(balance?.available ?? 0)}
               </span>
             </div>
@@ -487,7 +487,7 @@ export default function DashboardPage() {
               <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block mb-1">
                 Pending
               </span>
-              <span className="text-lg font-semibold text-[#212121]">
+              <span className="text-lg font-semibold text-[#171717]">
                 {formatUSD(balance?.pending ?? 0)}
               </span>
             </div>
@@ -495,7 +495,7 @@ export default function DashboardPage() {
               <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block mb-1">
                 Total Deposited
               </span>
-              <span className="text-lg font-semibold text-[#34c759]">
+              <span className="text-lg font-semibold text-[#2b5cff]">
                 {formatUSD(lifetime?.totalDeposited ?? 0)}
               </span>
             </div>
@@ -507,7 +507,7 @@ export default function DashboardPage() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6 flex flex-col justify-between"
+          className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6 flex flex-col justify-between"
         >
           <div>
             <span className="text-[11px] text-[#5c5c5c] uppercase tracking-[0.15em] font-semibold">
@@ -516,13 +516,13 @@ export default function DashboardPage() {
             <div className="mt-4 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[#5c5c5c]">Outstanding</span>
-                <span className="text-2xl font-bold text-[#212121]">
+                <span className="text-2xl font-bold text-[#171717]">
                   {invoiceStats?.outstanding ?? 0}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[#5c5c5c]">Paid</span>
-                <span className="text-sm font-semibold text-[#34c759]">
+                <span className="text-sm font-semibold text-[#2b5cff]">
                   {invoiceStats?.paid ?? 0}
                 </span>
               </div>
@@ -534,11 +534,11 @@ export default function DashboardPage() {
                   </span>
                 </div>
               )}
-              <div className="flex items-center justify-between border-t border-[#d3d3d3] pt-3">
+              <div className="flex items-center justify-between border-t border-[#dedede] pt-3">
                 <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider">
                   Revenue
                 </span>
-                <span className="text-sm font-bold text-[#34c759]">
+                <span className="text-sm font-bold text-[#2b5cff]">
                   ${formatUSD(invoiceStats?.totalRevenue ?? 0)}
                 </span>
               </div>
@@ -547,12 +547,12 @@ export default function DashboardPage() {
 
           <Link
             href="/dashboard/invoices"
-            className="mt-6 flex items-center justify-between rounded-lg border border-[#d3d3d3] px-4 py-3 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] transition-colors group"
+            className="mt-6 flex items-center justify-between rounded-lg border border-[#dedede] px-4 py-3 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] transition-colors group"
           >
             <span className="uppercase tracking-wider text-[12px]">
               View Invoices
             </span>
-            <ArrowRight className="h-4 w-4 text-[#5c5c5c] group-hover:text-[#34c759] transition-colors" />
+            <ArrowRight className="h-4 w-4 text-[#5c5c5c] group-hover:text-[#2b5cff] transition-colors" />
           </Link>
         </motion.div>
       </div>
@@ -562,7 +562,7 @@ export default function DashboardPage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6"
+        className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6"
       >
         <div className="flex items-center justify-between mb-6">
           <span className="text-[11px] text-[#5c5c5c] uppercase tracking-[0.15em] font-semibold">
@@ -586,19 +586,19 @@ export default function DashboardPage() {
                 className="flex-1 flex flex-col items-center gap-2"
               >
                 {bar.peak && bar.value > 0 && (
-                  <div className="bg-[#f2f2f2] border border-[#d3d3d3] rounded px-2 py-1 text-[10px] text-[#34c759] font-mono mb-1">
+                  <div className="bg-[#f2f2f2] border border-[#dedede] rounded px-2 py-1 text-[10px] text-[#2b5cff] font-mono mb-1">
                     ${formatUSD(bar.value)}
                   </div>
                 )}
                 <div
                   className={`w-full rounded-t-md transition-all ${
-                    bar.peak ? "bg-[#34c759]" : "bg-[#2a2a2a]"
+                    bar.peak ? "bg-[#2b5cff]" : "bg-[#2a2a2a]"
                   }`}
                   style={{ height: `${bar.height}%` }}
                 />
                 <span
                   className={`text-[10px] font-semibold tracking-wider ${
-                    bar.peak ? "text-[#34c759]" : "text-[#8a8a8a]"
+                    bar.peak ? "text-[#2b5cff]" : "text-[#8a8a8a]"
                   }`}
                 >
                   {bar.day}
@@ -614,15 +614,15 @@ export default function DashboardPage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="rounded-xl bg-[#ffffff] border border-[#d3d3d3]"
+        className="rounded-xl bg-[#ffffff] border border-[#dedede]"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#d3d3d3]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#dedede]">
           <span className="text-[11px] text-[#5c5c5c] uppercase tracking-[0.15em] font-semibold">
             Recent Payments
           </span>
           <Link
             href="/dashboard/settlements"
-            className="text-[11px] text-[#34c759] uppercase tracking-wider font-semibold hover:text-[#2ba048] transition-colors flex items-center gap-1"
+            className="text-[11px] text-[#2b5cff] uppercase tracking-wider font-semibold hover:text-[#1f47d6] transition-colors flex items-center gap-1"
           >
             View All <ChevronRight className="h-3 w-3" />
           </Link>
@@ -631,7 +631,7 @@ export default function DashboardPage() {
         {recentPayments.length === 0 ? (
           <div className="p-12 text-center">
             <Wallet className="mx-auto mb-4 h-10 w-10 text-[#5c5c5c]" />
-            <h3 className="mb-1 font-semibold text-[#212121] text-sm">
+            <h3 className="mb-1 font-semibold text-[#171717] text-sm">
               No payments yet
             </h3>
             <p className="text-xs text-[#5c5c5c]">
@@ -639,17 +639,17 @@ export default function DashboardPage() {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-[#d3d3d3]">
+          <div className="divide-y divide-[#dedede]">
             {recentPayments.map((p) => (
               <div
                 key={p.id}
                 className="flex items-center gap-4 px-6 py-4 hover:bg-[#f2f2f2] transition-colors"
               >
-                <div className="h-10 w-10 rounded-lg bg-[#f2f2f2] border border-[#d3d3d3] flex items-center justify-center">
-                  <ArrowUpRight className="h-4 w-4 text-[#34c759]" />
+                <div className="h-10 w-10 rounded-lg bg-[#f2f2f2] border border-[#dedede] flex items-center justify-center">
+                  <ArrowUpRight className="h-4 w-4 text-[#2b5cff]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-[#212121]">
+                  <div className="text-sm font-medium text-[#171717]">
                     {p.description || "Payment"}
                   </div>
                   <div className="text-[11px] text-[#8a8a8a] font-mono">
@@ -657,7 +657,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-[#212121]">
+                  <div className="text-sm font-semibold text-[#171717]">
                     {formatUSD(p.amount)} {p.currency}
                   </div>
                 </div>
@@ -665,7 +665,7 @@ export default function DashboardPage() {
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider border ${
                       p.status === "completed"
-                        ? "text-[#34c759] bg-[#34c759]/5 border-[#34c759]/20"
+                        ? "text-[#2b5cff] bg-[#2b5cff]/5 border-[#2b5cff]/20"
                         : "text-[#d29500] bg-[#ffc107]/5 border-[#ffc107]/20"
                     }`}
                   >
@@ -685,7 +685,7 @@ export default function DashboardPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View transaction on Solana Explorer"
-                  className="text-[#34c759] hover:text-[#2ba048] transition-colors"
+                  className="text-[#2b5cff] hover:text-[#1f47d6] transition-colors"
                 >
                   <ExternalLink className="h-4 w-4" />
                 </a>

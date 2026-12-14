@@ -1429,7 +1429,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
     return (
       <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-4">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-[#34c759] animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-[#2b5cff] animate-spin mx-auto mb-4" />
           <p className="text-[#8a8a8a]">Loading checkout...</p>
         </div>
       </div>
@@ -1462,20 +1462,20 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md px-2 sm:px-0"
         >
-          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#d3d3d3] p-4 sm:p-6 mb-6">
+          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#dedede] p-4 sm:p-6 mb-6">
             <div className="text-center mb-6">
               {/* Privacy indicator badge */}
               {isPrivatePayment && (
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-500/20 border border-[#8e24aa]/20 rounded-full mb-3">
-                  <Lock className="w-3 h-3 text-[#34c759]" />
-                  <span className="text-[#34c759] text-xs font-medium">
+                  <Lock className="w-3 h-3 text-[#2b5cff]" />
+                  <span className="text-[#2b5cff] text-xs font-medium">
                     Private Payment
                   </span>
                 </div>
               )}
 
               <p className="text-[#8a8a8a] text-sm mb-1">Pay {merchantName}</p>
-              <p className="text-3xl sm:text-4xl font-bold text-[#212121]">
+              <p className="text-3xl sm:text-4xl font-bold text-[#171717]">
                 ${amount.toFixed(2)}
                 <span className="text-base sm:text-lg text-[#8a8a8a] ml-2">
                   USDC
@@ -1485,20 +1485,20 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
               {/* Privacy explanation */}
               {isPrivatePayment && (
-                <p className="text-[#34c759]/70 text-xs mt-2">
+                <p className="text-[#2b5cff]/70 text-xs mt-2">
                   Amount encrypted on-chain • Only you & merchant can see
                 </p>
               )}
             </div>
 
-            <div className="border-t border-[#d3d3d3] pt-6">
+            <div className="border-t border-[#dedede] pt-6">
               <p className="text-center text-[#5c5c5c] mb-4">
                 Choose how to pay
               </p>
 
               {!ready ? (
                 <div className="flex justify-center py-8">
-                  <Loader2 className="w-8 h-8 text-[#34c759] animate-spin" />
+                  <Loader2 className="w-8 h-8 text-[#2b5cff] animate-spin" />
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -1506,7 +1506,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   {privyEnabled && (
                     <button
                       onClick={() => privy.login()}
-                      className="w-full py-4 bg-[#34c759] text-white font-bold rounded-xl flex items-center justify-center gap-3 hover:bg-[#2ba048] transition-colors"
+                      className="w-full py-4 bg-[#2b5cff] text-white font-bold rounded-xl flex items-center justify-center gap-3 hover:bg-[#1f47d6] transition-colors"
                     >
                       Pay with email - no wallet needed
                     </button>
@@ -1517,8 +1517,8 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                     onClick={() => openWalletModal(true)}
                     className={`w-full py-4 rounded-xl flex items-center justify-center gap-3 transition-opacity ${
                       privyEnabled
-                        ? "bg-white text-[#212121] font-semibold border border-[#d3d3d3] hover:bg-[#f2f2f2]"
-                        : "bg-white text-[#212121] font-semibold hover:opacity-90"
+                        ? "bg-white text-[#171717] font-semibold border border-[#dedede] hover:bg-[#f2f2f2]"
+                        : "bg-white text-[#171717] font-semibold hover:opacity-90"
                     }`}
                   >
                     <Wallet className="w-5 h-5" />
@@ -1531,9 +1531,9 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   {
                     <>
                       <div className="flex items-center gap-3 text-[#8a8a8a] text-xs">
-                        <div className="flex-1 h-px bg-[#d3d3d3]" />
+                        <div className="flex-1 h-px bg-[#dedede]" />
                         <span>or pay without crypto</span>
-                        <div className="flex-1 h-px bg-[#d3d3d3]" />
+                        <div className="flex-1 h-px bg-[#dedede]" />
                       </div>
 
                       {/* Card option - amounts up to $5K */}
@@ -1546,7 +1546,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                               currencyCode: "usdc_sol",
                               baseCurrencyCode: "usd",
                               baseCurrencyAmount: amount.toString(),
-                              colorCode: "#34c759",
+                              colorCode: "#2b5cff",
                               language: "en",
                               redirectURL: window.location.href,
                               showWalletAddressForm: "true",
@@ -1557,7 +1557,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                               "width=500,height=700,toolbar=no,menubar=no,scrollbars=yes",
                             );
                           }}
-                          className="w-full py-4 bg-[#f2f2f2] text-[#212121] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#d3d3d3]/50 transition-colors border border-[#d3d3d3]"
+                          className="w-full py-4 bg-[#f2f2f2] text-[#171717] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#dedede]/50 transition-colors border border-[#dedede]"
                         >
                           <CreditCard className="w-5 h-5" />
                           Pay with Card (~5 min)
@@ -1579,7 +1579,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                               "width=600,height=750,toolbar=no,menubar=no,scrollbars=yes",
                             );
                           }}
-                          className="w-full py-4 bg-[#f2f2f2] text-[#212121] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#d3d3d3]/50 transition-colors border border-[#d3d3d3]"
+                          className="w-full py-4 bg-[#f2f2f2] text-[#171717] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#dedede]/50 transition-colors border border-[#dedede]"
                         >
                           <Building2 className="w-5 h-5" />
                           Bank Transfer / ACH
@@ -1593,7 +1593,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                           onClick={() => {
                             setStep("otc-quote");
                           }}
-                          className="w-full py-4 bg-[#f2f2f2] text-[#212121] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#d3d3d3]/50 transition-colors border border-[#d3d3d3]"
+                          className="w-full py-4 bg-[#f2f2f2] text-[#171717] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#dedede]/50 transition-colors border border-[#dedede]"
                         >
                           <Landmark className="w-5 h-5" />
                           OTC Desk - Large Transfer
@@ -1639,7 +1639,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
           <p className="text-center text-[#8a8a8a] text-xs mt-6">
             Powered by{" "}
-            <Link href="/" className="text-[#34c759] hover:text-[#34c759]">
+            <Link href="/" className="text-[#2b5cff] hover:text-[#2b5cff]">
               Offbank
             </Link>
           </p>
@@ -1670,12 +1670,12 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
-          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#d3d3d3] p-6">
+          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#dedede] p-6">
             <div className="text-center mb-6">
               <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-4">
-                <Wallet className="w-8 h-8 text-[#212121]" />
+                <Wallet className="w-8 h-8 text-[#171717]" />
               </div>
-              <h2 className="text-2xl font-bold text-[#212121] mb-2">
+              <h2 className="text-2xl font-bold text-[#171717] mb-2">
                 Create Your Wallet
               </h2>
               <p className="text-[#8a8a8a]">
@@ -1692,7 +1692,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             <button
               onClick={handleCreateWallet}
               disabled={creatingWallet}
-              className="w-full py-4 bg-white text-[#212121] font-semibold rounded-xl flex items-center justify-center gap-3 hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="w-full py-4 bg-white text-[#171717] font-semibold rounded-xl flex items-center justify-center gap-3 hover:opacity-90 transition-opacity disabled:opacity-50"
             >
               {creatingWallet ? (
                 <>
@@ -1738,12 +1738,12 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
-          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#d3d3d3] p-6">
+          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#dedede] p-6">
             <div className="text-center mb-6">
               <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-8 h-8 text-[#212121]" />
+                <Shield className="w-8 h-8 text-[#171717]" />
               </div>
-              <h2 className="text-2xl font-bold text-[#212121] mb-2">
+              <h2 className="text-2xl font-bold text-[#171717] mb-2">
                 Identity Verification
               </h2>
               <p className="text-[#8a8a8a]">
@@ -1755,7 +1755,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             <div className="p-4 bg-[#f2f2f2] rounded-xl mb-6">
               <div className="flex justify-between items-center">
                 <span className="text-[#8a8a8a]">Amount</span>
-                <span className="text-[#212121] font-semibold">
+                <span className="text-[#171717] font-semibold">
                   ${amount.toFixed(2)} USDC
                 </span>
               </div>
@@ -1840,7 +1840,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                     alert("Failed to start verification. Please try again.");
                   }
                 }}
-                className="w-full py-4 bg-white text-[#212121] font-semibold rounded-xl flex items-center justify-center gap-3 hover:opacity-90 transition-opacity"
+                className="w-full py-4 bg-white text-[#171717] font-semibold rounded-xl flex items-center justify-center gap-3 hover:opacity-90 transition-opacity"
               >
                 <Shield className="w-5 h-5" />
                 {customerKycStatus === "rejected"
@@ -1869,7 +1869,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   }
                 }}
                 disabled={checkingKyc}
-                className="w-full py-4 bg-[#f2f2f2] text-[#212121] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
+                className="w-full py-4 bg-[#f2f2f2] text-[#171717] font-semibold rounded-xl flex items-center justify-center gap-3 hover:bg-[#f2f2f2] transition-colors disabled:opacity-50"
               >
                 {checkingKyc ? (
                   <>
@@ -1926,15 +1926,15 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md px-2 sm:px-0 my-4"
         >
-          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#d3d3d3] p-4 sm:p-6">
+          <div className="bg-[#FFFFFF]/80 backdrop-blur-xl rounded-3xl border border-[#dedede] p-4 sm:p-6">
             {/* User info */}
             <div className="flex items-center justify-between mb-4 sm:mb-6 p-3 bg-[#f2f2f2] rounded-xl">
               <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#34c759] flex items-center justify-center">
-                  <Wallet className="w-4 h-4 sm:w-5 sm:h-5 text-[#212121]" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2b5cff] flex items-center justify-center">
+                  <Wallet className="w-4 h-4 sm:w-5 sm:h-5 text-[#171717]" />
                 </div>
                 <div>
-                  <p className="text-[#212121] text-sm font-medium">
+                  <p className="text-[#171717] text-sm font-medium">
                     {activeWallet?.address
                       ? `${activeWallet.address.slice(
                           0,
@@ -1956,12 +1956,12 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             {/* Wallet info */}
             {activeWallet && (
               <div className="flex items-center gap-3 mb-6 p-3 bg-[#f2f2f2] rounded-xl">
-                <Wallet className="w-5 h-5 text-[#34c759]" />
+                <Wallet className="w-5 h-5 text-[#2b5cff]" />
                 <div className="flex-1 min-w-0">
                   <p className="text-[#8a8a8a] text-xs">
                     {isExternalWallet ? "Connected Wallet" : "Your Wallet"}
                   </p>
-                  <p className="text-[#212121] text-sm font-mono truncate">
+                  <p className="text-[#171717] text-sm font-mono truncate">
                     {activeWallet.address?.slice(0, 8)}...
                     {activeWallet.address?.slice(-6)}
                   </p>
@@ -1969,11 +1969,11 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 <div className="text-right">
                   <p className="text-[#8a8a8a] text-xs">Balance</p>
                   {loadingBalance ? (
-                    <Loader2 className="w-4 h-4 text-[#34c759] animate-spin" />
+                    <Loader2 className="w-4 h-4 text-[#2b5cff] animate-spin" />
                   ) : (
                     <p
                       className={`text-sm font-medium ${
-                        hasEnoughBalance ? "text-[#34c759]" : "text-[#e74c3c]"
+                        hasEnoughBalance ? "text-[#2b5cff]" : "text-[#e74c3c]"
                       }`}
                     >
                       ${balance?.toFixed(2) || "0.00"}
@@ -2002,13 +2002,13 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   <div className="mt-2 p-3 bg-gradient-to-r from-orange-500/10 to-yellow-500/10 border border-[#d29500]/30 rounded-xl">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-[#8a8a8a]">You pay</span>
-                      <span className="text-[#212121] font-medium">
+                      <span className="text-[#171717] font-medium">
                         {jupiterInputAmount} {selectedToken.symbol}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-sm mt-1">
                       <span className="text-[#8a8a8a]">You get</span>
-                      <span className="text-[#34c759] font-medium">
+                      <span className="text-[#2b5cff] font-medium">
                         ${amount.toFixed(2)} USDC
                       </span>
                     </div>
@@ -2036,18 +2036,18 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             <div className="bg-[#f2f2f2] rounded-2xl p-4 mb-4">
               <div className="flex justify-between items-center mb-3">
                 <span className="text-[#8a8a8a]">To</span>
-                <span className="text-[#212121]">{merchantName}</span>
+                <span className="text-[#171717]">{merchantName}</span>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-[#8a8a8a]">Amount</span>
-                <span className="text-[#212121] font-bold">
+                <span className="text-[#171717] font-bold">
                   ${amount.toFixed(2)} USDC
                 </span>
               </div>
               {memo && (
                 <div className="flex justify-between items-center">
                   <span className="text-[#8a8a8a]">For</span>
-                  <span className="text-[#212121] text-sm">{memo}</span>
+                  <span className="text-[#171717] text-sm">{memo}</span>
                 </div>
               )}
             </div>
@@ -2056,14 +2056,14 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
             {/* Gasless Toggle (Solana only, uses Kora) */}
             {!checkingGasless && gaslessAvailable && (
-              <div className="bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-[#34c759]/30 rounded-xl p-4 mb-4">
+              <div className="bg-gradient-to-r from-blue-500/10 to-sky-500/10 border border-[#2b5cff]/30 rounded-xl p-4 mb-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#34c759]/20 flex items-center justify-center">
-                      <Fuel className="w-5 h-5 text-[#34c759]" />
+                    <div className="w-10 h-10 rounded-full bg-[#2b5cff]/20 flex items-center justify-center">
+                      <Fuel className="w-5 h-5 text-[#2b5cff]" />
                     </div>
                     <div>
-                      <p className="text-[#212121] font-medium">
+                      <p className="text-[#171717] font-medium">
                         Gasless Payment
                       </p>
                       <p className="text-[#8a8a8a] text-xs">
@@ -2074,7 +2074,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   <button
                     onClick={() => setUseGasless(!useGasless)}
                     className={`relative w-12 h-6 rounded-full transition-colors ${
-                      useGasless ? "bg-[#34c759]" : "bg-white/20"
+                      useGasless ? "bg-[#2b5cff]" : "bg-white/20"
                     }`}
                   >
                     <span
@@ -2085,7 +2085,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   </button>
                 </div>
                 {useGasless && (
-                  <p className="text-[#34c759] text-xs mt-2 flex items-center gap-1">
+                  <p className="text-[#2b5cff] text-xs mt-2 flex items-center gap-1">
                     <Check className="w-3 h-3" />
                     Gas fees covered by Offbank
                   </p>
@@ -2094,17 +2094,17 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             )}
 
             {/* Privacy Toggle (Always visible on Solana) */}
-            <div className="bg-[#34c759]/[0.06] border border-[#8e24aa]/20 rounded-xl p-4 mb-4">
+            <div className="bg-[#2b5cff]/[0.06] border border-[#8e24aa]/20 rounded-xl p-4 mb-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#34c759]/15 flex items-center justify-center">
-                    <Lock className="w-5 h-5 text-[#34c759]" />
+                  <div className="w-10 h-10 rounded-full bg-[#2b5cff]/15 flex items-center justify-center">
+                    <Lock className="w-5 h-5 text-[#2b5cff]" />
                   </div>
                   <div>
-                    <p className="text-[#212121] font-medium">
+                    <p className="text-[#171717] font-medium">
                       Private Receipt
                       {isPrivacyForced && (
-                        <span className="ml-2 text-xs text-[#34c759] font-normal">
+                        <span className="ml-2 text-xs text-[#2b5cff] font-normal">
                           (Required)
                         </span>
                       )}
@@ -2121,7 +2121,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   disabled={isPrivacyForced}
                   className={`relative w-12 h-6 rounded-full transition-colors ${
                     privacyEnabled || isPrivacyForced
-                      ? "bg-[#34c759]"
+                      ? "bg-[#2b5cff]"
                       : "bg-white/20"
                   } ${isPrivacyForced ? "opacity-75 cursor-not-allowed" : ""}`}
                 >
@@ -2135,7 +2135,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 </button>
               </div>
               {(privacyEnabled || isPrivacyForced) && (
-                <p className="text-[#34c759] text-xs mt-2 flex items-center gap-1">
+                <p className="text-[#2b5cff] text-xs mt-2 flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" />
                   Payment details encrypted • Only you & merchant can see
                   receipt
@@ -2170,7 +2170,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                             onRampStatus === "waiting" ||
                             onRampStatus === "opening"
                           }
-                          className="w-full py-3 bg-[#34c759] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#2ba048] transition-colors disabled:opacity-60"
+                          className="w-full py-3 bg-[#2b5cff] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#1f47d6] transition-colors disabled:opacity-60"
                         >
                           {onRampStatus === "waiting" ? (
                             <>
@@ -2197,7 +2197,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                             onRampStatus === "waiting" ||
                             onRampStatus === "opening"
                           }
-                          className="w-full py-3 bg-[#34c759] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#2ba048] transition-colors disabled:opacity-60"
+                          className="w-full py-3 bg-[#2b5cff] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#1f47d6] transition-colors disabled:opacity-60"
                         >
                           {onRampStatus === "waiting" ? (
                             <>
@@ -2216,7 +2216,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                       {needed > 100000 && (
                         <button
                           onClick={() => setStep("otc-quote")}
-                          className="w-full py-3 bg-[#34c759] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#2ba048] transition-colors"
+                          className="w-full py-3 bg-[#2b5cff] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#1f47d6] transition-colors"
                         >
                           <Landmark className="w-4 h-4" />
                           Request OTC Quote - ${needed.toLocaleString()} USDC
@@ -2321,8 +2321,8 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                 hasCorrectWallet &&
                 (useGasless || (solBalance !== null && solBalance >= 0.001))
                   ? useGasless && gaslessAvailable
-                    ? "bg-gradient-to-r from-emerald-500 to-cyan-500 text-white hover:opacity-90"
-                    : "bg-white text-[#212121] hover:opacity-90"
+                    ? "bg-[#171717] text-white hover:opacity-90"
+                    : "bg-white text-[#171717] hover:opacity-90"
                   : "bg-[#f2f2f2] text-[#8a8a8a] cursor-not-allowed"
               }`}
             >
@@ -2359,27 +2359,27 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
   // OTC quote step - large transfer ($25K+)
   if (step === "otc-quote") {
     return (
-      <div className="min-h-screen bg-[#f7f7f7] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#f6f6f6] flex flex-col items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-lg"
         >
-          <div className="bg-white rounded-2xl shadow-lg border border-[#d3d3d3] p-8">
+          <div className="bg-white rounded-2xl shadow-lg border border-[#dedede] p-8">
             <button
               onClick={() => setStep("auth")}
-              className="mb-6 text-[#8a8a8a] hover:text-[#212121] transition-colors flex items-center gap-1 text-sm"
+              className="mb-6 text-[#8a8a8a] hover:text-[#171717] transition-colors flex items-center gap-1 text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
             </button>
 
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-full bg-[#34c759]/15 flex items-center justify-center">
-                <Landmark className="w-6 h-6 text-[#34c759]" />
+              <div className="w-12 h-12 rounded-full bg-[#2b5cff]/15 flex items-center justify-center">
+                <Landmark className="w-6 h-6 text-[#2b5cff]" />
               </div>
               <div>
-                <h2 className="text-xl font-semibold text-[#212121]">
+                <h2 className="text-xl font-semibold text-[#171717]">
                   OTC Desk - Large Transfer
                 </h2>
                 <p className="text-[#8a8a8a] text-sm">
@@ -2392,21 +2392,21 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
               <div className="bg-[#f2f2f2] rounded-xl p-4">
                 <div className="flex justify-between text-sm mb-2">
                   <span className="text-[#8a8a8a]">Amount</span>
-                  <span className="text-[#212121] font-semibold">
+                  <span className="text-[#171717] font-semibold">
                     ${amount.toLocaleString()} USDC
                   </span>
                 </div>
                 <div className="flex justify-between text-sm mb-2">
                   <span className="text-[#8a8a8a]">Est. Rate</span>
-                  <span className="text-[#212121]">~1:1 (near-peg)</span>
+                  <span className="text-[#171717]">~1:1 (near-peg)</span>
                 </div>
                 <div className="flex justify-between text-sm mb-2">
                   <span className="text-[#8a8a8a]">Fees</span>
-                  <span className="text-[#34c759]">~0.1-0.5% (negotiated)</span>
+                  <span className="text-[#2b5cff]">~0.1-0.5% (negotiated)</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-[#8a8a8a]">Settlement</span>
-                  <span className="text-[#212121]">
+                  <span className="text-[#171717]">
                     Same day (wire before 3 PM ET)
                   </span>
                 </div>
@@ -2423,7 +2423,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                       value={otcEmail}
                       onChange={(e) => setOtcEmail(e.target.value)}
                       placeholder="treasury@yourcompany.com"
-                      className="w-full px-4 py-3 bg-[#f2f2f2] border border-[#d3d3d3] rounded-xl text-[#212121] placeholder:text-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#34c759]/40"
+                      className="w-full px-4 py-3 bg-[#f2f2f2] border border-[#dedede] rounded-xl text-[#171717] placeholder:text-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#2b5cff]/40"
                     />
                   </div>
                   <button
@@ -2449,15 +2449,15 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                       }
                     }}
                     disabled={!otcEmail || !otcEmail.includes("@")}
-                    className="w-full py-4 bg-[#34c759] text-white font-semibold rounded-xl hover:bg-[#2ba048] transition-colors disabled:opacity-50"
+                    className="w-full py-4 bg-[#2b5cff] text-white font-semibold rounded-xl hover:bg-[#1f47d6] transition-colors disabled:opacity-50"
                   >
                     Request Quote & Wire Instructions
                   </button>
                 </>
               ) : (
                 <div className="space-y-3">
-                  <div className="bg-[#34c759]/[0.06] border border-[#34c759]/20 rounded-xl p-4">
-                    <div className="flex items-center gap-2 text-[#34c759] mb-2">
+                  <div className="bg-[#2b5cff]/[0.06] border border-[#2b5cff]/20 rounded-xl p-4">
+                    <div className="flex items-center gap-2 text-[#2b5cff] mb-2">
                       <Check className="w-4 h-4" />
                       <span className="font-medium text-sm">
                         Quote Received
@@ -2466,7 +2466,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                     <div className="text-sm text-[#5c5c5c] space-y-1">
                       <p>
                         Total:{" "}
-                        <span className="font-semibold text-[#212121]">
+                        <span className="font-semibold text-[#171717]">
                           ${otcQuote.indicativeTotal.toLocaleString()} USD
                         </span>{" "}
                         → {amount.toLocaleString()} USDC
@@ -2477,7 +2477,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   </div>
 
                   <div className="bg-[#f2f2f2] rounded-xl p-4">
-                    <p className="text-sm font-medium text-[#212121] mb-2">
+                    <p className="text-sm font-medium text-[#171717] mb-2">
                       Wire Instructions
                     </p>
                     <p className="text-sm text-[#5c5c5c]">
@@ -2523,9 +2523,9 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           className="text-center"
         >
           <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6">
-            <Loader2 className="w-10 h-10 text-[#212121] animate-spin" />
+            <Loader2 className="w-10 h-10 text-[#171717] animate-spin" />
           </div>
-          <h2 className="text-2xl font-bold text-[#212121] mb-2">
+          <h2 className="text-2xl font-bold text-[#171717] mb-2">
             {statusTitle}
           </h2>
           <p className="text-[#8a8a8a]">{statusMessage}</p>
@@ -2546,10 +2546,10 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           animate={{ opacity: 1, scale: 1 }}
           className="w-full max-w-md text-center"
         >
-          <div className="w-20 h-20 rounded-full bg-[#34c759] flex items-center justify-center mx-auto mb-6">
-            <Check className="w-10 h-10 text-[#212121]" />
+          <div className="w-20 h-20 rounded-full bg-[#2b5cff] flex items-center justify-center mx-auto mb-6">
+            <Check className="w-10 h-10 text-[#171717]" />
           </div>
-          <h2 className="text-2xl font-bold text-[#212121] mb-2">
+          <h2 className="text-2xl font-bold text-[#171717] mb-2">
             Payment Successful!
           </h2>
           <p className="text-[#8a8a8a] mb-6">
@@ -2558,14 +2558,14 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
 
           {/* Privacy Badge */}
           {(privacyEnabled || isPrivacyForced) && (
-            <div className="mb-4 p-4 bg-[#34c759]/10 border border-purple-500/20 rounded-xl">
-              <div className="flex items-center justify-center gap-2 text-[#34c759] mb-2">
+            <div className="mb-4 p-4 bg-[#2b5cff]/10 border border-purple-500/20 rounded-xl">
+              <div className="flex items-center justify-center gap-2 text-[#2b5cff] mb-2">
                 <Shield className="w-5 h-5" />
                 <span className="text-sm font-semibold">
                   🔒 Private Receipt Issued
                 </span>
               </div>
-              <p className="text-xs text-[#34c759]/80 mb-2">
+              <p className="text-xs text-[#2b5cff]/80 mb-2">
                 Payment receipt is private via MagicBlock PER
               </p>
               <p className="text-xs text-[#8a8a8a]">
@@ -2573,13 +2573,13 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
               </p>
               {privateReceiptHandle && (
                 <div className="mt-3 px-3 py-2 bg-purple-900/30 rounded-lg inline-block">
-                  <p className="text-xs text-[#34c759] font-mono">
+                  <p className="text-xs text-[#2b5cff] font-mono">
                     Encrypted Handle: {privateReceiptHandle}
                   </p>
                 </div>
               )}
               {issuingPrivateReceipt && (
-                <div className="flex items-center justify-center gap-2 text-[#34c759]/60 mt-2">
+                <div className="flex items-center justify-center gap-2 text-[#2b5cff]/60 mt-2">
                   <Loader2 className="w-3 h-3 animate-spin" />
                   <span className="text-xs">Encrypting receipt...</span>
                 </div>
@@ -2594,13 +2594,13 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
                   href={explorerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-3 bg-[#34c759] text-white font-semibold rounded-xl hover:bg-[#2ba048] transition-colors"
+                  className="flex items-center justify-center gap-2 w-full py-3 bg-[#2b5cff] text-white font-semibold rounded-xl hover:bg-[#1f47d6] transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                   View Transaction on {explorerName}
                 </a>
                 {(privacyEnabled || isPrivacyForced) && (
-                  <p className="text-xs text-[#34c759] text-center">
+                  <p className="text-xs text-[#2b5cff] text-center">
                     ℹ️ USDC transfer visible, but receipt details are encrypted
                   </p>
                 )}
@@ -2617,14 +2617,14 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             {successUrl ? (
               <a
                 href={successUrl}
-                className="block w-full py-3 bg-[#f2f2f2] text-[#212121] font-semibold rounded-xl hover:bg-[#f2f2f2] transition-colors text-center"
+                className="block w-full py-3 bg-[#f2f2f2] text-[#171717] font-semibold rounded-xl hover:bg-[#f2f2f2] transition-colors text-center"
               >
                 Return to Store
               </a>
             ) : (
               <Link
                 href="/demo/store"
-                className="block w-full py-3 bg-[#f2f2f2] text-[#212121] font-semibold rounded-xl hover:bg-[#f2f2f2] transition-colors text-center"
+                className="block w-full py-3 bg-[#f2f2f2] text-[#171717] font-semibold rounded-xl hover:bg-[#f2f2f2] transition-colors text-center"
               >
                 Browse Plans
               </Link>
@@ -2632,7 +2632,7 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
             {!successUrl && (
               <Link
                 href="/"
-                className="block w-full py-2 text-[#8a8a8a] hover:text-[#212121] transition-colors text-sm text-center"
+                className="block w-full py-2 text-[#8a8a8a] hover:text-[#171717] transition-colors text-sm text-center"
               >
                 Back to Home
               </Link>
@@ -2653,9 +2653,9 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           className="w-full max-w-md text-center"
         >
           <div className="w-20 h-20 rounded-full bg-[#e74c3c] flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-[#212121]" />
+            <AlertCircle className="w-10 h-10 text-[#171717]" />
           </div>
-          <h2 className="text-2xl font-bold text-[#212121] mb-2">
+          <h2 className="text-2xl font-bold text-[#171717] mb-2">
             Payment Failed
           </h2>
           <p className="text-[#8a8a8a] mb-2">Something went wrong</p>
@@ -2668,13 +2668,13 @@ export default function CheckoutClient({ searchParams }: CheckoutClientProps) {
           <div className="space-y-3">
             <button
               onClick={() => setStep("confirm")}
-              className="block w-full py-3 bg-white text-[#212121] font-semibold rounded-xl hover:opacity-90 transition-opacity"
+              className="block w-full py-3 bg-white text-[#171717] font-semibold rounded-xl hover:opacity-90 transition-opacity"
             >
               Try Again
             </button>
             <Link
               href="/"
-              className="block w-full py-3 bg-[#f2f2f2] text-[#212121] font-semibold rounded-xl hover:bg-[#f2f2f2] transition-colors"
+              className="block w-full py-3 bg-[#f2f2f2] text-[#171717] font-semibold rounded-xl hover:bg-[#f2f2f2] transition-colors"
             >
               Cancel
             </Link>

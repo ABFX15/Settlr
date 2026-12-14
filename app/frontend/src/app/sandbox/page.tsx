@@ -63,7 +63,7 @@ export default function SandboxPage() {
       <Script src="/embed.js" strategy="afterInteractive" />
 
       <div className="mb-2 inline-flex items-center gap-2">
-        <p className="text-[13px] font-semibold uppercase tracking-wide text-[#34c759]">
+        <p className="text-[13px] font-semibold uppercase tracking-wide text-[#2b5cff]">
           Checkout sandbox
         </p>
         <span className="rounded-full bg-[#fef3c7] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#92400e]">
@@ -72,7 +72,7 @@ export default function SandboxPage() {
       </div>
       <h1 className="text-4xl font-bold tracking-tight text-[#101828]">
         Try the{" "}
-        <span className="bg-gradient-to-r from-[#34c759] via-[#06b6d4] to-[#8b5cf6] bg-clip-text text-transparent">
+        <span className="bg-gradient-to-r from-[#2b5cff] via-[#06b6d4] to-[#8b5cf6] bg-clip-text text-transparent">
           Offbank checkout
         </span>
         .
@@ -93,7 +93,7 @@ export default function SandboxPage() {
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
             />
           </div>
           <div>
@@ -105,7 +105,7 @@ export default function SandboxPage() {
               inputMode="decimal"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
             />
           </div>
           <div>
@@ -115,7 +115,7 @@ export default function SandboxPage() {
             <input
               value={item1}
               onChange={(e) => setItem1(e.target.value)}
-              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
             />
           </div>
           <div>
@@ -125,21 +125,21 @@ export default function SandboxPage() {
             <input
               value={item2}
               onChange={(e) => setItem2(e.target.value)}
-              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+              className="w-full rounded-xl border border-[#d0d5dd] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
             />
           </div>
         </div>
 
         <button
           onClick={launch}
-          className="mt-5 w-full rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2ba048]"
+          className="mt-5 w-full rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f47d6]"
         >
           Launch checkout
         </button>
       </div>
 
       {result && (
-        <div className="mt-4 rounded-xl border border-[#34c759]/30 bg-[#34c759]/5 px-4 py-3 text-sm text-[#027a48]">
+        <div className="mt-4 rounded-xl border border-[#2b5cff]/30 bg-[#2b5cff]/5 px-4 py-3 text-sm text-[#027a48]">
           ✓ Payment received{result.amount ? ` - $${result.amount.toFixed(2)}` : ""}.
           Your <code>onSuccess</code> fired with signature{" "}
           <span className="font-mono">{result.signature.slice(0, 18)}…</span>
@@ -158,7 +158,7 @@ export default function SandboxPage() {
 
       <p className="mt-8 text-[13px] text-[#98a2b3]">
         Want a full storefront example?{" "}
-        <a href="/demo/store" className="text-[#34c759] hover:underline">
+        <a href="/demo/store" className="text-[#2b5cff] hover:underline">
           Open the demo store →
         </a>
       </p>

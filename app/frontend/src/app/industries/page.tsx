@@ -67,7 +67,7 @@ const alsoServing = [
 
 export default function IndustriesHubPage() {
   return (
-    <main className="bg-white text-[#212121]">
+    <main className="bg-white text-[#171717]">
       <Navbar />
 
       <section className="relative overflow-hidden bg-[#0b0f0c] pt-32 pb-20">
@@ -75,11 +75,11 @@ export default function IndustriesHubPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(52,199,89,0.18) 0%, transparent 60%)",
+              "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(43, 92, 255,0.18) 0%, transparent 60%)",
           }}
         />
         <div className="relative z-10 mx-auto max-w-[1100px] px-6 text-center">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#34c759]/30 bg-[#34c759]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#34c759]">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2b5cff]/30 bg-[#2b5cff]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2b5cff]">
             Industries we serve
           </p>
           <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[56px]">
@@ -101,10 +101,10 @@ export default function IndustriesHubPage() {
               <Link
                 key={href}
                 href={href}
-                className="group relative flex flex-col rounded-2xl border border-[#eee] bg-[#fafafa] p-8 transition hover:-translate-y-0.5 hover:border-[#34c759]/40 hover:bg-white hover:shadow-lg"
+                className="group relative flex flex-col rounded-2xl border border-[#eee] bg-[#fafafa] p-8 transition hover:-translate-y-0.5 hover:border-[#2b5cff]/40 hover:bg-white hover:shadow-lg"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#34c759]/10">
-                  <Icon className="h-6 w-6 text-[#34c759]" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2b5cff]/10">
+                  <Icon className="h-6 w-6 text-[#2b5cff]" />
                 </div>
                 <h2 className="mt-5 text-2xl font-bold">{title}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#5c5c5c]">
@@ -114,13 +114,13 @@ export default function IndustriesHubPage() {
                   {points.map((p) => (
                     <li
                       key={p}
-                      className="rounded-full bg-[#34c759]/10 px-3 py-1 text-[12px] font-semibold text-[#027a48]"
+                      className="rounded-full bg-[#2b5cff]/10 px-3 py-1 text-[12px] font-semibold text-[#027a48]"
                     >
                       {p}
                     </li>
                   ))}
                 </ul>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#34c759]">
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#2b5cff]">
                   See how it works
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                 </span>
@@ -141,16 +141,16 @@ export default function IndustriesHubPage() {
               <Link
                 key={href}
                 href={href}
-                className="group flex flex-col rounded-xl border border-[#eee] bg-[#fafafa] p-5 transition hover:border-[#34c759]/40 hover:bg-white hover:shadow-md"
+                className="group flex flex-col rounded-xl border border-[#eee] bg-[#fafafa] p-5 transition hover:border-[#2b5cff]/40 hover:bg-white hover:shadow-md"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#34c759]/10">
-                  <Icon className="h-4.5 w-4.5 text-[#34c759]" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2b5cff]/10">
+                  <Icon className="h-4.5 w-4.5 text-[#2b5cff]" />
                 </div>
                 <h3 className="mt-4 text-base font-bold">{title}</h3>
                 <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-[#5c5c5c]">
                   {desc}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#34c759]">
+                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#2b5cff]">
                   Learn more
                   <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
                 </span>
@@ -160,7 +160,7 @@ export default function IndustriesHubPage() {
         </div>
       </section>
 
-      <section className="bg-[#f7f7f7] py-20">
+      <section className="bg-[#f6f6f6] py-20">
         <div className="mx-auto max-w-[820px] px-6 text-center">
           <h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-[36px]">
             Don&apos;t see your category?
@@ -172,7 +172,7 @@ export default function IndustriesHubPage() {
           </p>
           <Link
             href="mailto:adam@settlr.dev"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#34c759] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#2b5cff] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
           >
             Talk to us
             <ArrowRight className="h-4 w-4" />

@@ -361,7 +361,7 @@ export default function CloakDashboardPage() {
       <div className="max-w-3xl mx-auto p-8">
         <div className="bg-white border border-[#e5e5e5] rounded-2xl p-8 text-center">
           <EyeOff className="w-12 h-12 text-[#8a8a8a] mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-[#212121] mb-2">
+          <h2 className="text-2xl font-bold text-[#171717] mb-2">
             Connect wallet
           </h2>
           <p className="text-[#5c5c5c] mb-6">
@@ -370,7 +370,7 @@ export default function CloakDashboardPage() {
           </p>
           <button
             onClick={() => openWalletModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-[#212121] text-white font-semibold rounded-xl hover:opacity-90"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-[#171717] text-white font-semibold rounded-xl hover:opacity-90"
           >
             <LogIn className="w-5 h-5" /> Connect wallet
           </button>
@@ -387,7 +387,7 @@ export default function CloakDashboardPage() {
     >
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-[#212121] mb-1 flex items-center gap-2">
+        <h1 className="text-2xl md:text-3xl font-bold text-[#171717] mb-1 flex items-center gap-2">
           <EyeOff className="w-7 h-7 text-[#1e40af]" />
           Cloak - shielded payments
         </h1>
@@ -402,7 +402,7 @@ export default function CloakDashboardPage() {
       <div className="bg-white border border-[#e5e5e5] rounded-2xl p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-lg font-semibold text-[#212121] flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-[#171717] flex items-center gap-2">
               <KeyRound className="w-5 h-5" />
               Viewing key
             </h2>
@@ -427,7 +427,7 @@ export default function CloakDashboardPage() {
           <button
             onClick={handleDerive}
             disabled={deriving}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#212121] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
           >
             {deriving ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -441,7 +441,7 @@ export default function CloakDashboardPage() {
             <button
               onClick={handlePublish}
               disabled={publishing}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#34c759] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#2b5cff] text-white text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
             >
               {publishing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -482,7 +482,7 @@ export default function CloakDashboardPage() {
       <div className="bg-white border border-[#e5e5e5] rounded-2xl p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-lg font-semibold text-[#212121]">
+            <h2 className="text-lg font-semibold text-[#171717]">
               Private payment inbox
             </h2>
             <p className="text-[#8a8a8a] text-xs mt-1">
@@ -494,7 +494,7 @@ export default function CloakDashboardPage() {
             <button
               onClick={handleScan}
               disabled={!publishedNk || scanning}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#f2f2f2] text-[#212121] text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#f2f2f2] text-[#171717] text-sm font-medium rounded-lg hover:opacity-90 disabled:opacity-50"
             >
               {scanning ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -506,7 +506,7 @@ export default function CloakDashboardPage() {
             {scan && scan.transactions.length > 0 && (
               <button
                 onClick={handleDownloadCsv}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#212121] text-white text-sm font-medium rounded-lg hover:opacity-90"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] text-white text-sm font-medium rounded-lg hover:opacity-90"
               >
                 <Download className="w-4 h-4" />
                 Compliance CSV
@@ -554,7 +554,7 @@ export default function CloakDashboardPage() {
       {/* Private batch payout card */}
       <div className="bg-white border border-[#e5e5e5] rounded-2xl p-6">
         <div className="mb-4">
-          <h2 className="text-lg font-semibold text-[#212121] flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-[#171717] flex items-center gap-2">
             <Send className="w-5 h-5" />
             Private batch payout
           </h2>
@@ -571,7 +571,7 @@ export default function CloakDashboardPage() {
           onChange={(e) => setBatchCsv(e.target.value)}
           spellCheck={false}
           rows={6}
-          className="w-full font-mono text-xs p-3 rounded-lg border border-[#d3d3d3] bg-[#fafafa] outline-none focus:border-[#1e40af] mb-3"
+          className="w-full font-mono text-xs p-3 rounded-lg border border-[#dedede] bg-[#fafafa] outline-none focus:border-[#1e40af] mb-3"
           placeholder="wallet,amount"
         />
         <div className="flex flex-wrap gap-2 items-center">
@@ -590,7 +590,7 @@ export default function CloakDashboardPage() {
           {batchResults.length > 0 && (
             <button
               onClick={() => setBatchResults([])}
-              className="inline-flex items-center gap-1 px-3 py-2 text-xs text-[#5c5c5c] hover:text-[#212121]"
+              className="inline-flex items-center gap-1 px-3 py-2 text-xs text-[#5c5c5c] hover:text-[#171717]"
             >
               <Trash2 className="w-3 h-3" /> Clear results
             </button>
@@ -606,7 +606,7 @@ export default function CloakDashboardPage() {
                 key={`${r.recipient}-${i}`}
                 className="py-2 flex items-center justify-between text-xs gap-3"
               >
-                <code className="font-mono text-[#212121] truncate">
+                <code className="font-mono text-[#171717] truncate">
                   {r.recipient.slice(0, 12)}…
                 </code>
                 <span className="text-[#5c5c5c]">${r.amount.toFixed(2)}</span>
@@ -677,7 +677,7 @@ function KeyRow({
       <code
         className={`${
           mono ? "font-mono" : ""
-        } text-[#212121] truncate max-w-[60%]`}
+        } text-[#171717] truncate max-w-[60%]`}
       >
         {value || "-"}
       </code>
@@ -715,7 +715,7 @@ function Stat({ label, value }: { label: string; value: string }) {
       <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wide">
         {label}
       </div>
-      <div className="text-sm font-semibold text-[#212121]">{value}</div>
+      <div className="text-sm font-semibold text-[#171717]">{value}</div>
     </div>
   );
 }
@@ -728,7 +728,7 @@ function TxRow({ tx }: { tx: ScanResult["transactions"][number] }) {
   return (
     <div className="py-3 flex items-start justify-between gap-3">
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium text-[#212121]">
+        <div className="text-sm font-medium text-[#171717]">
           {tx.txType} · ${amount}
         </div>
         <div className="text-xs text-[#8a8a8a] flex items-center gap-3 flex-wrap">

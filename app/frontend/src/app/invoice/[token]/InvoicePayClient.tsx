@@ -535,36 +535,36 @@ export default function InvoicePayClient({
     !["paid", "cancelled"].includes(invoice.status);
 
   return (
-    <div className="min-h-screen bg-[#f7f7f7] text-[#212121]">
+    <div className="min-h-screen bg-[#f6f6f6] text-[#171717]">
       <BuyerTourModal />
       {/* Header */}
-      <header className="border-b border-[#d3d3d3] px-6 py-4">
+      <header className="border-b border-[#dedede] px-6 py-4">
         <div className="mx-auto max-w-6xl flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="text-lg font-bold text-[#34c759] tracking-tight"
+              className="text-lg font-bold text-[#2b5cff] tracking-tight"
             >
               Offbank
             </Link>
-            <span className="text-sm font-medium text-[#212121] underline underline-offset-4">
+            <span className="text-sm font-medium text-[#171717] underline underline-offset-4">
               Payment
             </span>
             <Link
               href="/help"
-              className="text-sm text-[#5c5c5c] hover:text-[#212121] transition-colors"
+              className="text-sm text-[#5c5c5c] hover:text-[#171717] transition-colors"
             >
               Help Center
             </Link>
           </div>
           <div className="flex items-center gap-3">
-            <button className="text-[#5c5c5c] hover:text-[#212121] transition-colors">
+            <button className="text-[#5c5c5c] hover:text-[#171717] transition-colors">
               <Bell className="h-4 w-4" />
             </button>
-            <button className="text-[#5c5c5c] hover:text-[#212121] transition-colors">
+            <button className="text-[#5c5c5c] hover:text-[#171717] transition-colors">
               <Settings className="h-4 w-4" />
             </button>
-            <div className="h-8 w-8 rounded-full bg-[#f2f2f2] border border-[#d3d3d3] flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full bg-[#f2f2f2] border border-[#dedede] flex items-center justify-center">
               <span className="text-xs text-[#8a8a8a]">
                 {payerAddress ? payerAddress.slice(0, 2).toUpperCase() : "?"}
               </span>
@@ -582,7 +582,7 @@ export default function InvoicePayClient({
               {...fadeIn}
               className="flex flex-col items-center gap-3 py-20"
             >
-              <Loader2 className="h-8 w-8 animate-spin text-[#34c759]" />
+              <Loader2 className="h-8 w-8 animate-spin text-[#2b5cff]" />
               <p className="text-sm text-[#5c5c5c]">Loading invoice...</p>
             </motion.div>
           )}
@@ -597,7 +597,7 @@ export default function InvoicePayClient({
               <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#f2f2f2]">
                 <FileText className="h-8 w-8 text-[#5c5c5c]" />
               </div>
-              <h2 className="text-xl font-bold text-[#212121]">
+              <h2 className="text-xl font-bold text-[#171717]">
                 Invoice Not Found
               </h2>
               <p className="mt-2 text-sm text-[#5c5c5c]">
@@ -616,12 +616,12 @@ export default function InvoicePayClient({
               <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#e74c3c]/10">
                 <XCircle className="h-8 w-8 text-[#e74c3c]" />
               </div>
-              <h2 className="text-xl font-bold text-[#212121]">
+              <h2 className="text-xl font-bold text-[#171717]">
                 Invoice Cancelled
               </h2>
               <p className="mt-2 text-sm text-[#5c5c5c]">
                 Invoice #{invoice.invoiceNumber} from{" "}
-                <strong className="text-[#212121]">
+                <strong className="text-[#171717]">
                   {invoice.merchantName}
                 </strong>{" "}
                 has been cancelled.
@@ -639,7 +639,7 @@ export default function InvoicePayClient({
               <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#e74c3c]/10">
                 <AlertCircle className="h-8 w-8 text-[#e74c3c]" />
               </div>
-              <h2 className="text-xl font-bold text-[#212121]">
+              <h2 className="text-xl font-bold text-[#171717]">
                 Something Went Wrong
               </h2>
               <p className="mt-2 text-sm text-[#5c5c5c]">
@@ -657,15 +657,15 @@ export default function InvoicePayClient({
               <motion.div key="invoice" {...fadeIn}>
                 {/* Invoice Number + Title */}
                 <div className="mb-8">
-                  <div className="text-[11px] text-[#34c759] uppercase tracking-[0.15em] font-semibold mb-2">
+                  <div className="text-[11px] text-[#2b5cff] uppercase tracking-[0.15em] font-semibold mb-2">
                     Invoice #{invoice.invoiceNumber}
                   </div>
-                  <h1 className="text-3xl font-bold text-[#212121] tracking-tight mb-2">
+                  <h1 className="text-3xl font-bold text-[#171717] tracking-tight mb-2">
                     {invoice.lineItems[0]?.description || "Invoice Payment"}
                   </h1>
                   <p className="text-sm text-[#8a8a8a]">
                     From{" "}
-                    <span className="text-[#212121] font-medium">
+                    <span className="text-[#171717] font-medium">
                       {invoice.merchantName}
                     </span>
                   </p>
@@ -675,14 +675,14 @@ export default function InvoicePayClient({
                   {/* Left - Invoice Details */}
                   <div className="lg:col-span-3 space-y-6">
                     {/* Amount Due Card */}
-                    <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+                    <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider font-semibold">
                           Amount Due
                         </span>
                       </div>
                       <div className="flex items-baseline gap-2 mb-6">
-                        <span className="text-4xl font-bold text-[#212121] tracking-tight">
+                        <span className="text-4xl font-bold text-[#171717] tracking-tight">
                           $
                           {invoice.total.toLocaleString("en-US", {
                             minimumFractionDigits: 2,
@@ -691,12 +691,12 @@ export default function InvoicePayClient({
                         <span className="text-lg text-[#5c5c5c]">USD</span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[#d3d3d3]">
+                      <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[#dedede]">
                         <div>
                           <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block mb-1">
                             Due Date
                           </span>
-                          <span className="text-sm font-medium text-[#212121]">
+                          <span className="text-sm font-medium text-[#171717]">
                             {formatDate(invoice.dueDate)}
                           </span>
                         </div>
@@ -707,19 +707,19 @@ export default function InvoicePayClient({
                           <span
                             className={`text-sm font-medium flex items-center gap-1.5 ${
                               state === "success" || state === "already-paid"
-                                ? "text-[#34c759]"
+                                ? "text-[#2b5cff]"
                                 : isOverdue
                                 ? "text-[#d29500]"
-                                : "text-[#34c759]"
+                                : "text-[#2b5cff]"
                             }`}
                           >
                             <span
                               className={`h-1.5 w-1.5 rounded-full ${
                                 state === "success" || state === "already-paid"
-                                  ? "bg-[#34c759]"
+                                  ? "bg-[#2b5cff]"
                                   : isOverdue
                                   ? "bg-[#ffc107]"
-                                  : "bg-[#34c759]"
+                                  : "bg-[#2b5cff]"
                               }`}
                             />
                             {state === "success"
@@ -735,7 +735,7 @@ export default function InvoicePayClient({
                     </div>
 
                     {/* Line Items */}
-                    <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+                    <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
                       <span className="text-[10px] text-[#8a8a8a] uppercase tracking-wider font-semibold block mb-4">
                         Line Items
                       </span>
@@ -745,10 +745,10 @@ export default function InvoicePayClient({
                             key={i}
                             className="flex items-center justify-between py-2"
                           >
-                            <span className="text-sm text-[#212121]">
+                            <span className="text-sm text-[#171717]">
                               {li.description}
                             </span>
-                            <span className="text-sm font-mono text-[#212121]">
+                            <span className="text-sm font-mono text-[#171717]">
                               $
                               {li.amount.toLocaleString("en-US", {
                                 minimumFractionDigits: 2,
@@ -761,29 +761,29 @@ export default function InvoicePayClient({
 
                     {/* Trust footer */}
                     <div className="flex items-center gap-2 text-xs text-[#8a8a8a]">
-                      <Shield className="h-3.5 w-3.5 text-[#34c759]" />
+                      <Shield className="h-3.5 w-3.5 text-[#2b5cff]" />
                       Secured by Offbank · Payments settle instantly
                     </div>
 
                     {/* Success / Already paid TX info */}
                     {(state === "success" || state === "already-paid") &&
                       txSignature && (
-                        <div className="rounded-xl bg-[#34c759]/5 border border-[#34c759]/20 p-4">
+                        <div className="rounded-xl bg-[#2b5cff]/5 border border-[#2b5cff]/20 p-4">
                           <div className="flex items-center gap-2 mb-2">
-                            <CheckCircle2 className="h-4 w-4 text-[#34c759]" />
-                            <span className="text-sm font-semibold text-[#34c759]">
+                            <CheckCircle2 className="h-4 w-4 text-[#2b5cff]" />
+                            <span className="text-sm font-semibold text-[#2b5cff]">
                               {state === "success"
                                 ? "Payment Successful!"
                                 : "This invoice has been paid"}
                             </span>
                           </div>
-                          <div className="flex items-center gap-2 rounded-lg bg-[#f2f2f2] border border-[#d3d3d3] px-3 py-2">
+                          <div className="flex items-center gap-2 rounded-lg bg-[#f2f2f2] border border-[#dedede] px-3 py-2">
                             <code className="flex-1 truncate text-xs text-[#5c5c5c] font-mono">
                               {txSignature}
                             </code>
                             <button
                               onClick={copySignature}
-                              className="text-[#34c759] hover:text-[#2ba048] transition-colors"
+                              className="text-[#2b5cff] hover:text-[#1f47d6] transition-colors"
                             >
                               {copied ? (
                                 <Check className="h-3.5 w-3.5" />
@@ -796,7 +796,7 @@ export default function InvoicePayClient({
                                 href={explorerUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[#34c759] hover:text-[#2ba048]"
+                                className="text-[#2b5cff] hover:text-[#1f47d6]"
                               >
                                 <ExternalLink className="h-3.5 w-3.5" />
                               </a>
@@ -816,8 +816,8 @@ export default function InvoicePayClient({
                     {(state === "ready" || state === "paying") && (
                       <>
                         {/* Payment Method */}
-                        <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5">
-                          <h3 className="text-sm font-semibold text-[#212121] mb-4">
+                        <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5">
+                          <h3 className="text-sm font-semibold text-[#171717] mb-4">
                             Payment Method
                           </h3>
                           <div className="space-y-2">
@@ -827,26 +827,26 @@ export default function InvoicePayClient({
                                 onClick={() => setSelectedAsset(i)}
                                 className={`w-full flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-colors ${
                                   selectedAsset === i
-                                    ? "bg-[#34c759]/5 border border-[#34c759]/30"
-                                    : "bg-[#f2f2f2] border border-[#d3d3d3] hover:border-[#8a8a8a]"
+                                    ? "bg-[#2b5cff]/5 border border-[#2b5cff]/30"
+                                    : "bg-[#f2f2f2] border border-[#dedede] hover:border-[#8a8a8a]"
                                 }`}
                               >
                                 <div
                                   className={`h-8 w-8 rounded-full flex items-center justify-center text-sm font-bold ${
                                     selectedAsset === i
-                                      ? "bg-[#34c759] text-black"
+                                      ? "bg-[#2b5cff] text-white"
                                       : "bg-[#5c5c5c] text-[#8a8a8a]"
                                   }`}
                                 >
                                   {method.icon}
                                 </div>
                                 <div className="flex-1">
-                                  <div className="text-sm font-semibold text-[#212121]">
+                                  <div className="text-sm font-semibold text-[#171717]">
                                     {method.label}
                                   </div>
                                 </div>
                                 <div className="text-right">
-                                  <div className="text-sm font-mono text-[#212121]">
+                                  <div className="text-sm font-mono text-[#171717]">
                                     $
                                     {invoice.total.toLocaleString("en-US", {
                                       minimumFractionDigits: 2,
@@ -854,7 +854,7 @@ export default function InvoicePayClient({
                                   </div>
                                 </div>
                                 {selectedAsset === i && (
-                                  <CheckCircle2 className="h-4 w-4 text-[#34c759] shrink-0" />
+                                  <CheckCircle2 className="h-4 w-4 text-[#2b5cff] shrink-0" />
                                 )}
                               </button>
                             ))}
@@ -872,7 +872,7 @@ export default function InvoicePayClient({
 
                           {connecting ? (
                             <div className="flex items-center justify-center gap-2 py-4">
-                              <Loader2 className="h-5 w-5 animate-spin text-[#34c759]" />
+                              <Loader2 className="h-5 w-5 animate-spin text-[#2b5cff]" />
                               <span className="text-sm text-[#5c5c5c]">
                                 Connecting...
                               </span>
@@ -882,7 +882,7 @@ export default function InvoicePayClient({
                               {privyEnabled && (
                                 <button
                                   onClick={() => privy.login()}
-                                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#34c759] py-4 text-sm font-bold text-white hover:bg-[#2ba048] transition-colors"
+                                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2b5cff] py-4 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
                                 >
                                   <Mail className="h-4 w-4" />
                                   Pay with email - no wallet needed
@@ -892,8 +892,8 @@ export default function InvoicePayClient({
                                 onClick={() => openWalletModal(true)}
                                 className={`flex w-full items-center justify-center gap-2 rounded-lg py-4 text-sm font-semibold transition-colors ${
                                   privyEnabled
-                                    ? "bg-white text-[#212121] border border-[#d3d3d3] hover:bg-[#f2f2f2]"
-                                    : "bg-[#34c759] text-black hover:bg-[#2ba048] font-bold"
+                                    ? "bg-white text-[#171717] border border-[#dedede] hover:bg-[#f2f2f2]"
+                                    : "bg-[#2b5cff] text-white hover:bg-[#1f47d6] font-bold"
                                 }`}
                               >
                                 <Wallet className="h-4 w-4" />
@@ -904,9 +904,9 @@ export default function InvoicePayClient({
                               {
                                 <>
                                   <div className="flex items-center gap-3 text-[#8a8a8a] text-xs">
-                                    <div className="flex-1 h-px bg-[#d3d3d3]" />
+                                    <div className="flex-1 h-px bg-[#dedede]" />
                                     <span>no crypto?</span>
-                                    <div className="flex-1 h-px bg-[#d3d3d3]" />
+                                    <div className="flex-1 h-px bg-[#dedede]" />
                                   </div>
 
                                   {/* Pay in USD (card or bank) via an on-ramp.
@@ -936,7 +936,7 @@ export default function InvoicePayClient({
                                           );
                                           setTransakPending(true);
                                         }}
-                                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#f2f2f2] py-4 text-sm font-semibold text-[#212121] border border-[#d3d3d3] hover:bg-[#d3d3d3]/50 transition-colors"
+                                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#f2f2f2] py-4 text-sm font-semibold text-[#171717] border border-[#dedede] hover:bg-[#dedede]/50 transition-colors"
                                       >
                                         <CreditCard className="h-4 w-4" />
                                         Pay with card or bank (USD)
@@ -964,7 +964,7 @@ export default function InvoicePayClient({
                                           "_blank",
                                         );
                                       }}
-                                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#f2f2f2] py-4 text-sm font-semibold text-[#212121] border border-[#d3d3d3] hover:bg-[#d3d3d3]/50 transition-colors"
+                                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#f2f2f2] py-4 text-sm font-semibold text-[#171717] border border-[#dedede] hover:bg-[#dedede]/50 transition-colors"
                                     >
                                       <Building2 className="h-4 w-4" />
                                       OTC Desk - Large Transfer
@@ -986,7 +986,7 @@ export default function InvoicePayClient({
                           ) : (
                             <>
                               {merchantCloakNk && (
-                                <label className="flex items-start gap-3 rounded-lg border border-[#d3d3d3] bg-[#f7f7f7] p-3 cursor-pointer hover:bg-[#f2f2f2] transition-colors">
+                                <label className="flex items-start gap-3 rounded-lg border border-[#dedede] bg-[#f6f6f6] p-3 cursor-pointer hover:bg-[#f2f2f2] transition-colors">
                                   <input
                                     type="checkbox"
                                     checked={payPrivately}
@@ -996,7 +996,7 @@ export default function InvoicePayClient({
                                     className="mt-0.5 h-4 w-4 accent-[#1e40af]"
                                   />
                                   <div className="flex-1 min-w-0">
-                                    <div className="text-sm font-semibold text-[#212121] flex items-center gap-2">
+                                    <div className="text-sm font-semibold text-[#171717] flex items-center gap-2">
                                       Pay privately with Cloak
                                       <span className="text-[10px] font-medium text-[#1e40af] bg-[#eff6ff] px-2 py-0.5 rounded-full">
                                         ZK shielded
@@ -1014,7 +1014,7 @@ export default function InvoicePayClient({
                               <button
                                 onClick={handlePay}
                                 disabled={state === "paying"}
-                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#34c759] py-4 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors disabled:opacity-50"
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2b5cff] py-4 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors disabled:opacity-50"
                               >
                                 {state === "paying" ? (
                                   <>
@@ -1045,7 +1045,7 @@ export default function InvoicePayClient({
                               setCopied(true);
                               setTimeout(() => setCopied(false), 2000);
                             }}
-                            className="flex items-center gap-1.5 text-xs text-[#5c5c5c] hover:text-[#212121] transition-colors"
+                            className="flex items-center gap-1.5 text-xs text-[#5c5c5c] hover:text-[#171717] transition-colors"
                           >
                             <Copy className="h-3.5 w-3.5" />
                             {copied ? "Copied!" : "Copy Payment Link"}
@@ -1053,10 +1053,10 @@ export default function InvoicePayClient({
                         </div>
 
                         {/* Payment info */}
-                        <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5">
+                        <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5">
                           <div className="flex items-center gap-2 mb-2">
-                            <Shield className="h-4 w-4 text-[#34c759]" />
-                            <span className="text-sm font-semibold text-[#212121]">
+                            <Shield className="h-4 w-4 text-[#2b5cff]" />
+                            <span className="text-sm font-semibold text-[#171717]">
                               Instant Settlement
                             </span>
                           </div>
@@ -1072,12 +1072,12 @@ export default function InvoicePayClient({
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-center py-8 border-t border-[#d3d3d3] mt-8 text-[10px] text-[#d3d3d3] uppercase tracking-wider">
+                <div className="flex items-center justify-center py-8 border-t border-[#dedede] mt-8 text-[10px] text-[#dedede] uppercase tracking-wider">
                   <span>
                     Powered by{" "}
                     <Link
                       href="/"
-                      className="text-[#8a8a8a] hover:text-[#212121] transition-colors"
+                      className="text-[#8a8a8a] hover:text-[#171717] transition-colors"
                     >
                       Offbank
                     </Link>{" "}

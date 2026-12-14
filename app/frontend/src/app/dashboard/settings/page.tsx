@@ -280,7 +280,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#34c759]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#2b5cff]" />
       </div>
     );
   }
@@ -288,7 +288,7 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#212121]">Settings</h1>
+        <h1 className="text-2xl font-bold text-[#171717]">Settings</h1>
         <p className="text-sm text-[#8a8a8a] mt-1">
           Configure your business profile, payment settlement, and
           notifications.
@@ -296,13 +296,13 @@ export default function SettingsPage() {
       </div>
 
       {/* ─── Business Profile ─── */}
-      <section className="mb-8 rounded-2xl border border-[#d3d3d3] bg-white p-6">
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
         <div className="flex items-center gap-3 mb-5">
-          <div className="h-10 w-10 rounded-full bg-[#34c759]/10 flex items-center justify-center">
-            <Building2 className="h-5 w-5 text-[#34c759]" />
+          <div className="h-10 w-10 rounded-full bg-[#2b5cff]/10 flex items-center justify-center">
+            <Building2 className="h-5 w-5 text-[#2b5cff]" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-[#212121]">
+            <h2 className="text-base font-semibold text-[#171717]">
               Business Profile
             </h2>
             <p className="text-xs text-[#8a8a8a]">Your public business info</p>
@@ -323,14 +323,14 @@ export default function SettingsPage() {
                 }))
               }
               placeholder="Acme Cannabis Co."
-              className="w-full rounded-lg border border-[#d3d3d3] bg-[#f7f7f7] px-4 py-2.5 text-sm text-[#212121] placeholder-[#8a8a8a] focus:border-[#34c759] focus:outline-none focus:ring-1 focus:ring-[#34c759]"
+              className="w-full rounded-lg border border-[#dedede] bg-[#f6f6f6] px-4 py-2.5 text-sm text-[#171717] placeholder-[#8a8a8a] focus:border-[#2b5cff] focus:outline-none focus:ring-1 focus:ring-[#2b5cff]"
             />
           </div>
           <div>
             <label className="block text-xs font-medium text-[#5c5c5c] mb-1.5">
               Settlement Wallet
             </label>
-            <div className="rounded-lg border border-[#d3d3d3] bg-[#f2f2f2] px-4 py-2.5 text-sm font-mono text-[#8a8a8a]">
+            <div className="rounded-lg border border-[#dedede] bg-[#f2f2f2] px-4 py-2.5 text-sm font-mono text-[#8a8a8a]">
               {wallet || "Connect wallet to configure"}
             </div>
           </div>
@@ -338,14 +338,14 @@ export default function SettingsPage() {
       </section>
 
       {/* ─── Off-Ramp ─── */}
-      <section className="mb-8 rounded-2xl border border-[#d3d3d3] bg-white p-6">
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-[#34c759]/10 flex items-center justify-center">
-              <ArrowDownToLine className="h-5 w-5 text-[#34c759]" />
+            <div className="h-10 w-10 rounded-full bg-[#2b5cff]/10 flex items-center justify-center">
+              <ArrowDownToLine className="h-5 w-5 text-[#2b5cff]" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-[#212121]">
+              <h2 className="text-base font-semibold text-[#171717]">
                 Cash Out (Off-Ramp)
               </h2>
               <p className="text-xs text-[#8a8a8a]">
@@ -353,14 +353,14 @@ export default function SettingsPage() {
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-[#34c759]/10 px-3 py-1 text-xs font-semibold text-[#34c759]">
+          <span className="rounded-full bg-[#2b5cff]/10 px-3 py-1 text-xs font-semibold text-[#2b5cff]">
             Live
           </span>
         </div>
 
         <div className="space-y-3">
-          <div className="rounded-xl border border-[#d3d3d3] bg-[#f7f7f7] p-4">
-            <p className="text-sm font-medium text-[#212121] mb-1">
+          <div className="rounded-xl border border-[#dedede] bg-[#f6f6f6] p-4">
+            <p className="text-sm font-medium text-[#171717] mb-1">
               Manual cash-out via Sphere
             </p>
             <p className="text-xs text-[#8a8a8a] mb-3">
@@ -370,15 +370,15 @@ export default function SettingsPage() {
             </p>
             <a
               href={`/offramp${wallet ? `?wallet=${wallet}` : ""}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#34c759] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2ba048] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b5cff] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1f47d6] transition-colors"
             >
               Open Cash-Out Page
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
-          <div className="flex items-center justify-between rounded-lg border border-[#d3d3d3] px-4 py-3">
+          <div className="flex items-center justify-between rounded-lg border border-[#dedede] px-4 py-3">
             <div>
-              <p className="text-sm font-medium text-[#212121]">
+              <p className="text-sm font-medium text-[#171717]">
                 Auto cash-out after each settlement
               </p>
               <p className="text-xs text-[#8a8a8a]">
@@ -391,8 +391,8 @@ export default function SettingsPage() {
               }
               className={
                 settings.autoOfframp.enabled
-                  ? "text-[#34c759]"
-                  : "text-[#d3d3d3]"
+                  ? "text-[#2b5cff]"
+                  : "text-[#dedede]"
               }
             >
               {settings.autoOfframp.enabled ? (
@@ -403,7 +403,7 @@ export default function SettingsPage() {
             </button>
           </div>
           {settings.autoOfframp.enabled && (
-            <div className="grid gap-3 sm:grid-cols-2 rounded-lg border border-[#d3d3d3] bg-[#f7f7f7] p-4">
+            <div className="grid gap-3 sm:grid-cols-2 rounded-lg border border-[#dedede] bg-[#f6f6f6] p-4">
               <div>
                 <label className="block text-xs font-medium text-[#5c5c5c] mb-1.5">
                   Minimum amount (USDC)
@@ -416,7 +416,7 @@ export default function SettingsPage() {
                       minAmount: Math.max(1, parseInt(e.target.value) || 1),
                     })
                   }
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-white px-3 py-2 text-sm focus:border-[#34c759] focus:outline-none"
+                  className="w-full rounded-lg border border-[#dedede] bg-white px-3 py-2 text-sm focus:border-[#2b5cff] focus:outline-none"
                 />
               </div>
               <div>
@@ -430,7 +430,7 @@ export default function SettingsPage() {
                     updateOfframp({ accountLabel: e.target.value })
                   }
                   placeholder="Operating account"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-white px-3 py-2 text-sm focus:border-[#34c759] focus:outline-none"
+                  className="w-full rounded-lg border border-[#dedede] bg-white px-3 py-2 text-sm focus:border-[#2b5cff] focus:outline-none"
                 />
               </div>
             </div>
@@ -439,14 +439,14 @@ export default function SettingsPage() {
       </section>
 
       {/* ─── LeafLink Integration ─── */}
-      <section className="mb-8 rounded-2xl border border-[#d3d3d3] bg-white p-6">
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-[#34c759]/10 flex items-center justify-center">
-              <Leaf className="h-5 w-5 text-[#34c759]" />
+            <div className="h-10 w-10 rounded-full bg-[#2b5cff]/10 flex items-center justify-center">
+              <Leaf className="h-5 w-5 text-[#2b5cff]" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-[#212121]">
+              <h2 className="text-base font-semibold text-[#171717]">
                 LeafLink Integration
               </h2>
               <p className="text-xs text-[#8a8a8a]">
@@ -457,7 +457,7 @@ export default function SettingsPage() {
           <span
             className={`rounded-full px-3 py-1 text-xs font-semibold ${
               settings.leaflink.enabled
-                ? "bg-[#34c759]/10 text-[#34c759]"
+                ? "bg-[#2b5cff]/10 text-[#2b5cff]"
                 : "bg-[#8a8a8a]/10 text-[#8a8a8a]"
             }`}
           >
@@ -470,9 +470,9 @@ export default function SettingsPage() {
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between rounded-lg border border-[#d3d3d3] px-4 py-3">
+          <div className="flex items-center justify-between rounded-lg border border-[#dedede] px-4 py-3">
             <div>
-              <p className="text-sm font-medium text-[#212121]">
+              <p className="text-sm font-medium text-[#171717]">
                 Enable LeafLink sync
               </p>
               <p className="text-xs text-[#8a8a8a]">
@@ -484,7 +484,7 @@ export default function SettingsPage() {
                 updateLeaflink({ enabled: !settings.leaflink.enabled })
               }
               className={
-                settings.leaflink.enabled ? "text-[#34c759]" : "text-[#d3d3d3]"
+                settings.leaflink.enabled ? "text-[#2b5cff]" : "text-[#dedede]"
               }
             >
               {settings.leaflink.enabled ? (
@@ -496,7 +496,7 @@ export default function SettingsPage() {
           </div>
 
           {settings.leaflink.enabled && (
-            <div className="space-y-4 rounded-lg border border-[#d3d3d3] bg-[#f7f7f7] p-4">
+            <div className="space-y-4 rounded-lg border border-[#dedede] bg-[#f6f6f6] p-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-medium text-[#5c5c5c] mb-1.5">
@@ -507,7 +507,7 @@ export default function SettingsPage() {
                     value={settings.leaflink.apiKey}
                     onChange={(e) => updateLeaflink({ apiKey: e.target.value })}
                     placeholder="Paste your LeafLink API key"
-                    className="w-full rounded-lg border border-[#d3d3d3] bg-white px-3 py-2 text-sm font-mono focus:border-[#34c759] focus:outline-none"
+                    className="w-full rounded-lg border border-[#dedede] bg-white px-3 py-2 text-sm font-mono focus:border-[#2b5cff] focus:outline-none"
                   />
                   <p className="mt-1 text-[10px] text-[#8a8a8a]">
                     LeafLink → Settings → Integrations → API
@@ -528,7 +528,7 @@ export default function SettingsPage() {
                       })
                     }
                     placeholder="e.g. 12345"
-                    className="w-full rounded-lg border border-[#d3d3d3] bg-white px-3 py-2 text-sm focus:border-[#34c759] focus:outline-none"
+                    className="w-full rounded-lg border border-[#dedede] bg-white px-3 py-2 text-sm focus:border-[#2b5cff] focus:outline-none"
                   />
                 </div>
               </div>
@@ -538,7 +538,7 @@ export default function SettingsPage() {
                   Webhook URL
                 </label>
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 truncate rounded-lg border border-[#d3d3d3] bg-white px-3 py-2 text-xs font-mono text-[#5c5c5c]">
+                  <code className="flex-1 truncate rounded-lg border border-[#dedede] bg-white px-3 py-2 text-xs font-mono text-[#5c5c5c]">
                     {webhookUrl || "-"}
                   </code>
                   <button
@@ -546,10 +546,10 @@ export default function SettingsPage() {
                     aria-label={
                       copiedWebhook ? "Webhook URL copied" : "Copy webhook URL"
                     }
-                    className="shrink-0 rounded-lg border border-[#d3d3d3] bg-white p-2 text-[#8a8a8a] hover:text-[#212121]"
+                    className="shrink-0 rounded-lg border border-[#dedede] bg-white p-2 text-[#8a8a8a] hover:text-[#171717]"
                   >
                     {copiedWebhook ? (
-                      <Check className="h-4 w-4 text-[#34c759]" />
+                      <Check className="h-4 w-4 text-[#2b5cff]" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -571,11 +571,11 @@ export default function SettingsPage() {
                     updateLeaflink({ webhookSecret: e.target.value })
                   }
                   placeholder="HMAC-SHA256 secret from LeafLink"
-                  className="w-full rounded-lg border border-[#d3d3d3] bg-white px-3 py-2 text-sm font-mono focus:border-[#34c759] focus:outline-none"
+                  className="w-full rounded-lg border border-[#dedede] bg-white px-3 py-2 text-sm font-mono focus:border-[#2b5cff] focus:outline-none"
                 />
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#d3d3d3]">
+              <div className="space-y-2 pt-2 border-t border-[#dedede]">
                 <ToggleRow
                   label="Auto-create Offbank invoice on order.created"
                   desc="Generates a USDC invoice the moment a buyer submits a PO"
@@ -601,13 +601,13 @@ export default function SettingsPage() {
       </section>
 
       {/* ─── Notifications ─── */}
-      <section className="mb-8 rounded-2xl border border-[#d3d3d3] bg-white p-6">
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
         <div className="flex items-center gap-3 mb-5">
-          <div className="h-10 w-10 rounded-full bg-[#34c759]/10 flex items-center justify-center">
-            <Bell className="h-5 w-5 text-[#34c759]" />
+          <div className="h-10 w-10 rounded-full bg-[#2b5cff]/10 flex items-center justify-center">
+            <Bell className="h-5 w-5 text-[#2b5cff]" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-[#212121]">
+            <h2 className="text-base font-semibold text-[#171717]">
               Notifications
             </h2>
             <p className="text-xs text-[#8a8a8a]">
@@ -616,9 +616,9 @@ export default function SettingsPage() {
           </div>
         </div>
         <div className="space-y-3">
-          <div className="flex items-center justify-between rounded-lg border border-[#d3d3d3] px-4 py-3">
+          <div className="flex items-center justify-between rounded-lg border border-[#dedede] px-4 py-3">
             <div>
-              <p className="text-sm font-medium text-[#212121]">
+              <p className="text-sm font-medium text-[#171717]">
                 Payment received
               </p>
               <p className="text-xs text-[#8a8a8a]">
@@ -637,8 +637,8 @@ export default function SettingsPage() {
               }
               className={
                 settings.notifications.emailOnPayment
-                  ? "text-[#34c759]"
-                  : "text-[#d3d3d3]"
+                  ? "text-[#2b5cff]"
+                  : "text-[#dedede]"
               }
             >
               {settings.notifications.emailOnPayment ? (
@@ -648,9 +648,9 @@ export default function SettingsPage() {
               )}
             </button>
           </div>
-          <div className="flex items-center justify-between rounded-lg border border-[#d3d3d3] px-4 py-3">
+          <div className="flex items-center justify-between rounded-lg border border-[#dedede] px-4 py-3">
             <div>
-              <p className="text-sm font-medium text-[#212121]">
+              <p className="text-sm font-medium text-[#171717]">
                 Off-ramp completed
               </p>
               <p className="text-xs text-[#8a8a8a]">
@@ -669,8 +669,8 @@ export default function SettingsPage() {
               }
               className={
                 settings.notifications.emailOnOfframp
-                  ? "text-[#34c759]"
-                  : "text-[#d3d3d3]"
+                  ? "text-[#2b5cff]"
+                  : "text-[#dedede]"
               }
             >
               {settings.notifications.emailOnOfframp ? (
@@ -684,13 +684,13 @@ export default function SettingsPage() {
       </section>
 
       {/* ─── Multichain: accept Ethereum payments ─── */}
-      <section className="mb-8 rounded-2xl border border-[#d3d3d3] bg-white p-6">
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
         <div className="mb-4 flex items-start gap-3">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#34c759]/10">
-            <CreditCard className="h-5 w-5 text-[#34c759]" />
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#2b5cff]/10">
+            <CreditCard className="h-5 w-5 text-[#2b5cff]" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-[#212121]">
+            <h2 className="text-base font-semibold text-[#171717]">
               Accept Ethereum payments
             </h2>
             <p className="text-sm text-[#8a8a8a]">
@@ -714,7 +714,7 @@ export default function SettingsPage() {
             settings.evmAddress &&
             !/^0x[a-fA-F0-9]{40}$/.test(settings.evmAddress)
               ? "border-[#e74c3c] focus:border-[#e74c3c]"
-              : "border-[#d0d5dd] focus:border-[#34c759]"
+              : "border-[#d0d5dd] focus:border-[#2b5cff]"
           }`}
         />
         {settings.evmAddress &&
@@ -726,13 +726,13 @@ export default function SettingsPage() {
       </section>
 
       {/* ─── Developer / API keys ─── */}
-      <section className="mb-8 rounded-2xl border border-[#d3d3d3] bg-white p-6">
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
         <div className="mb-4 flex items-start gap-3">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#34c759]/10">
-            <KeyRound className="h-5 w-5 text-[#34c759]" />
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#2b5cff]/10">
+            <KeyRound className="h-5 w-5 text-[#2b5cff]" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-[#212121]">
+            <h2 className="text-base font-semibold text-[#171717]">
               API keys
             </h2>
             <p className="text-sm text-[#8a8a8a]">
@@ -744,7 +744,7 @@ export default function SettingsPage() {
 
         {/* Freshly created key - shown once */}
         {freshKey && (
-          <div className="mb-4 rounded-xl border border-[#34c759]/40 bg-[#34c759]/5 p-4">
+          <div className="mb-4 rounded-xl border border-[#2b5cff]/40 bg-[#2b5cff]/5 p-4">
             <p className="mb-2 text-sm font-medium text-[#027a48]">
               Your new key - copy it now, it won&rsquo;t be shown again.
             </p>
@@ -758,7 +758,7 @@ export default function SettingsPage() {
                   setCopiedKey(true);
                   setTimeout(() => setCopiedKey(false), 1500);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#34c759] px-3 py-2 text-sm font-medium text-white hover:bg-[#2ba048]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b5cff] px-3 py-2 text-sm font-medium text-white hover:bg-[#1f47d6]"
               >
                 {copiedKey ? (
                   <Check className="h-4 w-4" />
@@ -777,12 +777,12 @@ export default function SettingsPage() {
             value={newKeyName}
             onChange={(e) => setNewKeyName(e.target.value)}
             placeholder="Key name (e.g. Production, iGaming sandbox)"
-            className="flex-1 rounded-xl border border-[#d3d3d3] px-3.5 py-2.5 text-sm outline-none focus:border-[#34c759]"
+            className="flex-1 rounded-xl border border-[#dedede] px-3.5 py-2.5 text-sm outline-none focus:border-[#2b5cff]"
           />
           <button
             onClick={createKey}
             disabled={creatingKey || !wallet}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#34c759] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2ba048] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2b5cff] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1f47d6] disabled:opacity-50"
           >
             {creatingKey ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -807,7 +807,7 @@ export default function SettingsPage() {
                 className="flex items-center justify-between gap-3 px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#212121]">
+                  <p className="text-sm font-medium text-[#171717]">
                     {k.name}{" "}
                     {!k.active && (
                       <span className="ml-1 rounded bg-[#f2f2f2] px-1.5 py-0.5 text-[11px] text-[#8a8a8a]">
@@ -825,7 +825,7 @@ export default function SettingsPage() {
                 {k.active && (
                   <button
                     onClick={() => revokeKey(k.id)}
-                    className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg border border-[#d3d3d3] px-3 py-1.5 text-sm font-medium text-[#d92d20] hover:bg-[#fef2f2]"
+                    className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg border border-[#dedede] px-3 py-1.5 text-sm font-medium text-[#d92d20] hover:bg-[#fef2f2]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Revoke
@@ -838,13 +838,13 @@ export default function SettingsPage() {
       </section>
 
       {/* ─── Webhook signing secret ─── */}
-      <section className="mb-8 rounded-2xl border border-[#d3d3d3] bg-white p-6">
+      <section className="mb-8 rounded-2xl border border-[#dedede] bg-white p-6">
         <div className="mb-4 flex items-start gap-3">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#34c759]/10">
-            <KeyRound className="h-5 w-5 text-[#34c759]" />
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#2b5cff]/10">
+            <KeyRound className="h-5 w-5 text-[#2b5cff]" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-[#212121]">
+            <h2 className="text-base font-semibold text-[#171717]">
               Webhook signing secret
             </h2>
             <p className="text-sm text-[#8a8a8a]">
@@ -869,7 +869,7 @@ export default function SettingsPage() {
           <button
             onClick={() => setRevealSecret((v) => !v)}
             disabled={!webhookSecret}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d3d3d3] px-3 py-2 text-sm font-medium text-[#212121] hover:bg-[#f2f2f2] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#dedede] px-3 py-2 text-sm font-medium text-[#171717] hover:bg-[#f2f2f2] disabled:opacity-50"
           >
             {revealSecret ? "Hide" : "Reveal"}
           </button>
@@ -881,7 +881,7 @@ export default function SettingsPage() {
               setTimeout(() => setCopiedSecret(false), 1500);
             }}
             disabled={!webhookSecret}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#34c759] px-3 py-2 text-sm font-medium text-white hover:bg-[#2ba048] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b5cff] px-3 py-2 text-sm font-medium text-white hover:bg-[#1f47d6] disabled:opacity-50"
           >
             {copiedSecret ? (
               <Check className="h-4 w-4" />
@@ -904,14 +904,14 @@ export default function SettingsPage() {
       {/* ─── Save ─── */}
       <div className="flex items-center justify-end gap-3">
         {saved && (
-          <span className="flex items-center gap-1 text-sm text-[#34c759]">
+          <span className="flex items-center gap-1 text-sm text-[#2b5cff]">
             <Check className="h-4 w-4" /> Saved
           </span>
         )}
         <button
           onClick={handleSave}
           disabled={saving || !wallet}
-          className="rounded-xl bg-[#34c759] px-8 py-3 text-sm font-semibold text-white hover:bg-[#2ba048] transition-colors disabled:opacity-50"
+          className="rounded-xl bg-[#2b5cff] px-8 py-3 text-sm font-semibold text-white hover:bg-[#1f47d6] transition-colors disabled:opacity-50"
         >
           {saving ? (
             <span className="flex items-center gap-2">
@@ -941,14 +941,14 @@ function ToggleRow({
   return (
     <div className="flex items-center justify-between gap-4 py-1.5">
       <div className="min-w-0">
-        <p className="text-sm font-medium text-[#212121]">{label}</p>
+        <p className="text-sm font-medium text-[#171717]">{label}</p>
         <p className="text-xs text-[#8a8a8a]">{desc}</p>
       </div>
       <button
         type="button"
         onClick={() => onChange(!checked)}
         className={
-          checked ? "text-[#34c759] shrink-0" : "text-[#d3d3d3] shrink-0"
+          checked ? "text-[#2b5cff] shrink-0" : "text-[#dedede] shrink-0"
         }
       >
         {checked ? (

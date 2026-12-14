@@ -30,11 +30,11 @@ export default function DevelopersPage() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-white text-[#212121] pt-24 pb-20">
+      <div className="min-h-screen bg-white text-[#171717] pt-24 pb-20">
         <div className="mx-auto max-w-4xl px-6">
           {/* Hero */}
           <div className="mb-12">
-            <p className="text-sm font-semibold text-[#34c759] uppercase tracking-[0.15em] mb-3">
+            <p className="text-sm font-semibold text-[#2b5cff] uppercase tracking-[0.15em] mb-3">
               For developers
             </p>
             <h1 className="text-4xl font-bold mb-4 tracking-tight">
@@ -42,14 +42,14 @@ export default function DevelopersPage() {
             </h1>
             <p className="text-xl text-[#5c5c5c] leading-relaxed">
               Take USDC, invoice, and pay anyone - from one npm package. Install{" "}
-              <code className="rounded bg-[#f2f2f2] px-1.5 py-0.5 font-mono text-[15px] text-[#212121]">
+              <code className="rounded bg-[#f2f2f2] px-1.5 py-0.5 font-mono text-[15px] text-[#171717]">
                 @offbank/sdk
               </code>{" "}
               and you&apos;re live in minutes. If you&apos;re an operator who just
               wants to send invoices from the dashboard,{" "}
               <Link
                 href="/docs"
-                className="text-[#34c759] font-medium hover:underline"
+                className="text-[#2b5cff] font-medium hover:underline"
               >
                 start here instead
               </Link>
@@ -60,15 +60,15 @@ export default function DevelopersPage() {
           {/* Primary: SDK reference */}
           <Link
             href="/docs?tab=sdk"
-            className="group mb-4 flex items-start gap-4 rounded-2xl border-2 border-[#34c759]/30 bg-[#34c759]/[0.05] p-6 transition-colors hover:border-[#34c759] hover:bg-[#34c759]/10"
+            className="group mb-4 flex items-start gap-4 rounded-2xl border-2 border-[#2b5cff]/30 bg-[#2b5cff]/[0.05] p-6 transition-colors hover:border-[#2b5cff] hover:bg-[#2b5cff]/10"
           >
-            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#34c759]/15">
-              <Package className="h-6 w-6 text-[#34c759]" />
+            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#2b5cff]/15">
+              <Package className="h-6 w-6 text-[#2b5cff]" />
             </div>
             <div>
               <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
                 SDK Reference
-                <ArrowRight className="h-4 w-4 text-[#34c759] group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="h-4 w-4 text-[#2b5cff] group-hover:translate-x-0.5 transition-transform" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
                 The complete <code className="font-mono text-[12px]">@offbank/sdk</code>{" "}
@@ -83,12 +83,12 @@ export default function DevelopersPage() {
           <div className="grid gap-4 sm:grid-cols-2 mb-12">
             <Link
               href="/docs?tab=api"
-              className="group rounded-xl border border-[#d3d3d3] p-6 hover:border-[#34c759] hover:bg-[#34c759]/5 transition-colors"
+              className="group rounded-xl border border-[#dedede] p-6 hover:border-[#2b5cff] hover:bg-[#2b5cff]/5 transition-colors"
             >
-              <Code2 className="h-6 w-6 text-[#34c759] mb-3" />
+              <Code2 className="h-6 w-6 text-[#2b5cff] mb-3" />
               <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
                 REST API
-                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
                 Every SDK call over plain HTTP - checkout sessions, invoices,
@@ -98,12 +98,12 @@ export default function DevelopersPage() {
 
             <Link
               href="/docs?tab=webhooks"
-              className="group rounded-xl border border-[#d3d3d3] p-6 hover:border-[#34c759] hover:bg-[#34c759]/5 transition-colors"
+              className="group rounded-xl border border-[#dedede] p-6 hover:border-[#2b5cff] hover:bg-[#2b5cff]/5 transition-colors"
             >
-              <Webhook className="h-6 w-6 text-[#34c759] mb-3" />
+              <Webhook className="h-6 w-6 text-[#2b5cff] mb-3" />
               <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
                 Webhooks
-                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
                 Subscribe to settlement events. HMAC-signed deliveries,
@@ -113,12 +113,12 @@ export default function DevelopersPage() {
 
             <Link
               href="/docs?tab=integrations"
-              className="group rounded-xl border border-[#d3d3d3] p-6 hover:border-[#34c759] hover:bg-[#34c759]/5 transition-colors"
+              className="group rounded-xl border border-[#dedede] p-6 hover:border-[#2b5cff] hover:bg-[#2b5cff]/5 transition-colors"
             >
-              <Plug className="h-6 w-6 text-[#34c759] mb-3" />
+              <Plug className="h-6 w-6 text-[#2b5cff] mb-3" />
               <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
                 Integrations
-                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
                 LeafLink, Solana wallets, x402 protocol, Squads multisig.
@@ -127,12 +127,12 @@ export default function DevelopersPage() {
 
             <Link
               href="/products/instant-cashout"
-              className="group rounded-xl border border-[#d3d3d3] p-6 hover:border-[#34c759] hover:bg-[#34c759]/5 transition-colors"
+              className="group rounded-xl border border-[#dedede] p-6 hover:border-[#2b5cff] hover:bg-[#2b5cff]/5 transition-colors"
             >
-              <Send className="h-6 w-6 text-[#34c759] mb-3" />
+              <Send className="h-6 w-6 text-[#2b5cff] mb-3" />
               <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
                 Payouts &amp; Cashouts
-                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
                 Pay anyone in USDC by email or wallet - affiliate commissions,
@@ -144,12 +144,12 @@ export default function DevelopersPage() {
               href="https://github.com/ABFX15/x402-hack-payment"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border border-[#d3d3d3] p-6 hover:border-[#34c759] hover:bg-[#34c759]/5 transition-colors"
+              className="group rounded-xl border border-[#dedede] p-6 hover:border-[#2b5cff] hover:bg-[#2b5cff]/5 transition-colors"
             >
-              <Github className="h-6 w-6 text-[#34c759] mb-3" />
+              <Github className="h-6 w-6 text-[#2b5cff] mb-3" />
               <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
                 GitHub
-                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#34c759] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
                 Source for the on-chain program, SDK, and reference frontend.
@@ -159,7 +159,7 @@ export default function DevelopersPage() {
 
           {/* Quickstart strip */}
           <div>
-            <div className="flex items-center gap-2 text-sm text-[#34c759] mb-3">
+            <div className="flex items-center gap-2 text-sm text-[#2b5cff] mb-3">
               <Rocket className="h-4 w-4" />
               <span className="font-semibold uppercase tracking-wider">
                 30-second quickstart
@@ -189,7 +189,7 @@ export default function DevelopersPage() {
 
           {/* Payouts quickstart */}
           <div className="mt-8">
-            <div className="flex items-center gap-2 text-sm text-[#34c759] mb-3">
+            <div className="flex items-center gap-2 text-sm text-[#2b5cff] mb-3">
               <Send className="h-4 w-4" />
               <span className="font-semibold uppercase tracking-wider">
                 Pay out in one call
@@ -227,14 +227,14 @@ await Promise.all([
             Need an API key? Generate one in{" "}
             <Link
               href="/dashboard/settings"
-              className="text-[#34c759] font-medium hover:underline"
+              className="text-[#2b5cff] font-medium hover:underline"
             >
               Settings → API keys
             </Link>{" "}
             once your merchant account is set up. Prefer no code? Use{" "}
             <Link
               href="/dashboard/affiliates"
-              className="text-[#34c759] font-medium hover:underline"
+              className="text-[#2b5cff] font-medium hover:underline"
             >
               Affiliate Payouts
             </Link>{" "}

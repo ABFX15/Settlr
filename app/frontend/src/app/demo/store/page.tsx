@@ -176,7 +176,7 @@ export default function DemoStorePage() {
             className="w-full max-w-sm rounded-2xl bg-white p-8 text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#34c759]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#2b5cff]">
               <span className="text-3xl text-white">✓</span>
             </div>
             <h2 className="mt-5 text-xl font-bold text-[#101828]">
@@ -191,7 +191,7 @@ export default function DemoStorePage() {
             </p>
             <button
               onClick={() => setOrderPaid(null)}
-              className="mt-6 w-full rounded-xl bg-[#34c759] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2ba048]"
+              className="mt-6 w-full rounded-xl bg-[#2b5cff] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1f47d6]"
             >
               Done
             </button>
@@ -227,7 +227,7 @@ export default function DemoStorePage() {
           >
             <span className="text-xl">🛒</span>
             {itemCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-6 h-6 bg-[var(--accent-primary)] text-[#212121] text-xs font-bold rounded-full flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-6 h-6 bg-[var(--accent-primary)] text-[#171717] text-xs font-bold rounded-full flex items-center justify-center">
                 {itemCount}
               </span>
             )}
@@ -274,7 +274,7 @@ export default function DemoStorePage() {
                 }`}
               >
                 {plan.badge && (
-                  <div className="absolute top-3 right-3 px-2 py-0.5 bg-[var(--accent-primary)] text-[#212121] text-xs font-bold rounded-full">
+                  <div className="absolute top-3 right-3 px-2 py-0.5 bg-[var(--accent-primary)] text-[#171717] text-xs font-bold rounded-full">
                     {plan.badge}
                   </div>
                 )}
@@ -318,8 +318,8 @@ export default function DemoStorePage() {
                       isSelected
                         ? "bg-[var(--accent-muted)] text-[var(--accent-primary)] hover:bg-[#e74c3c]/20 hover:text-[#e74c3c]"
                         : plan.popular
-                        ? "bg-[var(--accent-primary)] text-[#212121] hover:opacity-90"
-                        : "bg-[var(--accent-muted)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#212121]"
+                        ? "bg-[var(--accent-primary)] text-[#171717] hover:opacity-90"
+                        : "bg-[var(--accent-muted)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#171717]"
                     }`}
                   >
                     {isSelected ? "✓ Selected" : "Select Plan"}
@@ -371,7 +371,7 @@ export default function DemoStorePage() {
                   className={`px-4 py-2 rounded-lg font-medium transition-all text-sm ${
                     isSelected
                       ? "bg-[var(--accent-muted)] text-[var(--accent-primary)] hover:bg-[#e74c3c]/20 hover:text-[#e74c3c]"
-                      : "bg-[var(--accent-muted)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#212121]"
+                      : "bg-[var(--accent-muted)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#171717]"
                   }`}
                 >
                   {isSelected ? "✓ Added" : "Add"}
@@ -487,7 +487,7 @@ export default function DemoStorePage() {
 
                   <button
                     onClick={handleCheckout}
-                    className="w-full py-4 bg-[var(--accent-primary)] text-[#212121] rounded-xl font-semibold text-lg hover:opacity-90 transition-opacity"
+                    className="w-full py-4 bg-[var(--accent-primary)] text-[#171717] rounded-xl font-semibold text-lg hover:opacity-90 transition-opacity"
                   >
                     Pay with USDC
                   </button>

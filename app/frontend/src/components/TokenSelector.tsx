@@ -45,8 +45,8 @@ export function TokenSelector({
                     px-4 py-3 rounded-xl border transition-all
                     ${
                       disabled
-                        ? "bg-white/50 border-[#d3d3d3] cursor-not-allowed opacity-60"
-                        : "bg-white border-[#d3d3d3] hover:border-[#8e24aa]/50 cursor-pointer"
+                        ? "bg-white/50 border-[#dedede] cursor-not-allowed opacity-60"
+                        : "bg-white border-[#dedede] hover:border-[#8e24aa]/50 cursor-pointer"
                     }
                 `}
       >
@@ -73,11 +73,11 @@ export function TokenSelector({
 
           <div className="text-left">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-[#212121]">
+              <span className="font-semibold text-[#171717]">
                 {selectedToken.symbol}
               </span>
               {isLoadingQuote && (
-                <Loader2 className="w-3 h-3 animate-spin text-[#34c759]" />
+                <Loader2 className="w-3 h-3 animate-spin text-[#2b5cff]" />
               )}
             </div>
             {showBalance && (
@@ -97,7 +97,7 @@ export function TokenSelector({
           {requiredAmount && !isUsdc && (
             <div
               className={`text-right ${
-                hasEnoughBalance ? "text-[#2ba048]" : "text-[#e74c3c]"
+                hasEnoughBalance ? "text-[#1f47d6]" : "text-[#e74c3c]"
               }`}
             >
               <div className="text-sm font-medium">
@@ -148,7 +148,7 @@ export function TokenSelector({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.15 }}
-              className="absolute z-50 w-full mt-2 bg-white border border-[#d3d3d3] rounded-xl shadow-xl overflow-hidden"
+              className="absolute z-50 w-full mt-2 bg-white border border-[#dedede] rounded-xl shadow-xl overflow-hidden"
             >
               <div className="py-2 max-h-64 overflow-y-auto">
                 {availableTokens.map((token) => {
@@ -167,8 +167,8 @@ export function TokenSelector({
                                                 transition-colors
                                                 ${
                                                   isSelected
-                                                    ? "bg-[#34c759]/15 text-[#2ba048]"
-                                                    : "hover:bg-[#f2f2f2] text-[#212121]"
+                                                    ? "bg-[#2b5cff]/15 text-[#1f47d6]"
+                                                    : "hover:bg-[#f2f2f2] text-[#171717]"
                                                 }
                                             `}
                     >
@@ -203,7 +203,7 @@ export function TokenSelector({
                       </div>
 
                       {isSelected && (
-                        <Check className="w-4 h-4 text-[#2ba048]" />
+                        <Check className="w-4 h-4 text-[#1f47d6]" />
                       )}
                     </button>
                   );
@@ -211,7 +211,7 @@ export function TokenSelector({
               </div>
 
               {/* Footer note */}
-              <div className="px-4 py-2 border-t border-[#d3d3d3] text-xs text-[#8a8a8a] text-center">
+              <div className="px-4 py-2 border-t border-[#dedede] text-xs text-[#8a8a8a] text-center">
                 Swap powered by Jupiter
               </div>
             </motion.div>
@@ -237,7 +237,7 @@ export function TokenBadge({ token }: { token: TokenInfo }) {
           />
         )}
       </div>
-      <span className="font-medium text-[#212121]">{token.symbol}</span>
+      <span className="font-medium text-[#171717]">{token.symbol}</span>
     </div>
   );
 }

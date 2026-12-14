@@ -17,7 +17,7 @@ export function TabSection() {
   const [active, setActive] = useState<Tab>("problem");
 
   return (
-    <section className="py-[120px]">
+    <section className="py-[96px] sm:py-[128px]">
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p
@@ -32,7 +32,7 @@ export function TabSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={spring}
-            className="text-[34px] leading-[1.04] tracking-[-0.035em] font-extrabold sm:text-[52px]"
+            className="text-[32px] leading-[1.1] tracking-[-0.035em] font-normal sm:text-[48px]"
             style={{ color: t.ink, fontFamily: t.sans }}
           >
             Replace your entire payment stack
@@ -103,12 +103,12 @@ function ProblemTab() {
   return (
     <motion.div {...tabMotion}>
       <div
-        className="grid gap-8 rounded-3xl border bg-white p-8 shadow-sm sm:grid-cols-2 sm:p-10"
+        className="grid gap-8 rounded-[6px] border bg-white p-8 sm:grid-cols-2 sm:p-10"
         style={{ borderColor: t.border }}
       >
         <div>
           <h3
-            className="text-2xl font-extrabold"
+            className="text-2xl font-normal"
             style={{ color: t.navy, fontFamily: t.sans }}
           >
             Your business is legal. Banking isn&apos;t.
@@ -152,13 +152,13 @@ function ProblemTab() {
           ].map((s, i) => (
             <motion.div
               key={s.label}
-              className="rounded-2xl border p-4 shadow-sm"
+              className="rounded-[6px] border p-4"
               style={{ borderColor: t.border }}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ ...spring, delay: 0.1 + i * 0.06 }}
             >
-              <p className="text-2xl font-bold text-[#212121]">{s.stat}</p>
+              <p className="text-2xl font-medium text-[#171717]">{s.stat}</p>
               <p className="mt-1 text-xs" style={{ color: "#5c5c5c" }}>
                 {s.label}
               </p>
@@ -174,12 +174,12 @@ function SolutionTab() {
   return (
     <motion.div {...tabMotion}>
       <div
-        className="grid gap-8 rounded-3xl border bg-white p-8 shadow-sm sm:grid-cols-2 sm:p-10"
+        className="grid gap-8 rounded-[6px] border bg-white p-8 sm:grid-cols-2 sm:p-10"
         style={{ borderColor: t.border }}
       >
         <div>
           <h3
-            className="text-2xl font-extrabold"
+            className="text-2xl font-normal"
             style={{ color: t.navy, fontFamily: t.sans }}
           >
             USDC rails that don&apos;t need permission.
@@ -225,13 +225,13 @@ function SolutionTab() {
           ].map((s, i) => (
             <motion.div
               key={s.label}
-              className="rounded-2xl border p-4 shadow-sm"
+              className="rounded-[6px] border p-4"
               style={{ borderColor: t.border }}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ ...spring, delay: 0.1 + i * 0.06 }}
             >
-              <p className="text-2xl font-bold" style={{ color: t.green }}>
+              <p className="text-2xl font-medium" style={{ color: t.green }}>
                 {s.stat}
               </p>
               <p className="mt-1 text-xs" style={{ color: "#5c5c5c" }}>
@@ -249,12 +249,12 @@ function HowTab() {
   return (
     <motion.div {...tabMotion}>
       <div
-        className="grid gap-8 rounded-3xl border bg-white p-8 shadow-sm sm:grid-cols-2 sm:p-10"
+        className="grid gap-8 rounded-[6px] border bg-white p-8 sm:grid-cols-2 sm:p-10"
         style={{ borderColor: t.border }}
       >
         <div>
           <h3
-            className="text-2xl font-extrabold"
+            className="text-2xl font-normal"
             style={{ color: t.navy, fontFamily: t.sans }}
           >
             Three steps. No crypto required.
@@ -291,13 +291,13 @@ function HowTab() {
                 transition={{ ...spring, delay: 0.15 + i * 0.08 }}
               >
                 <div
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-md"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium text-white"
                   style={{ background: t.green }}
                 >
                   {s.n}
                 </div>
                 <div>
-                  <p className="text-sm font-bold" style={{ color: t.navy }}>
+                  <p className="text-sm font-medium" style={{ color: t.navy }}>
                     {s.title}
                   </p>
                   <p className="text-xs" style={{ color: t.slate }}>
@@ -309,7 +309,7 @@ function HowTab() {
           </div>
         </div>
         <motion.div
-          className="flex items-center justify-center rounded-2xl"
+          className="flex items-center justify-center rounded-[6px]"
           style={{ background: t.greenLight }}
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}

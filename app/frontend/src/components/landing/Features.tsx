@@ -102,7 +102,7 @@ function TiltCard({ children, i }: { children: React.ReactNode; i: number }) {
         boxShadow: "0 24px 60px -20px rgba(13,13,15,0.14)",
         transition: { duration: 0.25 },
       }}
-      className="group relative flex min-h-[380px] flex-col overflow-hidden rounded-[18px] border bg-white"
+      className="group relative flex min-h-[380px] flex-col overflow-hidden rounded-[6px] border bg-white"
     >
       {children}
     </motion.div>
@@ -111,7 +111,7 @@ function TiltCard({ children, i }: { children: React.ReactNode; i: number }) {
 
 export function Features() {
   return (
-    <section className="bg-white py-[120px]">
+    <section className="bg-[#f6f6f6] py-[96px] sm:py-[128px]">
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="Features"
@@ -130,7 +130,7 @@ export function Features() {
                 {/* text, top left */}
                 <div className="relative z-10 px-7 pt-7 pb-2">
                   <h3
-                    className="whitespace-pre-line text-[24px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[28px]"
+                    className="whitespace-pre-line text-[24px] font-normal leading-[1.15] tracking-[-0.02em] sm:text-[28px]"
                     style={{ color: t.ink, fontFamily: t.sans }}
                   >
                     {f.title}
@@ -175,6 +175,8 @@ export function Features() {
                       width={280}
                       height={280}
                       className="h-52 w-52 object-contain sm:h-56 sm:w-56"
+                      // Artwork was rendered with green light; shift it to the brand blue.
+                      style={{ filter: "hue-rotate(92deg)" }}
                     />
                   </motion.div>
                 </div>

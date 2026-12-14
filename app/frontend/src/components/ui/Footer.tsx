@@ -65,7 +65,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer style={{ background: "#0d0d0f" }}>
+    <footer style={{ background: "#0e0e0e" }}>
       <div className="mx-auto max-w-[1200px] px-6 pt-20 pb-10">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] lg:gap-8">
           {/* brand */}

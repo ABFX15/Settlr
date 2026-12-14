@@ -106,7 +106,7 @@ function RiskBadge({ score }: { score: number }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-[#34c759]/10 border border-[#34c759]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#34c759]">
+    <span className="inline-flex items-center gap-1 rounded-full bg-[#2b5cff]/10 border border-[#2b5cff]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#2b5cff]">
       <ShieldCheck className="h-3 w-3" /> Low
     </span>
   );
@@ -115,7 +115,7 @@ function RiskBadge({ score }: { score: number }) {
 /* ─── Aging bar ─── */
 function AgingBar({ buckets }: { buckets: Record<string, AgingBucket> }) {
   const labels: { key: string; label: string; color: string }[] = [
-    { key: "current", label: "Current", color: "bg-[#34c759]" },
+    { key: "current", label: "Current", color: "bg-[#2b5cff]" },
     { key: "1-30", label: "1-30 days", color: "bg-[#ffc107]" },
     { key: "31-60", label: "31-60 days", color: "bg-[#d29500]" },
     { key: "61-90", label: "61-90 days", color: "bg-[#e74c3c]/80" },
@@ -164,7 +164,7 @@ function AgingBar({ buckets }: { buckets: Record<string, AgingBucket> }) {
                   {label}
                 </span>
               </div>
-              <div className="text-sm font-mono text-[#212121]">
+              <div className="text-sm font-mono text-[#171717]">
                 ${fmt(b.amount)}
               </div>
               <div className="text-[11px] text-[#8a8a8a]">
@@ -230,7 +230,7 @@ export default function ReceivablesPage() {
         </p>
         <button
           onClick={() => setVisible(true)}
-          className="rounded-lg bg-[#34c759] px-6 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors"
+          className="rounded-lg bg-[#2b5cff] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors"
         >
           Connect Wallet
         </button>
@@ -241,7 +241,7 @@ export default function ReceivablesPage() {
   if (loading) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-[#34c759]" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#2b5cff]" />
       </div>
     );
   }
@@ -253,10 +253,10 @@ export default function ReceivablesPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <span className="text-[11px] text-[#34c759] uppercase tracking-[0.15em] font-semibold">
+          <span className="text-[11px] text-[#2b5cff] uppercase tracking-[0.15em] font-semibold">
             Accounts Receivable
           </span>
-          <h1 className="text-3xl font-bold text-[#212121] tracking-tight mt-1">
+          <h1 className="text-3xl font-bold text-[#171717] tracking-tight mt-1">
             Receivables
           </h1>
           <p className="text-sm text-[#8a8a8a] mt-1">
@@ -267,7 +267,7 @@ export default function ReceivablesPage() {
         <button
           onClick={() => fetchData(true)}
           disabled={refreshing}
-          className="flex items-center gap-2 rounded-lg border border-[#d3d3d3] px-4 py-2.5 text-sm text-[#8a8a8a] hover:text-[#212121] hover:border-[#8a8a8a] transition-colors"
+          className="flex items-center gap-2 rounded-lg border border-[#dedede] px-4 py-2.5 text-sm text-[#8a8a8a] hover:text-[#171717] hover:border-[#8a8a8a] transition-colors"
         >
           <RefreshCw
             className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
@@ -279,13 +279,13 @@ export default function ReceivablesPage() {
       {/* ── KPI Cards ── */}
       <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {/* Outstanding */}
-        <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5">
+        <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5">
           <div className="flex items-center gap-2 mb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#d29500]/10">
               <DollarSign className="h-4 w-4 text-[#d29500]" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#212121] font-mono">
+          <div className="text-2xl font-bold text-[#171717] font-mono">
             ${fmt(s?.totalOutstandingAmount || 0)}
           </div>
           <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
@@ -297,13 +297,13 @@ export default function ReceivablesPage() {
         </div>
 
         {/* Due Today */}
-        <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5">
+        <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5">
           <div className="flex items-center gap-2 mb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7086f2]/10">
               <Calendar className="h-4 w-4 text-[#7086f2]" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#212121] font-mono">
+          <div className="text-2xl font-bold text-[#171717] font-mono">
             ${fmt(s?.dueTodayAmount || 0)}
           </div>
           <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
@@ -333,13 +333,13 @@ export default function ReceivablesPage() {
         </div>
 
         {/* Avg Days to Payment */}
-        <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-5">
+        <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-5">
           <div className="flex items-center gap-2 mb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10">
               <Clock className="h-4 w-4 text-purple-400" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#212121] font-mono">
+          <div className="text-2xl font-bold text-[#171717] font-mono">
             {s?.avgDaysToPayment || 0}
             <span className="text-sm text-[#5c5c5c] ml-1">days</span>
           </div>
@@ -352,13 +352,13 @@ export default function ReceivablesPage() {
         </div>
 
         {/* Collected This Week */}
-        <div className="rounded-xl bg-[#ffffff] border border-[#34c759]/10 p-5">
+        <div className="rounded-xl bg-[#ffffff] border border-[#2b5cff]/10 p-5">
           <div className="flex items-center gap-2 mb-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34c759]/10">
-              <TrendingUp className="h-4 w-4 text-[#34c759]" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+              <TrendingUp className="h-4 w-4 text-[#2b5cff]" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#34c759] font-mono">
+          <div className="text-2xl font-bold text-[#2b5cff] font-mono">
             ${fmt(s?.collectedThisWeek || 0)}
           </div>
           <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
@@ -370,13 +370,13 @@ export default function ReceivablesPage() {
         </div>
 
         {/* Cash Unlocked */}
-        <div className="rounded-xl bg-[#ffffff] border border-[#34c759]/10 p-5">
+        <div className="rounded-xl bg-[#ffffff] border border-[#2b5cff]/10 p-5">
           <div className="flex items-center gap-2 mb-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#34c759]/10">
-              <Zap className="h-4 w-4 text-[#34c759]" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2b5cff]/10">
+              <Zap className="h-4 w-4 text-[#2b5cff]" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#34c759] font-mono">
+          <div className="text-2xl font-bold text-[#2b5cff] font-mono">
             {fmtCompact(s?.cashUnlocked || 0)}
           </div>
           <div className="text-[10px] text-[#8a8a8a] uppercase tracking-wider mt-1">
@@ -389,7 +389,7 @@ export default function ReceivablesPage() {
       </div>
 
       {/* ── Aging Breakdown ── */}
-      <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+      <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
         <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a] mb-5">
           Aging Breakdown
         </h3>
@@ -398,14 +398,14 @@ export default function ReceivablesPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         {/* ── Outstanding Invoices ── */}
-        <div className="lg:col-span-3 rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+        <div className="lg:col-span-3 rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
           <div className="flex items-center justify-between mb-5">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
               Outstanding Invoices
             </h3>
             <Link
               href="/dashboard/invoices"
-              className="text-[11px] text-[#34c759] hover:text-[#2ba048] transition-colors flex items-center gap-1"
+              className="text-[11px] text-[#2b5cff] hover:text-[#1f47d6] transition-colors flex items-center gap-1"
             >
               View All <ChevronRight className="h-3 w-3" />
             </Link>
@@ -422,7 +422,7 @@ export default function ReceivablesPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-[#d3d3d3] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
+                  <tr className="border-b border-[#dedede] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
                     <th className="pb-3 text-left font-semibold">Invoice</th>
                     <th className="pb-3 text-left font-semibold">Buyer</th>
                     <th className="pb-3 text-right font-semibold">Amount</th>
@@ -430,19 +430,19 @@ export default function ReceivablesPage() {
                     <th className="pb-3 text-right font-semibold">Due</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#d3d3d3]">
+                <tbody className="divide-y divide-[#dedede]">
                   {data.outstandingInvoices.map((inv) => (
                     <tr
                       key={inv.id}
                       className="group hover:bg-[#f2f2f2] transition-colors"
                     >
                       <td className="py-3">
-                        <span className="font-mono text-[#212121] text-xs">
+                        <span className="font-mono text-[#171717] text-xs">
                           {inv.invoiceNumber}
                         </span>
                       </td>
                       <td className="py-3">
-                        <div className="text-[#212121] text-xs">
+                        <div className="text-[#171717] text-xs">
                           {inv.buyerName}
                         </div>
                         {inv.buyerCompany && (
@@ -451,7 +451,7 @@ export default function ReceivablesPage() {
                           </div>
                         )}
                       </td>
-                      <td className="py-3 text-right font-mono text-[#212121]">
+                      <td className="py-3 text-right font-mono text-[#171717]">
                         ${fmt(inv.total)}
                       </td>
                       <td className="py-3 text-center">
@@ -480,9 +480,9 @@ export default function ReceivablesPage() {
         </div>
 
         {/* ── Counterparties by Risk ── */}
-        <div className="lg:col-span-2 rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+        <div className="lg:col-span-2 rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
           <div className="flex items-center gap-2 mb-5">
-            <Users className="h-4 w-4 text-[#34c759]" />
+            <Users className="h-4 w-4 text-[#2b5cff]" />
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a]">
               Counterparties by Risk
             </h3>
@@ -498,11 +498,11 @@ export default function ReceivablesPage() {
               {data.counterparties.slice(0, 8).map((cp, i) => (
                 <div
                   key={cp.email}
-                  className="flex items-center justify-between rounded-lg bg-[#f2f2f2] border border-[#d3d3d3] p-3 hover:border-[#d3d3d3] transition-colors"
+                  className="flex items-center justify-between rounded-lg bg-[#f2f2f2] border border-[#dedede] p-3 hover:border-[#dedede] transition-colors"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-[#212121] truncate">
+                      <span className="text-sm font-medium text-[#171717] truncate">
                         {cp.company || cp.name}
                       </span>
                       <RiskBadge score={cp.riskScore} />
@@ -520,7 +520,7 @@ export default function ReceivablesPage() {
                     </div>
                   </div>
                   <div className="text-right ml-3">
-                    <div className="text-sm font-mono text-[#212121]">
+                    <div className="text-sm font-mono text-[#171717]">
                       ${fmt(cp.outstanding)}
                     </div>
                     <div className="text-[10px] text-[#8a8a8a]">outstanding</div>
@@ -534,23 +534,23 @@ export default function ReceivablesPage() {
 
       {/* ── Cash Flow Insight ── */}
       {s && s.cashUnlocked > 0 && (
-        <div className="rounded-xl bg-gradient-to-r from-[#34c759]/5 to-transparent border border-[#34c759]/10 p-6">
+        <div className="rounded-xl bg-gradient-to-r from-[#2b5cff]/5 to-transparent border border-[#2b5cff]/10 p-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#34c759]/10 flex-shrink-0">
-              <Zap className="h-5 w-5 text-[#34c759]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2b5cff]/10 flex-shrink-0">
+              <Zap className="h-5 w-5 text-[#2b5cff]" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#212121]">
+              <h3 className="text-sm font-bold text-[#171717]">
                 Instant Settlement Impact
               </h3>
               <p className="text-sm text-[#8a8a8a] mt-1 leading-relaxed">
                 You&apos;ve collected{" "}
-                <span className="font-mono font-bold text-[#34c759]">
+                <span className="font-mono font-bold text-[#2b5cff]">
                   ${fmt(s.cashUnlocked)}
                 </span>{" "}
                 that would still be outstanding under traditional Net-30 terms.
                 Your average time to payment is{" "}
-                <span className="font-mono font-semibold text-[#212121]">
+                <span className="font-mono font-semibold text-[#171717]">
                   {s.avgDaysToPayment} days
                 </span>{" "}
                 - that&apos;s cash back in your business faster.

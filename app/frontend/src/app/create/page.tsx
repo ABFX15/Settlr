@@ -149,10 +149,10 @@ export default function CreatePaymentPage() {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md text-center"
         >
-          <div className="w-20 h-20 mx-auto rounded-2xl bg-[#34c759] flex items-center justify-center mb-6">
-            <Wallet className="w-10 h-10 text-[#212121]" />
+          <div className="w-20 h-20 mx-auto rounded-2xl bg-[#2b5cff] flex items-center justify-center mb-6">
+            <Wallet className="w-10 h-10 text-[#171717]" />
           </div>
-          <h1 className="text-3xl font-bold text-[#212121] mb-4">
+          <h1 className="text-3xl font-bold text-[#171717] mb-4">
             Create Payment Links
           </h1>
           <p className="text-[#8a8a8a] mb-8">
@@ -163,7 +163,7 @@ export default function CreatePaymentPage() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => openWalletModal(true)}
-            className="w-full py-4 bg-white text-[#212121] font-semibold rounded-xl flex items-center justify-center gap-2"
+            className="w-full py-4 bg-white text-[#171717] font-semibold rounded-xl flex items-center justify-center gap-2"
           >
             <LogIn className="w-5 h-5" />
             Connect Wallet to Continue
@@ -183,7 +183,7 @@ export default function CreatePaymentPage() {
   return (
     <>
       {/* Fixed Header */}
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-[#d3d3d3] bg-[#FFFFFF]/80 px-4 py-4 backdrop-blur-xl md:px-8">
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-[#dedede] bg-[#FFFFFF]/80 px-4 py-4 backdrop-blur-xl md:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <OffbankLogoWithIcon size="sm" variant="dark" />
@@ -191,32 +191,32 @@ export default function CreatePaymentPage() {
           <nav className="hidden items-center gap-6 md:flex">
             <Link
               href="/"
-              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#212121]"
+              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#171717]"
             >
               Home
             </Link>
             <Link
               href="/dashboard"
-              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#212121]"
+              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#171717]"
             >
               Dashboard
             </Link>
             <Link
               href="/docs"
-              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#212121]"
+              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#171717]"
             >
               Docs
             </Link>
             <Link
               href="/help"
-              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#212121]"
+              className="text-sm text-[#8a8a8a] transition-colors hover:text-[#171717]"
             >
               Help
             </Link>
           </nav>
           <Link
             href="/dashboard"
-            className="rounded-lg border border-[#d3d3d3] bg-white/10 px-4 py-2 text-sm font-medium text-[#212121] transition-all hover:bg-white/20"
+            className="rounded-lg border border-[#dedede] bg-white/10 px-4 py-2 text-sm font-medium text-[#171717] transition-all hover:bg-white/20"
           >
             Dashboard
           </Link>
@@ -239,7 +239,7 @@ export default function CreatePaymentPage() {
             </h1>
             <p className="text-[var(--text-muted)]">
               Payments go directly to:{" "}
-              <span className="font-mono text-[#34c759]">
+              <span className="font-mono text-[#2b5cff]">
                 {(settlementAddress || publicKey)?.slice(0, 4)}...
                 {(settlementAddress || publicKey)?.slice(-4)}
               </span>
@@ -279,7 +279,7 @@ export default function CreatePaymentPage() {
                       onClick={() => setAmount(preset)}
                       className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all border-2 border-[var(--card-pop-border)] ${
                         amount === preset
-                          ? "bg-[var(--primary)] text-[#212121]"
+                          ? "bg-[var(--primary)] text-[#171717]"
                           : "bg-[var(--card-pop-header)] hover:bg-[var(--card-pop)]"
                       }`}
                     >
@@ -331,7 +331,7 @@ export default function CreatePaymentPage() {
                       onClick={() => setShowQR(false)}
                       className={`flex-1 py-3 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 border-2 border-[var(--card-pop-border)] ${
                         !showQR
-                          ? "bg-[var(--primary)] text-[#212121]"
+                          ? "bg-[var(--primary)] text-[#171717]"
                           : "bg-[var(--card-pop-header)]"
                       }`}
                     >
@@ -342,7 +342,7 @@ export default function CreatePaymentPage() {
                       onClick={() => setShowQR(true)}
                       className={`flex-1 py-3 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 border-2 border-[var(--card-pop-border)] ${
                         showQR
-                          ? "bg-[var(--primary)] text-[#212121]"
+                          ? "bg-[var(--primary)] text-[#171717]"
                           : "bg-[var(--card-pop-header)]"
                       }`}
                     >

@@ -15,12 +15,12 @@ import Image from "next/image";
 const c = {
   bg: "#FFFFFF",
   card: "#f2f2f2",
-  navy: "#212121",
+  navy: "#171717",
   slate: "#5c5c5c",
   muted: "#8a8a8a",
-  border: "#d3d3d3",
-  green: "#34c759",
-  greenBg: "rgba(52,199,89,0.08)",
+  border: "#dedede",
+  green: "#2b5cff",
+  greenBg: "rgba(43, 92, 255,0.08)",
 };
 
 export default function LoginPage() {

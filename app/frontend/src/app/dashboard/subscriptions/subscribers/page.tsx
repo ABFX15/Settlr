@@ -73,8 +73,8 @@ const STATUS_CONFIG: Record<
   { color: string; bg: string; label: string; icon: React.ElementType }
 > = {
   active: {
-    color: "text-[#34c759]",
-    bg: "bg-[#34c759]/10",
+    color: "text-[#2b5cff]",
+    bg: "bg-[#2b5cff]/10",
     label: "Active",
     icon: CheckCircle,
   },
@@ -228,10 +228,10 @@ export default function SubscribersPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#34c759]/10 flex items-center justify-center border border-[#8e24aa]/20">
-              <Users className="w-10 h-10 text-[#34c759]" />
+            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#2b5cff]/10 flex items-center justify-center border border-[#8e24aa]/20">
+              <Users className="w-10 h-10 text-[#2b5cff]" />
             </div>
-            <h1 className="text-3xl font-bold text-[#212121] mb-4">
+            <h1 className="text-3xl font-bold text-[#171717] mb-4">
               Subscribers
             </h1>
             <p className="text-[#8a8a8a] mb-8 max-w-md mx-auto">
@@ -239,7 +239,7 @@ export default function SubscribersPage() {
             </p>
             <button
               onClick={() => openWalletModal(true)}
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-8 py-4 rounded-xl font-semibold hover:bg-[#f2f2f2] transition-all "
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-8 py-4 rounded-xl font-semibold hover:bg-[#f2f2f2] transition-all "
             >
               <LogIn className="w-5 h-5" />
               Connect Wallet
@@ -263,7 +263,7 @@ export default function SubscribersPage() {
               <ArrowLeft className="w-5 h-5 text-[#8a8a8a]" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-[#212121]">Subscribers</h1>
+              <h1 className="text-2xl font-bold text-[#171717]">Subscribers</h1>
               <p className="text-[#8a8a8a] text-sm">
                 Manage active subscriptions and billing
               </p>
@@ -271,7 +271,7 @@ export default function SubscribersPage() {
           </div>
           <Link
             href="/dashboard/subscriptions"
-            className="flex items-center gap-2 bg-[#f2f2f2] border border-[#d3d3d3] text-[#212121] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all text-sm"
+            className="flex items-center gap-2 bg-[#f2f2f2] border border-[#dedede] text-[#171717] px-4 py-2 rounded-xl font-medium hover:bg-[#f2f2f2] transition-all text-sm"
           >
             <RefreshCw className="w-4 h-4" />
             Manage Plans
@@ -283,15 +283,15 @@ export default function SubscribersPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-[#34c759]/10">
-                <Users className="w-5 h-5 text-[#34c759]" />
+              <div className="p-2 rounded-lg bg-[#2b5cff]/10">
+                <Users className="w-5 h-5 text-[#2b5cff]" />
               </div>
               <span className="text-[#8a8a8a] text-sm">Active</span>
             </div>
-            <p className="text-2xl font-bold text-[#212121]">
+            <p className="text-2xl font-bold text-[#171717]">
               {activeSubs.length}
             </p>
           </motion.div>
@@ -300,15 +300,15 @@ export default function SubscribersPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-[#34c759]/10">
-                <DollarSign className="w-5 h-5 text-[#34c759]" />
+              <div className="p-2 rounded-lg bg-[#2b5cff]/10">
+                <DollarSign className="w-5 h-5 text-[#2b5cff]" />
               </div>
               <span className="text-[#8a8a8a] text-sm">MRR</span>
             </div>
-            <p className="text-2xl font-bold text-[#212121]">
+            <p className="text-2xl font-bold text-[#171717]">
               ${mrr.toFixed(2)}
             </p>
           </motion.div>
@@ -317,7 +317,7 @@ export default function SubscribersPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 rounded-lg bg-[#d29500]/10">
@@ -325,14 +325,14 @@ export default function SubscribersPage() {
               </div>
               <span className="text-[#8a8a8a] text-sm">Past Due</span>
             </div>
-            <p className="text-2xl font-bold text-[#212121]">{pastDueCount}</p>
+            <p className="text-2xl font-bold text-[#171717]">{pastDueCount}</p>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-6"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 rounded-lg bg-cyan-500/10">
@@ -340,7 +340,7 @@ export default function SubscribersPage() {
               </div>
               <span className="text-[#8a8a8a] text-sm">Total</span>
             </div>
-            <p className="text-2xl font-bold text-[#212121]">
+            <p className="text-2xl font-bold text-[#171717]">
               {subscriptions.length}
             </p>
           </motion.div>
@@ -358,8 +358,8 @@ export default function SubscribersPage() {
                 }}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === filter
-                    ? "bg-white text-[#212121]"
-                    : "bg-[#f2f2f2] text-[#8a8a8a] hover:text-[#212121] hover:bg-[#f2f2f2]"
+                    ? "bg-white text-[#171717]"
+                    : "bg-[#f2f2f2] text-[#8a8a8a] hover:text-[#171717] hover:bg-[#f2f2f2]"
                 }`}
               >
                 {filter === "all"
@@ -375,18 +375,18 @@ export default function SubscribersPage() {
         {/* Subscriptions List */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-[#34c759]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#2b5cff]" />
           </div>
         ) : subscriptions.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl p-12 text-center"
+            className="bg-white/[0.02] border border-[#dedede] rounded-2xl p-12 text-center"
           >
             <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#f2f2f2] flex items-center justify-center">
               <Users className="w-8 h-8 text-[#8a8a8a]" />
             </div>
-            <h3 className="text-xl font-semibold text-[#212121] mb-2">
+            <h3 className="text-xl font-semibold text-[#171717] mb-2">
               No subscribers yet
             </h3>
             <p className="text-[#8a8a8a] mb-6">
@@ -394,7 +394,7 @@ export default function SubscribersPage() {
             </p>
             <Link
               href="/dashboard/subscriptions"
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#212121] px-6 py-3 rounded-xl font-medium hover:bg-[#f2f2f2] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#171717] px-6 py-3 rounded-xl font-medium hover:bg-[#f2f2f2] transition-colors"
             >
               <RefreshCw className="w-4 h-4" />
               View Plans
@@ -414,7 +414,7 @@ export default function SubscribersPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="bg-white/[0.02] border border-[#d3d3d3] rounded-2xl overflow-hidden"
+                  className="bg-white/[0.02] border border-[#dedede] rounded-2xl overflow-hidden"
                 >
                   {/* Main Row */}
                   <div
@@ -427,7 +427,7 @@ export default function SubscribersPage() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-3">
-                          <h3 className="text-[#212121] font-semibold truncate">
+                          <h3 className="text-[#171717] font-semibold truncate">
                             {sub.plan?.name || sub.planId}
                           </h3>
                           <span
@@ -455,7 +455,7 @@ export default function SubscribersPage() {
 
                     <div className="flex items-center gap-6">
                       <div className="text-right hidden sm:block">
-                        <p className="text-[#212121] font-semibold">
+                        <p className="text-[#171717] font-semibold">
                           ${sub.amount} {sub.currency}
                         </p>
                         <p className="text-[#8a8a8a] text-xs">
@@ -506,10 +506,10 @@ export default function SubscribersPage() {
                               handleAction(sub.id, "resume");
                             }}
                             disabled={actionLoading === sub.id}
-                            className="p-2 rounded-lg bg-[#34c759]/10 hover:bg-[#34c759]/20 transition-colors"
+                            className="p-2 rounded-lg bg-[#2b5cff]/10 hover:bg-[#2b5cff]/20 transition-colors"
                             title="Resume subscription"
                           >
-                            <Play className="w-4 h-4 text-[#34c759]" />
+                            <Play className="w-4 h-4 text-[#2b5cff]" />
                           </button>
                         )}
                         {sub.status === "past_due" && (
@@ -540,7 +540,7 @@ export default function SubscribersPage() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       transition={{ duration: 0.2 }}
-                      className="border-t border-[#d3d3d3]"
+                      className="border-t border-[#dedede]"
                     >
                       <div className="p-6 bg-[#FFFFFF]/50">
                         <div className="flex items-center gap-2 mb-4">
@@ -565,14 +565,14 @@ export default function SubscribersPage() {
                                   <div
                                     className={`w-2 h-2 rounded-full ${
                                       payment.status === "completed"
-                                        ? "bg-[#34c759]"
+                                        ? "bg-[#2b5cff]"
                                         : payment.status === "failed"
                                         ? "bg-[#e74c3c]/80"
                                         : "bg-[#ffc107]"
                                     }`}
                                   />
                                   <div>
-                                    <span className="text-[#212121] text-sm font-medium">
+                                    <span className="text-[#171717] text-sm font-medium">
                                       ${payment.amount.toFixed(2)} USDC
                                     </span>
                                     <span className="text-[#8a8a8a] text-xs ml-2">
@@ -586,7 +586,7 @@ export default function SubscribersPage() {
                                   <span
                                     className={`text-xs font-medium ${
                                       payment.status === "completed"
-                                        ? "text-[#34c759]"
+                                        ? "text-[#2b5cff]"
                                         : payment.status === "failed"
                                         ? "text-[#e74c3c]"
                                         : "text-[#d29500]"
@@ -599,7 +599,7 @@ export default function SubscribersPage() {
                                       href={explorerUrl(payment.txSignature)}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="text-[#34c759] hover:text-[#c4b5fd]"
+                                      className="text-[#2b5cff] hover:text-[#c4b5fd]"
                                     >
                                       <ExternalLink className="w-3.5 h-3.5" />
                                     </a>
@@ -611,7 +611,7 @@ export default function SubscribersPage() {
                         )}
 
                         {/* Subscription metadata */}
-                        <div className="mt-4 pt-4 border-t border-[#d3d3d3] grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                        <div className="mt-4 pt-4 border-t border-[#dedede] grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                           <div>
                             <span className="text-[#8a8a8a]">Created</span>
                             <p className="text-[#5c5c5c]">

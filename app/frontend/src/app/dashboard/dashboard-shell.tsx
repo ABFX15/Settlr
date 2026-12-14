@@ -13,7 +13,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   // their own duplicate signMessage prompt.
   return (
     <WalletSessionProvider>
-      <div className="flex min-h-screen bg-[#f7f7f7] text-[#212121]">
+      <div className="flex min-h-screen bg-[#f6f6f6] text-[#171717]">
         <DashboardSidebar />
         <main className="flex-1 pt-14 lg:pt-0">
           <DashboardTopBar />

@@ -133,7 +133,7 @@ const STATUS_COLORS: Record<
   string,
   { bg: string; text: string; border: string }
 > = {
-  draft: { bg: "bg-[#5c5c5c]/30", text: "text-[#8a8a8a]", border: "border-[#d3d3d3]" },
+  draft: { bg: "bg-[#5c5c5c]/30", text: "text-[#8a8a8a]", border: "border-[#dedede]" },
   submitted: {
     bg: "bg-[#7086f2]/10",
     text: "text-[#7086f2]",
@@ -150,9 +150,9 @@ const STATUS_COLORS: Record<
     border: "border-[#d29500]/20",
   },
   paid: {
-    bg: "bg-[#34c759]/10",
-    text: "text-[#34c759]",
-    border: "border-[#34c759]/20",
+    bg: "bg-[#2b5cff]/10",
+    text: "text-[#2b5cff]",
+    border: "border-[#2b5cff]/20",
   },
   cancelled: {
     bg: "bg-[#e74c3c]/10",
@@ -228,7 +228,7 @@ export default function OrderDetailPage() {
   if (loading) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-[#34c759]" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#2b5cff]" />
       </div>
     );
   }
@@ -240,7 +240,7 @@ export default function OrderDetailPage() {
         <p className="text-[#8a8a8a] mb-6">{error}</p>
         <Link
           href="/dashboard/orders"
-          className="text-sm text-[#34c759] hover:underline"
+          className="text-sm text-[#2b5cff] hover:underline"
         >
           ← Back to Orders
         </Link>
@@ -261,13 +261,13 @@ export default function OrderDetailPage() {
         <div>
           <Link
             href="/dashboard/orders"
-            className="inline-flex items-center gap-2 text-sm text-[#5c5c5c] hover:text-[#212121] transition-colors mb-3"
+            className="inline-flex items-center gap-2 text-sm text-[#5c5c5c] hover:text-[#171717] transition-colors mb-3"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Orders
           </Link>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-[#212121] tracking-tight">
+            <h1 className="text-2xl font-bold text-[#171717] tracking-tight">
               {order.orderNumber}
             </h1>
             <span
@@ -316,7 +316,7 @@ export default function OrderDetailPage() {
               <button
                 onClick={() => doAction("convert_to_invoice")}
                 disabled={!!actionLoading}
-                className="flex items-center gap-2 rounded-lg bg-[#34c759] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#2ba048] transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 rounded-lg bg-[#2b5cff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1f47d6] transition-colors disabled:opacity-50"
               >
                 {actionLoading === "convert_to_invoice" ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -335,7 +335,7 @@ export default function OrderDetailPage() {
                   doAction("update_status", { status: "cancelled" })
                 }
                 disabled={!!actionLoading}
-                className="flex items-center gap-2 rounded-lg border border-[#d3d3d3] px-4 py-2.5 text-sm font-medium text-[#5c5c5c] hover:text-[#e74c3c] hover:border-[#e74c3c]/30 transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 rounded-lg border border-[#dedede] px-4 py-2.5 text-sm font-medium text-[#5c5c5c] hover:text-[#e74c3c] hover:border-[#e74c3c]/30 transition-colors disabled:opacity-50"
               >
                 <XCircle className="h-4 w-4" />
                 Cancel
@@ -352,7 +352,7 @@ export default function OrderDetailPage() {
       )}
 
       {/* Workflow Timeline */}
-      <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+      <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
         <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a] mb-6">
           Order → Invoice → Payment → Settled
         </h3>
@@ -372,16 +372,16 @@ export default function OrderDetailPage() {
                   <div
                     className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all ${
                       s.done
-                        ? "border-[#34c759] bg-[#34c759]/10"
+                        ? "border-[#2b5cff] bg-[#2b5cff]/10"
                         : s.active
-                        ? "border-[#34c759] bg-transparent animate-pulse"
-                        : "border-[#d3d3d3] bg-[#f2f2f2]"
+                        ? "border-[#2b5cff] bg-transparent animate-pulse"
+                        : "border-[#dedede] bg-[#f2f2f2]"
                     }`}
                   >
                     {s.done ? (
-                      <Check className="h-4 w-4 text-[#34c759]" />
+                      <Check className="h-4 w-4 text-[#2b5cff]" />
                     ) : s.active ? (
-                      <CircleDot className="h-4 w-4 text-[#34c759]" />
+                      <CircleDot className="h-4 w-4 text-[#2b5cff]" />
                     ) : (
                       <Icon
                         className={`h-4 w-4 ${
@@ -392,14 +392,14 @@ export default function OrderDetailPage() {
                   </div>
                   <span
                     className={`mt-2 text-[12px] font-semibold ${
-                      s.done || s.active ? "text-[#212121]" : "text-[#8a8a8a]"
+                      s.done || s.active ? "text-[#171717]" : "text-[#8a8a8a]"
                     }`}
                   >
                     {s.label}
                   </span>
                   <span
                     className={`text-[11px] ${
-                      s.done ? "text-[#34c759]" : "text-[#8a8a8a]"
+                      s.done ? "text-[#2b5cff]" : "text-[#8a8a8a]"
                     }`}
                   >
                     {s.sub}
@@ -409,7 +409,7 @@ export default function OrderDetailPage() {
                   <div className="mt-4 flex-shrink-0 w-12 mx-1">
                     <div
                       className={`h-0.5 w-full ${
-                        s.done ? "bg-[#34c759]/40" : "bg-[#5c5c5c]"
+                        s.done ? "bg-[#2b5cff]/40" : "bg-[#5c5c5c]"
                       }`}
                     />
                   </div>
@@ -422,13 +422,13 @@ export default function OrderDetailPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Line Items */}
-        <div className="lg:col-span-2 rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+        <div className="lg:col-span-2 rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a] mb-4">
             Order Items
           </h3>
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-[#d3d3d3] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
+              <tr className="border-b border-[#dedede] text-[10px] uppercase tracking-wider text-[#8a8a8a]">
                 <th className="pb-3 text-left font-semibold">Item</th>
                 <th className="pb-3 text-left font-semibold">SKU</th>
                 <th className="pb-3 text-center font-semibold">Qty</th>
@@ -436,10 +436,10 @@ export default function OrderDetailPage() {
                 <th className="pb-3 text-right font-semibold">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#d3d3d3]">
+            <tbody className="divide-y divide-[#dedede]">
               {order.lineItems.map((li, i) => (
                 <tr key={i}>
-                  <td className="py-3 text-[#212121]">{li.description}</td>
+                  <td className="py-3 text-[#171717]">{li.description}</td>
                   <td className="py-3 font-mono text-[#5c5c5c] text-xs">
                     {li.sku || "-"}
                   </td>
@@ -452,7 +452,7 @@ export default function OrderDetailPage() {
                       minimumFractionDigits: 2,
                     })}
                   </td>
-                  <td className="py-3 text-right font-mono text-[#212121]">
+                  <td className="py-3 text-right font-mono text-[#171717]">
                     $
                     {(li.quantity * li.unitPrice).toLocaleString("en-US", {
                       minimumFractionDigits: 2,
@@ -462,14 +462,14 @@ export default function OrderDetailPage() {
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t border-[#d3d3d3]">
+              <tr className="border-t border-[#dedede]">
                 <td
                   colSpan={4}
                   className="pt-3 text-right text-[#5c5c5c] text-xs uppercase"
                 >
                   Subtotal
                 </td>
-                <td className="pt-3 text-right font-mono text-[#212121]">
+                <td className="pt-3 text-right font-mono text-[#171717]">
                   $
                   {order.subtotal.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -484,7 +484,7 @@ export default function OrderDetailPage() {
                   >
                     Tax ({order.taxRate}%)
                   </td>
-                  <td className="pt-1 text-right font-mono text-[#212121]">
+                  <td className="pt-1 text-right font-mono text-[#171717]">
                     $
                     {order.taxAmount.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
@@ -499,7 +499,7 @@ export default function OrderDetailPage() {
                 >
                   Total
                 </td>
-                <td className="pt-2 text-right text-lg font-bold text-[#34c759]">
+                <td className="pt-2 text-right text-lg font-bold text-[#2b5cff]">
                   $
                   {order.total.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -516,33 +516,33 @@ export default function OrderDetailPage() {
         {/* Details + Linked Invoice */}
         <div className="space-y-4">
           {/* Details Card */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a] mb-4">
               Details
             </h3>
             <dl className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <dt className="text-[#5c5c5c]">Created</dt>
-                <dd className="text-[#212121]">
+                <dd className="text-[#171717]">
                   {new Date(order.createdAt).toLocaleDateString()}
                 </dd>
               </div>
               {order.terms && (
                 <div className="flex justify-between">
                   <dt className="text-[#5c5c5c]">Terms</dt>
-                  <dd className="text-[#212121]">{order.terms}</dd>
+                  <dd className="text-[#171717]">{order.terms}</dd>
                 </div>
               )}
               {order.expectedDate && (
                 <div className="flex justify-between">
                   <dt className="text-[#5c5c5c]">Expected</dt>
-                  <dd className="text-[#212121]">
+                  <dd className="text-[#171717]">
                     {new Date(order.expectedDate).toLocaleDateString()}
                   </dd>
                 </div>
               )}
               {order.notes && (
-                <div className="pt-2 border-t border-[#d3d3d3]">
+                <div className="pt-2 border-t border-[#dedede]">
                   <dt className="text-[#5c5c5c] text-[10px] uppercase mb-1">
                     Notes
                   </dt>
@@ -556,15 +556,15 @@ export default function OrderDetailPage() {
 
           {/* Linked Invoice */}
           {order.invoice && (
-            <div className="rounded-xl bg-[#ffffff] border border-[#34c759]/10 p-6">
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#34c759] mb-4 flex items-center gap-2">
+            <div className="rounded-xl bg-[#ffffff] border border-[#2b5cff]/10 p-6">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#2b5cff] mb-4 flex items-center gap-2">
                 <FileText className="h-3.5 w-3.5" />
                 Linked Invoice
               </h3>
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between">
                   <dt className="text-[#5c5c5c]">Invoice #</dt>
-                  <dd className="text-[#212121] font-mono">
+                  <dd className="text-[#171717] font-mono">
                     {order.invoice.invoiceNumber}
                   </dd>
                 </div>
@@ -574,7 +574,7 @@ export default function OrderDetailPage() {
                     <span
                       className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                         order.invoice.status === "paid"
-                          ? "bg-[#34c759]/10 text-[#34c759]"
+                          ? "bg-[#2b5cff]/10 text-[#2b5cff]"
                           : "bg-[#d29500]/10 text-[#d29500]"
                       }`}
                     >
@@ -584,7 +584,7 @@ export default function OrderDetailPage() {
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-[#5c5c5c]">Amount</dt>
-                  <dd className="text-[#34c759] font-mono font-bold">
+                  <dd className="text-[#2b5cff] font-mono font-bold">
                     $
                     {order.invoice.total.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
@@ -594,7 +594,7 @@ export default function OrderDetailPage() {
                 {order.invoice.paidAt && (
                   <div className="flex justify-between">
                     <dt className="text-[#5c5c5c]">Paid</dt>
-                    <dd className="text-[#212121]">
+                    <dd className="text-[#171717]">
                       {new Date(order.invoice.paidAt).toLocaleDateString()}
                     </dd>
                   </div>
@@ -602,7 +602,7 @@ export default function OrderDetailPage() {
               </dl>
 
               {order.invoice.paymentSignature && (
-                <div className="mt-4 rounded-lg bg-[#f2f2f2] border border-[#d3d3d3] p-3">
+                <div className="mt-4 rounded-lg bg-[#f2f2f2] border border-[#dedede] p-3">
                   <span className="text-[10px] text-[#8a8a8a] uppercase block mb-1">
                     Tx Signature
                   </span>
@@ -614,10 +614,10 @@ export default function OrderDetailPage() {
                       onClick={() =>
                         copyToClipboard(order.invoice!.paymentSignature!)
                       }
-                      className="text-[#8a8a8a] hover:text-[#212121] transition-colors"
+                      className="text-[#8a8a8a] hover:text-[#171717] transition-colors"
                     >
                       {copied ? (
-                        <Check className="h-3.5 w-3.5 text-[#34c759]" />
+                        <Check className="h-3.5 w-3.5 text-[#2b5cff]" />
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
@@ -626,7 +626,7 @@ export default function OrderDetailPage() {
                       href={`https://explorer.solana.com/tx/${order.invoice.paymentSignature}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#8a8a8a] hover:text-[#34c759] transition-colors"
+                      className="text-[#8a8a8a] hover:text-[#2b5cff] transition-colors"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
@@ -636,7 +636,7 @@ export default function OrderDetailPage() {
 
               <Link
                 href={`/dashboard/invoices`}
-                className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-[#d3d3d3] py-2 text-xs font-medium text-[#8a8a8a] hover:text-[#212121] hover:border-[#8a8a8a] transition-colors"
+                className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-[#dedede] py-2 text-xs font-medium text-[#8a8a8a] hover:text-[#171717] hover:border-[#8a8a8a] transition-colors"
               >
                 View Invoice Details <ArrowRight className="h-3 w-3" />
               </Link>
@@ -644,12 +644,12 @@ export default function OrderDetailPage() {
           )}
 
           {/* Buyer Card */}
-          <div className="rounded-xl bg-[#ffffff] border border-[#d3d3d3] p-6">
+          <div className="rounded-xl bg-[#ffffff] border border-[#dedede] p-6">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8a8a8a] mb-4">
               Buyer
             </h3>
             <dl className="space-y-2 text-sm">
-              <dd className="text-[#212121] font-medium">{order.buyerName}</dd>
+              <dd className="text-[#171717] font-medium">{order.buyerName}</dd>
               {order.buyerCompany && (
                 <dd className="text-[#8a8a8a]">{order.buyerCompany}</dd>
               )}
