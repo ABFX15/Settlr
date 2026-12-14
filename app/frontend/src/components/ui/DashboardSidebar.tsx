@@ -121,7 +121,7 @@ export function DashboardSidebar() {
       {/* Subtitle */}
       <div className="px-5 pt-3 pb-2">
         <span className="text-[11px] tracking-[0.12em] text-[#8a8a8a] uppercase">
-          USDC Treasury
+          Stablecoin Treasury
         </span>
       </div>
 

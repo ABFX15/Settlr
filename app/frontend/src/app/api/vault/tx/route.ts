@@ -7,7 +7,8 @@
  * never signs anything a client supplied.
  *
  * Ops (body.op):
- *   propose-payment        { recipient, amount, memo? }   USDC out of the vault
+ *   propose-payment        { recipient, amount, currency?, memo? }
+ *                          a stablecoin (USDC by default) out of the vault
  *   propose-add-member     { member, role, newThreshold }
  *   propose-remove-member  { member, newThreshold }
  *   propose-threshold      { newThreshold }
@@ -17,7 +18,7 @@
  * op needs. The Squads program enforces that anyway; checking first means the
  * fee payer isn't spent on transactions that are certain to fail.
  *
- * Execute is only sponsored for proposals we can fully read (one USDC-style
+ * Execute is only sponsored for proposals we can fully read (one stablecoin
  * token transfer, or member / threshold changes). The fee payer's signature
  * on an execute transaction is visible to whatever the vault runs, so an
  * arbitrary stored transaction could otherwise spend the fee payer's funds.
@@ -26,13 +27,17 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { Connection, PublicKey, Transaction } from "@solana/web3.js";
-import {
-    createAssociatedTokenAccountIdempotentInstruction,
-    createTransferCheckedInstruction,
-    getAssociatedTokenAddressSync,
-} from "@solana/spl-token";
 import { logger } from "@/lib/logger";
-import { SOLANA_RPC_URL, USDC_MINT } from "@/lib/constants";
+import { SOLANA_RPC_URL } from "@/lib/constants";
+import {
+    DEFAULT_STABLECOIN,
+    SUPPORTED_STABLECOIN_SYMBOLS,
+    createStablecoinTransferInstruction,
+    createTokenAccountInstruction,
+    findStablecoin,
+    toBaseUnits,
+    transferBlocker,
+} from "@/lib/tokens";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isValidSolanaAddress } from "@/lib/wallet-session";
 import {
@@ -53,8 +58,7 @@ import {
 import { getSponsorKeypair, resolveVaultAccess } from "@/lib/vault-access";
 import { isTeamRole, rolePermissionMask } from "@/lib/team-roles";
 
-const USDC_DECIMALS = 6;
-const MAX_PAYMENT_USDC = 10_000_000;
+const MAX_PAYMENT = 10_000_000;
 
 function bad(error: string, status = 400) {
     return NextResponse.json({ error }, { status });
@@ -112,11 +116,21 @@ export async function POST(request: NextRequest) {
                 const recipient = body.recipient;
                 const amount = Number(body.amount);
                 if (!isValidSolanaAddress(recipient)) return bad("Enter a valid Solana address");
-                if (!Number.isFinite(amount) || amount <= 0 || amount > MAX_PAYMENT_USDC) {
-                    return bad("Enter a valid USDC amount");
+                const token = findStablecoin(body.currency ?? DEFAULT_STABLECOIN);
+                if (!token) {
+                    return bad(
+                        `Choose a supported stablecoin (${SUPPORTED_STABLECOIN_SYMBOLS.join(", ")})`,
+                    );
                 }
-                const amountRaw = BigInt(Math.round(amount * 10 ** USDC_DECIMALS));
+                if (!Number.isFinite(amount) || amount <= 0 || amount > MAX_PAYMENT) {
+                    return bad(`Enter a valid ${token.symbol} amount`);
+                }
+                const amountRaw = toBaseUnits(amount, token);
                 if (amountRaw <= BigInt(0)) return bad("Amount is too small");
+                // The recipient must get exactly what was approved: refuse if
+                // the issuer has switched on a transfer fee or hook.
+                const blocker = await transferBlocker(connection, token, amountRaw);
+                if (blocker) return bad(blocker);
                 const recipientKey = new PublicKey(recipient);
                 if (recipientKey.equals(info.vaultPda)) {
                     return bad("The recipient is this vault");
@@ -126,34 +140,24 @@ export async function POST(request: NextRequest) {
                         ? body.memo.trim().slice(0, 80)
                         : undefined;
 
-                const vaultAta = getAssociatedTokenAddressSync(USDC_MINT, info.vaultPda, true);
-                const recipientAta = getAssociatedTokenAddressSync(USDC_MINT, recipientKey, true);
-
                 const result = await buildVaultTransactionProposal({
                     connection,
                     multisigPda,
                     creator: member,
                     sponsor,
                     memo: memo ? `Offbank payment: ${memo}` : "Offbank payment",
-                    // The vault holds no SOL, so the recipient's USDC account
+                    // The vault holds no SOL, so the recipient's token account
                     // is opened up-front by whoever pays for the proposal.
                     preInstructions: [
-                        createAssociatedTokenAccountIdempotentInstruction(
-                            sponsor ?? member,
-                            recipientAta,
-                            recipientKey,
-                            USDC_MINT,
-                        ),
+                        createTokenAccountInstruction(token, sponsor ?? member, recipientKey),
                     ],
                     instructions: [
-                        createTransferCheckedInstruction(
-                            vaultAta,
-                            USDC_MINT,
-                            recipientAta,
-                            info.vaultPda,
-                            amountRaw,
-                            USDC_DECIMALS,
-                        ),
+                        createStablecoinTransferInstruction({
+                            token,
+                            from: info.vaultPda,
+                            to: recipientKey,
+                            amountBase: amountRaw,
+                        }),
                     ],
                 });
                 transactionIndex = result.transactionIndex;

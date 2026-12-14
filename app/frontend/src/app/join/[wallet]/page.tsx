@@ -60,7 +60,7 @@ export default function JoinAffiliatePage() {
               You&apos;re all set
             </h1>
             <p className="mt-2 text-[15px] leading-relaxed text-[#667085]">
-              {org} can now pay you in USDC. When your first payout lands,
+              {org} can now pay you in stablecoins. When your first payout lands,
               you&apos;ll get an email with a link to claim it — no wallet or
               crypto knowledge needed.
             </p>
@@ -68,7 +68,7 @@ export default function JoinAffiliatePage() {
         ) : (
           <div className="rounded-2xl border border-[#eaecf0] bg-white p-8 shadow-sm">
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#2b5cff]">
-              Get paid in USDC
+              Get paid in stablecoins
             </p>
             <h1 className="mt-2 text-[24px] font-bold leading-tight tracking-tight text-[#0d0d0f]">
               Set up how {org} pays you
@@ -135,7 +135,7 @@ export default function JoinAffiliatePage() {
         )}
 
         <p className="mt-5 text-center text-[12px] text-[#98a2b3]">
-          Powered by Offbank · payouts settle in USDC on Solana
+          Powered by Offbank · payouts settle in stablecoins on Solana
         </p>
       </div>
     </div>

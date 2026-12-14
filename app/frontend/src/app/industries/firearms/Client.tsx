@@ -11,7 +11,7 @@ const config: IndustryConfig = {
   eyebrow: "Firearms, Ammunition & 2A",
   title: "A payment rail that won't deboard you for being lawful.",
   subhead:
-    "FFLs, ammunition manufacturers, optics, suppressors, and 2A retail keep getting cut off by Stripe, PayPal, and Square, for selling fully legal products. Offbank settles in USDC, peer-to-peer, at 1%. No reputational risk reviews. No surprise reserves.",
+    "FFLs, ammunition manufacturers, optics, suppressors, and 2A retail keep getting cut off by Stripe, PayPal, and Square, for selling fully legal products. Offbank settles in stablecoins, peer-to-peer, at 1%. No reputational risk reviews. No surprise reserves.",
   heroStats: [
     { value: "1%", label: "Flat fee, vs 4-8% high-risk" },
     { value: "0", label: "Account freezes possible" },
@@ -38,12 +38,12 @@ const config: IndustryConfig = {
   solutions: [
     {
       title: "Non-custodial settlement",
-      desc: "Offbank doesn't hold your money. There's no account for a processor to close. Peer-to-peer USDC on Solana, period.",
+      desc: "Offbank doesn't hold your money. There's no account for a processor to close. Peer-to-peer stablecoins on Solana, period.",
       icon: Shield,
     },
     {
       title: "1% flat, no reserve, no rolling hold",
-      desc: "One percent on every settlement. No PCI fees, no monthly, no chargeback reserve, chargebacks don't exist on USDC rails.",
+      desc: "One percent on every settlement. No PCI fees, no monthly, no chargeback reserve, chargebacks don't exist on stablecoin rails.",
       icon: Banknote,
     },
     {
@@ -53,7 +53,7 @@ const config: IndustryConfig = {
     },
     {
       title: "Cash out to USD on your schedule",
-      desc: "Sphere off-ramp pushes USDC to your bank via ACH or wire. 1-2 business days. You control timing.",
+      desc: "Sphere off-ramp pushes your stablecoin balance to your bank via ACH or wire. 1-2 business days. You control timing.",
       icon: Zap,
     },
   ],
@@ -63,7 +63,7 @@ const config: IndustryConfig = {
     "Optics, accessories, and apparel brands deboarded by Stripe / PayPal",
     "Suppressor and Class-3 dealers needing reliable payment rails",
     "Range and training operators taking corporate / municipal bookings",
-    "International parts and components suppliers paid in USDC",
+    "International parts and components suppliers paid in stablecoins",
   ],
   complianceBullets: [
     "KYB verification, confirm FFL status and business legitimacy",
@@ -76,7 +76,7 @@ const config: IndustryConfig = {
   faqs: [
     {
       q: "Are firearms payments on Offbank legal?",
-      a: "Yes, for fully legal commerce between licensed parties. Offbank settles peer-to-peer in USDC; we don't custody funds or transmit money. KYB verifies counterparties (including FFL status where relevant) and screens for sanctions before settlement.",
+      a: "Yes, for fully legal commerce between licensed parties. Offbank settles peer-to-peer in stablecoins; we don't custody funds or transmit money. KYB verifies counterparties (including FFL status where relevant) and screens for sanctions before settlement.",
     },
     {
       q: "Do you support consumer-facing FFL transfers?",
@@ -88,7 +88,7 @@ const config: IndustryConfig = {
     },
     {
       q: "How does cash-out to USD work?",
-      a: "Sphere off-ramp converts USDC → USD and pushes via ACH (1-2 days), wire (same day), or SEPA (EU). You initiate when ready. No mandatory holds.",
+      a: "Sphere off-ramp converts stablecoins → USD and pushes via ACH (1-2 days), wire (same day), or SEPA (EU). You initiate when ready. No mandatory holds.",
     },
   ],
 };

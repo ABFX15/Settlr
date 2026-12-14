@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Zapier Integration - Automate Settlements",
   description:
-    "Trigger Offbank USDC settlements from any Zapier workflow. Connect 5,000+ apps to non-custodial B2B settlement.",
+    "Trigger Offbank stablecoin settlements from any Zapier workflow. Connect 5,000+ apps to non-custodial B2B settlement.",
   alternates: { canonical: "/integrations/zapier" },
   openGraph: {
     type: "website",

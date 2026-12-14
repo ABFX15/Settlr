@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SUPPORTED_STABLECOIN_SYMBOLS } from "@/lib/tokens";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useActiveWallet } from "@/hooks/useActiveWallet";
@@ -44,7 +45,7 @@ const TERMS_OPTIONS = [
   "Custom",
 ];
 
-const ASSET_OPTIONS = ["USDC (Solana)"];
+const ASSET_OPTIONS: readonly string[] = SUPPORTED_STABLECOIN_SYMBOLS;
 
 function getDueDateFromTerms(terms: string): Date {
   const now = new Date();
@@ -93,7 +94,7 @@ export default function CreateInvoicePage() {
 
   // Invoice details
   const [terms, setTerms] = useState("Due on Receipt");
-  const [requestedAsset, setRequestedAsset] = useState("USDC (Solana)");
+  const [requestedAsset, setRequestedAsset] = useState<string>(SUPPORTED_STABLECOIN_SYMBOLS[0]);
   const [customDueDate, setCustomDueDate] = useState("");
   const [taxRate, setTaxRate] = useState("");
   const [memo, setMemo] = useState("");
@@ -189,6 +190,7 @@ export default function CreateInvoicePage() {
           dueDate: dueDate.toISOString(),
           invoiceNumber: invoiceNumber.trim() || undefined,
           sendEmail,
+          currency: requestedAsset,
         }),
       });
 
@@ -239,7 +241,7 @@ export default function CreateInvoicePage() {
               {createdInvoice.total.toLocaleString("en-US", {
                 minimumFractionDigits: 2,
               })}{" "}
-              USDC
+              {requestedAsset}
             </span>
           </p>
         </div>
@@ -553,7 +555,7 @@ export default function CreateInvoicePage() {
                 >
                   {ASSET_OPTIONS.map((a) => (
                     <option key={a} value={a}>
-                      {a}
+                      {a} (Solana)
                     </option>
                   ))}
                 </select>
@@ -666,7 +668,7 @@ export default function CreateInvoicePage() {
                     {total.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
                     })}{" "}
-                    USDC
+                    {requestedAsset}
                   </div>
                 </div>
               </div>
@@ -719,7 +721,7 @@ export default function CreateInvoicePage() {
               Wholesale Tip
             </span>
             <p className="text-sm text-[#8a8a8a] mt-1 leading-relaxed">
-              Keep invoice settlement standardized on Solana USDC to simplify
+Keep invoice settlement standardized on one stablecoin to simplify
               treasury reconciliation, reduce support overhead, and keep every
               payment flow consistent for buyers.
             </p>

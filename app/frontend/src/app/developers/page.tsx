@@ -41,7 +41,7 @@ export default function DevelopersPage() {
               Build on Offbank
             </h1>
             <p className="text-xl text-[#5c5c5c] leading-relaxed">
-              Take USDC, invoice, and pay anyone - from one npm package. Install{" "}
+              Take stablecoin payments, invoice, and pay anyone - from one npm package. Install{" "}
               <code className="rounded bg-[#f2f2f2] px-1.5 py-0.5 font-mono text-[15px] text-[#171717]">
                 @offbank/sdk
               </code>{" "}
@@ -135,7 +135,7 @@ export default function DevelopersPage() {
                 <ArrowRight className="h-4 w-4 text-[#8a8a8a] group-hover:text-[#2b5cff] group-hover:translate-x-0.5 transition-all" />
               </h2>
               <p className="text-sm text-[#5c5c5c]">
-                Pay anyone in USDC by email or wallet - affiliate commissions,
+                Pay anyone in stablecoins by email or wallet - affiliate commissions,
                 player cashouts, supplier runs. Single or batch, instant.
               </p>
             </Link>

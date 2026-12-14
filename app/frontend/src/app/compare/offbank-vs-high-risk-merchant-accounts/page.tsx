@@ -185,7 +185,7 @@ const comparisonRows = [
       {
         label: "GENIUS Act compliance",
         highRisk: "N/A (fiat rails)",
-        offbank: "Fully compliant (USDC)",
+        offbank: "Dollar stablecoins (USDC, USDT, USDG)",
         winner: "offbank",
       },
       {
@@ -220,7 +220,7 @@ const faqs = [
   },
   {
     q: "Why is Offbank better than PayQwick or Safe Harbor Financial for cannabis?",
-    a: "PayQwick and Safe Harbor Financial are traditional high-risk processors that charge 5-8% fees, require rolling reserves, and depend on banking relationships that can terminate without notice. Offbank operates on blockchain infrastructure, 1% flat fee, no reserves, no account freezes, instant settlement. The trade-off is that Offbank settles in USDC (stablecoin) rather than fiat, though off-ramp integrations allow conversion to USD.",
+    a: "PayQwick and Safe Harbor Financial are traditional high-risk processors that charge 5-8% fees, require rolling reserves, and depend on banking relationships that can terminate without notice. Offbank operates on blockchain infrastructure, 1% flat fee, no reserves, no account freezes, instant settlement. The trade-off is that Offbank settles in stablecoins rather than fiat, though off-ramp integrations allow conversion to USD.",
   },
 ];
 

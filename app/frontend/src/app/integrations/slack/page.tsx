@@ -58,7 +58,7 @@ export default function SlackPage() {
             operatingSystem: "Web",
             url: "https://offbankpay.com/integrations/slack",
             description:
-              "Trigger USDC settlements from Slack. Use slash commands to settle with vendors, get approval workflows, and thread receipts.",
+              "Trigger stablecoin settlements from Slack. Use slash commands to settle with vendors, get approval workflows, and thread receipts.",
             provider: { "@id": "https://offbankpay.com/#organization" },
             about: { "@id": "https://offbankpay.com/#defined-term" },
           }),
@@ -91,7 +91,7 @@ export default function SlackPage() {
 
           <Reveal delay={0.05}>
             <h1 className="max-w-3xl text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.1] tracking-tight">
-              Send USDC payments{" "}
+              Send stablecoin payments{" "}
               <span style={{ color: colorLight }}>from Slack</span>
             </h1>
           </Reveal>
@@ -159,7 +159,7 @@ export default function SlackPage() {
               {
                 command: "/pay alice@email.com 250",
                 description:
-                  "Send $250 USDC to alice@email.com. She gets an email with a claim link - no wallet needed.",
+                  "Send $250 in stablecoins to alice@email.com. She gets an email with a claim link - no wallet needed.",
               },
               {
                 command: "/pay-batch payroll.csv",
@@ -308,7 +308,7 @@ export default function SlackPage() {
 
         <div className="mt-12 grid gap-3 sm:grid-cols-2">
           {[
-            "/pay slash command - send USDC by email",
+            "/pay slash command - send stablecoins by email",
             "Batch settlements via CSV upload",
             "Manager approval workflows with thread buttons",
             "On-chain receipt links in every confirmation",

@@ -141,7 +141,7 @@ export default async function Image() {
                 maxWidth: 480,
               }}
             >
-              Non-custodial USDC settlement for high-risk B2B supply chains. 1%
+              Non-custodial stablecoin settlement for high-risk B2B supply chains. 1%
               flat fee. Sub-second finality. No bank interference, ever.
             </div>
 

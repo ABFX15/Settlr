@@ -4,6 +4,8 @@
  */
 
 import { logger } from "@/lib/logger";
+import { getAcceptedStablecoins } from "@/lib/pricing";
+import { DEFAULT_STABLECOIN, SUPPORTED_STABLECOIN_SYMBOLS, findStablecoin } from "@/lib/tokens";
 import { NextRequest, NextResponse } from "next/server";
 import {
     createInvoice,
@@ -88,7 +90,25 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        // The stablecoin the invoice is priced and must be paid in.
+        const token = findStablecoin(body.currency ?? DEFAULT_STABLECOIN);
+        if (!token) {
+            return NextResponse.json(
+                { error: `Unsupported currency. Use one of: ${SUPPORTED_STABLECOIN_SYMBOLS.join(", ")}` },
+                { status: 400 }
+            );
+        }
+
+        const accepted = await getAcceptedStablecoins(auth.merchantWallet!);
+        if (!accepted.includes(token.symbol)) {
+            return NextResponse.json(
+                { error: `This account does not accept ${token.symbol}. Accepted: ${accepted.join(", ")}` },
+                { status: 400 }
+            );
+        }
+
         const invoice = await createInvoice({
+            currency: token.symbol,
             merchantId: auth.merchantId!,
             merchantName: auth.merchantName || "Merchant",
             merchantWallet: auth.merchantWallet!,

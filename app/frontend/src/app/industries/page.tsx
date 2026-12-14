@@ -15,7 +15,7 @@ import { Footer } from "@/components/ui/Footer";
 export const metadata: Metadata = {
   title: "Industries | Offbank",
   description:
-    "USDC payments for businesses banks won't serve - high-risk e-commerce, iGaming, CBD, hemp, firearms, cross-border wholesale, and cannabis. Checkout, payouts, and invoicing. 1% flat. Non-custodial.",
+    "Stablecoin payments for businesses banks won't serve - high-risk e-commerce, iGaming, CBD, hemp, firearms, cross-border wholesale, and cannabis. Checkout, payouts, and invoicing. 1% flat. Non-custodial.",
   alternates: { canonical: "/industries" },
 };
 
@@ -25,14 +25,14 @@ const primaryIndustries = [
     href: "/industries/high-risk-ecommerce",
     icon: ShoppingBag,
     title: "High-Risk E-Commerce",
-    desc: "A drop-in USDC checkout for online stores payment processors drop - vape hardware, smoke-shop, kratom, nutra, adult and 2A gear. Sell retail with the checkout, bill wholesale buyers with B2B invoicing. No chargebacks, global by default.",
+    desc: "A drop-in stablecoin checkout for online stores payment processors drop - vape hardware, smoke-shop, kratom, nutra, adult and 2A gear. Sell retail with the checkout, bill wholesale buyers with B2B invoicing. No chargebacks, global by default.",
     points: ["Drop-in checkout widget", "B2B invoicing for wholesale", "No chargebacks"],
   },
   {
     href: "/industries/igaming",
     icon: Gamepad2,
     title: "iGaming & Online Gaming",
-    desc: "Crypto deposits at checkout and instant USDC player payouts in under a second. No card processor to freeze you, no rolling reserves, no disputes weeks later. Fast withdrawals become your retention edge.",
+    desc: "Crypto deposits at checkout and instant stablecoin player payouts in under a second. No card processor to freeze you, no rolling reserves, no disputes weeks later. Fast withdrawals become your retention edge.",
     points: ["Instant player payouts", "Crypto deposits", "No processor freezes"],
   },
 ];
@@ -87,7 +87,7 @@ export default function IndustriesHubPage() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[18px] leading-[1.6] text-white/75">
             We focus on two: online stores payment processors drop, and iGaming.
-            1% flat USDC settlement, non-custodial, with USD off-ramp - checkout,
+            1% flat stablecoin settlement, non-custodial, with USD off-ramp - checkout,
             invoicing, and instant payouts in one rail.
           </p>
         </div>

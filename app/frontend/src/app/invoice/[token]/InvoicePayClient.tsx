@@ -30,12 +30,16 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Connection, PublicKey, Transaction } from "@solana/web3.js";
+import { getAccount } from "@solana/spl-token";
 import {
-  getAssociatedTokenAddress,
-  getAccount,
-  createTransferInstruction,
-  createAssociatedTokenAccountInstruction,
-} from "@solana/spl-token";
+  stablecoinForRecord,
+  tokenAccountFor,
+  toBaseUnits,
+  fromBaseUnits,
+  transferBlocker,
+  createTokenAccountInstruction,
+  createStablecoinTransferInstruction,
+} from "@/lib/tokens";
 
 import {
   SOLANA_RPC_URL,
@@ -257,6 +261,7 @@ export default function InvoicePayClient({
     // chain note is encrypted to the merchant's `nk` for inbox/audit.
     if (
       payPrivately &&
+      (invoice.currency || "USDC") === "USDC" &&
       merchantCloakNk &&
       walletSignTransaction &&
       walletSignMessage
@@ -323,87 +328,55 @@ export default function InvoicePayClient({
       const userPubkey = publicKey ?? new PublicKey(payerAddress);
       const merchantPubkey = new PublicKey(invoice.merchantWallet);
 
-      const userAta = await getAssociatedTokenAddress(USDC_MINT, userPubkey);
-      const merchantAta = await getAssociatedTokenAddress(
-        USDC_MINT,
-        merchantPubkey,
-        true,
-      );
+      // Pay in the stablecoin the invoice is priced in. The server verifies
+      // the same token, so paying in any other would not settle the invoice.
+      const payToken = stablecoinForRecord(invoice.currency);
+      if (!payToken) {
+        throw new Error(
+          `This invoice is priced in ${invoice.currency}, which isn't supported here.`,
+        );
+      }
+      const userAta = tokenAccountFor(payToken, userPubkey);
+      const amountLamports = toBaseUnits(invoice.total, payToken);
 
       try {
-        const account = await getAccount(connection, userAta);
-        const balance = Number(account.amount) / Math.pow(10, USDC_DECIMALS);
-        if (balance < invoice.total) {
+        const account = await getAccount(
+          connection,
+          userAta,
+          "confirmed",
+          payToken.programId,
+        );
+        if (account.amount < amountLamports) {
           throw new Error(
-            `Insufficient balance. You have $${balance.toFixed(
+            `Insufficient balance. You have ${fromBaseUnits(account.amount, payToken).toFixed(
               2,
-            )} but need $${invoice.total.toFixed(2)}`,
+            )} ${payToken.symbol} but need ${invoice.total.toFixed(2)}`,
           );
         }
       } catch (err) {
         if (err instanceof Error && err.message.includes("Insufficient"))
           throw err;
         throw new Error(
-          "Payment account not found. Please ensure your account is funded.",
+          `No ${payToken.symbol} found in this wallet. Please fund it with ${payToken.symbol} and try again.`,
         );
       }
 
-      const amountLamports = BigInt(
-        Math.round(invoice.total * Math.pow(10, USDC_DECIMALS)),
-      );
-      const PLATFORM_FEE_BPS = BigInt(100); // 1%
-      const PROGRAM_ID = new PublicKey(
-        "339A4zncMj8fbM2zvEopYXu6TZqRieJKebDiXCKwquA5",
-      );
-      const [treasuryPDA] = PublicKey.findProgramAddressSync(
-        [Buffer.from("platform_treasury")],
-        PROGRAM_ID,
-      );
-      const platformFee = (amountLamports * PLATFORM_FEE_BPS) / BigInt(10000);
-      const merchantAmount = amountLamports - platformFee;
-      const treasuryBalanceBefore = platformFee
-        ? BigInt(
-            (await connection
-              .getTokenAccountBalance(treasuryPDA)
-              .then((b) => b.value.amount)
-              .catch(() => "0")) || "0",
-          )
-        : BigInt(0);
+      // The merchant must receive the full invoice total.
+      const blocker = await transferBlocker(connection, payToken, amountLamports);
+      if (blocker) throw new Error(blocker);
 
       const transaction = new Transaction();
-
-      try {
-        await getAccount(connection, merchantAta);
-      } catch {
-        transaction.add(
-          createAssociatedTokenAccountInstruction(
-            userPubkey,
-            merchantAta,
-            merchantPubkey,
-            USDC_MINT,
-          ),
-        );
-      }
-
       transaction.add(
-        createTransferInstruction(
-          userAta,
-          merchantAta,
-          userPubkey,
-          merchantAmount,
-        ),
+        createTokenAccountInstruction(payToken, userPubkey, merchantPubkey),
       );
-
-      if (platformFee > BigInt(0)) {
-        transaction.add(
-          createTransferInstruction(
-            userAta,
-            treasuryPDA,
-            userPubkey,
-            platformFee,
-          ),
-        );
-      }
+      transaction.add(
+        createStablecoinTransferInstruction({
+          token: payToken,
+          from: userPubkey,
+          to: merchantPubkey,
+          amountBase: amountLamports,
+        }),
+      );
 
       const { blockhash, lastValidBlockHeight } =
         await connection.getLatestBlockhash();
@@ -448,21 +421,6 @@ export default function InvoicePayClient({
       const txStatus = status.value[0];
       if (!txStatus || txStatus.err) {
         throw new Error("Invoice payment failed on-chain confirmation");
-      }
-
-      if (platformFee > BigInt(0)) {
-        const treasuryBalanceAfter = BigInt(
-          (await connection
-            .getTokenAccountBalance(treasuryPDA)
-            .then((b) => b.value.amount)
-            .catch(() => "0")) || "0",
-        );
-        const feeCredited = treasuryBalanceAfter - treasuryBalanceBefore;
-        if (feeCredited < platformFee) {
-          throw new Error(
-            `Platform fee not credited: expected >= ${platformFee}, got ${feeCredited}`,
-          );
-        }
       }
 
       setTxSignature(sig);
@@ -842,7 +800,7 @@ export default function InvoicePayClient({
                                 </div>
                                 <div className="flex-1">
                                   <div className="text-sm font-semibold text-[#171717]">
-                                    {method.label}
+                                    US Dollar ({invoice?.currency || method.symbol})
                                   </div>
                                 </div>
                                 <div className="text-right">
@@ -960,7 +918,7 @@ export default function InvoicePayClient({
                                             invoice?.invoiceNumber || ""
                                           }&body=Amount: $${(
                                             invoice?.total || 0
-                                          ).toLocaleString()} USDC`,
+                                          ).toLocaleString()} ${invoice?.currency || "USDC"}`,
                                           "_blank",
                                         );
                                       }}

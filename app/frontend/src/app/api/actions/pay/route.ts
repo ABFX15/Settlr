@@ -2,12 +2,12 @@
  * Solana Actions endpoint – Offbank Pay Links as Blinks
  *
  * GET  /api/actions/pay?invoice=<viewToken>  → Action metadata (title, icon, label)
- * POST /api/actions/pay?invoice=<viewToken>  → Unsigned USDC transfer transaction
+ * POST /api/actions/pay?invoice=<viewToken>  → Unsigned stablecoin transfer transaction
  * OPTIONS /api/actions/pay                   → CORS preflight
  *
  * When a Blinks-compatible client (Phantom, Backpack, Dialect, Twitter)
  * encounters this URL, it renders a payment card. The buyer clicks "Pay",
- * signs the transaction in their wallet, and USDC settles instantly.
+ * signs the transaction in their wallet, and the payment settles instantly.
  *
  * Reference: https://solana.com/docs/advanced/actions
  */
@@ -20,26 +20,22 @@ import {
     Transaction,
     TransactionInstruction,
 } from "@solana/web3.js";
-import {
-    getAssociatedTokenAddressSync,
-    createTransferInstruction,
-    createAssociatedTokenAccountInstruction,
-    TOKEN_PROGRAM_ID,
-    ASSOCIATED_TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
 import { getInvoiceByViewToken, updateInvoiceStatus } from "@/lib/db";
 import { actionsResponse, actionsOptions } from "./helpers";
 
-import { SOLANA_RPC_URL, USDC_MINT_ADDRESS } from "@/lib/constants";
+import { SOLANA_RPC_URL } from "@/lib/constants";
+import {
+    stablecoinForRecord,
+    toBaseUnits,
+    transferBlocker,
+    createTokenAccountInstruction,
+    createStablecoinTransferInstruction,
+} from "@/lib/tokens";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 /* ─── Config ─── */
 const RPC_ENDPOINT =
     SOLANA_RPC_URL;
-const USDC_MINT = new PublicKey(
-    USDC_MINT_ADDRESS
-);
-const USDC_DECIMALS = 6;
 const APP_URL =
     process.env.NEXT_PUBLIC_APP_URL || "https://offbankpay.com";
 
@@ -155,7 +151,7 @@ export async function GET(request: NextRequest) {
 }
 
 /* ═════════════════════════════════════════════════════════════════════
- * POST — Build and return an unsigned USDC transfer transaction
+ * POST — Build and return an unsigned stablecoin transfer transaction
  * ═════════════════════════════════════════════════════════════════════ */
 export async function POST(request: NextRequest) {
     const rateLimited = await checkRateLimit(`blink:${getClientIp(request)}`);
@@ -208,42 +204,33 @@ export async function POST(request: NextRequest) {
         const connection = new Connection(RPC_ENDPOINT, "confirmed");
         const merchantPubkey = new PublicKey(invoice.merchantWallet);
 
-        // Derive Associated Token Accounts
-        const buyerAta = getAssociatedTokenAddressSync(USDC_MINT, buyerPubkey);
-        const merchantAta = getAssociatedTokenAddressSync(
-            USDC_MINT,
-            merchantPubkey
-        );
-
-        const amountLamports = BigInt(
-            Math.round(invoice.total * Math.pow(10, USDC_DECIMALS))
-        );
+        // The invoice's own stablecoin: the only token that settles it.
+        const payToken = stablecoinForRecord(invoice.currency);
+        if (!payToken) {
+            return actionsResponse(
+                { error: `Invoice currency ${invoice.currency} is not supported` },
+                400
+            );
+        }
+        const amountLamports = toBaseUnits(invoice.total, payToken);
+        const blocker = await transferBlocker(connection, payToken, amountLamports);
+        if (blocker) return actionsResponse({ error: blocker }, 400);
 
         const transaction = new Transaction();
 
-        // If merchant ATA doesn't exist yet, create it (buyer pays rent)
-        const merchantAtaInfo = await connection.getAccountInfo(merchantAta);
-        if (!merchantAtaInfo) {
-            transaction.add(
-                createAssociatedTokenAccountInstruction(
-                    buyerPubkey,
-                    merchantAta,
-                    merchantPubkey,
-                    USDC_MINT,
-                    TOKEN_PROGRAM_ID,
-                    ASSOCIATED_TOKEN_PROGRAM_ID
-                )
-            );
-        }
-
-        // USDC transfer: buyer → merchant
+        // Open the merchant's token account if needed (buyer pays rent)
         transaction.add(
-            createTransferInstruction(
-                buyerAta,
-                merchantAta,
-                buyerPubkey,
-                amountLamports
-            )
+            createTokenAccountInstruction(payToken, buyerPubkey, merchantPubkey)
+        );
+
+        // Stablecoin transfer: buyer → merchant
+        transaction.add(
+            createStablecoinTransferInstruction({
+                token: payToken,
+                from: buyerPubkey,
+                to: merchantPubkey,
+                amountBase: amountLamports,
+            })
         );
 
         // Memo with invoice reference (for on-chain traceability)
@@ -276,7 +263,7 @@ export async function POST(request: NextRequest) {
         return actionsResponse({
             type: "transaction",
             transaction: Buffer.from(serialized).toString("base64"),
-            message: `Payment of ${amount} USDC to ${invoice.merchantName} via Offbank`,
+            message: `Payment of ${amount} ${payToken.symbol} to ${invoice.merchantName} via Offbank`,
         });
     } catch (err) {
         logger.error("[actions/pay] Error building transaction:", err);

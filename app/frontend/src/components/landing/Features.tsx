@@ -14,7 +14,7 @@ const features = [
   },
   {
     title: "Plug Into\nYour OMS",
-    desc: "LeafLink, Shopify, or your custom stack. Webhook in, USDC payment link out. REST API for everything else.",
+    desc: "LeafLink, Shopify, or your custom stack. Webhook in, stablecoin payment link out. REST API for everything else.",
     img: "/nobg-globe.png",
   },
   {
@@ -29,7 +29,7 @@ const features = [
   },
   {
     title: "Cash Out\nto USD",
-    desc: "Cash out USDC to USD via ACH, Wire, or SEPA. Bank deposit in 1-2 business days.",
+    desc: "Cash out stablecoins to USD via ACH, Wire, or SEPA. Bank deposit in 1-2 business days.",
     img: "/nobg-dollar.png",
   },
   {
@@ -116,7 +116,7 @@ export function Features() {
         <SectionHeader
           eyebrow="Features"
           title="Everything you need to settle"
-          subtitle="One platform for restricted and high-friction commerce: accept, invoice, pay out, and cash out in USDC."
+          subtitle="One platform for restricted and high-friction commerce: accept, invoice, pay out, and cash out in stablecoins."
         />
 
         {/* 2x3 grid */}

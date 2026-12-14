@@ -428,7 +428,7 @@ export default function DashboardPage() {
                 </h2>
                 <p className="mt-1 text-sm text-[#5c5c5c]">
                   Paste a buyer’s email and an amount - we’ll send a payment
-                  link, settle USDC to your vault, and let you cash out to USD
+                  link, settle stablecoins to your vault, and let you cash out to USD
                   when you’re ready.
                 </p>
               </div>

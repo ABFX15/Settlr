@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Send Payments - Non-Custodial USDC Settlement",
+  title: "Send Payments - Non-Custodial Stablecoin Settlement",
   description:
-    "Settle with vendors and contractors using non-custodial USDC on Solana. 1% flat fee, instant finality, no bank interference.",
+    "Settle with vendors and contractors using non-custodial stablecoins on Solana. 1% flat fee, instant finality, no bank interference.",
   alternates: { canonical: "/send-payments" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://offbankpay.com/send-payments",
     siteName: "Offbank",
-    title: "Send Payments - Non-Custodial USDC Settlement",
+    title: "Send Payments - Non-Custodial Stablecoin Settlement",
     description:
-      "Settle with vendors and contractors using non-custodial USDC. 1% flat, instant finality.",
+      "Settle with vendors and contractors using non-custodial stablecoins. 1% flat, instant finality.",
     images: [
       {
         url: "/opengraph-image?v=3",
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Send Payments - Non-Custodial USDC Settlement",
+    title: "Send Payments - Non-Custodial Stablecoin Settlement",
     description:
-      "Non-custodial USDC settlement for high-risk B2B supply chains. 1% flat, instant finality.",
+      "Non-custodial stablecoin settlement for high-risk B2B supply chains. 1% flat, instant finality.",
     images: ["/twitter-image?v=3"],
   },
 };

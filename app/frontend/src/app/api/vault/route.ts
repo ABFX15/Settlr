@@ -7,9 +7,10 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { Connection, PublicKey } from "@solana/web3.js";
-import { getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID } from "@solana/spl-token";
 import { logger } from "@/lib/logger";
-import { SOLANA_RPC_URL, USDC_MINT } from "@/lib/constants";
+import { SOLANA_RPC_URL } from "@/lib/constants";
+import { STABLECOINS, tokenAccountFor } from "@/lib/tokens";
 import { getVaultInfo, listProposalDetails } from "@/lib/squads";
 import { getSponsorKeypair, resolveVaultAccess } from "@/lib/vault-access";
 import { listTeamMembers, listVaultAuditEvents } from "@/lib/team";
@@ -44,15 +45,21 @@ export async function GET(request: NextRequest) {
             listTeamMembers(access.merchantId).catch(() => []),
         ]);
 
-        // Vault USDC balance.
-        let usdcBalance: number | null = null;
-        try {
-            const ata = getAssociatedTokenAddressSync(USDC_MINT, info.vaultPda, true);
-            const bal = await connection.getTokenAccountBalance(ata, "confirmed");
-            usdcBalance = bal.value.uiAmount ?? 0;
-        } catch {
-            usdcBalance = 0; // token account not created yet
-        }
+        // Vault balance in each supported stablecoin.
+        const balances = await Promise.all(
+            STABLECOINS.map(async (token) => {
+                try {
+                    const bal = await connection.getTokenAccountBalance(
+                        tokenAccountFor(token, info.vaultPda),
+                        "confirmed",
+                    );
+                    return { symbol: token.symbol, amount: bal.value.uiAmount ?? 0 };
+                } catch {
+                    return { symbol: token.symbol, amount: 0 }; // account not created yet
+                }
+            }),
+        );
+        const usdcBalance = balances.find((b) => b.symbol === "USDC")?.amount ?? 0;
 
         // Payments name a token account; resolve each to the wallet that owns it.
         const destinations = [
@@ -71,7 +78,12 @@ export async function GET(request: NextRequest) {
                 "confirmed",
             );
             infos.forEach((acc, i) => {
-                if (acc && acc.owner.equals(TOKEN_PROGRAM_ID) && acc.data.length >= 64) {
+                if (
+                    acc &&
+                    (acc.owner.equals(TOKEN_PROGRAM_ID) ||
+                        acc.owner.equals(TOKEN_2022_PROGRAM_ID)) &&
+                    acc.data.length >= 64
+                ) {
                     recipients[destinations[i]] = new PublicKey(
                         acc.data.subarray(32, 64),
                     ).toBase58();
@@ -97,6 +109,7 @@ export async function GET(request: NextRequest) {
                 vaultPda: info.vaultPda.toBase58(),
                 threshold: info.threshold,
                 usdcBalance,
+                balances,
                 members: info.members.map((m) => ({
                     address: m.key.toBase58(),
                     permissions: m.permissions,

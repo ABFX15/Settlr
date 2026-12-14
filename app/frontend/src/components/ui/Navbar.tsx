@@ -68,7 +68,7 @@ const productLinks = [
     href: "/widget",
     label: "Checkout Widget",
     icon: CreditCard,
-    description: "Embeddable USDC checkout for any site",
+    description: "Embeddable stablecoin checkout for any site",
   },
   {
     href: "/products/payment-links",
@@ -86,13 +86,13 @@ const productLinks = [
     href: "/products/terminal",
     label: "POS Terminal",
     icon: QrCode,
-    description: "Take USDC payments in person",
+    description: "Take stablecoin payments in person",
   },
   {
     href: "/developers",
     label: "Payouts API",
     icon: Send,
-    description: "Pay anyone in USDC by email or wallet",
+    description: "Pay anyone in stablecoins by email or wallet",
   },
   {
     href: "/products/instant-cashout",
@@ -116,13 +116,13 @@ const industryLinks = [
     label: "High-Risk E-Commerce",
     icon: ShoppingBag,
     description:
-      "Drop-in USDC checkout + B2B invoicing for stores Stripe drops",
+      "Drop-in stablecoin checkout + B2B invoicing for stores Stripe drops",
   },
   {
     href: "/industries/igaming",
     label: "iGaming & Online Gaming",
     icon: Gamepad2,
-    description: "Instant USDC deposits and player payouts",
+    description: "Instant stablecoin deposits and player payouts",
   },
   {
     href: "/industries",

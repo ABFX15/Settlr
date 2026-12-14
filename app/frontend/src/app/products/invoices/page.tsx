@@ -121,7 +121,7 @@ export default function InvoicesPage() {
                 style={{ color: p.slate }}
               >
                 Create an invoice, send it to your supplier or buyer, and get
-                paid in USDC. Immutable receipt. No intermediary.
+                paid in stablecoins. Immutable receipt. No intermediary.
               </p>
             </R>
 
@@ -632,7 +632,7 @@ export default function InvoicesPage() {
                     {[
                       ["Tx Hash", "5Kj8...mQ2r"],
                       ["Block", "284,291,003"],
-                      ["Amount", "$47,500 USDC"],
+                      ["Amount", "$47,500 USD"],
                       ["Fee", "$475 (1%)"],
                       ["From", "GreenLeaf Farms"],
                       ["To", "Pacific Distributors"],

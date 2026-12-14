@@ -5,14 +5,14 @@ import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 
 export const metadata: Metadata = {
-  title: "POS Terminal - Take USDC Payments In Person | Offbank",
+  title: "POS Terminal - Take Stablecoin Payments In Person | Offbank",
   description:
-    "Turn any screen into a crypto point of sale. Show a QR, the customer scans and pays USDC, you see it settle live in under a second. Non-custodial, 1% flat.",
+    "Turn any screen into a crypto point of sale. Show a QR, the customer scans and pays in stablecoins, you see it settle live in under a second. Non-custodial, 1% flat.",
   alternates: { canonical: "/products/terminal" },
   openGraph: {
-    title: "Offbank POS Terminal - Take USDC Payments In Person",
+    title: "Offbank POS Terminal - Take Stablecoin Payments In Person",
     description:
-      "Show a QR, customer scans, USDC settles to your wallet live. Non-custodial, 1% flat.",
+      "Show a QR, customer scans, stablecoins settle to your wallet live. Non-custodial, 1% flat.",
     url: "https://offbankpay.com/products/terminal",
   },
 };
@@ -31,7 +31,7 @@ const features = [
   {
     icon: Wallet,
     title: "Straight to your wallet",
-    desc: "USDC lands in your own wallet. Offbank never holds it - non-custodial by design, so there’s no account to freeze and nothing to withdraw.",
+    desc: "Stablecoins land in your own wallet. Offbank never holds them - non-custodial by design, so there’s no account to freeze and nothing to withdraw.",
   },
   {
     icon: ShieldCheck,
@@ -65,7 +65,7 @@ export default function TerminalProductPage() {
             POS Terminal
           </p>
           <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[56px]">
-            Take USDC in person. Settle in seconds.
+            Take stablecoins in person. Settle in seconds.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[18px] leading-[1.6] text-white/75">
             Turn any phone, tablet, or screen into a crypto point of sale. Show a
@@ -138,7 +138,7 @@ export default function TerminalProductPage() {
       <section className="py-20">
         <div className="mx-auto max-w-[820px] px-6 text-center">
           <h2 className="text-[28px] font-extrabold tracking-tight sm:text-[36px]">
-            Ready to ring up your first USDC sale?
+            Ready to ring up your first stablecoin sale?
           </h2>
           <p className="mt-3 text-[15px] text-[#5c5c5c]">
             Non-custodial, 1% flat, settles to your own wallet. No hardware to buy.

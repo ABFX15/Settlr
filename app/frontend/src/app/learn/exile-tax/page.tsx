@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title:
     "The Exile Tax, Why Stablecoins Are the Only Solution for the Debanked",
   description:
-    "A technical and legal analysis of the $4.7 billion annual tax imposed on cannabis businesses by financial exclusion, and why non-custodial USDC settlement on Solana is the only infrastructure-grade solution.",
+    "A technical and legal analysis of the $4.7 billion annual tax imposed on cannabis businesses by financial exclusion, and why non-custodial stablecoin settlement on Solana is the only infrastructure-grade solution.",
   openGraph: {
     title:
       "The Exile Tax, Why Stablecoins Are the Only Solution for the Debanked",
@@ -65,10 +65,10 @@ export default function ExileTaxWhitepaper() {
               "High-risk merchant processing",
               "Financial exclusion",
               "GENIUS Act 2025",
-              "USDC on Solana",
+              "Stablecoins on Solana",
             ],
             keywords:
-              "exile tax, cannabis payments, debanked, stablecoin settlement, USDC, Solana, high-risk merchant, GENIUS Act, non-custodial",
+              "exile tax, cannabis payments, debanked, stablecoin settlement, dollar stablecoins, Solana, high-risk merchant, GENIUS Act, non-custodial",
           }),
         }}
       />
@@ -110,15 +110,15 @@ export default function ExileTaxWhitepaper() {
                 name: "How do stablecoins solve the cannabis banking problem?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Stablecoins like USDC are non-custodial, no bank sits between buyer and seller. Settlement is peer-to-peer on Solana in under 5 seconds, at 1% flat vs. 8-12% charged by high-risk processors. The GENIUS Act of 2025 provides a federal regulatory framework for stablecoin issuers, making USDC a regulated, compliant payment rail that doesn't depend on traditional banking relationships.",
+                  text: "Dollar stablecoins are non-custodial, no bank sits between buyer and seller. Settlement is peer-to-peer on Solana in under 5 seconds, at 1% flat vs. 8-12% charged by high-risk processors. The GENIUS Act of 2025 provides a federal regulatory framework for stablecoin issuers, giving businesses a regulated, compliant payment rail that doesn't depend on traditional banking relationships.",
                 },
               },
               {
                 "@type": "Question",
-                name: "Is USDC settlement legal for cannabis businesses?",
+                name: "Is stablecoin settlement legal for cannabis businesses?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "USDC is issued by Circle under the GENIUS Act of 2025 framework. Non-custodial stablecoin settlement does not constitute money transmission because the platform never takes custody of funds. BSA/AML compliance (KYB, OFAC screening, transaction monitoring) is maintained by the settlement infrastructure provider, not by a depository bank.",
+                  text: "Regulated payment stablecoins are issued under the GENIUS Act of 2025 framework. Non-custodial stablecoin settlement does not constitute money transmission because the platform never takes custody of funds. BSA/AML compliance (KYB, OFAC screening, transaction monitoring) is maintained by the settlement infrastructure provider, not by a depository bank.",
                 },
               },
             ],
@@ -170,7 +170,7 @@ export default function ExileTaxWhitepaper() {
             >
               A technical and legal analysis of the $4.7&nbsp;billion annual
               cost of financial exclusion in cannabis &mdash; and why
-              non-custodial USDC settlement on Solana is the only
+              non-custodial stablecoin settlement on Solana is the only
               infrastructure-grade answer.
             </p>
           </div>
@@ -201,7 +201,7 @@ export default function ExileTaxWhitepaper() {
                 ],
                 ["#s2", "2. Anatomy of the Exile Tax"],
                 ["#s3", "3. Why Existing Solutions Fail"],
-                ["#s4", "4. The Stablecoin Fix: USDC on Solana"],
+                ["#s4", "4. The Stablecoin Fix: Digital Dollars on Solana"],
                 ["#s5", "5. Legal & Regulatory Framework"],
                 ["#s6", "Conclusion"],
               ].map(([href, label]) => (
@@ -245,7 +245,7 @@ export default function ExileTaxWhitepaper() {
               style={{ color: p.slate }}
             >
               This paper argues that non-custodial stablecoin settlement &mdash;
-              specifically USDC on Solana &mdash; is the{" "}
+              specifically on Solana &mdash; is the{" "}
               <strong>only structural solution</strong> because it eliminates
               the banking dependency entirely. It is not a workaround. It is a
               new rail.
@@ -563,12 +563,12 @@ export default function ExileTaxWhitepaper() {
           {/* ──── SECTION 4 ──── */}
           <section id="s4" className="mb-16 scroll-mt-24">
             <h2 className="text-2xl font-bold mb-6" style={{ color: p.navy }}>
-              4. The Stablecoin Fix: USDC on Solana
+              4. The Stablecoin Fix: Digital Dollars on Solana
             </h2>
 
             <p className="mb-4 leading-relaxed">
               A stablecoin is a digital asset pegged 1:1 to a fiat currency.
-              USDC, issued by Circle, is backed by U.S. Treasury securities and
+              USDC, for example, is issued by Circle and backed by U.S. Treasury securities and
               cash held at regulated financial institutions (BlackRock, BNY
               Mellon). As of February 2026, USDC has a market cap exceeding{" "}
               <strong>$55&nbsp;billion</strong> and processes more daily
@@ -578,11 +578,11 @@ export default function ExileTaxWhitepaper() {
             <p className="mb-4 leading-relaxed">
               The critical property:{" "}
               <strong>
-                USDC settlement does not require a bank account for either
+                stablecoin settlement does not require a bank account for either
                 party.
               </strong>{" "}
               A seller creates a wallet (a cryptographic keypair), a buyer sends
-              USDC to that wallet, and the transaction is confirmed on the
+              stablecoins to that wallet, and the transaction is confirmed on the
               Solana blockchain in under 400 milliseconds. No correspondent
               bank, no ACH clearing house, no card network, no acquiring bank.
             </p>
@@ -929,13 +929,13 @@ export default function ExileTaxWhitepaper() {
               </li>
               <li>
                 <strong>&sect;6: Consumer protection.</strong> Stablecoin
-                holders have priority in insolvency. USDC is not an unregulated
+                holders have priority in insolvency. A compliant payment stablecoin is not an unregulated
                 token &mdash; it is a federally supervised payment instrument.
               </li>
               <li>
                 <strong>&sect;8: Anti&ndash;money laundering.</strong> Issuers
                 must maintain BSA/AML programs. This means the underlying
-                currency (USDC) already has regulatory compliance built in at
+                currency already has regulatory compliance built in at
                 the issuance layer.
               </li>
               <li>
@@ -1004,7 +1004,7 @@ export default function ExileTaxWhitepaper() {
                 with FinCEN when monitoring triggers are met.
               </li>
               <li>
-                <strong>On-chain audit trail:</strong> Every USDC settlement is
+                <strong>On-chain audit trail:</strong> Every stablecoin settlement is
                 an immutable Solana transaction with a public signature. This
                 provides a stronger audit trail than any paper-based or
                 ACH-based system.
@@ -1072,7 +1072,7 @@ export default function ExileTaxWhitepaper() {
               className="text-sm mb-6"
               style={{ color: "rgba(255,255,255,0.5)" }}
             >
-              Non-custodial USDC settlement. 1% flat. No bank dependency.
+              Non-custodial stablecoin settlement. 1% flat. No bank dependency.
             </p>
             <a
               href="/onboarding"

@@ -520,7 +520,7 @@ export default function ClaimPage({
                         {formatUSD(payout.amount)}
                       </span>
                       <span className="text-sm font-medium text-[#8a8a8a]">
-                        USDC
+                        {payout.currency || "USDC"}
                       </span>
                     </div>
 

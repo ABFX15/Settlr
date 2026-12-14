@@ -19,7 +19,7 @@ const marqueeStats = [
   { value: "190+", label: "countries you can pay" },
   { value: "0", label: "chargebacks, ever" },
   { value: "$0", label: "frozen by a bank" },
-  { value: "24/7", label: "instant USDC payouts" },
+  { value: "24/7", label: "instant stablecoin payouts" },
 ];
 
 export function Hero() {
@@ -51,7 +51,7 @@ export function Hero() {
               <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: t.green }} />
             </span>
             <span className="transition-colors group-hover:text-[#171717]">
-              Live on Solana · instant USDC settlement
+              Live on Solana · instant stablecoin settlement
             </span>
           </Link>
         </motion.div>
@@ -82,7 +82,7 @@ export function Hero() {
           className="mx-auto mt-6 max-w-[520px] text-pretty text-[16px] leading-[1.55] sm:text-[17px]"
           style={{ color: t.bodyLight }}
         >
-          Accept, invoice, and pay out in USDC at 1%. You hold the keys, so no
+          Accept, invoice, and pay out in stablecoins at 1%. You hold the keys, so no
           bank, processor, or partner can freeze you.
         </motion.p>
 
@@ -172,7 +172,7 @@ export function Hero() {
       </div>
 
       <p className="sr-only">
-        Offbank is USDC payment infrastructure for businesses banks won&apos;t
+        Offbank is stablecoin payment infrastructure for businesses banks won&apos;t
         reliably serve: high-risk e-commerce, iGaming, cross-border, and cannabis
         merchants. Accept payments via a drop-in checkout, invoicing, or a POS
         terminal, send instant payouts to anyone by email, and cash out to USD,

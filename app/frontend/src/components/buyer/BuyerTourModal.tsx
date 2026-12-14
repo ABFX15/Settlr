@@ -15,8 +15,8 @@ const STORAGE_KEY = "offbank_buyer_tour_seen_v1";
 const STEPS = [
   {
     icon: Mail,
-    title: "You're paying in USDC",
-    body: "USDC is a US-dollar stablecoin. 1 USDC = 1 USD. Funds settle to the merchant in seconds and they can cash out to USD whenever they're ready.",
+    title: "You're paying in a dollar stablecoin",
+    body: "A dollar stablecoin is a digital US dollar, pegged 1:1 to USD. Funds settle to the merchant in seconds and they can cash out to USD whenever they're ready.",
   },
   {
     icon: ShieldCheck,

@@ -2,17 +2,20 @@
  * POST /api/invoices/view/[token]/pay — Record a buyer payment
  *
  * Called by the buyer-facing invoice page after a successful on-chain
- * USDC transfer. Marks the invoice as "paid", records the tx signature,
+ * stablecoin transfer. Marks the invoice as "paid", records the tx signature,
  * credits the merchant's treasury balance, and creates a payment record
  * so it appears in the transactions page and CSV export.
  *
  * No API-key auth required — the view token itself is the secret.
- * In production you'd verify the on-chain tx against expected amount.
+ * The on-chain transaction is verified against the invoice total and token.
  */
 
 import { logger } from "@/lib/logger";
 import { NextRequest, NextResponse } from "next/server";
-import { explorerUrl, SOLANA_RPC_URL, USDC_MINT_ADDRESS } from "@/lib/constants";
+import { explorerUrl } from "@/lib/constants";
+import { stablecoinForRecord } from "@/lib/tokens";
+import { feeOwed, getCustomerPricing } from "@/lib/pricing";
+import { verifyStablecoinPayment } from "@/lib/verify-payment";
 import { emitEvent } from "@/lib/pipeline";
 import { syncPaymentToLeafLink } from "@/lib/leaflink/sync";
 import {
@@ -22,25 +25,6 @@ import {
     getOrCreateMerchantByWallet,
     createPayment,
 } from "@/lib/db";
-import { Connection, PublicKey } from "@solana/web3.js";
-import { getAssociatedTokenAddress } from "@solana/spl-token";
-
-const PROGRAM_ID = new PublicKey("339A4zncMj8fbM2zvEopYXu6TZqRieJKebDiXCKwquA5");
-
-function extractRawAmountFromParsedInstruction(ix: any): bigint {
-    const info = ix?.parsed?.info;
-    if (!info) return BigInt(0);
-
-    if (typeof info.amount === "string") {
-        return BigInt(info.amount);
-    }
-
-    if (info.tokenAmount?.amount && typeof info.tokenAmount.amount === "string") {
-        return BigInt(info.tokenAmount.amount);
-    }
-
-    return BigInt(0);
-}
 
 export async function POST(
     request: NextRequest,
@@ -157,60 +141,25 @@ export async function POST(
             });
         }
 
-        // Verify on-chain transaction includes both merchant transfer and platform fee transfer.
-        const connection = new Connection(SOLANA_RPC_URL, "confirmed");
-        const parsedTx = await connection.getParsedTransaction(paymentSignature, {
-            commitment: "confirmed",
-            maxSupportedTransactionVersion: 0,
-        });
-
-        if (!parsedTx || parsedTx.meta?.err) {
+        // Verify on-chain: the transaction must have credited the invoice
+        // total, in the invoice's own stablecoin, to the merchant's wallet. A
+        // payment in a different token does not satisfy the invoice.
+        const invoiceToken = stablecoinForRecord(invoice.currency);
+        if (!invoiceToken) {
             return NextResponse.json(
-                { error: "Invalid or failed on-chain transaction" },
+                { error: `This invoice is priced in ${invoice.currency}, which is not supported on this network` },
                 { status: 400 }
             );
         }
-
-        const usdcMint = new PublicKey(USDC_MINT_ADDRESS);
-        const merchantWalletPk = new PublicKey(invoice.merchantWallet);
-        const merchantAta = await getAssociatedTokenAddress(usdcMint, merchantWalletPk, true);
-        const [treasuryPDA] = PublicKey.findProgramAddressSync(
-            [Buffer.from("platform_treasury")],
-            PROGRAM_ID,
-        );
-
-        const totalLamports = BigInt(Math.round(invoice.total * 1_000_000));
-        const platformFee = (totalLamports * BigInt(100)) / BigInt(10000);
-        const merchantAmount = totalLamports - platformFee;
-
-        const topLevelTransferIxs = parsedTx.transaction.message.instructions.filter((ix: any) => {
-            return (
-                ix?.program === "spl-token" &&
-                ix?.parsed?.type &&
-                (ix.parsed.type === "transfer" || ix.parsed.type === "transferChecked")
-            );
+        const verification = await verifyStablecoinPayment({
+            signature: paymentSignature,
+            recipientWallet: invoice.merchantWallet,
+            amount: invoice.total,
+            token: invoiceToken,
         });
-
-        const merchantTransfer = topLevelTransferIxs.find((ix: any) => {
-            const destination = ix?.parsed?.info?.destination;
-            if (destination !== merchantAta.toBase58()) return false;
-            const amount = extractRawAmountFromParsedInstruction(ix);
-            return amount >= merchantAmount;
-        });
-
-        const treasuryTransfer = topLevelTransferIxs.find((ix: any) => {
-            const destination = ix?.parsed?.info?.destination;
-            if (destination !== treasuryPDA.toBase58()) return false;
-            const amount = extractRawAmountFromParsedInstruction(ix);
-            return amount >= platformFee;
-        });
-
-        if (!merchantTransfer || !treasuryTransfer) {
+        if (!verification.ok) {
             return NextResponse.json(
-                {
-                    error:
-                        "Payment transaction does not include required merchant + platform fee transfers",
-                },
+                { error: `Payment verification failed: ${verification.error}` },
                 { status: 400 }
             );
         }
@@ -226,11 +175,17 @@ export async function POST(
         try {
             const merchant = await getOrCreateMerchantByWallet(invoice.merchantWallet);
             await creditMerchantBalance(merchant.id, invoice.total, {
+                currency: invoiceToken.symbol,
                 txSignature: paymentSignature,
                 description: `Invoice ${invoice.invoiceNumber} paid by ${invoice.buyerName}`,
             });
 
             // 3. Create a payment record (shows in transactions page + CSV export)
+            // The fee owed at this customer's agreed rate is recorded with the
+            // payment for billing; nothing is deducted on-chain.
+            const pricing = await getCustomerPricing(invoice.merchantWallet).catch(
+                () => ({ feeBps: 0 }),
+            );
             const now = Date.now();
             await createPayment({
                 sessionId: `inv_${invoice.id}`,
@@ -239,7 +194,11 @@ export async function POST(
                 merchantWallet: invoice.merchantWallet,
                 customerWallet: payerWallet || "unknown",
                 amount: invoice.total,
-                currency: invoice.currency || "USDC",
+                currency: invoiceToken.symbol,
+                metadata: {
+                    platformFeeBps: String(pricing.feeBps),
+                    platformFeeOwed: String(feeOwed(invoice.total, pricing.feeBps)),
+                },
                 description: `Invoice #${invoice.invoiceNumber} — ${invoice.buyerName}`,
                 txSignature: paymentSignature,
                 explorerUrl: explorerUrl(paymentSignature),

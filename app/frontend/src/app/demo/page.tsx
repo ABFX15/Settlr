@@ -698,7 +698,7 @@ function StepInvoice({ form }: { form: DemoForm }) {
                 (1.00%)
               </p>
               <p className="text-xs text-[#8a8a8a]">
-                Payment accepted in USDC or PYUSD
+                Payment accepted in dollar stablecoins
               </p>
             </div>
             <div className="text-right">
@@ -1124,7 +1124,7 @@ function StepBlinks({ form }: { form: DemoForm }) {
                   {amount.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
                   })}{" "}
-                  USDC
+                  USD
                 </span>{" "}
                 for {form.description || "Bulk Flower - Indoor Premium"}.
               </p>
@@ -1145,7 +1145,7 @@ function StepBlinks({ form }: { form: DemoForm }) {
                     {amount.toLocaleString("en-US", {
                       minimumFractionDigits: 2,
                     })}{" "}
-                    USDC
+                    USD
                   </motion.button>
                 ) : (
                   <div className="h-11 w-full animate-pulse rounded-xl bg-[#dedede]" />
@@ -1185,7 +1185,7 @@ function StepBlinks({ form }: { form: DemoForm }) {
               {
                 icon: Zap,
                 title: "Instant settlement",
-                desc: "USDC transfers atomically. No intermediary holds funds. T+0 finality.",
+                desc: "Stablecoins transfer atomically. No intermediary holds funds. T+0 finality.",
               },
             ].map((item, i) => (
               <motion.div
@@ -1414,7 +1414,7 @@ export default function DemoPage() {
                             Ready For Real Checkout
                           </p>
                           <p className="text-xs text-[#8a8a8a]">
-                            Continue to run a real USDC transfer with automatic
+                            Continue to run a real stablecoin transfer with automatic
                             platform fee split (
                             {activeWallet.address.slice(0, 4)}...
                             {activeWallet.address.slice(-4)})

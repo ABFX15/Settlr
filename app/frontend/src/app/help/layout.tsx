@@ -3,11 +3,11 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Help Center, FAQs & Support",
   description:
-    "Get help with Offbank settlement infrastructure. FAQs, documentation, and support for non-custodial USDC settlement.",
+    "Get help with Offbank settlement infrastructure. FAQs, documentation, and support for non-custodial stablecoin settlement.",
   keywords: [
     "offbank help",
     "settlement help",
-    "USDC settlement support",
+    "stablecoin settlement support",
     "offbank faq",
     "non-custodial settlement support",
     "high-risk payment help",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Offbank",
     title: "Offbank Help Center",
     description:
-      "Find answers to common questions about non-custodial USDC settlement with Offbank.",
+      "Find answers to common questions about non-custodial stablecoin settlement with Offbank.",
     url: "https://offbankpay.com/help",
     images: [
       {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Offbank Help Center",
     description:
-      "FAQs and support for non-custodial USDC settlement with Offbank.",
+      "FAQs and support for non-custodial stablecoin settlement with Offbank.",
     images: ["/twitter-image?v=3"],
   },
 };

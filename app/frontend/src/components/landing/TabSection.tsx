@@ -41,7 +41,7 @@ export function TabSection() {
             className="mx-auto mt-4 max-w-lg text-[17px] leading-[1.6]"
             style={{ color: t.bodyLight }}
           >
-            No banks, no holds, no middlemen. One USDC rail for accepting,
+            No banks, no holds, no middlemen. One stablecoin rail for accepting,
             invoicing, and paying out.
           </p>
         </div>
@@ -182,7 +182,7 @@ function SolutionTab() {
             className="text-2xl font-normal"
             style={{ color: t.navy, fontFamily: t.sans }}
           >
-            USDC rails that don&apos;t need permission.
+            Stablecoin rails that don&apos;t need permission.
           </h3>
           <p
             className="mt-3 text-[15px] font-normal leading-relaxed"
@@ -193,7 +193,7 @@ function SolutionTab() {
           </p>
           <div className="mt-5 space-y-2.5">
             {[
-              "Open accounts in USDC, instantly",
+              "Open accounts in stablecoins, instantly",
               "Non-custodial peer-to-peer settlement",
               "No bank intermediary or approval",
               "GENIUS Act 2025 compliant",
@@ -280,7 +280,7 @@ function HowTab() {
               {
                 n: "3",
                 title: "Recipient claims",
-                desc: "Click, verify, receive USDC. Done.",
+                desc: "Click, verify, receive stablecoins. Done.",
               },
             ].map((s, i) => (
               <motion.div

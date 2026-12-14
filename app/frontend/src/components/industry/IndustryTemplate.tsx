@@ -185,7 +185,7 @@ export function IndustryTemplate({ config }: { config: IndustryConfig }) {
             How Offbank fixes it
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-[15px] text-[#5c5c5c]">
-            Non-custodial USDC settlement on Solana. 1% flat. Cash out to USD
+            Non-custodial stablecoin settlement on Solana. 1% flat. Cash out to USD
             via Sphere whenever you need it.
           </p>
           <div className="mt-12 grid gap-5 sm:grid-cols-2">

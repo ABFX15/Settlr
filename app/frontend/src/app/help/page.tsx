@@ -76,7 +76,7 @@ const faqs: Record<string, { q: string; a: string }[]> = {
   "getting-started": [
     {
       q: "How do I get started with Offbank?",
-      a: "Sign up, complete KYB verification, and you're settling USDC the same day. Buyers pay by email - we provision a managed wallet on their behalf, settle to your Squads vault, and you cash out to USD when you're ready.",
+      a: "Sign up, complete KYB verification, and you're settling in stablecoins the same day. Buyers pay by email - we provision a managed wallet on their behalf, settle to your Squads vault, and you cash out to USD when you're ready.",
     },
     {
       q: "Do I need any crypto knowledge?",
@@ -84,13 +84,13 @@ const faqs: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "What currencies do you support?",
-      a: "We currently support USDC on Solana. We're working on adding more stablecoins and chains based on merchant demand.",
+      a: "We support USDC, USDT, and USDG on Solana. We're working on adding more tokens and chains based on demand.",
     },
   ],
   payments: [
     {
       q: "How fast are payments settled?",
-      a: "Payments are settled instantly! As soon as a customer completes a payment, the USDC arrives in your wallet, typically within 2 seconds.",
+      a: "Payments are settled instantly! As soon as a customer completes a payment, the funds arrive in your wallet, typically within 2 seconds.",
     },
     {
       q: "Who pays for transaction fees?",
@@ -118,11 +118,11 @@ const faqs: Record<string, { q: string; a: string }[]> = {
   refunds: [
     {
       q: "How do refunds work?",
-      a: "Refunds are initiated through the dashboard or API. USDC is returned to the buyer's original payment method - their managed Offbank wallet or the wallet they connected.",
+      a: "Refunds are initiated through the dashboard or API. Funds are returned to the buyer's original payment method - their managed Offbank wallet or the wallet they connected.",
     },
     {
       q: "How long do refunds take?",
-      a: "Refunds are processed instantly on-chain. The customer receives their USDC within seconds of you initiating the refund.",
+      a: "Refunds are processed instantly on-chain. The customer receives their funds within seconds of you initiating the refund.",
     },
     {
       q: "Are there fees for refunds?",

@@ -47,7 +47,7 @@ const integrations = [
     name: "Zapier Connector",
     tagline: "Connect stablecoin payments to 8,000+ apps",
     description:
-      "Trigger USDC settlements from any Zapier workflow. Connect Offbank to your CRM, project management, invoicing, or any of 8,000+ apps - no code required. No settlement connectors like this exist yet.",
+      "Trigger stablecoin settlements from any Zapier workflow. Connect Offbank to your CRM, project management, invoicing, or any of 8,000+ apps - no code required. No settlement connectors like this exist yet.",
     color: "#FF4A00",
     highlights: [
       "Trigger settlements from any Zapier event",
@@ -62,11 +62,11 @@ const integrations = [
     name: "WooCommerce Plugin",
     tagline: "Stablecoin checkout for 36% of e-commerce",
     description:
-      "Add USDC checkout to any WooCommerce store. Customers pay with stablecoins, you receive instant settlement - no chargebacks, no 2.9% card fees. Free via the WordPress plugin directory.",
+      "Add stablecoin checkout to any WooCommerce store. Customers pay with stablecoins, you receive instant settlement - no chargebacks, no 2.9% card fees. Free via the WordPress plugin directory.",
     color: "#7F54B3",
     highlights: [
       "One-click install from WordPress directory",
-      "USDC checkout on any WooCommerce store",
+      "Stablecoin checkout on any WooCommerce store",
       "No chargebacks, instant settlement",
       "36% of all e-commerce stores supported",
     ],
@@ -77,7 +77,7 @@ const integrations = [
     name: "Shopify App",
     tagline: "Stablecoin payments where Shopify's native crypto falls short",
     description:
-      "Accept USDC payments on Shopify with a native app. Fills the gap that Shopify's built-in Solana integration doesn't cover - subscription billing, no-wallet checkout for buyers, and instant merchant settlement.",
+      "Accept stablecoin payments on Shopify with a native app. Fills the gap that Shopify's built-in Solana integration doesn't cover - subscription billing, no-wallet checkout for buyers, and instant merchant settlement.",
     color: "#95BF47",
     highlights: [
       "Native Shopify app - no custom code",
@@ -92,7 +92,7 @@ const integrations = [
     name: "Bubble.io Plugin",
     tagline: "Stablecoin payments for the no-code ecosystem",
     description:
-      "Add USDC payments to any Bubble.io app with drag-and-drop. The no-code market has 3M+ apps and zero stablecoin payment plugins. Be the first to offer your users stablecoin settlement.",
+      "Add stablecoin payments to any Bubble.io app with drag-and-drop. The no-code market has 3M+ apps and zero stablecoin payment plugins. Be the first to offer your users stablecoin settlement.",
     color: "#3B82F6",
     highlights: [
       "Drag-and-drop integration",
@@ -107,7 +107,7 @@ const integrations = [
     name: "Slack Bot",
     tagline: "Send stablecoin payments from a Slack message",
     description:
-      "Type /pay worker@email.com $50 in any Slack channel. Instant USDC settlement, no context switching. Perfect for ops teams, finance approvals, and quick contractor payments.",
+      "Type /pay worker@email.com $50 in any Slack channel. Instant stablecoin settlement, no context switching. Perfect for ops teams, finance approvals, and quick contractor payments.",
     color: "#4A154B",
     highlights: [
       "Slash command: /pay email amount",
@@ -124,7 +124,7 @@ const cannabisPOS = [
     name: "Flowhub",
     role: "POS & Compliance",
     description:
-      "Trigger B2B USDC settlement from Flowhub POS transactions. Receipts sync back to Flowhub for METRC-compliant reconciliation - no double data entry.",
+      "Trigger B2B stablecoin settlement from Flowhub POS transactions. Receipts sync back to Flowhub for METRC-compliant reconciliation - no double data entry.",
     url: "https://flowhub.com",
     highlights: [
       "POS-triggered invoice generation",
@@ -136,7 +136,7 @@ const cannabisPOS = [
     name: "Dutchie",
     role: "E-commerce & Ordering",
     description:
-      "Connect Dutchie wholesale orders to Offbank. When a retailer places an order, the USDC invoice and payment link are created automatically.",
+      "Connect Dutchie wholesale orders to Offbank. When a retailer places an order, the stablecoin invoice and payment link are created automatically.",
     url: "https://dutchie.com",
     highlights: [
       "Wholesale order → invoice automation",
@@ -148,10 +148,10 @@ const cannabisPOS = [
     name: "LeafLink",
     role: "B2B Marketplace",
     description:
-      "Settle LeafLink marketplace transactions in USDC instead of waiting 30-60 days for ACH. Instant finality for every purchase order.",
+      "Settle LeafLink marketplace transactions in stablecoins instead of waiting 30-60 days for ACH. Instant finality for every purchase order.",
     url: "https://leaflink.com",
     highlights: [
-      "Replace net-30 terms with instant USDC",
+      "Replace net-30 terms with instant stablecoin settlement",
       "Purchase order ↔ invoice sync",
       "Cryptographic receipt per order",
     ],
@@ -188,7 +188,7 @@ export default function IntegrationsPage() {
                   name: "Zapier Integration",
                   url: "https://offbankpay.com/integrations/zapier",
                   description:
-                    "Connect Offbank to 6,000+ apps. Trigger USDC settlements from CRM events, form submissions, and more.",
+                    "Connect Offbank to 6,000+ apps. Trigger stablecoin settlements from CRM events, form submissions, and more.",
                 },
                 {
                   "@type": "ListItem",
@@ -196,7 +196,7 @@ export default function IntegrationsPage() {
                   name: "WooCommerce Plugin",
                   url: "https://offbankpay.com/integrations/woocommerce",
                   description:
-                    "Accept USDC at WooCommerce checkout. Instant settlement, automatic refunds, zero FX fees.",
+                    "Accept stablecoins at WooCommerce checkout. Instant settlement, automatic refunds, zero FX fees.",
                 },
                 {
                   "@type": "ListItem",
@@ -204,7 +204,7 @@ export default function IntegrationsPage() {
                   name: "Shopify Payments App",
                   url: "https://offbankpay.com/integrations/shopify",
                   description:
-                    "Add USDC payments to Shopify stores via a Payments App Extension. Sub-second settlement.",
+                    "Add stablecoin payments to Shopify stores via a Payments App Extension. Sub-second settlement.",
                 },
                 {
                   "@type": "ListItem",
@@ -212,7 +212,7 @@ export default function IntegrationsPage() {
                   name: "Slack Bot",
                   url: "https://offbankpay.com/integrations/slack",
                   description:
-                    "Send USDC payments from Slack with slash commands. Approval workflows and threaded receipts.",
+                    "Send stablecoin payments from Slack with slash commands. Approval workflows and threaded receipts.",
                 },
                 {
                   "@type": "ListItem",
@@ -251,7 +251,7 @@ export default function IntegrationsPage() {
 
           <Reveal delay={0.1}>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5c5c]">
-              Connect Offbank to your existing stack. Send and receive USDC from
+              Connect Offbank to your existing stack. Send and receive stablecoins from
               the tools you already use - no custom code required for most
               integrations.
             </p>

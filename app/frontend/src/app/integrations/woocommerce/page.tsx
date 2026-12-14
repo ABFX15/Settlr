@@ -57,7 +57,7 @@ export default function WooCommercePage() {
             operatingSystem: "Web",
             url: "https://offbankpay.com/integrations/woocommerce",
             description:
-              "Accept USDC payments on any WooCommerce store. Stablecoin checkout with instant settlement, no chargebacks.",
+              "Accept stablecoin payments on any WooCommerce store. Stablecoin checkout with instant settlement, no chargebacks.",
             provider: { "@id": "https://offbankpay.com/#organization" },
             about: { "@id": "https://offbankpay.com/#defined-term" },
           }),
@@ -97,7 +97,7 @@ export default function WooCommercePage() {
 
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5c5c]">
-              Add USDC checkout to any WooCommerce store with a single plugin
+              Add stablecoin checkout to any WooCommerce store with a single plugin
               install. Customers pay with stablecoins, you receive instant
               settlement. No chargebacks, no 2.9% card processing fees, no
               currency conversion costs.
@@ -172,7 +172,7 @@ export default function WooCommercePage() {
               {
                 icon: Globe,
                 title: "Accept from any country",
-                text: "Anyone with USDC can buy from your store. No declined international cards, no FX surcharges.",
+                text: "Anyone with stablecoins can buy from your store. No declined international cards, no FX surcharges.",
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
@@ -226,12 +226,12 @@ export default function WooCommercePage() {
             {
               step: "02",
               title: "Enter your wallet",
-              text: "Paste your USDC wallet address in settings. Or connect via Offbank dashboard for full analytics.",
+              text: "Paste your stablecoin wallet address in settings. Or connect via Offbank dashboard for full analytics.",
             },
             {
               step: "03",
-              title: "Customers pay in USDC",
-              text: "USDC appears as a payment option at checkout. Gasless for buyers, instant settlement for you.",
+              title: "Customers pay in stablecoins",
+              text: "Stablecoins appear as a payment option at checkout. Gasless for buyers, instant settlement for you.",
             },
           ].map((item, i) => (
             <Reveal key={item.step} delay={i * 0.08}>
@@ -265,7 +265,7 @@ export default function WooCommercePage() {
 
           <div className="mt-12 grid gap-3 sm:grid-cols-2">
             {[
-              "USDC payment gateway for WooCommerce",
+              "Stablecoin payment gateway for WooCommerce",
               "Automatic order status updates on payment",
               "Gasless checkout - customers never see gas fees",
               "Subscription support for recurring products",
@@ -302,7 +302,7 @@ export default function WooCommercePage() {
           </Reveal>
           <Reveal delay={0.05}>
             <p className="mx-auto mt-5 max-w-md text-base text-[#8a8a8a]">
-              One plugin install. USDC payments on any WooCommerce store. Live
+              One plugin install. Stablecoin payments on any WooCommerce store. Live
               in 10 minutes.
             </p>
           </Reveal>
