@@ -1155,53 +1155,6 @@ export async function getPaymentsByMerchant(merchantId: string): Promise<Payment
     }
 }
 
-export async function getAllPayments(): Promise<Payment[]> {
-    if (isSupabaseConfigured()) {
-        const { data, error } = await supabase
-            .from("payments")
-            .select(`
-        *,
-        merchants (
-          name,
-          wallet_address
-        )
-      `)
-            .order("completed_at", { ascending: false })
-            .limit(100);
-
-        if (error || !data) {
-            return [];
-        }
-
-        return data.map((row: any) => {
-            const merchant = row.merchants as any;
-            return {
-                id: row.id,
-                sessionId: row.session_id,
-                merchantId: row.merchant_id,
-                merchantName: merchant?.name || "",
-                merchantWallet: merchant?.wallet_address || "",
-                customerWallet: row.customer_wallet,
-                amount: row.amount,
-                currency: row.currency,
-                description: row.description || undefined,
-                metadata: row.metadata as Record<string, string> | undefined,
-                txSignature: row.tx_signature,
-                explorerUrl: buildExplorerUrl(row.tx_signature),
-                createdAt: new Date(row.created_at).getTime(),
-                completedAt: new Date(row.completed_at).getTime(),
-                status: row.status as Payment["status"],
-                refundedAmount: row.refunded_amount || undefined,
-                refundSignature: row.refund_signature || undefined,
-            };
-        });
-    } else {
-        return Array.from(memoryPayments.values()).sort(
-            (a, b) => b.completedAt - a.completedAt
-        );
-    }
-}
-
 export async function getPaymentsByMerchantWallet(walletAddress: string): Promise<Payment[]> {
     if (isSupabaseConfigured()) {
         // First try wallet_address, then signer_wallet
